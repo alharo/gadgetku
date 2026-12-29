@@ -8,6 +8,8 @@
   let picked = loadPicked();
   let activeCat = 'all';
   let applyFilterFn = null;
+  let activeShopeeAffId = '';
+  let activeDefaultSubId = 'webapp_gadgetku';
 
   function loadPicked() {
     try {
@@ -30,6 +32,62 @@
   function rupiah(n) { return `Rp ${FMT.format(Number(n) || 0)}`; }
   function safeUrl(u) {
     return typeof u === 'string' && /^https:\/\//i.test(u.trim()) ? u.trim() : '';
+  }
+  const STRIP_QS = new Set(['sp_atk', 'xptdk', 'uls_trackid', 'c', 'pid', 'affiliate_id', 'sub_id']);
+  const cleanSlot = (v) => String(v ?? '').trim().replace(/[^a-zA-Z0-9_]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 45);
+  function formatShopeeSubId(subId, meta = {}) {
+    const raw = String(subId ?? '').trim();
+    if (raw) {
+      const parts = raw.split('-').map(cleanSlot).filter(Boolean).slice(0, 5);
+      if (parts.length) return parts.join('-');
+    }
+    return [cleanSlot(meta.defaultSubId || activeDefaultSubId), cleanSlot(meta.category), cleanSlot(meta.slug)].filter(Boolean).slice(0, 5).join('-') || 'webapp_gadgetku';
+  }
+  function cleanShopeeOrigin(c) {
+    try {
+      const u = new URL(String(c ?? '').trim());
+      if (u.protocol !== 'https:') return '';
+      const h = u.hostname.toLowerCase();
+      if (h !== 'shopee.co.id' && h !== 'www.shopee.co.id' && h !== 'm.shopee.co.id') return '';
+      for (const k of Array.from(u.searchParams.keys())) {
+        const lk = k.toLowerCase();
+        if (lk.startsWith('utm_') || lk.startsWith('gads_') || lk.startsWith('af_') || STRIP_QS.has(lk)) u.searchParams.delete(k);
+      }
+      return u.toString();
+    } catch { return ''; }
+  }
+  function wrapShopeeAffiliateUrl(rawUrl, affId, subId = '', meta = {}) {
+    const s = String(rawUrl ?? '').trim();
+    const id = String(affId ?? '').trim();
+    if (!/^[0-9]{4,24}$/.test(id)) return s;
+    try {
+      const p = new URL(s);
+      if (p.protocol !== 'https:') return s;
+      const h = p.hostname.toLowerCase();
+      let cleaned = '';
+      let subIn = subId;
+      if (h === 's.shopee.co.id' && p.pathname === '/an_redir') {
+        cleaned = cleanShopeeOrigin(p.searchParams.get('origin_link') || '');
+        if (!subIn) subIn = p.searchParams.get('sub_id') || '';
+      } else if (h === 'shopee.co.id' || h === 'www.shopee.co.id' || h === 'm.shopee.co.id') {
+        cleaned = cleanShopeeOrigin(p.toString());
+      }
+      if (!cleaned) return s;
+      const finalSub = formatShopeeSubId(subIn, meta);
+      return `https://s.shopee.co.id/an_redir?origin_link=${encodeURIComponent(cleaned)}&affiliate_id=${encodeURIComponent(id)}&sub_id=${encodeURIComponent(finalSub)}`;
+    } catch { return s; }
+  }
+  function resolveAffUrl(url, subId = '', category = '', slug = '') {
+    const clean = safeUrl(url);
+    return clean ? wrapShopeeAffiliateUrl(clean, activeShopeeAffId, subId, { defaultSubId: activeDefaultSubId, category, slug }) : '#';
+  }
+  function applyAffiliateLinks() {
+    if (!/^[0-9]{4,24}$/.test(activeShopeeAffId)) return;
+    document.querySelectorAll('a[data-affiliate-link="true"]').forEach((a) => {
+      const next = resolveAffUrl(a.href, a.getAttribute('data-sub-id') || '', a.getAttribute('data-category') || '', a.getAttribute('data-slug') || '');
+      if (next && next !== '#') a.href = next;
+    });
+    articles = articles.map((x) => ({ ...x, affiliateUrl: resolveAffUrl(x.affiliateUrl, x.subId, x.category, x.slug) }));
   }
   function imgPath(img) {
     if (!img) return '/assets/images/iqoo-16.webp';
@@ -224,7 +282,7 @@
             ${keys.map((k) => `<tr><th scope="row">${esc(k)}</th>${items.map((a) => `<td>${esc(a.specs?.[k] ?? '—')}</td>`).join('')}</tr>`).join('')}
             <tr>
               <th scope="row">Toko Resmi</th>
-              ${items.map((a) => `<td><a class="btn btn-primary btn-sm" href="${esc(safeUrl(a.affiliateUrl) || '#')}" target="_blank" rel="sponsored nofollow noopener noreferrer" data-affiliate-link="true" data-slug="${esc(a.slug)}" data-sub-id="${esc(a.subId || '')}" data-category="${esc(a.category || '')}">Cek Shopee</a></td>`).join('')}
+              ${items.map((a) => `<td><a class="btn btn-primary btn-sm" href="${esc(resolveAffUrl(a.affiliateUrl, a.subId, a.category, a.slug))}" target="_blank" rel="sponsored nofollow noopener noreferrer" data-affiliate-link="true" data-slug="${esc(a.slug)}" data-sub-id="${esc(a.subId || '')}" data-category="${esc(a.category || '')}">Cek Shopee</a></td>`).join('')}
             </tr>
           </tbody>
         </table>
@@ -344,7 +402,7 @@
   }
 
   function buildCardHtml(a) {
-    const aff = safeUrl(a.affiliateUrl) || '#';
+    const aff = resolveAffUrl(a.affiliateUrl, a.subId, a.category, a.slug);
     return `<article class="card"
       data-article-card
       data-slug="${esc(a.slug)}"
@@ -379,7 +437,7 @@
   }
 
   function renderDynamicArticle(a, target) {
-    const aff = safeUrl(a.affiliateUrl) || '#';
+    const aff = resolveAffUrl(a.affiliateUrl, a.subId, a.category, a.slug);
     const yt = safeUrl(a.youtubeUrl);
     document.title = `${a.productName}: Review Ringkas, Harga & Plus-Minus — GadgetKu`;
     target.dataset.pageSlug = a.slug;
@@ -432,14 +490,41 @@
     sendTelemetry('page_view', { slug: a.slug, category: a.category || '' });
   }
 
+  function applySiteSettings(st) {
+    if (!st) return;
+    if (typeof st.shopeeAffiliateId === 'string') activeShopeeAffId = st.shopeeAffiliateId.trim();
+    if (typeof st.defaultSubId === 'string' && st.defaultSubId.trim()) activeDefaultSubId = st.defaultSubId.trim();
+    const noticeEl = document.querySelector('.notice-bar');
+    if (noticeEl && st.noticeText) noticeEl.textContent = st.noticeText;
+    const heroSub = document.querySelector('.hero-sub');
+    if (heroSub && location.pathname === '/' && st.tagline) heroSub.textContent = st.tagline;
+    const footerNote = document.querySelector('.footer-note');
+    if (footerNote && st.disclosureText) footerNote.textContent = st.disclosureText;
+    const bannerEl = document.getElementById('site-banner');
+    if (bannerEl && st.bannerEnabled && st.bannerText) {
+      const bUrl = safeUrl(st.bannerUrl);
+      const wrappedBanner = bUrl ? resolveAffUrl(bUrl, `${activeDefaultSubId}-banner`, '', '') : '';
+      bannerEl.innerHTML = wrappedBanner && wrappedBanner !== '#'
+        ? `<a href="${esc(wrappedBanner)}" target="_blank" rel="sponsored nofollow noopener noreferrer">${esc(st.bannerText)}</a>`
+        : esc(st.bannerText);
+      bannerEl.hidden = false;
+    }
+  }
+
   async function hydrateFromFirestore() {
     const cfg = getFsConfig();
     if (!cfg) return;
     const dbId = encodeURIComponent(cfg.databaseId);
     const base = `https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/${dbId}/documents`;
-
-    // 1. Dynamic article fallback page (/review-view.html)
+    const keyQ = `?key=${encodeURIComponent(cfg.apiKey)}`;
     const dynEl = document.getElementById('dynamic-article');
+
+    const loadSettings = fetch(`${base}/site_settings/general${keyQ}`)
+      .then((sr) => (sr.ok ? sr.json() : null))
+      .then((sd) => (sd ? decodeFsDoc(sd) : null))
+      .catch(() => null);
+
+    // 1. Dynamic article fallback page (/review-view.html): load settings + article together
     if (dynEl) {
       const m = location.pathname.match(/^\/review\/([a-z0-9-]+)\/?$/i);
       if (!m) {
@@ -447,7 +532,11 @@
         return;
       }
       try {
-        const res = await fetch(`${base}/articles/${encodeURIComponent(m[1].toLowerCase())}?key=${encodeURIComponent(cfg.apiKey)}`);
+        const [st, res] = await Promise.all([
+          loadSettings,
+          fetch(`${base}/articles/${encodeURIComponent(m[1].toLowerCase())}${keyQ}`),
+        ]);
+        applySiteSettings(st);
         if (!res.ok) throw new Error('not found');
         const docData = decodeFsDoc(await res.json());
         if (docData.status !== 'publish') throw new Error('draft');
@@ -458,29 +547,14 @@
       return;
     }
 
-    // 2. Site settings (notice, tagline, disclosure, banner, hiddenSlugs)
+    // 2. Site settings (notice, tagline, disclosure, banner, shopeeAffiliateId, hiddenSlugs)
     let hiddenSet = new Set();
-    try {
-      const sr = await fetch(`${base}/site_settings/general?key=${encodeURIComponent(cfg.apiKey)}`);
-      if (sr.ok) {
-        const st = decodeFsDoc(await sr.json());
-        const noticeEl = document.querySelector('.notice-bar');
-        if (noticeEl && st.noticeText) noticeEl.textContent = st.noticeText;
-        const heroSub = document.querySelector('.hero-sub');
-        if (heroSub && location.pathname === '/' && st.tagline) heroSub.textContent = st.tagline;
-        const footerNote = document.querySelector('.footer-note');
-        if (footerNote && st.disclosureText) footerNote.textContent = st.disclosureText;
-        const bannerEl = document.getElementById('site-banner');
-        if (bannerEl && st.bannerEnabled && st.bannerText) {
-          const bUrl = safeUrl(st.bannerUrl);
-          bannerEl.innerHTML = bUrl
-            ? `<a href="${esc(bUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer">${esc(st.bannerText)}</a>`
-            : esc(st.bannerText);
-          bannerEl.hidden = false;
-        }
-        if (Array.isArray(st.hiddenSlugs)) hiddenSet = new Set(st.hiddenSlugs);
-      }
-    } catch {}
+    const st = await loadSettings;
+    if (st) {
+      applySiteSettings(st);
+      if (Array.isArray(st.hiddenSlugs)) hiddenSet = new Set(st.hiddenSlugs);
+      applyAffiliateLinks();
+    }
 
     const grid = document.getElementById('feed-grid');
     if (grid && hiddenSet.size) {
@@ -491,7 +565,7 @@
 
     // 3. Published Firestore articles overlay (live updates & manual posts before rebuild)
     try {
-      const ar = await fetch(`${base}:runQuery?key=${encodeURIComponent(cfg.apiKey)}`, {
+      const ar = await fetch(`${base}:runQuery${keyQ}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -527,13 +601,15 @@
           // Live update affiliate URL on static review page if edited in Dashboard
           const pageSlug = document.querySelector('[data-page-slug]')?.getAttribute('data-page-slug');
           if (pageSlug === item.slug && safeUrl(item.affiliateUrl)) {
+            const nextAff = resolveAffUrl(item.affiliateUrl, item.subId, item.category, item.slug);
             document.querySelectorAll(`[data-affiliate-link="true"][data-slug="${CSS.escape(item.slug)}"]`).forEach((a) => {
-              a.href = safeUrl(item.affiliateUrl);
+              a.href = nextAff;
               if (item.subId) a.setAttribute('data-sub-id', item.subId);
             });
           }
         }
         articles = Array.from(bySlug.values());
+        applyAffiliateLinks();
       }
     } catch {}
 

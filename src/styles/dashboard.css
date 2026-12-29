@@ -398,6 +398,37 @@
 .toggle-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
 .auto-next { font-size: 0.82rem; color: var(--ink-2); background: var(--tint); padding: 0.6rem 0.75rem; border-radius: var(--r-sm); margin-bottom: 0.75rem; }
 
+.aff-status-box {
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--tint);
+  font-size: 0.8rem;
+  color: var(--ink-2);
+}
+.aff-status-box.aff-status-ok {
+  background: var(--verdict-bg);
+  border-color: #a7d7d0;
+  color: var(--verdict);
+}
+.aff-status-box.aff-status-warn {
+  background: var(--accent-soft);
+  border-color: #f2c4b0;
+  color: var(--accent-hover);
+}
+.aff-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+}
+.aff-test-link {
+  font-weight: 700;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
 .btn-danger { background: var(--danger); color: #fff; }
 .btn-danger:hover { background: #881337; }
 .danger-card { border-color: #fecdd3; background: #fffafb; }

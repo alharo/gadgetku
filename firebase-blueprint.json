@@ -181,7 +181,7 @@
         "affiliateUrl": {
           "type": "string",
           "minLength": 8,
-          "maxLength": 500,
+          "maxLength": 1000,
           "pattern": "^https://.*$"
         },
         "subId": {
@@ -311,6 +311,12 @@
           "maxLength": 40,
           "pattern": "^[a-zA-Z0-9_-]+$"
         },
+        "shopeeAffiliateId": {
+          "type": "string",
+          "maxLength": 24,
+          "pattern": "^$|^[0-9]{4,24}$",
+          "description": "ID angka akun Shopee Affiliate Indonesia (kosong jika belum diatur) untuk pembungkusan tautan resmi s.shopee.co.id/an_redir."
+        },
         "autoPublishEnabled": {
           "type": "boolean"
         },
@@ -340,6 +346,7 @@
         "bannerText",
         "bannerUrl",
         "defaultSubId",
+        "shopeeAffiliateId",
         "autoPublishEnabled",
         "autoSkipNonReview",
         "hiddenSlugs",

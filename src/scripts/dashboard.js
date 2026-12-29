@@ -47,6 +47,7 @@ const DEFAULT_SITE_SETTINGS = {
   bannerText: '',
   bannerUrl: '',
   defaultSubId: 'webapp_gadgetku',
+  shopeeAffiliateId: '',
   autoPublishEnabled: true,
   autoSkipNonReview: true,
   hiddenSlugs: [],
@@ -254,10 +255,84 @@ function filterEventsByRange(events, rangeDays) {
   });
 }
 
+const SHOPEE_STRIP_KEYS = new Set(['sp_atk', 'xptdk', 'uls_trackid', 'c', 'pid', 'affiliate_id', 'sub_id']);
+
+function cleanSubSlot(val) {
+  return String(val ?? '').trim().replace(/[^a-zA-Z0-9_]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 45);
+}
+
+function formatShopeeSubId(subId, { defaultSubId = 'webapp_gadgetku', category = '', slug = '' } = {}) {
+  const raw = String(subId ?? '').trim();
+  if (raw) {
+    const parts = raw.split('-').map(cleanSubSlot).filter(Boolean).slice(0, 5);
+    if (parts.length) return parts.join('-');
+  }
+  return [cleanSlotOrEmpty(defaultSubId), cleanSlotOrEmpty(category), cleanSlotOrEmpty(slug)].filter(Boolean).slice(0, 5).join('-') || 'webapp_gadgetku';
+}
+const cleanSlotOrEmpty = cleanSubSlot;
+
+function cleanShopeeOriginUrl(candidate) {
+  try {
+    const u = new URL(String(candidate ?? '').trim());
+    if (u.protocol !== 'https:') return '';
+    const h = u.hostname.toLowerCase();
+    if (h !== 'shopee.co.id' && h !== 'www.shopee.co.id' && h !== 'm.shopee.co.id') return '';
+    for (const k of Array.from(u.searchParams.keys())) {
+      const lk = k.toLowerCase();
+      if (lk.startsWith('utm_') || lk.startsWith('gads_') || lk.startsWith('af_') || SHOPEE_STRIP_KEYS.has(lk)) {
+        u.searchParams.delete(k);
+      }
+    }
+    return u.toString();
+  } catch {
+    return '';
+  }
+}
+
+function wrapShopeeAffiliateUrl(rawUrl, affiliateId, subId = '', meta = {}) {
+  const urlStr = String(rawUrl ?? '').trim();
+  const affId = String(affiliateId ?? '').trim();
+  if (!/^[0-9]{4,24}$/.test(affId)) return urlStr;
+  let parsed;
+  try {
+    parsed = new URL(urlStr);
+  } catch {
+    return urlStr;
+  }
+  if (parsed.protocol !== 'https:') return urlStr;
+  const host = parsed.hostname.toLowerCase();
+  let cleaned = '';
+  let subIn = subId;
+  if (host === 's.shopee.co.id' && parsed.pathname === '/an_redir') {
+    cleaned = cleanShopeeOriginUrl(parsed.searchParams.get('origin_link') || '');
+    if (!subIn) subIn = parsed.searchParams.get('sub_id') || '';
+  } else if (host === 'shopee.co.id' || host === 'www.shopee.co.id' || host === 'm.shopee.co.id') {
+    cleaned = cleanShopeeOriginUrl(parsed.toString());
+  }
+  if (!cleaned) return urlStr;
+  const finalSub = formatShopeeSubId(subIn, meta);
+  return `https://s.shopee.co.id/an_redir?origin_link=${encodeURIComponent(cleaned)}&affiliate_id=${encodeURIComponent(affId)}&sub_id=${encodeURIComponent(finalSub)}`;
+}
+
 function getLinkStatus(url) {
-  if (typeof url !== 'string') return { label: 'Default', isPrivate: false };
-  if (/^https:\/\/s\.shopee\.co\.id\//i.test(url)) return { label: 'Link Pribadi', isPrivate: true };
-  if (/shopee\.co\.id\/search/i.test(url)) return { label: 'Default', isPrivate: false };
+  if (typeof url !== 'string') return { label: 'Belum Terhubung', isPrivate: false };
+  let parsed;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return { label: 'Belum Terhubung', isPrivate: false };
+  }
+  const host = parsed.hostname.toLowerCase();
+  if (host === 's.shopee.co.id') {
+    if (parsed.pathname === '/an_redir') return { label: 'Auto Affiliate', isPrivate: true };
+    return { label: 'Link Pribadi', isPrivate: true };
+  }
+  if (host === 'shopee.co.id' || host === 'www.shopee.co.id' || host === 'm.shopee.co.id') {
+    const hasAffId = /^[0-9]{4,24}$/.test(String(state.siteSettings.shopeeAffiliateId || '').trim());
+    return hasAffId
+      ? { label: 'Auto Affiliate', isPrivate: true }
+      : { label: 'Belum Terhubung', isPrivate: false };
+  }
   return { label: 'Kustom', isPrivate: true };
 }
 
@@ -445,9 +520,9 @@ function renderManageArticles() {
   if (!listEl) return;
 
   const all = mergedArticlesList();
-  const privateCnt = all.filter((a) => getLinkStatus(a.affiliateUrl).isPrivate).length;
+  const trackedCnt = all.filter((a) => getLinkStatus(a.affiliateUrl).isPrivate).length;
   if (sumEl) {
-    sumEl.textContent = `${all.length} artikel · ${privateCnt} link pribadi (s.shopee.co.id)`;
+    sumEl.textContent = `${all.length} artikel · ${trackedCnt} terhubung Shopee Affiliate`;
   }
 
   const q = state.articleFilter.trim().toLowerCase();
@@ -515,12 +590,39 @@ function renderAutoPanel() {
   if (skipChk && document.activeElement !== skipChk) skipChk.checked = state.siteSettings.autoSkipNonReview !== false;
 }
 
+function renderShopeeAffStatus() {
+  const box = $('shopee-aff-status');
+  if (!box) return;
+  const rawId = ($('site-shopee-aff-id')?.value ?? state.siteSettings.shopeeAffiliateId ?? '').trim();
+  const subPrefix = ($('site-subid')?.value ?? state.siteSettings.defaultSubId ?? 'webapp_gadgetku').trim() || 'webapp_gadgetku';
+  const valid = /^[0-9]{4,24}$/.test(rawId);
+  box.classList.toggle('aff-status-ok', valid);
+  box.classList.toggle('aff-status-warn', !valid);
+  if (valid) {
+    const sampleUrl = wrapShopeeAffiliateUrl(
+      'https://shopee.co.id/search?keyword=iQOO%2016%205G%20official',
+      rawId,
+      `${subPrefix}-test`,
+      { defaultSubId: subPrefix }
+    );
+    box.innerHTML = `<div class="aff-status-row">
+      <span><strong>Aktif</strong> — Semua link shopee.co.id otomatis dibungkus ke <code>s.shopee.co.id/an_redir</code> (link pendek manual tetap utuh).</span>
+      <a class="aff-test-link" href="${esc(sampleUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer">Tes Link Shopee &rarr;</a>
+    </div>`;
+  } else if (rawId) {
+    box.textContent = 'Format belum valid — Shopee Affiliate ID wajib berupa 4–24 digit angka dari portal affiliate.shopee.co.id.';
+  } else {
+    box.textContent = 'Belum Terhubung — Masukkan ID angka Shopee Affiliate Anda agar semua tombol Cek Shopee otomatis membawa komisi Anda.';
+  }
+}
+
 function hydrateSiteForm() {
   const s = state.siteSettings;
   const setVal = (id, v) => {
     const el = $(id);
     if (el && document.activeElement !== el) el.value = String(v ?? '');
   };
+  setVal('site-shopee-aff-id', s.shopeeAffiliateId);
   setVal('site-tagline', s.tagline);
   setVal('site-notice', s.noticeText);
   setVal('site-disclosure', s.disclosureText);
@@ -529,6 +631,7 @@ function hydrateSiteForm() {
   setVal('site-banner-url', s.bannerUrl);
   const bChk = $('site-banner-enabled');
   if (bChk && document.activeElement !== bChk) bChk.checked = Boolean(s.bannerEnabled);
+  renderShopeeAffStatus();
 }
 
 function activateManageTab(tabId) {
@@ -610,10 +713,23 @@ function openConfirm(title, message, onConfirm) {
 }
 
 async function saveSiteSettingsPatch(patch, successMsg = 'Pengaturan situs tersimpan.') {
-  const next = {
+  const merged = {
     ...DEFAULT_SITE_SETTINGS,
     ...state.siteSettings,
     ...patch,
+  };
+  const next = {
+    tagline: String(merged.tagline ?? ''),
+    noticeText: String(merged.noticeText ?? ''),
+    disclosureText: String(merged.disclosureText ?? ''),
+    bannerEnabled: Boolean(merged.bannerEnabled),
+    bannerText: String(merged.bannerText ?? ''),
+    bannerUrl: String(merged.bannerUrl ?? ''),
+    defaultSubId: String(merged.defaultSubId || DEFAULT_SITE_SETTINGS.defaultSubId),
+    shopeeAffiliateId: String(merged.shopeeAffiliateId ?? '').trim(),
+    autoPublishEnabled: merged.autoPublishEnabled !== false,
+    autoSkipNonReview: merged.autoSkipNonReview !== false,
+    hiddenSlugs: Array.isArray(merged.hiddenSlugs) ? merged.hiddenSlugs : [],
     updatedAt: serverTimestamp(),
   };
   try {
@@ -773,6 +889,7 @@ function attachAdminListeners() {
           bannerText: typeof d.bannerText === 'string' ? d.bannerText : '',
           bannerUrl: typeof d.bannerUrl === 'string' ? d.bannerUrl : '',
           defaultSubId: typeof d.defaultSubId === 'string' ? d.defaultSubId : DEFAULT_SITE_SETTINGS.defaultSubId,
+          shopeeAffiliateId: typeof d.shopeeAffiliateId === 'string' ? d.shopeeAffiliateId : '',
           autoPublishEnabled: d.autoPublishEnabled !== false,
           autoSkipNonReview: d.autoSkipNonReview !== false,
           hiddenSlugs: Array.isArray(d.hiddenSlugs) ? d.hiddenSlugs : [],
@@ -954,7 +1071,7 @@ function wireControls() {
       youtubeTitle: $('art-yt-title').value.trim().slice(0, 200),
       image: $('art-image').value.trim().replace(/^https:\/\//i, 'https://').slice(0, 500),
       imageAlt: ($('art-image-alt').value.trim() || $('art-product').value.trim()).slice(0, 240),
-      affiliateUrl: affiliateUrl.slice(0, 500),
+      affiliateUrl: affiliateUrl.slice(0, 1000),
       subId: $('art-subid').value.trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 80),
       tldr: $('art-tldr').value.trim().slice(0, 600),
       highlights: linesOf('art-highlights', 10, 280),
@@ -1005,6 +1122,10 @@ function wireControls() {
     saveSiteSettingsPatch({ autoSkipNonReview: e.target.checked }, 'Filter non-review diperbarui.')
   );
 
+  // Live Shopee Affiliate ID preview
+  $('site-shopee-aff-id')?.addEventListener('input', renderShopeeAffStatus);
+  $('site-subid')?.addEventListener('input', renderShopeeAffStatus);
+
   // Site settings form
   $('site-settings-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -1018,16 +1139,27 @@ function wireControls() {
       showAlert('Default Sub ID hanya boleh huruf, angka, _ dan - (1–40 karakter).');
       return;
     }
+    const shopeeAffiliateId = $('site-shopee-aff-id').value.trim();
+    if (shopeeAffiliateId && !/^[0-9]{4,24}$/.test(shopeeAffiliateId)) {
+      showAlert('Shopee Affiliate ID wajib berupa 4–24 digit angka, atau dikosongkan.');
+      return;
+    }
     showAlert('');
-    await saveSiteSettingsPatch({
-      tagline: $('site-tagline').value.trim().slice(0, 240),
-      noticeText: $('site-notice').value.trim().slice(0, 240),
-      disclosureText: $('site-disclosure').value.trim().slice(0, 500),
-      defaultSubId: subId,
-      bannerEnabled: Boolean($('site-banner-enabled').checked),
-      bannerText: $('site-banner-text').value.trim().slice(0, 200),
-      bannerUrl: bUrl.slice(0, 400),
-    });
+    await saveSiteSettingsPatch(
+      {
+        tagline: $('site-tagline').value.trim().slice(0, 240),
+        noticeText: $('site-notice').value.trim().slice(0, 240),
+        disclosureText: $('site-disclosure').value.trim().slice(0, 500),
+        defaultSubId: subId,
+        shopeeAffiliateId,
+        bannerEnabled: Boolean($('site-banner-enabled').checked),
+        bannerText: $('site-banner-text').value.trim().slice(0, 200),
+        bannerUrl: bUrl.slice(0, 400),
+      },
+      shopeeAffiliateId
+        ? 'Tersimpan! Shopee Affiliate otomatis aktif.'
+        : 'Pengaturan situs tersimpan.'
+    );
   });
 
   $('export-csv-btn')?.addEventListener('click', exportCsv);

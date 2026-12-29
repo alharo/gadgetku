@@ -1004,8 +1004,9 @@ async function build() {
             </div>
             <div class="field full">
               <label for="art-affiliate">Link Affiliate Shopee (https://) *</label>
-              <input type="url" id="art-affiliate" class="input mono" required pattern="https://.*" maxlength="500" placeholder="https://s.shopee.co.id/..." data-error="err-aff">
+              <input type="url" id="art-affiliate" class="input mono" required pattern="https://.*" maxlength="1000" placeholder="https://s.shopee.co.id/..." data-error="err-aff">
               <span id="err-aff" class="error-msg">Wajib diawali https:// yang valid.</span>
+              <span class="hint">Bisa isi shortlink s.shopee.co.id/... atau URL produk shopee.co.id (otomatis dibungkus Affiliate ID).</span>
             </div>
             <div class="field">
               <label for="art-subid">Sub ID Pelacakan</label>
@@ -1103,6 +1104,16 @@ async function build() {
         <div class="manage-card">
           <h2>Pengaturan Situs</h2>
           <form id="site-settings-form" class="cms-form" novalidate>
+            <div class="field">
+              <label for="site-shopee-aff-id">Shopee Affiliate ID (Angka)</label>
+              <input type="text" inputmode="numeric" id="site-shopee-aff-id" class="input mono" pattern="|[0-9]{4,24}" maxlength="24" placeholder="Contoh: 11301234567" data-error="err-shopee-aff-id">
+              <span id="err-shopee-aff-id" class="error-msg">Masukkan 4–24 digit angka Affiliate ID dari affiliate.shopee.co.id, atau kosongkan.</span>
+            </div>
+            <div class="field">
+              <label for="site-subid">Default Prefix Sub ID</label>
+              <input type="text" id="site-subid" class="input mono" required pattern="[a-zA-Z0-9_-]{1,40}" maxlength="40">
+            </div>
+            <div id="shopee-aff-status" class="field full aff-status-box"></div>
             <div class="field full">
               <label for="site-tagline">Subjudul Beranda</label>
               <input type="text" id="site-tagline" class="input" maxlength="240">
@@ -1115,10 +1126,6 @@ async function build() {
               <label for="site-disclosure">Teks Disclosure Afiliasi (Footer)</label>
               <textarea id="site-disclosure" maxlength="500"></textarea>
             </div>
-            <div class="field">
-              <label for="site-subid">Default Prefix Sub ID</label>
-              <input type="text" id="site-subid" class="input mono" required pattern="[a-zA-Z0-9_-]{1,40}" maxlength="40">
-            </div>
             <div class="field" style="justify-content:center;">
               <div class="toggle-row" style="border:0; padding:0;">
                 <label for="site-banner-enabled">Tampilkan Banner Promo</label>
@@ -1129,7 +1136,7 @@ async function build() {
               <label for="site-banner-text">Teks Banner Promo</label>
               <input type="text" id="site-banner-text" class="input" maxlength="200" placeholder="Promo gajian Shopee aktif hari ini!">
             </div>
-            <div class="field">
+            <div class="field full">
               <label for="site-banner-url">URL Banner Promo (opsional https://)</label>
               <input type="url" id="site-banner-url" class="input mono" maxlength="400" placeholder="https://s.shopee.co.id/...">
             </div>

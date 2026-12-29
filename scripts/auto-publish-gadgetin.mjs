@@ -7,6 +7,7 @@ import {
   parseCsv,
   sanitizeSlug,
   validateProductCompliance,
+  wrapShopeeAffiliateUrl,
 } from './sync.mjs';
 
 const ROOT_DIR = path.resolve(import.meta.dirname, '..');
@@ -454,16 +455,17 @@ async function fetchRemoteSiteSettings() {
     const dbId = encodeURIComponent(cfg.firestoreDatabaseId || '(default)');
     const url = `https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/${dbId}/documents/site_settings/general?key=${encodeURIComponent(cfg.apiKey)}`;
     const res = await fetch(url);
-    if (!res.ok) return { autoPublishEnabled: true, autoSkipNonReview: true, defaultSubId: 'webapp_gadgetku' };
+    if (!res.ok) return { autoPublishEnabled: true, autoSkipNonReview: true, defaultSubId: 'webapp_gadgetku', shopeeAffiliateId: '' };
     const doc = await res.json();
     const f = doc.fields || {};
     return {
       autoPublishEnabled: f.autoPublishEnabled?.booleanValue !== false,
       autoSkipNonReview: f.autoSkipNonReview?.booleanValue !== false,
       defaultSubId: f.defaultSubId?.stringValue || 'webapp_gadgetku',
+      shopeeAffiliateId: f.shopeeAffiliateId?.stringValue || '',
     };
   } catch {
-    return { autoPublishEnabled: true, autoSkipNonReview: true, defaultSubId: 'webapp_gadgetku' };
+    return { autoPublishEnabled: true, autoSkipNonReview: true, defaultSubId: 'webapp_gadgetku', shopeeAffiliateId: '' };
   }
 }
 
@@ -629,7 +631,7 @@ function cleanProductName(title) {
   return s.slice(0, 65).trim() || 'Gadget Pilihan';
 }
 
-function buildDeterministicArticle(video, existingSlugs, defaultSubId) {
+function buildDeterministicArticle(video, existingSlugs, defaultSubId, shopeeAffiliateId = '') {
   const ytTitle = video.title.trim();
   const productName = cleanProductName(ytTitle);
   const brand = guessBrand(`${ytTitle} ${video.description || ''}`);
@@ -648,6 +650,7 @@ function buildDeterministicArticle(video, existingSlugs, defaultSubId) {
 
   const subId = `${defaultSubId}_${category.replace(/-/g, '')}_${slug.replace(/-/g, '').slice(0, 12)}`;
   const kw = encodeURIComponent(`${productName} official`);
+  const baseShopeeUrl = `https://shopee.co.id/search?keyword=${kw}`;
   const catLabel =
     category === 'flagship'
       ? 'Flagship & Performa'
@@ -676,7 +679,7 @@ function buildDeterministicArticle(video, existingSlugs, defaultSubId) {
     youtube_title: ytTitle,
     image: `${slug}.webp`,
     image_alt: `Thumbnail video YouTube GadgetIn: ${productName}`,
-    affiliate_url: `https://shopee.co.id/search?keyword=${kw}`,
+    affiliate_url: wrapShopeeAffiliateUrl(baseShopeeUrl, shopeeAffiliateId, subId, { defaultSubId, category, slug }),
     sub_id: subId,
     tldr:
       shortDesc ||
@@ -710,7 +713,7 @@ function buildDeterministicArticle(video, existingSlugs, defaultSubId) {
   };
 }
 
-async function generateArticleWithGemini(video, existingSlugs, defaultSubId) {
+async function generateArticleWithGemini(video, existingSlugs, defaultSubId, shopeeAffiliateId = '') {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return null;
 
@@ -784,6 +787,7 @@ async function generateArticleWithGemini(video, existingSlugs, defaultSubId) {
     : guessCategory(video.title, priceIdr);
   const score = Math.min(9.8, Math.max(6.0, Number(data.score) || 8.4)).toFixed(1);
   const subId = `${defaultSubId}_${category.replace(/-/g, '')}_${slug.replace(/-/g, '').slice(0, 12)}`;
+  const baseShopeeUrl = `https://shopee.co.id/search?keyword=${encodeURIComponent(`${productName} official`)}`;
 
   return {
     slug,
@@ -802,7 +806,7 @@ async function generateArticleWithGemini(video, existingSlugs, defaultSubId) {
     youtube_title: video.title.trim(),
     image: `${slug}.webp`,
     image_alt: `Thumbnail video YouTube GadgetIn: ${productName}`,
-    affiliate_url: `https://shopee.co.id/search?keyword=${encodeURIComponent(`${productName} official`)}`,
+    affiliate_url: wrapShopeeAffiliateUrl(baseShopeeUrl, shopeeAffiliateId, subId, { defaultSubId, category, slug }),
     sub_id: subId,
     tldr: String(data.tldr || '').slice(0, 380),
     highlights: (Array.isArray(data.highlights) ? data.highlights : []).slice(0, 5).map((x) => String(x).replace(/\|/g, '/').trim()).filter(Boolean).join('|'),
@@ -937,17 +941,23 @@ async function main() {
 
   console.log(`[auto] TERPILIH: ${chosen.videoId} — "${chosen.title}" (${chosen.publishedAt})`);
 
+  const shopeeAffiliateId =
+    settings.shopeeAffiliateId || String(process.env.SHOPEE_AFFILIATE_ID || '').trim();
+  if (/^[0-9]{4,24}$/.test(shopeeAffiliateId)) {
+    console.log('[auto] Shopee Affiliate auto-wrap: aktif.');
+  }
+
   let article = null;
   if (process.env.GEMINI_API_KEY) {
     try {
-      article = await generateArticleWithGemini(chosen, existingSlugs, settings.defaultSubId);
+      article = await generateArticleWithGemini(chosen, existingSlugs, settings.defaultSubId, shopeeAffiliateId);
       console.log('[auto] Artikel diringkas dengan Gemini API (gemini-helium).');
     } catch (err) {
       console.warn(`[auto] Gemini API gagal (${err.message}), memakai fallback terstruktur.`);
     }
   }
   if (!article) {
-    article = buildDeterministicArticle(chosen, existingSlugs, settings.defaultSubId);
+    article = buildDeterministicArticle(chosen, existingSlugs, settings.defaultSubId, shopeeAffiliateId);
     console.log('[auto] Artikel dibuat dengan generator fallback deterministik.');
   }
 

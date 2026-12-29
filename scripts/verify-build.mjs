@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { validateProductCompliance } from './sync.mjs';
+import { formatShopeeSubId, validateProductCompliance, wrapShopeeAffiliateUrl } from './sync.mjs';
 
 const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
@@ -38,6 +38,39 @@ function testCompliance() {
     assert.equal(validateProductCompliance(c).valid, false, `Harus menolak "${c.productName}" / "${c.sellerTier}" / "${c.status}"`);
   }
   console.log(`[verify] OK: Unit test kepatuhan Shopee (${badCases.length + 1} skenario)`);
+}
+
+function testAffiliateWrapping() {
+  const baseSearch = 'https://shopee.co.id/search?keyword=iQOO%2016%205G%20official';
+  const wrapped = wrapShopeeAffiliateUrl(baseSearch, '11301234567', 'webapp_gadgetku_flagship_iqoo16');
+  const parsed = new URL(wrapped);
+  assert.equal(parsed.origin + parsed.pathname, 'https://s.shopee.co.id/an_redir');
+  assert.equal(parsed.searchParams.get('affiliate_id'), '11301234567');
+  assert.equal(parsed.searchParams.get('sub_id'), 'webapp_gadgetku_flagship_iqoo16');
+  assert.equal(parsed.searchParams.get('origin_link'), baseSearch);
+
+  const dirty = 'https://shopee.co.id/search?keyword=POCO&utm_source=fb&utm_medium=cpc&gads_t_sig=xyz&sp_atk=abc&xptdk=123';
+  const cleanedWrapped = new URL(wrapShopeeAffiliateUrl(dirty, '11301234567', 'sub_a'));
+  const cleanOrigin = new URL(cleanedWrapped.searchParams.get('origin_link'));
+  assert.equal(cleanOrigin.searchParams.get('keyword'), 'POCO');
+  for (const badKey of ['utm_source', 'utm_medium', 'gads_t_sig', 'sp_atk', 'xptdk']) {
+    assert.equal(cleanOrigin.searchParams.has(badKey), false, `Harus hapus param ${badKey}`);
+  }
+
+  for (const untouched of ['https://s.shopee.co.id/7pABC123', 'https://shope.ee/xyz', 'https://invol.co/abc']) {
+    assert.equal(wrapShopeeAffiliateUrl(untouched, '11301234567', 'sub_a'), untouched, `Harus biarkan utuh: ${untouched}`);
+  }
+
+  const rewrapped = wrapShopeeAffiliateUrl(wrapped, '11999888777', 'webapp_gadgetku_flagship_iqoo16');
+  const reParsed = new URL(rewrapped);
+  assert.equal(reParsed.searchParams.get('affiliate_id'), '11999888777');
+  assert.equal(reParsed.searchParams.get('origin_link'), baseSearch, 'Tidak boleh double-encode origin_link');
+
+  assert.equal(wrapShopeeAffiliateUrl(baseSearch, '', 'sub_a'), baseSearch);
+  assert.equal(wrapShopeeAffiliateUrl(baseSearch, 'abc123', 'sub_a'), baseSearch);
+
+  assert.equal(formatShopeeSubId('a!-b-c-d-e-f'), 'a-b-c-d-e');
+  console.log('[verify] OK: Unit test pembungkusan Shopee an_redir (7 skenario)');
 }
 
 async function checkWeightBudget() {
@@ -144,6 +177,7 @@ async function checkPages() {
 
 async function main() {
   testCompliance();
+  testAffiliateWrapping();
   await checkWeightBudget();
   await checkPages();
 }

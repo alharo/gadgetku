@@ -45,7 +45,7 @@ rules_version = '2';
 //   - youtubeTitle: string (required, len 0..200) - reference YouTube title
 //   - image: string (required, len 0..500, '', valid https:// URL with domain hostname, or local filename ^[a-zA-Z0-9_][a-zA-Z0-9._-]*$)
 //   - imageAlt: string (required, len 0..240) - image alt text
-//   - affiliateUrl: string (required, len 10..500, valid https:// URL with domain hostname) - Shopee affiliate link
+//   - affiliateUrl: string (required, len 10..1000, valid https:// URL with domain hostname) - Shopee affiliate link
 //   - subId: string (required, len 0..80, ^[a-zA-Z0-9_-]*$) - Shopee tracking sub_id
 //   - tldr: string (required, len 10..600) - short summary verdict
 //   - highlights: list (required, max 10 items, each string len 0..280) - key review points
@@ -59,7 +59,7 @@ rules_version = '2';
 //
 // Collection: /site_settings/{docId}
 // Document ID: strictly 'general' (explicitly requested non-PII public site config)
-// Fields (all 11 required, exact schema):
+// Fields (all 12 required, exact schema):
 //   - tagline: string (required, len 0..240) - homepage hero subtitle
 //   - noticeText: string (required, len 0..240) - top independence notice bar text
 //   - disclosureText: string (required, len 0..500) - footer affiliate disclosure text
@@ -67,6 +67,7 @@ rules_version = '2';
 //   - bannerText: string (required, len 0..200) - promo banner label
 //   - bannerUrl: string (required, len 0..400, '' or valid https:// URL with domain hostname) - optional promo banner link
 //   - defaultSubId: string (required, len 1..40, ^[a-zA-Z0-9_-]{1,40}$) - default affiliate sub_id prefix
+//   - shopeeAffiliateId: string (required, len 0..24, ^$|^[0-9]{4,24}$) - numeric Shopee Affiliate ID (or empty string)
 //   - autoPublishEnabled: bool (required) - GitHub Actions auto-publisher toggle
 //   - autoSkipNonReview: bool (required) - skip non-review/prohibited videos toggle
 //   - hiddenSlugs: list (required, max 50 items, each string matching ^[a-z0-9-]{2,80}$) - slugs hidden from public feed
@@ -155,11 +156,15 @@ service cloud.firestore {
         || isDayMatchingWib(dayStr, request.time + duration.value(1, 'd') + duration.value(7, 'h'));
     }
 
-    function isValidHttpsUrl(url) {
+    function isValidHttpsUrlMax(url, maxLen) {
       return url is string
         && url.size() >= 10
-        && url.size() <= 500
+        && url.size() <= maxLen
         && url.matches("^https://[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?(\\.[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?)+(:[0-9]{1,5})?([/?#].*)?$");
+    }
+
+    function isValidHttpsUrl(url) {
+      return isValidHttpsUrlMax(url, 500);
     }
 
     function isValidStringItem(items, idx, maxLen) {
@@ -320,7 +325,7 @@ service cloud.firestore {
         && data.youtubeTitle is string && data.youtubeTitle.size() <= 200
         && data.image is string && data.image.size() <= 500 && (data.image == '' || isValidHttpsUrl(data.image) || data.image.matches("^[a-zA-Z0-9_][a-zA-Z0-9._-]*$"))
         && data.imageAlt is string && data.imageAlt.size() <= 240
-        && isValidHttpsUrl(data.affiliateUrl)
+        && isValidHttpsUrlMax(data.affiliateUrl, 1000)
         && data.subId is string && data.subId.size() <= 80 && data.subId.matches("^[a-zA-Z0-9_-]*$")
         && data.tldr is string && data.tldr.size() >= 10 && data.tldr.size() <= 600
         && isValidStringList10(data.highlights, 280)
@@ -336,8 +341,8 @@ service cloud.firestore {
     function isValidSiteSettings(data) {
       return hasExactFields(data, [
           'tagline', 'noticeText', 'disclosureText', 'bannerEnabled',
-          'bannerText', 'bannerUrl', 'defaultSubId', 'autoPublishEnabled',
-          'autoSkipNonReview', 'hiddenSlugs', 'updatedAt'
+          'bannerText', 'bannerUrl', 'defaultSubId', 'shopeeAffiliateId',
+          'autoPublishEnabled', 'autoSkipNonReview', 'hiddenSlugs', 'updatedAt'
         ])
         && data.tagline is string && data.tagline.size() <= 240
         && data.noticeText is string && data.noticeText.size() <= 240
@@ -346,6 +351,7 @@ service cloud.firestore {
         && data.bannerText is string && data.bannerText.size() <= 200
         && data.bannerUrl is string && data.bannerUrl.size() <= 400 && (data.bannerUrl == '' || isValidHttpsUrl(data.bannerUrl))
         && data.defaultSubId is string && data.defaultSubId.size() >= 1 && data.defaultSubId.size() <= 40 && data.defaultSubId.matches("^[a-zA-Z0-9_-]{1,40}$")
+        && data.shopeeAffiliateId is string && data.shopeeAffiliateId.size() <= 24 && data.shopeeAffiliateId.matches("^$|^[0-9]{4,24}$")
         && data.autoPublishEnabled is bool
         && data.autoSkipNonReview is bool
         && isValidHiddenSlugs50(data.hiddenSlugs)

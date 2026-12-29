@@ -26,7 +26,14 @@ Tambahkan **Repository Secrets** di **Settings &rarr; Secrets and variables &rar
 - **`FIREBASE_TOKEN`** *(wajib untuk deploy otomatis)* — token CI Firebase Anda.
 - **`GEMINI_API_KEY`** *(opsional)* — agar artikel otomatis diringkas oleh Gemini (`gemini-helium`).
 - **`GOOGLE_SHEET_CSV_URL`** *(opsional)* — jika ingin sinkronisasi link Shopee dari Google Sheets.
+- **`SHOPEE_AFFILIATE_ID`** *(opsional)* — ID angka akun Shopee Affiliate Indonesia untuk fallback env (disarankan cukup isi sekali dari Dashboard **Kelola &rarr; Situs**).
 - **`SHOPEE_APP_ID`** & **`SHOPEE_APP_SECRET`** *(opsional)* — jika akun sudah punya akses Shopee Affiliate Open API.
+
+## Menghubungkan Shopee Affiliate Otomatis (`an_redir`)
+
+1. Buka `https://gadgetku.web.app/dashboard` &rarr; **Kelola** &rarr; **Situs**.
+2. Isi kolom **Shopee Affiliate ID (Angka)** dari portal `https://affiliate.shopee.co.id`, lalu klik **Simpan Pengaturan**.
+3. Semua tautan pencarian `shopee.co.id` (artikel lama, artikel manual, maupun artikel otomatis per jam) otomatis dibungkus ke format resmi `https://s.shopee.co.id/an_redir?origin_link=...&affiliate_id=...&sub_id=...`. Shortlink manual `s.shopee.co.id/...`, `shope.ee`, dan `shp.ee` tidak akan ditimpa.
 
 ## Admin Dashboard (`/dashboard`)
 
@@ -36,4 +43,4 @@ Akses melalui tautan **Login** di footer situs (khusus akun Google admin `alh4ro
   - **Tulis:** buat & posting artikel review manual (termasuk *Ambil Info* dari URL YouTube).
   - **Artikel:** cari, edit cepat link `s.shopee.co.id/...`, buka, atau hapus/sembunyikan artikel.
   - **Auto:** pantau antrean channel GadgetIn serta toggle jeda/aktifkan scheduler & filter non-review.
-  - **Situs:** ubah subjudul beranda, notice bar, disclosure footer, banner promo, export CSV, dan reset statistik.
+  - **Situs:** atur **Shopee Affiliate ID**, default prefix `sub_id`, subjudul beranda, notice bar, disclosure footer, banner promo, export CSV, dan reset statistik.
