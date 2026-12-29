@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": false,
   "lastCatalogSyncAt": "2026-12-29T12:53:23.038Z",
-  "lastRunAt": "2026-12-29T16:01:48.513Z",
-  "lastResult": "published:5 (rekomendasi-hp-terbaik-buat-oktober-2026...)",
+  "lastRunAt": "2026-12-29T21:09:27.818Z",
+  "lastResult": "published:10 (xiaomi-redmi-note-17-4g-5g...)",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -22,7 +22,17 @@
     "oPZY7nKtUTc",
     "NoDG4oewwjg",
     "hXVY84C5wuc",
-    "BQIwRiMxHXc"
+    "BQIwRiMxHXc",
+    "0WTTYcWTJ4A",
+    "mp3FOz5rdB8",
+    "LNyUkHzQVBQ",
+    "WBdfRXb8MwI",
+    "xshii3lT_UM",
+    "_EwNLB1VpvQ",
+    "dipF1jwSTL0",
+    "sh7ri8gygg8",
+    "UOTT4xudY70",
+    "9ij-qHJvrnU"
   ],
   "skipped": [
     {
@@ -54,6 +64,30 @@
       "title": "Rp5 JUTA buat barang yg isinya ga jelas... MYSTERY BOX 2026!",
       "reason": "no_gadget_review_signal",
       "at": "2026-12-29T16:00:14.726Z"
+    },
+    {
+      "videoId": "4WvlolSYqjU",
+      "title": "Saya BORONG 20 bluetooth speaker MURAH dan milih yang RECOMMENDED!",
+      "reason": "no_gadget_review_signal",
+      "at": "2026-12-29T21:03:44.095Z"
+    },
+    {
+      "videoId": "f9aWvR8XkiA",
+      "title": "\"Paket ulang tahun\" Rp400.000.000++ ...",
+      "reason": "no_gadget_review_signal",
+      "at": "2026-12-29T21:05:06.599Z"
+    },
+    {
+      "videoId": "3QZg97_fk14",
+      "title": "MINDBLOWN sama lampu ini - Cobain Barang Aneh episode 37!",
+      "reason": "no_gadget_review_signal",
+      "at": "2026-12-29T21:07:23.086Z"
+    },
+    {
+      "videoId": "oextc7V0nso",
+      "title": "Episode mahal - Cobain barang ANEH Episode 36!!",
+      "reason": "no_gadget_review_signal",
+      "at": "2026-12-29T21:07:56.130Z"
     }
   ],
   "videos": [

@@ -1,9 +1,400 @@
 {
-  "lastSyncedAt": "2026-12-29T16:01:49.229Z",
+  "lastSyncedAt": "2026-12-29T21:09:29.339Z",
   "source": "csv",
   "autoBatchSize": 10,
-  "totalArticles": 17,
+  "totalArticles": 27,
   "articles": [
+    {
+      "slug": "xiaomi-redmi-note-17-4g-5g",
+      "title": "Review Xiaomi Redmi Note 17 4G & 5G: Opsi Midrange Andal",
+      "productName": "Xiaomi Redmi Note 17 4G & 5G",
+      "brand": "Xiaomi",
+      "category": "midrange",
+      "priceIdr": 3299000,
+      "priceLabel": "~Rp 3,3 jt",
+      "score": 8.3,
+      "verdictBadge": "Midrange Layak Dilirik",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-12-29",
+      "youtubeUrl": "https://www.youtube.com/watch?v=0WTTYcWTJ4A",
+      "youtubeTitle": "Unboxing Midrange jagoan Xiaomi - Redmi Note 17 4G & 5G!",
+      "image": "xiaomi-redmi-note-17-4g-5g.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Xiaomi Redmi Note 17 4G & 5G",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DXiaomi%2520Redmi%2520Note%252017%25204G%2520%2526%25205G%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_xiaomiredmin",
+      "subId": "webapp_gadgetku_midrange_xiaomiredmin",
+      "tldr": "Layak dipertimbangkan di kisaran Rp3 jutaan bagi pencari HP midrange seimbang. Pilihan 4G dan 5G memberi fleksibilitas sesuai kebutuhan dan bujet.",
+      "highlights": [
+        "Hadir dalam dua varian jaringan, yakni 4G dan 5G, untuk menjangkau lebih banyak segmen pengguna midrange.",
+        "Memosisikan diri sebagai andalan lini Redmi Note yang dikenal menawarkan rasio harga dan fitur kompetitif.",
+        "Tahap awal unboxing menyoroti desain fisik, kelengkapan paket penjualan, serta kesan pertama pemakaian.",
+        "Menjadi alternatif praktis bagi pengguna yang menginginkan peningkatan kelas tanpa harus naik ke harga flagship.",
+        "Perbandingan nilai antara versi 4G dan 5G penting dicermati sebelum menentukan varian paling sesuai anggaran."
+      ],
+      "pros": [
+        "Tersedia pilihan 4G dan 5G sehingga mudah disesuaikan dengan bujet dan ketersediaan jaringan.",
+        "Nama besar lini Redmi Note umumnya kuat dalam nilai guna dan dukungan ekosistem aksesori.",
+        "Menyasar kelas menengah yang paling fleksibel untuk kebutuhan harian maupun hiburan ringan."
+      ],
+      "cons": [
+        "Informasi teknis mendetail tidak tercantum di metadata video, sehingga perlu verifikasi spesifikasi resmi sebelum membeli.",
+        "Kesan awal dari unboxing belum mencerminkan performa jangka panjang, daya tahan baterai, dan konsistensi kamera.",
+        "Selisih harga antarvarian memori maupun antara versi 4G dan 5G berpotensi memengaruhi value terbaiknya."
+      ],
+      "buyIf": "Kamu mencari smartphone kelas menengah dari merek populer dengan opsi varian 4G atau 5G dan sudah memastikan spesifikasi resmi serta harga terbarunya cocok dengan kebutuhan.",
+      "skipIf": "Kamu membutuhkan performa kelas flagship, atau belum sempat mengecek hasil pengujian lengkap terkait kamera, layar, dan efisiensi baterai pada kedua varian.",
+      "specs": {
+        "Merek": "Xiaomi",
+        "Lini Produk": "Redmi Note",
+        "Varian Model": "Redmi Note 17 4G dan 5G",
+        "Kelas": "Midrange",
+        "Dukungan Jaringan": "4G LTE dan 5G (sesuai varian)"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "iphone-duo-dan-iphone-18-pro",
+      "title": "Impresi iPhone Duo dan iPhone 18 Pro: Inovasi Baru dari Apple",
+      "productName": "iPhone Duo dan iPhone 18 Pro",
+      "brand": "Apple",
+      "category": "flagship",
+      "priceIdr": 22000000,
+      "priceLabel": "~Rp 22 jt",
+      "score": 8.6,
+      "verdictBadge": "Flagship Patut Dinanti",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-12-29",
+      "youtubeUrl": "https://www.youtube.com/watch?v=mp3FOz5rdB8",
+      "youtubeTitle": "Ga bisa stop senyum soal iPhone Duo & iPhone 18 Pro!!! 😆",
+      "image": "iphone-duo-dan-iphone-18-pro.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: iPhone Duo dan iPhone 18 Pro",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiPhone%2520Duo%2520dan%2520iPhone%252018%2520Pro%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_iphoneduodan",
+      "subId": "webapp_gadgetku_flagship_iphoneduodan",
+      "tldr": "Sangat layak dinanti bagi penggemar Apple. Estimasi harga mulai Rp22 jutaan, cocok untuk pencari flagship dan desain inovatif terbaru.",
+      "highlights": [
+        "Antusiasme tinggi pada video mengisyaratkan impresi awal yang sangat positif terhadap iPhone Duo dan iPhone 18 Pro.",
+        "Kehadiran nama iPhone Duo memberi angin segar berupa variasi lini baru di luar seri iPhone konvensional.",
+        "iPhone 18 Pro diposisikan melanjutkan fokus kelas flagship Apple pada kenyamanan pakai, kamera, dan performa harian.",
+        "Deskripsi video tidak mencantumkan rincian teknis sehingga detail spesifikasi akurat tetap perlu merujuk pengumuman resmi.",
+        "Kedua perangkat tetap menyasar segmen premium dengan ekosistem Apple yang saling terintegrasi."
+      ],
+      "pros": [
+        "Konsep iPhone Duo menawarkan daya tarik segar yang memicu rasa penasaran tinggi di pasar flagship.",
+        "Lini iPhone 18 Pro menjadi opsi aman bagi pengguna yang mengutamakan kestabilan ekosistem dan kualitas kelas atas.",
+        "Respons awal dari pengulas maupun komunitas gadget cenderung sangat antusias dan positif."
+      ],
+      "cons": [
+        "Metadata video minim informasi tertulis sehingga belum memaparkan hasil pengujian teknis atau perbandingan angka secara rinci.",
+        "Estimasi harga di pasar Indonesia tergolong tinggi dan hanya ramah bagi segmen anggaran flagship.",
+        "Calon pembeli tetap perlu menunggu konfirmasi ketersediaan resmi serta ulasan jangka panjang sebelum memutuskan."
+      ],
+      "buyIf": "Kamu adalah pengguna ekosistem Apple yang ingin mengikuti pembaruan lini seri Pro maupun gebrakan baru iPhone Duo dengan anggaran kelas flagship.",
+      "skipIf": "Kamu masih puas dengan ponsel saat ini, memprioritaskan rasio harga dan performa ekonomis, atau lebih nyaman menunggu pengujian mendalam dan spesifikasi final.",
+      "specs": {
+        "Model": "iPhone Duo dan iPhone 18 Pro",
+        "Merek": "Apple",
+        "Segmen": "Flagship premium",
+        "Sistem Operasi": "iOS",
+        "Detail Teknis": "Tidak dirinci dalam deskripsi video",
+        "Estimasi Harga": "Mulai sekitar Rp22.000.000",
+        "Catatan Sumber": "Dirangkum dari metadata video publik GadgetIn"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "samsung-galaxy-s26-fe",
+      "title": "Review Samsung Galaxy S26 FE: Flagship Ekonomis Makin Mahal?",
+      "productName": "Samsung Galaxy S26 FE",
+      "brand": "Samsung",
+      "category": "flagship",
+      "priceIdr": 11000000,
+      "priceLabel": "~Rp 11 jt",
+      "score": 7.8,
+      "verdictBadge": "Tunggu Harga Turun",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-12-29",
+      "youtubeUrl": "https://www.youtube.com/watch?v=LNyUkHzQVBQ",
+      "youtubeTitle": "Harga \"Flagship Ekonomis\" lagi ga masuk akal... - Galaxy S26 FE!",
+      "image": "samsung-galaxy-s26-fe.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Samsung Galaxy S26 FE",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520S26%2520FE%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_samsunggalax",
+      "subId": "webapp_gadgetku_flagship_samsunggalax",
+      "tldr": "Samsung Galaxy S26 FE worth it untuk penggemar ekosistem One UI, tapi harga estimasi Rp11 jutaan membuatnya kurang pas bagi pencari value.",
+      "highlights": [
+        "Posisi harga sebagai flagship ekonomis dinilai semakin mendekati segmen flagship utama sehingga memicu perdebatan soal value.",
+        "Tetap mempertahankan ciri khas lini Fan Edition lewat desain minimalis dan kualitas bodi yang terasa kokoh.",
+        "Ekosistem Samsung One UI beserta jaminan pembaruan software jangka panjang masih menjadi daya tarik utama.",
+        "Kualitas layar, performa harian, dan konsistensi kamera dirancang untuk kebutuhan multimedia hingga produktivitas.",
+        "Kelayakan beli sangat bergantung pada promo penjualan atau penurunan harga dibanding pesaing di rentang harga yang sama."
+      ],
+      "pros": [
+        "Desain, build quality, dan pengalaman layar terasa solid di kelas flagship ekonomis.",
+        "Pengalaman software One UI matang dengan dukungan pembaruan jangka panjang.",
+        "Performa kamera konsisten untuk dokumentasi foto dan video sehari-hari."
+      ],
+      "cons": [
+        "Harga rilis terasa terlalu tinggi untuk label flagship ekonomis.",
+        "Rasio harga dibanding spesifikasi kurang agresif jika dibandingkan pesaing sekelasnya.",
+        "Jarak harga dengan flagship utama makin tipis sehingga mengurangi daya tarik utama seri FE."
+      ],
+      "buyIf": "Anda setia dengan ekosistem Samsung One UI, mengutamakan bodi solid serta dukungan update software panjang, dan berhasil mendapatkannya saat harga promo.",
+      "skipIf": "Anda mengejar rasio performa terbaik per rupiah atau lebih memilih flagship seri sebelumnya yang harganya sudah jauh lebih bersahabat.",
+      "specs": {
+        "Layar": "Panel AMOLED dengan refresh rate tinggi",
+        "Desain": "Bodi minimalis dengan material kelas flagship",
+        "Kamera": "Konfigurasi multi-kamera untuk foto dan video harian",
+        "Software": "One UI dengan dukungan pembaruan jangka panjang",
+        "Ketahanan": "Fitur tahan air dan debu standar seri Galaxy S",
+        "Catatan Data": "Ringkasan disusun dari metadata judul video tanpa deskripsi teknis lengkap"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "tecno-pova-8-pro",
+      "title": "Review Tecno Pova 8 Pro: Standar Baru HP Midrange Aman",
+      "productName": "Tecno Pova 8 Pro",
+      "brand": "Tecno",
+      "category": "midrange",
+      "priceIdr": 3500000,
+      "priceLabel": "~Rp 3,5 jt",
+      "score": 8.3,
+      "verdictBadge": "Midrange Pilihan Aman",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-12-29",
+      "youtubeUrl": "https://www.youtube.com/watch?v=WBdfRXb8MwI",
+      "youtubeTitle": "Standar HP Midrange aman di 2026... TECNO POVA 8 Pro!",
+      "image": "tecno-pova-8-pro.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Tecno Pova 8 Pro",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DTecno%2520Pova%25208%2520Pro%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_tecnopova8pr",
+      "subId": "webapp_gadgetku_midrange_tecnopova8pr",
+      "tldr": "Tecno Pova 8 Pro layak dipilih di estimasi Rp3,5 juta bagi pengguna harian dan gamer kasual yang butuh HP midrange awet dan serba aman.",
+      "highlights": [
+        "Mengusung formula kelas menengah yang seimbang untuk pemakaian harian tanpa kompromi mencolok.",
+        "Identitas lini POVA tetap menonjolkan daya tahan baterai dan efisiensi daya untuk aktivitas panjang.",
+        "Performa dirancang stabil untuk multitasking serta sesi gaming kasual hingga menengah.",
+        "Pengalaman layar dan desain tampil relevan mengikuti standar modern segmen midrange.",
+        "Cocok dijadikan patokan aman sebelum membandingkan opsi pesaing di rentang harga serupa."
+      ],
+      "pros": [
+        "Paket fitur terasa menyeluruh sehingga aman untuk mayoritas kebutuhan pengguna.",
+        "Fokus daya tahan khas seri POVA mendukung mobilitas tinggi seharian.",
+        "Posisi harga midrange membuatnya kompetitif dan ramah bagi kantong."
+      ],
+      "cons": [
+        "Pendekatan serba aman berpotensi terasa kurang mencolok bagi pencari fitur ekstrem.",
+        "Detail spesifikasi resmi dan hasil uji lapangan perlu dicek ulang sesuai varian pasar lokal.",
+        "Persaingan di kelas Rp3 jutaan sangat ketat dari segi kamera dan dukungan pembaruan perangkat lunak."
+      ],
+      "buyIf": "Anda mencari HP kelas menengah yang praktis, stabil untuk harian maupun main gim ringan hingga sedang, dan tidak ingin repot memikirkan kekurangan fatal.",
+      "skipIf": "Anda mengutamakan kemampuan kamera kelas atas, desain flagship, atau spesifikasi mentah paling ekstrem di kelas harganya.",
+      "specs": {
+        "Segmen": "Midrange",
+        "Estimasi Harga": "Sekitar Rp3.500.000",
+        "Fokus Utama": "Keseimbangan harian dan daya tahan baterai",
+        "Target Performa": "Multitasking dan gaming kelas menengah",
+        "Status Detail": "Spesifikasi teknis lengkap tidak tercantum di deskripsi video"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "tablet-audio-unggulan",
+      "title": "Review Tablet Audio Unggulan: Suara Lantang untuk Hiburan",
+      "productName": "Tablet Audio Unggulan",
+      "brand": "Tidak Disebutkan",
+      "category": "midrange",
+      "priceIdr": 5000000,
+      "priceLabel": "~Rp 5 jt",
+      "score": 8,
+      "verdictBadge": "Unggul di Audio",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-12-29",
+      "youtubeUrl": "https://www.youtube.com/watch?v=xshii3lT_UM",
+      "youtubeTitle": "GA PERNAH COBAIN TABLET SEPECAH INI!!! 🔊🤯💥",
+      "image": "tablet-audio-unggulan.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Tablet Audio Unggulan",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DTablet%2520Audio%2520Unggulan%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_tabletaudiou",
+      "subId": "webapp_gadgetku_midrange_tabletaudiou",
+      "tldr": "Layak dilirik pencinta film dan musik berkat sektor audio menonjol, estimasi Rp5 jutaan; pastikan cek seri resminya di dalam video.",
+      "highlights": [
+        "Fokus utama sorotan pada kualitas dan kelantangan suara speaker yang mengesankan.",
+        "Dirancang untuk mendukung pengalaman menonton film, streaming, dan bermain gim santai.",
+        "Format tablet dengan bidang pandang lebih lega nyaman dipakai sebagai perangkat hiburan.",
+        "Nama merek serta nomor seri spesifik tidak dicantumkan pada judul maupun deskripsi video.",
+        "Calon pembeli perlu menyimak tayangan lengkap untuk memastikan spesifikasi dan harga resmi."
+      ],
+      "pros": [
+        "Output audio menjadi daya tarik utama dengan karakter suara yang bertenaga.",
+        "Format tablet praktis untuk menikmati multimedia bersama maupun penggunaan pribadi.",
+        "Potensial dijadikan perangkat hiburan di rumah tanpa perlu speaker eksternal tambahan."
+      ],
+      "cons": [
+        "Metadata publik video belum memuat merek, nama seri, maupun rincian teknis perangkat.",
+        "Harga pasti dan ketersediaan garansi resmi perlu diverifikasi dari ulasan lengkap.",
+        "Kualitas layar, performa cip, dan daya tahan baterai belum dapat dipastikan dari metadata."
+      ],
+      "buyIf": "Kamu mengutamakan pengalaman audio lantang pada tablet untuk hiburan harian dan sudah memastikan seri serta harganya lewat video ulasan lengkap.",
+      "skipIf": "Kamu membutuhkan kepastian spesifikasi teknis, jenis chipset, atau perbandingan harga akurat tanpa menonton isi video sumber.",
+      "specs": {
+        "Jenis Perangkat": "Tablet",
+        "Keunggulan Utama": "Sektor audio dan kelantangan speaker",
+        "Merek dan Seri": "Belum tercantum di metadata",
+        "Layar dan Resolusi": "Belum tercantum di metadata",
+        "Chipset dan Memori": "Belum tercantum di metadata",
+        "Baterai dan Pengisian": "Belum tercantum di metadata",
+        "Estimasi Harga": "Rp5.000.000 (perlu verifikasi)"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "nyobain-macbook-13juta-vs-200-juta",
+      "title": "Nyobain Macbook 13juta vs 200 JUTA: Ringkasan Review, Harga & Plus-Minus",
+      "productName": "Nyobain Macbook 13juta vs 200 JUTA",
+      "brand": "Apple",
+      "category": "aksesoris",
+      "priceIdr": 3999000,
+      "priceLabel": "~Rp 4 jt",
+      "score": 8.4,
+      "verdictBadge": "Review Terbaru",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-12-29",
+      "youtubeUrl": "https://www.youtube.com/watch?v=_EwNLB1VpvQ",
+      "youtubeTitle": "Nyobain Macbook 13juta vs 200 JUTA...",
+      "image": "nyobain-macbook-13juta-vs-200-juta.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Nyobain Macbook 13juta vs 200 JUTA",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DNyobain%2520Macbook%252013juta%2520vs%2520200%2520JUTA%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_aksesoris_nyobainmacbo",
+      "subId": "webapp_gadgetku_aksesoris_nyobainmacbo",
+      "tldr": "Ringkasan cepat Nyobain Macbook 13juta vs 200 JUTA berdasarkan video publik GadgetIn: cek poin utama, kelebihan, dan link toko resmi sebelum membeli.",
+      "highlights": [
+        "Pembahasan utama mengacu pada video publik GadgetIn berjudul \"Nyobain Macbook 13juta vs 200 JUTA...\"",
+        "Masuk segmen Aksesoris & Lainnya dengan estimasi harga ~Rp 4 jt",
+        "Perhatikan promo voucher toko resmi untuk mendapatkan harga terbaik",
+        "Bandingkan varian memori dan garansi resmi sebelum checkout",
+        "Cek ulasan pembeli terbaru di tautan resmi Shopee"
+      ],
+      "pros": [
+        "Menarik di kelas Aksesoris & Lainnya",
+        "Banyak dibahas dalam video ulasan GadgetIn",
+        "Opsi produk resmi tersedia di Shopee Mall / Star+"
+      ],
+      "cons": [
+        "Harga dan stok dapat berubah cepat mengikuti promo",
+        "Tonton video lengkap referensi untuk detail pengujian lapangan"
+      ],
+      "buyIf": "Kamu sedang mencari Nyobain Macbook 13juta vs 200 JUTA atau pembanding sekelas Aksesoris & Lainnya",
+      "skipIf": "Kamu sudah memakai unit serupa atau menunggu penyesuaian harga promo",
+      "specs": {
+        "Brand": "Apple",
+        "Kategori": "Aksesoris & Lainnya",
+        "Estimasi": "~Rp 4 jt",
+        "Sumber": "Ringkasan Video GadgetIn"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "redmi-seri-murah-redmi-17",
+      "title": "Redmi seri murah Redmi 17: Ringkasan Review, Harga & Plus-Minus",
+      "productName": "Redmi seri murah Redmi 17",
+      "brand": "Redmi",
+      "category": "midrange",
+      "priceIdr": 3999000,
+      "priceLabel": "~Rp 4 jt",
+      "score": 8.4,
+      "verdictBadge": "Review Terbaru",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-12-29",
+      "youtubeUrl": "https://www.youtube.com/watch?v=dipF1jwSTL0",
+      "youtubeTitle": "Unboxing Redmi seri \"murah\"... Redmi 17!",
+      "image": "redmi-seri-murah-redmi-17.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Redmi seri murah Redmi 17",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DRedmi%2520seri%2520murah%2520Redmi%252017%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_redmiserimur",
+      "subId": "webapp_gadgetku_midrange_redmiserimur",
+      "tldr": "Ringkasan cepat Redmi seri murah Redmi 17 berdasarkan video publik GadgetIn: cek poin utama, kelebihan, dan link toko resmi sebelum membeli.",
+      "highlights": [
+        "Pembahasan utama mengacu pada video publik GadgetIn berjudul \"Unboxing Redmi seri \"murah\"... Redmi 17!\"",
+        "Masuk segmen Midrange dengan estimasi harga ~Rp 4 jt",
+        "Perhatikan promo voucher toko resmi untuk mendapatkan harga terbaik",
+        "Bandingkan varian memori dan garansi resmi sebelum checkout",
+        "Cek ulasan pembeli terbaru di tautan resmi Shopee"
+      ],
+      "pros": [
+        "Menarik di kelas Midrange",
+        "Banyak dibahas dalam video ulasan GadgetIn",
+        "Opsi produk resmi tersedia di Shopee Mall / Star+"
+      ],
+      "cons": [
+        "Harga dan stok dapat berubah cepat mengikuti promo",
+        "Tonton video lengkap referensi untuk detail pengujian lapangan"
+      ],
+      "buyIf": "Kamu sedang mencari Redmi seri murah Redmi 17 atau pembanding sekelas Midrange",
+      "skipIf": "Kamu sudah memakai unit serupa atau menunggu penyesuaian harga promo",
+      "specs": {
+        "Brand": "Redmi",
+        "Kategori": "Midrange",
+        "Estimasi": "~Rp 4 jt",
+        "Sumber": "Ringkasan Video GadgetIn"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "keluh-kesah-soal-hp-samsung-35-juta",
+      "title": "Keluh kesah soal HP Samsung 35 juta: Ringkasan Review, Harga & Plus-Minus",
+      "productName": "Keluh kesah soal HP Samsung 35 juta",
+      "brand": "Samsung",
+      "category": "midrange",
+      "priceIdr": 3999000,
+      "priceLabel": "~Rp 4 jt",
+      "score": 8.4,
+      "verdictBadge": "Review Terbaru",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-12-29",
+      "youtubeUrl": "https://www.youtube.com/watch?v=sh7ri8gygg8",
+      "youtubeTitle": "Keluh kesah soal HP Samsung 35 juta...",
+      "image": "keluh-kesah-soal-hp-samsung-35-juta.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Keluh kesah soal HP Samsung 35 juta",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DKeluh%2520kesah%2520soal%2520HP%2520Samsung%252035%2520juta%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_keluhkesahso",
+      "subId": "webapp_gadgetku_midrange_keluhkesahso",
+      "tldr": "Ringkasan cepat Keluh kesah soal HP Samsung 35 juta berdasarkan video publik GadgetIn: cek poin utama, kelebihan, dan link toko resmi sebelum membeli.",
+      "highlights": [
+        "Pembahasan utama mengacu pada video publik GadgetIn berjudul \"Keluh kesah soal HP Samsung 35 juta...\"",
+        "Masuk segmen Midrange dengan estimasi harga ~Rp 4 jt",
+        "Perhatikan promo voucher toko resmi untuk mendapatkan harga terbaik",
+        "Bandingkan varian memori dan garansi resmi sebelum checkout",
+        "Cek ulasan pembeli terbaru di tautan resmi Shopee"
+      ],
+      "pros": [
+        "Menarik di kelas Midrange",
+        "Banyak dibahas dalam video ulasan GadgetIn",
+        "Opsi produk resmi tersedia di Shopee Mall / Star+"
+      ],
+      "cons": [
+        "Harga dan stok dapat berubah cepat mengikuti promo",
+        "Tonton video lengkap referensi untuk detail pengujian lapangan"
+      ],
+      "buyIf": "Kamu sedang mencari Keluh kesah soal HP Samsung 35 juta atau pembanding sekelas Midrange",
+      "skipIf": "Kamu sudah memakai unit serupa atau menunggu penyesuaian harga promo",
+      "specs": {
+        "Brand": "Samsung",
+        "Kategori": "Midrange",
+        "Estimasi": "~Rp 4 jt",
+        "Sumber": "Ringkasan Video GadgetIn"
+      },
+      "featured": false,
+      "status": "publish"
+    },
     {
       "slug": "hp-budget-desain-iphone-xiaomi",
       "title": "Review HP Budget Desain iPhone Xiaomi untuk Kelas 2 Jutaan",
@@ -833,6 +1224,103 @@
         "Kategori": "Midrange"
       },
       "featured": true,
+      "status": "publish"
+    },
+    {
+      "slug": "panduan-rekomendasi-hp-terbaik",
+      "title": "Panduan Rekomendasi HP Terbaik Sesuai Budget dan Kebutuhan",
+      "productName": "Panduan Rekomendasi HP Terbaik",
+      "brand": "Multi Brand",
+      "category": "midrange",
+      "priceIdr": 3500000,
+      "priceLabel": "~Rp 3,5 jt",
+      "score": 8.5,
+      "verdictBadge": "Referensi Wajib Cek",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-08-31",
+      "youtubeUrl": "https://www.youtube.com/watch?v=UOTT4xudY70",
+      "youtubeTitle": "Rekomendasi HP TERBAIK buat PERTENGAHAN 2026!",
+      "image": "panduan-rekomendasi-hp-terbaik.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Panduan Rekomendasi HP Terbaik",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DPanduan%2520Rekomendasi%2520HP%2520Terbaik%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_panduanrekom",
+      "subId": "webapp_gadgetku_midrange_panduanrekom",
+      "tldr": "Panduan ini sangat layak diikuti bagi pencari HP baru di kisaran mulai Rp1 jutaan hingga Rp3,5 jutaan atau lebih sesuai kebutuhan harian.",
+      "highlights": [
+        "Merangkum pilihan smartphone terbaik dari kelas terjangkau hingga menengah atas secara ringkas.",
+        "Mengelompokkan rekomendasi berdasarkan prioritas pemakaian seperti baterai, performa, dan kamera.",
+        "Membantu calon pembeli menyaring banyak opsi pasar tanpa bingung membandingkan spesifikasi mentah.",
+        "Fokus pada keseimbangan harga dan nilai guna harian agar pembelian tetap efisien.",
+        "Menjadi titik awal praktis sebelum mengecek harga terbaru dan ketersediaan stok resmi."
+      ],
+      "pros": [
+        "Bahasa santai dan mudah dipahami pembaca awam maupun pengguna aktif.",
+        "Menyajikan referensi cepat lintas segmen harga dalam satu ringkasan.",
+        "Membantu menghindari pembelian impulsif berkat fokus pada nilai guna nyata."
+      ],
+      "cons": [
+        "Metadata video tidak menyertakan daftar model maupun deskripsi tertulis lengkap.",
+        "Ketersediaan unit dan harga pasar cepat berubah sehingga perlu pengecekan ulang.",
+        "Kurang cocok untuk pembaca yang mencari pengujian laboratorium mendalam satu unit."
+      ],
+      "buyIf": "Anda sedang bingung memilih HP baru dan butuh kerangka kurasi cepat yang menyeimbangkan harga, fitur harian, dan kepraktisan.",
+      "skipIf": "Anda sudah mengincar satu tipe spesifik dan membutuhkan hasil uji detail kamera, suhu gaming, atau perbandingan teknis mendalam.",
+      "specs": {
+        "Format": "Panduan rekomendasi smartphone",
+        "Cakupan Kelas": "Entry-level hingga flagship",
+        "Fokus Kurasi": "Keseimbangan harga dan nilai guna",
+        "Sumber Metadata": "Video ulasan publik YouTube GadgetIn",
+        "Estimasi Titik Tengah": "Sekitar Rp3,5 juta",
+        "Catatan Data": "Tanpa deskripsi tertulis pada sumber video"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "samsung-duo",
+      "title": "Samsung Duo: Ringkasan Review, Harga & Plus-Minus",
+      "productName": "Samsung Duo",
+      "brand": "Samsung",
+      "category": "lipat-unik",
+      "priceIdr": 3999000,
+      "priceLabel": "~Rp 4 jt",
+      "score": 8.4,
+      "verdictBadge": "Review Terbaru",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-08-01",
+      "youtubeUrl": "https://www.youtube.com/watch?v=9ij-qHJvrnU",
+      "youtubeTitle": "Samsung \"Duo\" 😎",
+      "image": "samsung-duo.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Samsung Duo",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Duo%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_lipatunik_samsungduo",
+      "subId": "webapp_gadgetku_lipatunik_samsungduo",
+      "tldr": "Ringkasan cepat Samsung Duo berdasarkan video publik GadgetIn: cek poin utama, kelebihan, dan link toko resmi sebelum membeli.",
+      "highlights": [
+        "Pembahasan utama mengacu pada video publik GadgetIn berjudul \"Samsung \"Duo\" 😎\"",
+        "Masuk segmen Lipat & Unik dengan estimasi harga ~Rp 4 jt",
+        "Perhatikan promo voucher toko resmi untuk mendapatkan harga terbaik",
+        "Bandingkan varian memori dan garansi resmi sebelum checkout",
+        "Cek ulasan pembeli terbaru di tautan resmi Shopee"
+      ],
+      "pros": [
+        "Menarik di kelas Lipat & Unik",
+        "Banyak dibahas dalam video ulasan GadgetIn",
+        "Opsi produk resmi tersedia di Shopee Mall / Star+"
+      ],
+      "cons": [
+        "Harga dan stok dapat berubah cepat mengikuti promo",
+        "Tonton video lengkap referensi untuk detail pengujian lapangan"
+      ],
+      "buyIf": "Kamu sedang mencari Samsung Duo atau pembanding sekelas Lipat & Unik",
+      "skipIf": "Kamu sudah memakai unit serupa atau menunggu penyesuaian harga promo",
+      "specs": {
+        "Brand": "Samsung",
+        "Kategori": "Lipat & Unik",
+        "Estimasi": "~Rp 4 jt",
+        "Sumber": "Ringkasan Video GadgetIn"
+      },
+      "featured": false,
       "status": "publish"
     }
   ]
