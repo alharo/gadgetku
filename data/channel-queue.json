@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": false,
   "lastCatalogSyncAt": "2026-12-29T12:53:23.038Z",
-  "lastRunAt": "2026-12-29T14:44:48.718Z",
-  "lastResult": "published:kompilasi-barang-aneh-episode-38",
+  "lastRunAt": "2026-12-29T15:07:24.276Z",
+  "lastResult": "published:keyboard-mekanikal-kelas-20-jutaan",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -16,7 +16,8 @@
     "PfOfGb2pD64",
     "v1p1DBuGm1E",
     "DiQW2_q5S5M",
-    "6QL6bQ8-T3E"
+    "6QL6bQ8-T3E",
+    "odtdgijeAxM"
   ],
   "skipped": [
     {
@@ -30,6 +31,12 @@
       "title": "Soal vivo V80...",
       "reason": "non_review_title",
       "at": "2026-12-29T14:44:48.717Z"
+    },
+    {
+      "videoId": "gLRgg3LQlF8",
+      "title": "Inovasi beda level 🥶",
+      "reason": "no_gadget_review_signal",
+      "at": "2026-12-29T15:07:24.275Z"
     }
   ],
   "videos": [

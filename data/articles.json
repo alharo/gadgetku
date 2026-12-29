@@ -1,7 +1,7 @@
 {
-  "lastSyncedAt": "2026-12-29T14:58:44.481Z",
+  "lastSyncedAt": "2026-12-29T15:07:39.302Z",
   "source": "csv",
-  "totalArticles": 11,
+  "totalArticles": 12,
   "articles": [
     {
       "slug": "iqoo-16",
@@ -246,6 +246,56 @@
         "Kamera": "Flagship Multi-Lens",
         "Layar": "Dual Display Cerah",
         "Kategori": "Lipat & Unik"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "keyboard-mekanikal-kelas-20-jutaan",
+      "title": "Review Keyboard 20 Jutaan: Tampang Sederhana, Nilai di Detail?",
+      "productName": "Keyboard Mekanikal Kelas 20 Jutaan",
+      "brand": "Kustom / Butik",
+      "category": "aksesoris",
+      "priceIdr": 20000000,
+      "priceLabel": "~Rp 20 jt",
+      "score": 7.9,
+      "verdictBadge": "Khusus Kolektor Sultan",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-11-14",
+      "youtubeUrl": "https://www.youtube.com/watch?v=odtdgijeAxM",
+      "youtubeTitle": "Keyboard 20JUTAAN tampangnya standar gini... 🤨",
+      "image": "keyboard-mekanikal-kelas-20-jutaan.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Keyboard Mekanikal Kelas 20 Jutaan",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DKeyboard%2520Mekanikal%2520Kelas%252020%2520Jutaan%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_aksesoris_keyboardmeka",
+      "subId": "webapp_gadgetku_aksesoris_keyboardmeka",
+      "tldr": "Harga tembus 20 jutaan tidak otomatis membuat sebuah keyboard tampil mencolok. Daya tariknya biasanya bukan pada efek lampu atau gimmik visual, melainkan pada detail konstruksi, kualitas finishing, rasa ketik, serta eksklusivitas yang hanya benar-benar terasa bagi kolektor dan penggemar berat.",
+      "highlights": [
+        "Tampilan luar terlihat minimalis dan cenderung standar sekilas, jauh dari gaya gaming yang mencolok.",
+        "Berada di kelas harga sekitar 20 jutaan rupiah, menjadikannya barang hobi dan koleksi ultra-niche.",
+        "Daya tarik utama segmen ini umumnya bertumpu pada detail pengerjaan, presisi komponen, dan karakter ketik.",
+        "Faktor kelangkaan atau produksi terbatas turut mendorong banderol jauh di atas keyboard konsumen biasa.",
+        "Untuk kebutuhan mengetik harian, rasio fungsi terhadap harganya sudah melewati titik diminishing returns."
+      ],
+      "pros": [
+        "Desain kalem dan bersih sehingga mudah menyatu dengan setup meja kerja minimalis.",
+        "Menyasar pengalaman ketik dan standar kualitas rakitan kelas atas untuk segmen enthusiast.",
+        "Menawarkan nilai prestise dan kepuasan koleksi yang tinggi bagi penggemar hobi keyboard."
+      ],
+      "cons": [
+        "Harga sangat mahal dengan peningkatan fungsi harian yang tidak sebanding secara linear.",
+        "Tampilan yang terlalu sederhana membuat keistimewaannya sulit terlihat oleh pengguna awam.",
+        "Kurang relevan bagi pembeli umum yang hanya mengincar kenyamanan ketik dan daya tahan."
+      ],
+      "buyIf": "Kamu kolektor atau enthusiast keyboard yang punya dana longgar dan menghargai detail konstruksi, desain understated, serta eksklusivitas produk.",
+      "skipIf": "Kamu mengutamakan nilai uang terhadap performa untuk bekerja, belajar, atau bermain game sehari-hari.",
+      "specs": {
+        "Kategori Perangkat": "Keyboard Kustom / Butik",
+        "Estimasi Harga": "Sekitar Rp 20.000.000-an",
+        "Gaya Desain": "Minimalis dan Standar",
+        "Segmen Pasar": "Kolektor dan Enthusiast",
+        "Fokus Utama": "Eksklusivitas dan Detail Pengerjaan",
+        "Sumber Informasi": "Metadata judul video publik tanpa rincian deskripsi"
       },
       "featured": false,
       "status": "publish"
