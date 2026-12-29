@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       count:
-        description: 'Jumlah artikel baru per eksekusi (1-25)'
+        description: 'Override jumlah artikel (1-25, kosongkan untuk pakai setting Dashboard)'
         required: false
-        default: '10'
+        default: ''
         type: string
   push:
     branches:
@@ -37,12 +37,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Buat hingga 10 artikel otomatis dari channel YouTube GadgetIn
+      - name: Buat artikel otomatis dari channel YouTube GadgetIn (sesuai setting Dashboard)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SHOPEE_AFFILIATE_ID: ${{ secrets.SHOPEE_AFFILIATE_ID }}
-          AUTO_PUBLISH_COUNT: ${{ inputs.count || '10' }}
+          AUTO_PUBLISH_COUNT: ${{ inputs.count }}
         run: node scripts/auto-publish-gadgetin.mjs
 
       - name: Sinkronisasi artikel (CSV + Firestore + optional Sheet/OpenAPI)

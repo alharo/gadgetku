@@ -42,5 +42,5 @@ Akses melalui tautan **Login** di footer situs (khusus akun Google admin `alh4ro
 - **Kelola:**
   - **Tulis:** buat & posting artikel review manual (termasuk *Ambil Info* dari URL YouTube).
   - **Artikel:** cari, edit cepat link `s.shopee.co.id/...`, buka, atau hapus/sembunyikan artikel.
-  - **Auto:** pantau antrean channel GadgetIn serta toggle jeda/aktifkan scheduler & filter non-review.
+  - **Auto:** pantau antrean channel GadgetIn, atur jumlah artikel otomatis per jam (`1–25`), toggle jeda/aktifkan scheduler & filter non-review, serta jalankan cron manual 1-klik (memakai Fine-Grained GitHub Token lokal di browser dengan izin `Actions: Read and write` khusus repo `alharo/gadgetku`).
   - **Situs:** atur **Shopee Affiliate ID**, default prefix `sub_id`, subjudul beranda, notice bar, disclosure footer, banner promo, export CSV, dan reset statistik.

@@ -398,6 +398,37 @@
 .toggle-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
 .auto-next { font-size: 0.82rem; color: var(--ink-2); background: var(--tint); padding: 0.6rem 0.75rem; border-radius: var(--r-sm); margin-bottom: 0.75rem; }
 
+.batch-row { flex-wrap: wrap; }
+.batch-controls { display: flex; align-items: center; gap: 0.45rem; }
+.batch-input { width: 76px; text-align: center; padding-inline: 0.4rem; }
+.cron-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+.cron-runs-list { margin-bottom: 0.75rem; }
+.cron-runs-list:empty { display: none; }
+.token-details {
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+}
+.token-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--ink-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+.token-details summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.token-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  margin-top: 0.45rem;
+}
+.token-row .input { flex: 1 1 200px; min-width: 0; }
+
 .aff-status-box {
   padding: 0.6rem 0.75rem;
   border-radius: var(--r-sm);

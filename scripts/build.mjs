@@ -400,8 +400,11 @@ async function build() {
   );
 
   // Scheduler queue status summary for Dashboard Auto panel
+  const configuredBatchSize = Number.isFinite(Number(data.autoBatchSize)) && Number(data.autoBatchSize) >= 1
+    ? Math.min(25, Math.round(Number(data.autoBatchSize)))
+    : 10;
   let schedulerSummary = {
-    batchSize: 10,
+    batchSize: configuredBatchSize,
     totalDiscovered: 0,
     processedCount: articles.length,
     skippedCount: 0,
@@ -417,7 +420,7 @@ async function build() {
     const skippedSet = new Set((qRaw.skipped || []).map((x) => x.videoId));
     const unprocessed = (qRaw.videos || []).filter((v) => !processedSet.has(v.videoId) && !skippedSet.has(v.videoId));
     schedulerSummary = {
-      batchSize: 10,
+      batchSize: configuredBatchSize,
       totalDiscovered: (qRaw.videos || []).length,
       processedCount: processedSet.size,
       skippedCount: skippedSet.size,
@@ -1089,16 +1092,40 @@ async function build() {
           </div>
           <div id="auto-next-box" class="auto-next">Status antrean belum dimuat.</div>
           <div class="toggle-row">
-            <label for="auto-publish-toggle">Aktifkan Auto-Poster (10 Artikel/Jam)</label>
+            <label for="auto-publish-toggle">Aktifkan Auto-Poster Otomatis (Tiap 1 Jam)</label>
             <input type="checkbox" id="auto-publish-toggle" checked>
           </div>
           <div class="toggle-row">
             <label for="auto-skip-toggle">Lewati Video Non-Review &amp; Produk Terlarang Shopee</label>
             <input type="checkbox" id="auto-skip-toggle" checked>
           </div>
-          <div style="margin-top:0.85rem;">
-            <a class="btn btn-secondary btn-sm" href="https://github.com/alharo/gadgetku/actions" target="_blank" rel="noopener noreferrer">Buka GitHub Actions →</a>
+          <div class="toggle-row batch-row">
+            <label for="auto-batch-size">Jumlah Artikel per Jam (1–25)</label>
+            <div class="batch-controls">
+              <input type="number" id="auto-batch-size" class="input mono batch-input" min="1" max="25" step="1" value="10">
+              <button type="button" id="auto-batch-save-btn" class="btn btn-secondary btn-sm">Simpan</button>
+            </div>
           </div>
+        </div>
+
+        <div class="manage-card">
+          <h2>Jalankan Cron Manual</h2>
+          <div class="cron-actions">
+            <button type="button" id="manual-cron-btn" class="btn btn-primary btn-sm">Jalankan Sekarang (10 Artikel)</button>
+            <button type="button" id="check-runs-btn" class="btn btn-secondary btn-sm">Cek Status</button>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/alharo/gadgetku/actions/workflows/hourly-gadgetin.yml" target="_blank" rel="noopener noreferrer">Buka GitHub Actions →</a>
+          </div>
+          <div id="manual-cron-status" class="auto-next" hidden></div>
+          <ul id="manual-cron-runs" class="mini-list cron-runs-list"></ul>
+          <details id="gh-token-details" class="token-details">
+            <summary>Token GitHub untuk Eksekusi 1-Klik <span id="gh-token-badge" class="badge badge-default">Belum diatur</span></summary>
+            <p class="hint" style="margin:0.45rem 0;">Disimpan lokal di browser ini saja (tidak dikirim ke Firestore). Buat Fine-Grained Token khusus repo <code>alharo/gadgetku</code> dengan izin <strong>Actions: Read and write</strong>. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:700;">Buat Token →</a></p>
+            <div class="token-row">
+              <input type="password" id="gh-pat-input" class="input mono" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
+              <button type="button" id="gh-pat-save-btn" class="btn btn-secondary btn-sm">Simpan Token</button>
+              <button type="button" id="gh-pat-clear-btn" class="btn btn-danger btn-sm" hidden>Hapus</button>
+            </div>
+          </details>
         </div>
       </div>
 

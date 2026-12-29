@@ -49,9 +49,15 @@ const DEFAULT_SITE_SETTINGS = {
   defaultSubId: 'webapp_gadgetku',
   shopeeAffiliateId: '',
   autoPublishEnabled: true,
+  autoBatchSize: 10,
   autoSkipNonReview: true,
   hiddenSlugs: [],
 };
+
+const GH_OWNER = 'alharo';
+const GH_REPO = 'gadgetku';
+const GH_WORKFLOW = 'hourly-gadgetin.yml';
+const GH_PAT_KEY = 'gk_gh_pat_v1';
 
 // Normalize 127.0.0.1 -> localhost for Firebase Auth authorized domains
 const standaloneUrl = new URL(window.location.href);
@@ -77,6 +83,7 @@ const state = {
   editingSource: 'manual',
   articleFilter: '',
   pendingConfirm: null,
+  cronPollTimer: null,
   unsubEvents: null,
   unsubArticles: null,
   unsubSite: null,
@@ -230,6 +237,10 @@ function detachListeners() {
   state.unsubEvents?.(); state.unsubEvents = null;
   state.unsubArticles?.(); state.unsubArticles = null;
   state.unsubSite?.(); state.unsubSite = null;
+  if (state.cronPollTimer) {
+    clearInterval(state.cronPollTimer);
+    state.cronPollTimer = null;
+  }
 }
 
 function wibDayOffset(daysAgo) {
@@ -570,6 +581,237 @@ function renderManageArticles() {
   );
 }
 
+function getGhToken() {
+  try {
+    return (localStorage.getItem(GH_PAT_KEY) || '').trim();
+  } catch {
+    return '';
+  }
+}
+
+function setGhToken(val) {
+  try {
+    const clean = String(val ?? '').trim();
+    if (clean) localStorage.setItem(GH_PAT_KEY, clean);
+    else localStorage.removeItem(GH_PAT_KEY);
+  } catch {}
+}
+
+function readBatchInputValue() {
+  const el = $('auto-batch-size');
+  const raw = Number.parseInt(String(el?.value ?? state.siteSettings.autoBatchSize ?? 10), 10);
+  if (!Number.isFinite(raw)) return null;
+  if (raw < 1 || raw > 25) return null;
+  return raw;
+}
+
+function updateManualCronBtnLabel() {
+  const btn = $('manual-cron-btn');
+  if (!btn || btn.disabled) return;
+  const n = readBatchInputValue() ?? state.siteSettings.autoBatchSize ?? 10;
+  btn.textContent = `Jalankan Sekarang (${n} Artikel)`;
+}
+
+function updateGhTokenUi() {
+  const has = Boolean(getGhToken());
+  const badge = $('gh-token-badge');
+  const clearBtn = $('gh-pat-clear-btn');
+  if (badge) {
+    badge.textContent = has ? 'Tersimpan' : 'Belum diatur';
+    badge.className = `badge ${has ? 'badge-private' : 'badge-default'}`;
+  }
+  if (clearBtn) clearBtn.hidden = !has;
+}
+
+function setCronStatus(msg) {
+  const box = $('manual-cron-status');
+  if (!box) return;
+  if (!msg) {
+    box.textContent = '';
+    box.hidden = true;
+    return;
+  }
+  box.textContent = msg;
+  box.hidden = false;
+}
+
+function renderCronRuns(runs) {
+  const list = $('manual-cron-runs');
+  if (!list) return;
+  if (!Array.isArray(runs) || !runs.length) {
+    list.innerHTML = '';
+    return;
+  }
+  list.innerHTML = runs
+    .slice(0, 3)
+    .map((r) => {
+      const statusText =
+        r.status !== 'completed'
+          ? r.status === 'queued'
+            ? 'Antre'
+            : 'Berjalan'
+          : r.conclusion === 'success'
+            ? 'Berhasil'
+            : 'Gagal';
+      const badgeCls =
+        r.status !== 'completed'
+          ? 'badge-default'
+          : r.conclusion === 'success'
+            ? 'badge-private'
+            : 'badge-draft';
+      const t = r.created_at ? `${WIB_TIME_FMT.format(new Date(r.created_at))} WIB` : '—';
+      const ev = r.event === 'workflow_dispatch' ? 'Manual' : r.event === 'schedule' ? 'Cron' : r.event || '-';
+      const url = typeof r.html_url === 'string' && /^https:\/\/github\.com\//i.test(r.html_url)
+        ? r.html_url
+        : `https://github.com/${GH_OWNER}/${GH_REPO}/actions/workflows/${GH_WORKFLOW}`;
+      return `<li class="mini-item">
+        <span class="mini-name" style="display:flex;align-items:center;gap:0.4rem;">
+          <span class="badge ${badgeCls}">${esc(statusText)}</span>
+          <span>${esc(ev)} · ${esc(t)}</span>
+        </span>
+        <a class="mini-stat" style="text-decoration:underline;" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Log &rarr;</a>
+      </li>`;
+    })
+    .join('');
+}
+
+async function fetchWorkflowRuns({ silent = true } = {}) {
+  const token = getGhToken();
+  const headers = { Accept: 'application/vnd.github+json' };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  try {
+    const res = await fetch(
+      `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${GH_WORKFLOW}/runs?per_page=3`,
+      { headers }
+    );
+    if (!res.ok) {
+      if (!silent) {
+        if (res.status === 401 || res.status === 403) {
+          showAlert('Akses API GitHub ditolak atau limit tercapai. Simpan Fine-Grained Token (Actions: Read and write) untuk cek status.');
+        } else {
+          showAlert(`Gagal cek status workflow (HTTP ${res.status}).`);
+        }
+      }
+      return null;
+    }
+    const json = await res.json();
+    const runs = Array.isArray(json.workflow_runs) ? json.workflow_runs : [];
+    renderCronRuns(runs);
+    return runs;
+  } catch (err) {
+    if (!silent) showAlert(`Gagal menghubungi GitHub API: ${err?.message || 'error jaringan'}`);
+    return null;
+  }
+}
+
+function startCronPolling() {
+  if (state.cronPollTimer) {
+    clearInterval(state.cronPollTimer);
+    state.cronPollTimer = null;
+  }
+  let ticks = 0;
+  state.cronPollTimer = setInterval(async () => {
+    ticks += 1;
+    const runs = await fetchWorkflowRuns({ silent: true });
+    const latest = runs?.[0];
+    if (latest) {
+      if (latest.status === 'completed') {
+        clearInterval(state.cronPollTimer);
+        state.cronPollTimer = null;
+        if (latest.conclusion === 'success') {
+          setCronStatus('Selesai! Artikel baru berhasil dibuat & di-deploy.');
+          try {
+            const bust = Date.now();
+            const [ar, sr] = await Promise.all([
+              fetch(`/data/articles.json?t=${bust}`),
+              fetch(`/data/scheduler-status.json?t=${bust}`),
+            ]);
+            if (ar.ok) {
+              const j = await ar.json();
+              state.staticArticles = Array.isArray(j.articles) ? j.articles : [];
+            }
+            if (sr.ok) state.schedulerStatus = await sr.json();
+            renderAutoPanel();
+            renderManageArticles();
+            renderStats();
+          } catch {}
+        } else {
+          setCronStatus(`Run terakhir selesai dengan status: ${latest.conclusion || 'gagal'}. Klik Log untuk detail.`);
+        }
+        return;
+      }
+      setCronStatus(`Sedang berjalan di GitHub Actions (${latest.status})...`);
+    }
+    if (ticks >= 30) {
+      clearInterval(state.cronPollTimer);
+      state.cronPollTimer = null;
+      setCronStatus('Masih berjalan di latar belakang — klik Cek Status atau Buka GitHub Actions.');
+    }
+  }, 6000);
+}
+
+async function triggerManualCron() {
+  const count = readBatchInputValue();
+  if (!count) {
+    showAlert('Jumlah artikel harus angka bulat antara 1 sampai 25.');
+    return;
+  }
+  const token = getGhToken();
+  if (!token) {
+    const det = $('gh-token-details');
+    if (det) det.open = true;
+    $('gh-pat-input')?.focus();
+    showAlert('Simpan Fine-Grained Token GitHub (izin Actions: Read and write) untuk menjalankan cron 1-klik, atau klik Buka GitHub Actions.');
+    return;
+  }
+  const btn = $('manual-cron-btn');
+  showAlert('');
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Mengirim...';
+  }
+  try {
+    const res = await fetch(
+      `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${GH_WORKFLOW}/dispatches`,
+      {
+        method: 'POST',
+        headers: {
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          ref: 'main',
+          inputs: { count: String(count) },
+        }),
+      }
+    );
+    if (res.status === 204) {
+      setCronStatus(`Dipicu! Membuat hingga ${count} artikel baru di GitHub Actions...`);
+      toast('Cron manual dijalankan!');
+      setTimeout(() => fetchWorkflowRuns({ silent: true }), 2500);
+      startCronPolling();
+    } else if (res.status === 401) {
+      showAlert('Token GitHub tidak valid atau kedaluwarsa. Perbarui token di bagian Token GitHub.');
+    } else if (res.status === 403) {
+      showAlert('Token tidak punya izin. Pastikan Fine-Grained Token mencakup repo alharo/gadgetku dengan Actions: Read and write.');
+    } else if (res.status === 404) {
+      showAlert('Workflow tidak ditemukan atau token tidak punya akses ke repo alharo/gadgetku.');
+    } else if (res.status === 422) {
+      showAlert('Parameter dispatch ditolak GitHub (422). Pastikan workflow main terbaru sudah ter-push.');
+    } else {
+      showAlert(`Gagal memicu cron manual (HTTP ${res.status}).`);
+    }
+  } catch (err) {
+    showAlert(`Gagal menghubungi GitHub API: ${err?.message || 'error jaringan'}`);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      updateManualCronBtnLabel();
+    }
+  }
+}
+
 function renderAutoPanel() {
   const st = state.schedulerStatus;
   if ($('auto-total')) $('auto-total').textContent = st ? NUM_FMT.format(st.totalDiscovered || 0) : '—';
@@ -586,8 +828,12 @@ function renderAutoPanel() {
   }
   const pubChk = $('auto-publish-toggle');
   const skipChk = $('auto-skip-toggle');
+  const batchEl = $('auto-batch-size');
   if (pubChk && document.activeElement !== pubChk) pubChk.checked = state.siteSettings.autoPublishEnabled !== false;
   if (skipChk && document.activeElement !== skipChk) skipChk.checked = state.siteSettings.autoSkipNonReview !== false;
+  if (batchEl && document.activeElement !== batchEl) batchEl.value = String(state.siteSettings.autoBatchSize || 10);
+  updateManualCronBtnLabel();
+  updateGhTokenUi();
 }
 
 function renderShopeeAffStatus() {
@@ -728,6 +974,7 @@ async function saveSiteSettingsPatch(patch, successMsg = 'Pengaturan situs tersi
     defaultSubId: String(merged.defaultSubId || DEFAULT_SITE_SETTINGS.defaultSubId),
     shopeeAffiliateId: String(merged.shopeeAffiliateId ?? '').trim(),
     autoPublishEnabled: merged.autoPublishEnabled !== false,
+    autoBatchSize: Math.min(25, Math.max(1, Math.round(Number(merged.autoBatchSize) || 10))),
     autoSkipNonReview: merged.autoSkipNonReview !== false,
     hiddenSlugs: Array.isArray(merged.hiddenSlugs) ? merged.hiddenSlugs : [],
     updatedAt: serverTimestamp(),
@@ -891,6 +1138,11 @@ function attachAdminListeners() {
           defaultSubId: typeof d.defaultSubId === 'string' ? d.defaultSubId : DEFAULT_SITE_SETTINGS.defaultSubId,
           shopeeAffiliateId: typeof d.shopeeAffiliateId === 'string' ? d.shopeeAffiliateId : '',
           autoPublishEnabled: d.autoPublishEnabled !== false,
+          autoBatchSize:
+            Number.isFinite(Number.parseInt(String(d.autoBatchSize ?? ''), 10)) &&
+            Number.parseInt(String(d.autoBatchSize ?? ''), 10) >= 1
+              ? Math.min(25, Number.parseInt(String(d.autoBatchSize ?? ''), 10))
+              : 10,
           autoSkipNonReview: d.autoSkipNonReview !== false,
           hiddenSlugs: Array.isArray(d.hiddenSlugs) ? d.hiddenSlugs : [],
         };
@@ -1114,13 +1366,50 @@ function wireControls() {
     renderManageArticles();
   });
 
-  // Auto-publisher toggles
+  // Auto-publisher toggles, batch size & manual cron
   $('auto-publish-toggle')?.addEventListener('change', (e) =>
     saveSiteSettingsPatch({ autoPublishEnabled: e.target.checked }, e.target.checked ? 'Auto-poster diaktifkan.' : 'Auto-poster dijeda.')
   );
   $('auto-skip-toggle')?.addEventListener('change', (e) =>
     saveSiteSettingsPatch({ autoSkipNonReview: e.target.checked }, 'Filter non-review diperbarui.')
   );
+  $('auto-batch-size')?.addEventListener('input', updateManualCronBtnLabel);
+  $('auto-batch-save-btn')?.addEventListener('click', () => {
+    const n = readBatchInputValue();
+    if (!n) {
+      showAlert('Jumlah artikel per jam harus angka bulat antara 1 sampai 25.');
+      return;
+    }
+    showAlert('');
+    saveSiteSettingsPatch({ autoBatchSize: n }, `Target auto-poster diubah menjadi ${n} artikel/jam.`);
+  });
+  $('manual-cron-btn')?.addEventListener('click', triggerManualCron);
+  $('check-runs-btn')?.addEventListener('click', () => {
+    showAlert('');
+    fetchWorkflowRuns({ silent: false });
+  });
+  $('gh-pat-save-btn')?.addEventListener('click', () => {
+    const input = $('gh-pat-input');
+    const val = (input?.value || '').trim();
+    if (!val) {
+      showAlert('Masukkan token GitHub terlebih dahulu.');
+      return;
+    }
+    showAlert('');
+    setGhToken(val);
+    if (input) input.value = '';
+    updateGhTokenUi();
+    const det = $('gh-token-details');
+    if (det) det.open = false;
+    toast('Token disimpan di browser ini.');
+  });
+  $('gh-pat-clear-btn')?.addEventListener('click', () => {
+    setGhToken('');
+    const input = $('gh-pat-input');
+    if (input) input.value = '';
+    updateGhTokenUi();
+    toast('Token dihapus.');
+  });
 
   // Live Shopee Affiliate ID preview
   $('site-shopee-aff-id')?.addEventListener('input', renderShopeeAffStatus);

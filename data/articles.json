@@ -1,6 +1,7 @@
 {
-  "lastSyncedAt": "2026-12-29T15:12:27.528Z",
+  "lastSyncedAt": "2026-12-29T15:19:08.496Z",
   "source": "csv",
+  "autoBatchSize": 10,
   "totalArticles": 12,
   "articles": [
     {

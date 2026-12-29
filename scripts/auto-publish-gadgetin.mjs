@@ -455,17 +455,34 @@ async function fetchRemoteSiteSettings() {
     const dbId = encodeURIComponent(cfg.firestoreDatabaseId || '(default)');
     const url = `https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/${dbId}/documents/site_settings/general?key=${encodeURIComponent(cfg.apiKey)}`;
     const res = await fetch(url);
-    if (!res.ok) return { autoPublishEnabled: true, autoSkipNonReview: true, defaultSubId: 'webapp_gadgetku', shopeeAffiliateId: '' };
+    if (!res.ok) {
+      return {
+        autoPublishEnabled: true,
+        autoSkipNonReview: true,
+        defaultSubId: 'webapp_gadgetku',
+        shopeeAffiliateId: '',
+        autoBatchSize: DEFAULT_BATCH_SIZE,
+      };
+    }
     const doc = await res.json();
     const f = doc.fields || {};
+    const rawBatch = Number.parseInt(String(f.autoBatchSize?.integerValue ?? ''), 10);
+    const autoBatchSize = Number.isFinite(rawBatch) && rawBatch >= 1 ? Math.min(MAX_BATCH_SIZE, rawBatch) : DEFAULT_BATCH_SIZE;
     return {
       autoPublishEnabled: f.autoPublishEnabled?.booleanValue !== false,
       autoSkipNonReview: f.autoSkipNonReview?.booleanValue !== false,
       defaultSubId: f.defaultSubId?.stringValue || 'webapp_gadgetku',
       shopeeAffiliateId: f.shopeeAffiliateId?.stringValue || '',
+      autoBatchSize,
     };
   } catch {
-    return { autoPublishEnabled: true, autoSkipNonReview: true, defaultSubId: 'webapp_gadgetku', shopeeAffiliateId: '' };
+    return {
+      autoPublishEnabled: true,
+      autoSkipNonReview: true,
+      defaultSubId: 'webapp_gadgetku',
+      shopeeAffiliateId: '',
+      autoBatchSize: DEFAULT_BATCH_SIZE,
+    };
   }
 }
 
@@ -634,13 +651,19 @@ function cleanProductName(title) {
 const DEFAULT_BATCH_SIZE = 10;
 const MAX_BATCH_SIZE = 25;
 
-function parseBatchSize(argv) {
-  let raw = process.env.AUTO_PUBLISH_COUNT;
+function parseBatchSize(argv, remoteBatchSize = DEFAULT_BATCH_SIZE) {
+  let raw = '';
   for (const arg of argv) {
-    if (arg.startsWith('--count=')) raw = arg.slice('--count='.length);
-    else if (arg.startsWith('--limit=')) raw = arg.slice('--limit='.length);
+    if (arg.startsWith('--count=')) raw = arg.slice('--count='.length).trim();
+    else if (arg.startsWith('--limit=')) raw = arg.slice('--limit='.length).trim();
   }
-  const n = Number.parseInt(String(raw ?? ''), 10);
+  if (!raw && process.env.AUTO_PUBLISH_COUNT) {
+    raw = String(process.env.AUTO_PUBLISH_COUNT).trim();
+  }
+  if (!raw && Number.isFinite(remoteBatchSize) && remoteBatchSize >= 1) {
+    return Math.min(MAX_BATCH_SIZE, Math.max(1, Math.round(remoteBatchSize)));
+  }
+  const n = Number.parseInt(raw, 10);
   if (!Number.isFinite(n) || n <= 0) return DEFAULT_BATCH_SIZE;
   return Math.min(MAX_BATCH_SIZE, Math.max(1, n));
 }
@@ -885,13 +908,17 @@ async function main() {
   const args = new Set(rawArgs);
   const initOnly = args.has('--init-queue');
   const dryRun = args.has('--dry-run');
-  const batchSize = parseBatchSize(rawArgs);
+  const forceRun = args.has('--force') || process.env.GITHUB_EVENT_NAME === 'workflow_dispatch';
 
   const settings = await fetchRemoteSiteSettings();
   if (!initOnly && !dryRun && !settings.autoPublishEnabled) {
-    console.log('[auto] Auto-poster sedang dijeda (autoPublishEnabled=false). Keluar.');
-    return;
+    if (!forceRun) {
+      console.log('[auto] Auto-poster sedang dijeda (autoPublishEnabled=false). Keluar.');
+      return;
+    }
+    console.log('[auto] Eksekusi manual — tetap berjalan meski jadwal otomatis sedang dijeda.');
   }
+  const batchSize = parseBatchSize(rawArgs, settings.autoBatchSize);
 
   const csvRaw = await fs.readFile(CSV_PATH, 'utf8');
   const csvRows = parseCsv(csvRaw);

@@ -320,6 +320,12 @@
         "autoPublishEnabled": {
           "type": "boolean"
         },
+        "autoBatchSize": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 25,
+          "description": "Jumlah artikel maksimal yang dibuat otomatis per jam (1–25)."
+        },
         "autoSkipNonReview": {
           "type": "boolean"
         },
@@ -348,6 +354,7 @@
         "defaultSubId",
         "shopeeAffiliateId",
         "autoPublishEnabled",
+        "autoBatchSize",
         "autoSkipNonReview",
         "hiddenSlugs",
         "updatedAt"
