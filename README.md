@@ -1,0 +1,39 @@
+# GadgetKu (`gadgetku.web.app`)
+
+Situs rangkuman **review gadget terbaru** bergaya ringkas, padat, dan ringan di HP (*WebP* terkompresi, *system font*, pipeline **Pola 1** otomatis ke Firebase Hosting, dilengkapi **Admin Dashboard** & **Auto-Publisher YouTube GadgetIn tiap 1 jam**).
+
+> **Catatan independen:** GadgetKu bukan situs resmi channel YouTube GadgetIn. Seluruh artikel diringkas ulang secara orisinal dengan mencantumkan tautan referensi video publiknya.
+
+## Perintah Lokal
+
+```bash
+npm run sync -- --source=csv   # Validasi & konversi CSV + overlay Firestore -> data/articles.json
+npm run auto-article -- --dry-run  # Uji pemilihan 1 video review berikutnya dari YouTube GadgetIn
+npm run build                  # Build halaman statis + review-view.html + scheduler-status.json
+npm run verify                 # Uji kepatuhan Shopee, SEO & anggaran bobot mobile
+npm run deploy                 # Build, verify, & deploy ke gadgetku.web.app
+```
+
+## Setup GitHub Actions (Auto-Publish 1 Artikel / Jam)
+
+Workflow `.github/workflows/hourly-gadgetin.yml` berjalan **setiap 1 jam (`0 * * * *`)** untuk:
+1. Mengecek video baru (RSS) dan mengindeks antrean channel `@GadgetIn` (`data/channel-queue.json`).
+2. Otomatis melewati video non-review (vlog/pengumuman) dan produk terlarang Shopee (KW/replika/vape).
+3. Membuat **1 artikel baru** + mengonversi thumbnail YouTube ke WebP `800x450` (memakai Gemini `gemini-helium` bila `GEMINI_API_KEY` diset, atau generator deterministik bila kosong).
+4. Melakukan `sync` (termasuk edit/artikel manual dari Dashboard Firestore), `build`, `verify`, commit `[skip ci]`, dan deploy ke `https://gadgetku.web.app`.
+
+Tambahkan **Repository Secrets** di **Settings &rarr; Secrets and variables &rarr; Actions**:
+- **`FIREBASE_TOKEN`** *(wajib untuk deploy otomatis)* — token CI Firebase Anda.
+- **`GEMINI_API_KEY`** *(opsional)* — agar artikel otomatis diringkas oleh Gemini (`gemini-helium`).
+- **`GOOGLE_SHEET_CSV_URL`** *(opsional)* — jika ingin sinkronisasi link Shopee dari Google Sheets.
+- **`SHOPEE_APP_ID`** & **`SHOPEE_APP_SECRET`** *(opsional)* — jika akun sudah punya akses Shopee Affiliate Open API.
+
+## Admin Dashboard (`/dashboard`)
+
+Akses melalui tautan **Login** di footer situs (khusus akun Google admin `alh4ro@gmail.com`):
+- **Statistik (1 layar):** KPI `Views`, `Clicks`, `CTR`, `Sessions`, grafik `Tren`, `Top Artikel`, dan `Perangkat`.
+- **Kelola:**
+  - **Tulis:** buat & posting artikel review manual (termasuk *Ambil Info* dari URL YouTube).
+  - **Artikel:** cari, edit cepat link `s.shopee.co.id/...`, buka, atau hapus/sembunyikan artikel.
+  - **Auto:** pantau antrean channel GadgetIn serta toggle jeda/aktifkan scheduler & filter non-review.
+  - **Situs:** ubah subjudul beranda, notice bar, disclosure footer, banner promo, export CSV, dan reset statistik.

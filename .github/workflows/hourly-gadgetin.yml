@@ -1,0 +1,74 @@
+name: Hourly GadgetIn Auto-Article & Deploy
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gadgetku-deploy
+  cancel-in-progress: false
+
+jobs:
+  publish-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Buat 1 artikel otomatis dari channel YouTube GadgetIn
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/auto-publish-gadgetin.mjs
+
+      - name: Sinkronisasi artikel (CSV + Firestore + optional Sheet/OpenAPI)
+        env:
+          GOOGLE_SHEET_CSV_URL: ${{ secrets.GOOGLE_SHEET_CSV_URL }}
+          SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+          SHOPEE_APP_SECRET: ${{ secrets.SHOPEE_APP_SECRET }}
+        run: npm run sync -- --source=auto
+
+      - name: Build halaman statis & sitemap
+        run: npm run build
+
+      - name: Verifikasi hasil build & kepatuhan Shopee
+        run: npm run verify
+
+      - name: Commit artikel & antrean terbaru
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          if [ -n "$(git status --porcelain data/ src/assets/images/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/ src/assets/images/
+            git commit -m "chore(auto): publish hourly GadgetIn review [skip ci]"
+            git push
+          else
+            echo "Tidak ada perubahan data/gambar baru untuk di-commit."
+          fi
+
+      - name: Deploy ke Firebase Hosting (gadgetku.web.app)
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+        run: |
+          if [ -z "${FIREBASE_TOKEN}" ]; then
+            echo "::warning::Secret FIREBASE_TOKEN belum diisi di repository Settings -> Secrets and variables -> Actions. Melewati langkah deploy."
+            exit 0
+          fi
+          npx -y firebase-tools@latest deploy --only hosting --project gadgetku-id --non-interactive

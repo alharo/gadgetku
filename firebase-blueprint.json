@@ -1,0 +1,364 @@
+{
+  "entities": {
+    "TelemetryEvent": {
+      "title": "Telemetry Event",
+      "description": "Event analitik web anonim (tanpa PII: tanpa email, IP, atau cookie). Append-only oleh pengunjung publik; hanya admin yang dapat membaca dan menghapus.",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Jenis event statistik.",
+          "enum": [
+            "page_view",
+            "affiliate_click",
+            "compare_open",
+            "search"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "description": "Path URL relatif halaman (mis. /, /review/iqoo-16, /bandingkan).",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^/[a-zA-Z0-9/_-]*$"
+        },
+        "slug": {
+          "type": "string",
+          "description": "Slug artikel terkait jika ada, atau string kosong.",
+          "maxLength": 80,
+          "pattern": "^[a-z0-9-]*$"
+        },
+        "subId": {
+          "type": "string",
+          "description": "Kode pelacakan sub_id afiliasi Shopee jika relevan.",
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_-]*$"
+        },
+        "category": {
+          "type": "string",
+          "description": "Slug kategori gadget jika relevan.",
+          "maxLength": 40,
+          "pattern": "^[a-z0-9-]*$"
+        },
+        "device": {
+          "type": "string",
+          "description": "Tipe perangkat berdasarkan lebar viewport.",
+          "enum": [
+            "mobile",
+            "desktop"
+          ]
+        },
+        "referrerHost": {
+          "type": "string",
+          "description": "Hostname sumber trafik atau 'direct'.",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-zA-Z0-9]([a-zA-Z0-9.-]*[a-zA-Z0-9])?$"
+        },
+        "day": {
+          "type": "string",
+          "description": "Tanggal event zona waktu WIB (YYYY-MM-DD).",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^20[2-9][0-9]-[0-1][0-9]-[0-3][0-9]$"
+        },
+        "sessionHash": {
+          "type": "string",
+          "description": "Identifier acak sementara per tab sesi (bukan identitas user).",
+          "minLength": 8,
+          "maxLength": 16,
+          "pattern": "^[a-zA-Z0-9]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp (wajib == request.time)."
+        }
+      },
+      "required": [
+        "type",
+        "path",
+        "slug",
+        "subId",
+        "category",
+        "device",
+        "referrerHost",
+        "day",
+        "sessionHash",
+        "createdAt"
+      ]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "Artikel review gadget yang dikelola manual/edit dari Admin Dashboard. Dokumen berstatus 'publish' terbaca publik; draft dan seluruh mutasi khusus admin.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9][a-z0-9-]{0,78}[a-z0-9]$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "brand": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "flagship",
+            "lipat-unik",
+            "midrange",
+            "budget",
+            "aksesoris"
+          ]
+        },
+        "priceIdr": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 500000000
+        },
+        "priceLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "verdictBadge": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "sellerTier": {
+          "type": "string",
+          "enum": [
+            "Shopee Mall",
+            "Shopee Supermarket",
+            "Star+",
+            "Star Seller"
+          ]
+        },
+        "readTime": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "videoDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^20[2-9][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+        },
+        "youtubeUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "youtubeTitle": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "imageAlt": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "affiliateUrl": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 500,
+          "pattern": "^https://.*$"
+        },
+        "subId": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_-]*$"
+        },
+        "tldr": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 600
+        },
+        "highlights": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "string",
+            "maxLength": 280
+          }
+        },
+        "pros": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "maxLength": 240
+          }
+        },
+        "cons": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "maxLength": 240
+          }
+        },
+        "buyIf": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "skipIf": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "publish",
+            "draft"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "manual",
+            "auto",
+            "seed"
+          ]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp (wajib == request.time)."
+        }
+      },
+      "required": [
+        "slug",
+        "title",
+        "productName",
+        "brand",
+        "category",
+        "priceIdr",
+        "priceLabel",
+        "score",
+        "verdictBadge",
+        "sellerTier",
+        "readTime",
+        "videoDate",
+        "youtubeUrl",
+        "youtubeTitle",
+        "image",
+        "imageAlt",
+        "affiliateUrl",
+        "subId",
+        "tldr",
+        "highlights",
+        "pros",
+        "cons",
+        "buyIf",
+        "skipIf",
+        "status",
+        "source",
+        "updatedAt"
+      ]
+    },
+    "SiteSettings": {
+      "title": "Site Settings",
+      "description": "Pengaturan situs publik non-PII (dokumen 'general'): teks header/footer, banner promo, default sub_id, kontrol auto-publisher, dan daftar slug tersembunyi.",
+      "type": "object",
+      "properties": {
+        "tagline": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "noticeText": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "disclosureText": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "bannerEnabled": {
+          "type": "boolean"
+        },
+        "bannerText": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "bannerUrl": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "defaultSubId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "autoPublishEnabled": {
+          "type": "boolean"
+        },
+        "autoSkipNonReview": {
+          "type": "boolean"
+        },
+        "hiddenSlugs": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^[a-z0-9-]+$"
+          }
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp (wajib == request.time)."
+        }
+      },
+      "required": [
+        "tagline",
+        "noticeText",
+        "disclosureText",
+        "bannerEnabled",
+        "bannerText",
+        "bannerUrl",
+        "defaultSubId",
+        "autoPublishEnabled",
+        "autoSkipNonReview",
+        "hiddenSlugs",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/telemetry_events/{eventId}": {
+      "schema": "TelemetryEvent",
+      "description": "Event analitik web anonim append-only (publik create tervalidasi ketat; hanya admin alh4ro@gmail.com yang dapat membaca dan menghapus)."
+    },
+    "/articles/{slug}": {
+      "schema": "Article",
+      "description": "Artikel review dari Admin Dashboard (publish terbaca publik; draft dan seluruh mutasi khusus admin alh4ro@gmail.com)."
+    },
+    "/site_settings/{docId}": {
+      "schema": "SiteSettings",
+      "description": "Konfigurasi situs publik non-PII (docId == 'general' terbaca publik & GitHub Actions scheduler; seluruh mutasi khusus admin alh4ro@gmail.com)."
+    }
+  }
+}

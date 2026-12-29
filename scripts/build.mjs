@@ -1,0 +1,1220 @@
+import crypto from 'node:crypto';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { build as esbuild } from 'esbuild';
+
+const ROOT_DIR = path.resolve(import.meta.dirname, '..');
+const DIST_DIR = path.join(ROOT_DIR, 'dist');
+const SRC_DIR = path.join(ROOT_DIR, 'src');
+const DATA_DIR = path.join(ROOT_DIR, 'data');
+
+const IMG_W = 800;
+const IMG_H = 450;
+const RUPIAH_FMT = new Intl.NumberFormat('id-ID');
+
+function esc(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function cssEsc(value) {
+  return String(value ?? '').replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+}
+
+function rupiah(n) {
+  return `Rp ${RUPIAH_FMT.format(Number(n) || 0)}`;
+}
+
+function assetUrl(relPath, assetVersions) {
+  const ver = assetVersions?.get(relPath);
+  return ver ? `${relPath}?v=${ver}` : relPath;
+}
+
+function imgSrc(img, assetVersions) {
+  return /^https?:\/\//i.test(img) ? img : assetUrl(`/assets/images/${img}`, assetVersions);
+}
+
+function formatDateShort(iso) {
+  try {
+    const d = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
+    if (Number.isNaN(d.getTime())) return iso;
+    return d.toLocaleDateString('id-ID', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      timeZone: 'Asia/Jakarta',
+    });
+  } catch {
+    return iso;
+  }
+}
+
+function safeJsonLd(obj) {
+  return JSON.stringify(obj).replace(/</g, '\\u003c');
+}
+
+function renderLayout({
+  config,
+  title,
+  description,
+  canonicalPath,
+  currentNav = '',
+  ogImage = 'iqoo-16.webp',
+  ogType = 'website',
+  jsonLd = [],
+  noindex = false,
+  body,
+  afterFooter = '',
+  assetVersions,
+  telemetryMeta = null,
+}) {
+  const canonicalUrl = `${config.siteUrl}${canonicalPath}`;
+  const ogImgUrl = /^https?:\/\//i.test(ogImage) ? ogImage : `${config.siteUrl}${imgSrc(ogImage, assetVersions)}`;
+  const favicon =
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161614'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='18' fill='%23FFFFFF'%3EG%3C/text%3E%3C/svg%3E";
+
+  const navItems = [
+    { key: 'home', href: '/', label: 'Review' },
+    { key: 'bandingkan', href: '/bandingkan', label: 'Bandingkan' },
+    { key: 'tentang', href: '/tentang', label: 'Tentang' },
+  ];
+
+  const jsonLdHtml = jsonLd
+    .map((o) => `<script type="application/ld+json">${safeJsonLd(o)}</script>`)
+    .join('\n  ');
+
+  return `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}">
+  <link rel="canonical" href="${esc(canonicalUrl)}">
+  <link rel="icon" type="image/svg+xml" href="${favicon}">
+  ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow">'}
+  <meta property="og:type" content="${esc(ogType)}">
+  <meta property="og:locale" content="${esc(config.locale)}">
+  <meta property="og:site_name" content="${esc(config.siteName)}">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:url" content="${esc(canonicalUrl)}">
+  <meta property="og:image" content="${esc(ogImgUrl)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(title)}">
+  <meta name="twitter:description" content="${esc(description)}">
+  <meta name="twitter:image" content="${esc(ogImgUrl)}">
+  <link rel="stylesheet" href="${esc(assetUrl('/assets/css/main.css', assetVersions))}">
+  <script src="${esc(assetUrl('/assets/js/app.js', assetVersions))}" defer></script>
+  ${telemetryMeta ? `<meta name="gk-telemetry" content="${esc(telemetryMeta)}">` : ''}
+  ${jsonLdHtml}
+</head>
+<body>
+  <div class="notice-bar">Ringkasan review independen — bukan situs resmi channel YouTube GadgetIn.</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>Gadget<span class="brand-accent">Ku</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Navigasi utama">
+        ${navItems
+          .map(
+            (item) =>
+              `<a class="nav-link" href="${item.href}"${currentNav === item.key ? ' aria-current="page"' : ''}>${esc(item.label)}</a>`
+          )
+          .join('\n        ')}
+      </nav>
+    </div>
+  </header>
+  <div id="site-banner" class="site-banner" hidden></div>
+
+  <main id="main-content">
+    ${body}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <strong>${esc(config.siteName)}</strong> &middot; ${esc(config.brandLabel)}
+          <p style="font-size:0.8rem; color:#c8c2b6; margin-top:0.2rem;">${esc(config.tagline)}</p>
+        </div>
+        <div class="footer-links">
+          <a href="/">Review</a>
+          <a href="/bandingkan">Bandingkan</a>
+          <a href="/tentang">Tentang &amp; Disclaimer</a>
+          <a href="/sitemap.xml">Sitemap</a>
+          <a href="/dashboard">Login</a>
+        </div>
+      </div>
+      <p class="footer-note">${esc(config.independenceNotice)} ${esc(config.disclosure)}</p>
+    </div>
+  </footer>
+
+  ${afterFooter}
+
+  <div id="compare-tray" class="compare-tray" hidden aria-live="polite">
+    <div class="container compare-tray-inner">
+      <div id="compare-chips" class="compare-chips"></div>
+      <div class="compare-actions">
+        <button type="button" id="reset-compare-btn" class="btn btn-ghost btn-sm">Reset</button>
+        <button type="button" id="open-compare-btn" class="btn btn-primary btn-sm">Bandingkan</button>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="compare-dialog" closedby="any" aria-labelledby="compare-dialog-title">
+    <div class="dialog-head">
+      <h2 id="compare-dialog-title">Perbandingan Gadget Pilihan</h2>
+      <form method="dialog">
+        <button type="submit" class="btn btn-secondary btn-sm">Tutup</button>
+      </form>
+    </div>
+    <div id="compare-dialog-body" class="dialog-body"></div>
+  </dialog>
+
+  <div id="app-toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
+`;
+}
+
+function renderBreadcrumbs(items) {
+  return `<nav class="breadcrumbs" aria-label="Breadcrumb">
+    ${items
+      .map((item, idx) =>
+        idx === items.length - 1
+          ? `<span aria-current="page">${esc(item.name)}</span>`
+          : `<a href="${esc(item.path)}">${esc(item.name)}</a><span aria-hidden="true">/</span>`
+      )
+      .join(' ')}
+  </nav>`;
+}
+
+function breadcrumbJsonLd(config, items) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.name,
+      item: `${config.siteUrl}${item.path}`,
+    })),
+  };
+}
+
+function renderArticleCard(a, { priority = false, headingTag = 'h2', assetVersions } = {}) {
+  const imgPriority = priority ? 'fetchpriority="high"' : 'loading="lazy"';
+  return `<article class="card"
+    data-article-card
+    data-slug="${esc(a.slug)}"
+    data-category="${esc(a.category)}"
+    data-name="${esc(a.productName)}"
+    data-brand="${esc(a.brand)}"
+    data-title="${esc(a.title)}"
+    data-tldr="${esc(a.tldr)}"
+    data-date="${esc(a.videoDate)}"
+    data-price="${a.priceIdr}"
+    data-score="${a.score}">
+    <img src="${esc(imgSrc(a.image, assetVersions))}" alt="${esc(a.imageAlt)}" width="${IMG_W}" height="${IMG_H}" ${imgPriority}>
+    <header>
+      <div class="badges">
+        <span class="badge badge-score">${a.score.toFixed(1)}/10</span>
+        ${a.verdictBadge ? `<span class="badge badge-verdict">${esc(a.verdictBadge)}</span>` : ''}
+      </div>
+      <${headingTag}><a class="card-link" href="/review/${esc(a.slug)}">${esc(a.title)}</a></${headingTag}>
+    </header>
+    <div class="card-content">
+      <p class="card-tldr">${esc(a.tldr)}</p>
+      <div class="card-price-row">
+        <span class="price-tag">${esc(a.priceLabel)}</span>
+        <span>${esc(a.readTime)} &middot; ${esc(formatDateShort(a.videoDate))}</span>
+      </div>
+    </div>
+    <footer>
+      <a class="btn btn-primary btn-sm" href="${esc(a.affiliateUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" data-affiliate-link="true" data-slug="${esc(a.slug)}" data-sub-id="${esc(a.subId)}" data-category="${esc(a.category)}">Cek Shopee</a>
+      <button type="button" class="btn btn-compare" data-compare-toggle="${esc(a.slug)}" aria-pressed="false" aria-label="Bandingkan ${esc(a.productName)}">Bandingkan</button>
+    </footer>
+  </article>`;
+}
+
+function renderMatrixTable(items, captionId, captionText) {
+  const minPrice = Math.min(...items.map((a) => a.priceIdr));
+  const maxScore = Math.max(...items.map((a) => a.score));
+  const styleVars = items
+    .map((a, idx) => `--label-${idx + 2}: "${cssEsc(a.productName)}";`)
+    .join(' ');
+
+  return `<div tabindex="0" role="region" aria-labelledby="${esc(captionId)}" class="table-wrapper" style="margin-bottom:1.5rem;">
+    <table class="compare-table" style="${esc(styleVars)}">
+      <caption id="${esc(captionId)}">${esc(captionText)}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Aspek</th>
+          ${items.map((a) => `<th scope="col"><a href="/review/${esc(a.slug)}">${esc(a.productName)}</a><span class="col-sub">${esc(a.verdictBadge)}</span></th>`).join('')}
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Skor Ringkas</th>
+          ${items.map((a) => `<td class="${items.length > 1 && a.score === maxScore ? 'cell-winner' : ''} mono">${a.score.toFixed(1)}/10</td>`).join('')}
+        </tr>
+        <tr>
+          <th scope="row">Harga Estimasi</th>
+          ${items.map((a) => `<td class="${items.length > 1 && a.priceIdr === minPrice ? 'cell-winner' : ''} mono">${rupiah(a.priceIdr)}${items.length > 1 && a.priceIdr === minPrice ? ' (Termurah)' : ''}</td>`).join('')}
+        </tr>
+        <tr>
+          <th scope="row">Poin Unggul</th>
+          ${items.map((a) => `<td>${esc(a.pros[0] || '—')}</td>`).join('')}
+        </tr>
+        <tr>
+          <th scope="row">Catatan Minus</th>
+          ${items.map((a) => `<td>${esc(a.cons[0] || '—')}</td>`).join('')}
+        </tr>
+        <tr>
+          <th scope="row">Cocok Buat</th>
+          ${items.map((a) => `<td>${esc(a.buyIf)}</td>`).join('')}
+        </tr>
+        <tr>
+          <th scope="row">Aksi</th>
+          ${items.map((a) => `<td><a class="btn btn-primary btn-sm" href="${esc(a.affiliateUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" data-affiliate-link="true" data-slug="${esc(a.slug)}" data-sub-id="${esc(a.subId)}" data-category="${esc(a.category)}">Cek Shopee</a></td>`).join('')}
+        </tr>
+      </tbody>
+    </table>
+  </div>`;
+}
+
+async function writePage(rel, html) {
+  const full = path.join(DIST_DIR, rel);
+  await fs.mkdir(path.dirname(full), { recursive: true });
+  await fs.writeFile(full, html, 'utf8');
+}
+
+async function copyWithHash(from, to, webPath, versions) {
+  const buf = await fs.readFile(from);
+  await fs.writeFile(to, buf);
+  versions.set(webPath, crypto.createHash('sha256').update(buf).digest('hex').slice(0, 8));
+}
+
+async function copyAssets() {
+  const versions = new Map();
+  await fs.mkdir(path.join(DIST_DIR, 'assets', 'css'), { recursive: true });
+  await fs.mkdir(path.join(DIST_DIR, 'assets', 'js'), { recursive: true });
+  await fs.mkdir(path.join(DIST_DIR, 'assets', 'images'), { recursive: true });
+  await fs.mkdir(path.join(DIST_DIR, 'data'), { recursive: true });
+
+  await copyWithHash(path.join(SRC_DIR, 'styles', 'main.css'), path.join(DIST_DIR, 'assets', 'css', 'main.css'), '/assets/css/main.css', versions);
+  await copyWithHash(path.join(SRC_DIR, 'styles', 'dashboard.css'), path.join(DIST_DIR, 'assets', 'css', 'dashboard.css'), '/assets/css/dashboard.css', versions);
+
+  const appOut = path.join(DIST_DIR, 'assets', 'js', 'app.js');
+  await esbuild({
+    entryPoints: [path.join(SRC_DIR, 'scripts', 'app.js')],
+    bundle: false,
+    minify: true,
+    target: 'es2020',
+    outfile: appOut,
+  });
+  const appBuf = await fs.readFile(appOut);
+  versions.set('/assets/js/app.js', crypto.createHash('sha256').update(appBuf).digest('hex').slice(0, 8));
+
+  const dashOut = path.join(DIST_DIR, 'assets', 'js', 'dashboard.js');
+  await esbuild({
+    entryPoints: [path.join(SRC_DIR, 'scripts', 'dashboard.js')],
+    bundle: true,
+    format: 'esm',
+    minify: true,
+    target: 'es2020',
+    outfile: dashOut,
+  });
+  const dashBuf = await fs.readFile(dashOut);
+  versions.set('/assets/js/dashboard.js', crypto.createHash('sha256').update(dashBuf).digest('hex').slice(0, 8));
+
+  const imgDir = path.join(SRC_DIR, 'assets', 'images');
+  for (const name of await fs.readdir(imgDir)) {
+    if (name.startsWith('.')) continue;
+    await copyWithHash(path.join(imgDir, name), path.join(DIST_DIR, 'assets', 'images', name), `/assets/images/${name}`, versions);
+  }
+  return versions;
+}
+
+async function build() {
+  const config = JSON.parse(await fs.readFile(path.join(ROOT_DIR, 'site.config.json'), 'utf8'));
+  const fbCfg = JSON.parse(await fs.readFile(path.join(ROOT_DIR, 'firebase-applet-config.json'), 'utf8'));
+  const telemetryMeta = JSON.stringify({
+    projectId: fbCfg.projectId,
+    apiKey: fbCfg.apiKey,
+    databaseId: fbCfg.firestoreDatabaseId || '(default)',
+  });
+  const data = JSON.parse(await fs.readFile(path.join(DATA_DIR, 'articles.json'), 'utf8'));
+  const articles = data.articles;
+
+  await fs.rm(DIST_DIR, { recursive: true, force: true });
+  const assetVersions = await copyAssets();
+
+  // Public JSON for client-side comparator modal
+  await fs.writeFile(
+    path.join(DIST_DIR, 'data', 'articles.json'),
+    `${JSON.stringify(
+      {
+        lastSyncedAt: data.lastSyncedAt,
+        articles: articles.map((a) => ({
+          slug: a.slug,
+          title: a.title,
+          productName: a.productName,
+          brand: a.brand,
+          category: a.category,
+          priceIdr: a.priceIdr,
+          priceLabel: a.priceLabel,
+          score: a.score,
+          verdictBadge: a.verdictBadge,
+          sellerTier: a.sellerTier,
+          readTime: a.readTime,
+          videoDate: a.videoDate,
+          youtubeUrl: a.youtubeUrl,
+          youtubeTitle: a.youtubeTitle,
+          image: a.image,
+          imageAlt: a.imageAlt,
+          affiliateUrl: a.affiliateUrl,
+          subId: a.subId,
+          tldr: a.tldr,
+          highlights: a.highlights,
+          pros: a.pros,
+          cons: a.cons,
+          buyIf: a.buyIf,
+          skipIf: a.skipIf,
+          specs: a.specs,
+          status: a.status,
+        })),
+      },
+      null,
+      2
+    )}\n`,
+    'utf8'
+  );
+
+  // Scheduler queue status summary for Dashboard Auto panel
+  let schedulerSummary = {
+    totalDiscovered: 0,
+    processedCount: articles.length,
+    skippedCount: 0,
+    remainingCount: 0,
+    backfillComplete: false,
+    lastRunAt: '',
+    lastResult: 'not_initialized',
+    nextVideo: null,
+  };
+  try {
+    const qRaw = JSON.parse(await fs.readFile(path.join(DATA_DIR, 'channel-queue.json'), 'utf8'));
+    const processedSet = new Set(qRaw.processedIds || []);
+    const skippedSet = new Set((qRaw.skipped || []).map((x) => x.videoId));
+    const unprocessed = (qRaw.videos || []).filter((v) => !processedSet.has(v.videoId) && !skippedSet.has(v.videoId));
+    schedulerSummary = {
+      totalDiscovered: (qRaw.videos || []).length,
+      processedCount: processedSet.size,
+      skippedCount: skippedSet.size,
+      remainingCount: unprocessed.length,
+      backfillComplete: Boolean(qRaw.backfillComplete),
+      lastRunAt: qRaw.lastRunAt || '',
+      lastResult: qRaw.lastResult || '',
+      nextVideo: unprocessed[0] ? { videoId: unprocessed[0].videoId, title: unprocessed[0].title, publishedAt: unprocessed[0].publishedAt } : null,
+    };
+  } catch {}
+  await fs.writeFile(
+    path.join(DIST_DIR, 'data', 'scheduler-status.json'),
+    `${JSON.stringify(schedulerSummary, null, 2)}\n`,
+    'utf8'
+  );
+
+  const sitemapUrls = [];
+  const addUrl = (p, priority, changefreq) => {
+    sitemapUrls.push({
+      loc: `${config.siteUrl}${p}`,
+      lastmod: data.lastSyncedAt.slice(0, 10),
+      priority,
+      changefreq,
+    });
+  };
+
+  // 1. Homepage (dist/index.html)
+  const homeBody = `
+    <section class="hero">
+      <div class="container">
+        <h1>Review Gadget Terbaru — Padat &amp; Langsung ke Intinya</h1>
+        <p class="hero-sub">Ringkasan 2 menit smartphone dan gadget terbaru dari referensi video publik GadgetIn: plus-minus jujur, estimasi harga, dan link toko resmi.</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="controls" role="region" aria-label="Filter review gadget">
+        <div class="search-row">
+          <label for="filter-search" class="sr-only">Cari review gadget</label>
+          <input type="search" id="filter-search" class="input" placeholder="Cari HP (iQOO, Xiaomi, POCO, Samsung...)">
+          <label for="filter-sort" class="sr-only">Urutkan review</label>
+          <select id="filter-sort" class="select">
+            <option value="latest">Terbaru</option>
+            <option value="score-desc">Skor Tertinggi</option>
+            <option value="price-asc">Termurah</option>
+            <option value="price-desc">Termahal</option>
+          </select>
+        </div>
+        <div class="chip-strip" role="group" aria-label="Kategori gadget">
+          <button type="button" class="chip" data-cat-chip="all" aria-pressed="true">Semua (${articles.length})</button>
+          ${config.categories
+            .map((c) => {
+              const cnt = articles.filter((a) => a.category === c.slug).length;
+              return `<button type="button" class="chip" data-cat-chip="${c.slug}" aria-pressed="false">${esc(c.name)} (${cnt})</button>`;
+            })
+            .join('\n          ')}
+        </div>
+        <div class="meta-row">
+          <span id="results-count" aria-live="polite">${articles.length} dari ${articles.length} review</span>
+          <span>Ketuk <strong>Bandingkan</strong> (maks. 3 HP)</span>
+        </div>
+      </div>
+
+      <div id="feed-grid" class="feed-grid">
+        ${articles.map((a, idx) => renderArticleCard(a, { priority: idx === 0, headingTag: 'h2', assetVersions })).join('\n        ')}
+      </div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <p style="margin-bottom:0.65rem;">Tidak ada review yang cocok dengan pencarianmu.</p>
+        <button type="button" id="filter-reset" class="btn btn-secondary btn-sm">Tampilkan Semua</button>
+      </div>
+    </section>
+  `;
+
+  await writePage(
+    'index.html',
+    renderLayout({
+      config,
+      title: `${config.siteName} — Review Gadget Terbaru Ringkas & Ringan`,
+      description: config.description,
+      canonicalPath: '/',
+      currentNav: 'home',
+      assetVersions,
+      telemetryMeta,
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: config.siteName,
+          url: config.siteUrl,
+          inLanguage: 'id-ID',
+        },
+      ],
+      body: homeBody,
+    })
+  );
+  addUrl('/', '1.0', 'daily');
+
+  // 2. Review Article Pages (dist/review/<slug>/index.html)
+  for (const a of articles) {
+    const cat = config.categories.find((c) => c.slug === a.category);
+    const related = [
+      ...articles.filter((x) => x.slug !== a.slug && x.category === a.category),
+      ...articles.filter((x) => x.slug !== a.slug && x.category !== a.category),
+    ].slice(0, 3);
+
+    const crumbs = [
+      { name: 'Beranda', path: '/' },
+      { name: a.productName, path: `/review/${a.slug}` },
+    ];
+
+    const specRows = Object.entries(a.specs || {})
+      .map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`)
+      .join('\n            ');
+
+    const body = `
+      <div class="container">
+        ${renderBreadcrumbs(crumbs)}
+      </div>
+
+      <article class="container article-wrap" data-page-slug="${esc(a.slug)}" data-page-category="${esc(a.category)}">
+        <header class="article-head">
+          <div class="badges">
+            <span class="badge">${esc(cat?.name || a.category)}</span>
+            <span class="badge badge-score">${a.score.toFixed(1)}/10</span>
+            ${a.verdictBadge ? `<span class="badge badge-verdict">${esc(a.verdictBadge)}</span>` : ''}
+          </div>
+          <h1>${esc(a.title)}</h1>
+          <p class="article-meta">${esc(a.readTime)} &middot; Referensi video ${esc(formatDateShort(a.videoDate))} &middot; Estimasi ${esc(a.priceLabel)}</p>
+        </header>
+
+        <figure class="article-hero">
+          <img src="${esc(imgSrc(a.image, assetVersions))}" alt="${esc(a.imageAlt)}" width="${IMG_W}" height="${IMG_H}" fetchpriority="high">
+          ${a.youtubeUrl ? `<figcaption class="article-hero-caption">Thumbnail video referensi: <a href="${esc(a.youtubeUrl)}" target="_blank" rel="noopener noreferrer">YouTube GadgetIn</a></figcaption>` : ''}
+        </figure>
+
+        <section class="verdict-card" aria-label="Ringkasan penilaian">
+          <div class="verdict-top">
+            <span class="verdict-title">Ringkasnya: Worth It Nggak?</span>
+            <span class="price-tag">${rupiah(a.priceIdr)}</span>
+          </div>
+          <p class="verdict-tldr">${esc(a.tldr)}</p>
+          <div class="verdict-cta">
+            <a class="btn btn-primary" href="${esc(a.affiliateUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" data-affiliate-link="true" data-slug="${esc(a.slug)}" data-sub-id="${esc(a.subId)}" data-category="${esc(a.category)}">Cek Harga di Shopee &rarr;</a>
+            <button type="button" class="btn btn-compare" data-compare-toggle="${esc(a.slug)}" aria-pressed="false">Bandingkan</button>
+            <a class="btn btn-secondary btn-sm" href="/bandingkan">Semua Tabel</a>
+          </div>
+          <p class="disclaimer-inline">Harga &amp; stok dapat berubah sewaktu-waktu di ${esc(a.sellerTier)} / toko resmi Shopee. Tautan mengandung afiliasi tanpa biaya tambahan bagi pembeli.</p>
+        </section>
+
+        <section class="block">
+          <h2>5 Poin Inti Review</h2>
+          <ol class="highlight-list">
+            ${a.highlights.map((h) => `<li>${esc(h)}</li>`).join('\n            ')}
+          </ol>
+        </section>
+
+        <div class="two-col">
+          <section class="panel panel-pros">
+            <h2>Kelebihan</h2>
+            <ul>
+              ${a.pros.map((p) => `<li>${esc(p)}</li>`).join('\n              ')}
+            </ul>
+          </section>
+          <section class="panel panel-cons">
+            <h2>Kekurangan</h2>
+            <ul>
+              ${a.cons.map((c) => `<li>${esc(c)}</li>`).join('\n              ')}
+            </ul>
+          </section>
+        </div>
+
+        <div class="two-col">
+          <section class="panel panel-buy">
+            <h3>Cocok Buat Kamu Jika</h3>
+            <p>${esc(a.buyIf)}</p>
+          </section>
+          <section class="panel panel-skip">
+            <h3>Mending Skip Jika</h3>
+            <p>${esc(a.skipIf)}</p>
+          </section>
+        </div>
+
+        <section class="block">
+          <h2>Spesifikasi Kunci</h2>
+          <table class="specs-table">
+            <tbody>
+              ${specRows}
+              <tr><th scope="row">Estimasi Harga</th><td>${rupiah(a.priceIdr)}</td></tr>
+              <tr><th scope="row">Kode Pelacakan</th><td>${esc(a.subId)}</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="closing-cta">
+          <div>
+            <strong>Tertarik dengan ${esc(a.productName)}?</strong>
+            <p style="font-size:0.84rem; color:var(--ink-2);">Cek ketersediaan garansi resmi dan promo voucher aktif hari ini.</p>
+          </div>
+          <a class="btn btn-primary" href="${esc(a.affiliateUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" data-affiliate-link="true" data-slug="${esc(a.slug)}" data-sub-id="${esc(a.subId)}" data-category="${esc(a.category)}">Buka di Shopee &rarr;</a>
+        </section>
+
+        ${
+          a.youtubeUrl
+            ? `<aside class="source-box">
+          Dirangkum secara independen dari referensi video publik YouTube GadgetIn: <a href="${esc(a.youtubeUrl)}" target="_blank" rel="noopener noreferrer">&ldquo;${esc(a.youtubeTitle || a.productName)}&rdquo;</a>.
+        </aside>`
+            : ''
+        }
+
+        <section class="block" style="margin-top:2rem;">
+          <h2>Review Terkait</h2>
+          <div class="feed-grid" style="padding-bottom:0;">
+            ${related.map((r) => renderArticleCard(r, { priority: false, headingTag: 'h3', assetVersions })).join('\n            ')}
+          </div>
+        </section>
+      </article>
+    `;
+
+    const mobileBuyBar = `<div class="mobile-buy-bar" role="region" aria-label="Beli cepat ${esc(a.productName)}">
+      <div class="mobile-buy-info">
+        <span class="mobile-buy-name">${esc(a.productName)}</span>
+        <span class="mobile-buy-price">${esc(a.priceLabel)}</span>
+      </div>
+      <a class="btn btn-primary btn-sm" href="${esc(a.affiliateUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" data-affiliate-link="true" data-slug="${esc(a.slug)}" data-sub-id="${esc(a.subId)}" data-category="${esc(a.category)}">Cek Shopee &rarr;</a>
+    </div>`;
+
+    const articleLd = {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: a.title,
+      description: a.tldr,
+      image: `${config.siteUrl}${imgSrc(a.image, assetVersions)}`,
+      datePublished: a.videoDate,
+      dateModified: data.lastSyncedAt.slice(0, 10),
+      author: { '@type': 'Organization', name: config.siteName },
+      publisher: { '@type': 'Organization', name: config.siteName },
+    };
+    const productLd = {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: a.productName,
+      image: `${config.siteUrl}${imgSrc(a.image, assetVersions)}`,
+      description: a.tldr,
+      brand: { '@type': 'Brand', name: a.brand },
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'IDR',
+        price: a.priceIdr,
+        availability: 'https://schema.org/InStock',
+        url: `${config.siteUrl}/review/${a.slug}`,
+      },
+      review: {
+        '@type': 'Review',
+        reviewRating: { '@type': 'Rating', ratingValue: a.score, bestRating: 10 },
+        author: { '@type': 'Organization', name: config.siteName },
+      },
+    };
+
+    await writePage(
+      `review/${a.slug}/index.html`,
+      renderLayout({
+        config,
+        title: `${a.productName}: Review Ringkas, Harga & Plus-Minus — ${config.siteName}`,
+        description: `${a.tldr} Estimasi ${a.priceLabel}, skor ${a.score.toFixed(1)}/10.`,
+        canonicalPath: `/review/${a.slug}`,
+        currentNav: 'home',
+        ogImage: a.image,
+        ogType: 'article',
+        jsonLd: [articleLd, productLd, breadcrumbJsonLd(config, crumbs)],
+        body,
+        afterFooter: mobileBuyBar,
+        assetVersions,
+        telemetryMeta,
+      })
+    );
+    addUrl(`/review/${a.slug}`, '0.9', 'weekly');
+  }
+
+  // 3. Comparison Hub (dist/bandingkan/index.html)
+  const cmpCrumbs = [
+    { name: 'Beranda', path: '/' },
+    { name: 'Bandingkan', path: '/bandingkan' },
+  ];
+  const groupDefs = [
+    { id: 'cmp-mid-budget', title: 'Budget & Midrange', cats: ['budget', 'midrange'] },
+    { id: 'cmp-flagship', title: 'Flagship & Performa', cats: ['flagship'] },
+    { id: 'cmp-unik', title: 'Lipat & Konsep Unik', cats: ['lipat-unik'] },
+    { id: 'cmp-aksesoris', title: 'Aksesoris & Lainnya', cats: ['aksesoris'] },
+  ];
+  const knownCats = new Set(groupDefs.flatMap((g) => g.cats));
+  const otherItems = articles.filter((a) => !knownCats.has(a.category));
+  const chunkSize = 4;
+  const matrixTables = [];
+  for (const g of [
+    ...groupDefs.map((d) => ({
+      id: d.id,
+      title: d.title,
+      items: articles.filter((a) => d.cats.includes(a.category)),
+    })),
+    ...(otherItems.length ? [{ id: 'cmp-lainnya', title: 'Gadget Lainnya', items: otherItems }] : []),
+  ]) {
+    if (!g.items.length) continue;
+    const totalParts = Math.ceil(g.items.length / chunkSize);
+    for (let i = 0; i < totalParts; i += 1) {
+      const slice = g.items.slice(i * chunkSize, (i + 1) * chunkSize);
+      const partTitle = totalParts > 1 ? `${g.title} (Bagian ${i + 1})` : g.title;
+      const partId = totalParts > 1 ? `${g.id}-${i + 1}` : g.id;
+      matrixTables.push(renderMatrixTable(slice, partId, partTitle));
+    }
+  }
+
+  const cmpBody = `
+    <div class="container">
+      ${renderBreadcrumbs(cmpCrumbs)}
+      <section class="hero" style="padding-top:0.5rem;">
+        <h1>Perbandingan Cepat Gadget Terbaru</h1>
+        <p class="hero-sub">Dikelompokkan per kelas supaya mudah dibandingkan dari layar HP maupun desktop. Ketuk nama HP untuk membaca ringkasan 2 menitnya.</p>
+      </section>
+      ${matrixTables.join('\n      ')}
+      <p class="disclaimer-inline" style="margin-bottom:1.5rem;">${esc(config.disclosure)}</p>
+    </div>
+  `;
+
+  await writePage(
+    'bandingkan/index.html',
+    renderLayout({
+      config,
+      title: `Perbandingan Gadget Terbaru — ${config.siteName}`,
+      description: 'Tabel perbandingan cepat gadget dan smartphone terbaru dari kelas Rp 2 jutaan, midrange, flagship, hingga ponsel lipat dan unik.',
+      canonicalPath: '/bandingkan',
+      currentNav: 'bandingkan',
+      assetVersions,
+      telemetryMeta,
+      jsonLd: [breadcrumbJsonLd(config, cmpCrumbs)],
+      body: cmpBody,
+    })
+  );
+  addUrl('/bandingkan', '0.9', 'weekly');
+
+  // 4. About / Independence Page (dist/tentang/index.html)
+  const aboutCrumbs = [
+    { name: 'Beranda', path: '/' },
+    { name: 'Tentang & Disclaimer', path: '/tentang' },
+  ];
+  await writePage(
+    'tentang/index.html',
+    renderLayout({
+      config,
+      title: `Tentang, Metodologi & Disclaimer — ${config.siteName}`,
+      description: 'Penjelasan independen GadgetKu sebagai situs ringkasan review gadget ringan untuk mobile serta keterbukaan tautan afiliasi Shopee.',
+      canonicalPath: '/tentang',
+      currentNav: 'tentang',
+      assetVersions,
+      telemetryMeta,
+      jsonLd: [breadcrumbJsonLd(config, aboutCrumbs)],
+      body: `
+        <div class="container" style="padding-bottom:1.5rem;">
+          ${renderBreadcrumbs(aboutCrumbs)}
+          <section class="hero" style="padding-top:0.5rem;">
+            <h1>Tentang GadgetKu</h1>
+          </section>
+          <article class="prose">
+            <h2>1. Status Independen (Non-Afiliasi Channel YouTube)</h2>
+            <p>${esc(config.independenceNotice)}</p>
+            <p>Kami tidak memiliki hubungan resmi, sponsorship, maupun dukungan langsung dari channel YouTube GadgetIn. Setiap artikel mencantumkan tautan menuju video publik aslinya sebagai kredit referensi.</p>
+
+            <h2>2. Format Ringkas &amp; Ringan di HP</h2>
+            <ul>
+              <li>Setiap ulasan dirancang selesai dibaca dalam <strong>2 menit</strong>: langsung ke kesimpulan <em>worth it / nggak</em>, 5 poin inti, plus-minus jujur, dan siapa yang cocok membeli.</li>
+              <li>Seluruh gambar memakai format <strong>WebP terkompresi ringan</strong> dan tanpa font eksternal berat agar hemat kuota saat dibuka dari jaringan seluler.</li>
+            </ul>
+
+            <h2>3. Keterbukaan Tautan Afiliasi &amp; Harga</h2>
+            <p>${esc(config.disclosure)}</p>
+            <p>Harga yang tertulis merupakan estimasi saat artikel diringkas (pembaruan data: <strong>${esc(formatDateShort(data.lastSyncedAt))}</strong>). Selalu cek halaman toko resmi Shopee untuk harga, promo voucher, dan stok terkini.</p>
+          </article>
+        </div>
+      `,
+    })
+  );
+  addUrl('/tentang', '0.5', 'monthly');
+
+  // 5. 404 Page
+  await writePage(
+    '404.html',
+    renderLayout({
+      config,
+      title: `Halaman Tidak Ditemukan — ${config.siteName}`,
+      description: 'Halaman yang kamu cari tidak ditemukan di GadgetKu. Kembali ke daftar review gadget terbaru.',
+      canonicalPath: '/404',
+      noindex: true,
+      assetVersions,
+      body: `
+        <div class="container" style="padding-block:2.5rem;">
+          <div class="prose" style="margin-inline:auto; text-align:center; align-items:center;">
+            <h1>404 — Halaman Tidak Ditemukan</h1>
+            <p>Artikel atau halaman yang kamu tuju sudah dipindahkan atau belum tersedia.</p>
+            <a class="btn btn-primary" href="/">Kembali ke Review</a>
+          </div>
+        </div>
+      `,
+    })
+  );
+
+  // 5b. Admin Dashboard Page (dist/dashboard/index.html — NOT linked publicly & NOT in sitemap.xml)
+  const favicon =
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161614'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='18' fill='%23FFFFFF'%3EG%3C/text%3E%3C/svg%3E";
+  const dashboardHtml = `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard — ${esc(config.siteName)}</title>
+  <meta name="description" content="Dashboard statistik internal khusus administrator ${esc(config.siteName)} untuk memantau tayangan, klik afiliasi, dan performa review.">
+  <link rel="canonical" href="${esc(config.siteUrl)}/dashboard">
+  <link rel="icon" type="image/svg+xml" href="${favicon}">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="${esc(assetUrl('/assets/css/main.css', assetVersions))}">
+  <link rel="stylesheet" href="${esc(assetUrl('/assets/css/dashboard.css', assetVersions))}">
+  <script type="module" src="${esc(assetUrl('/assets/js/dashboard.js', assetVersions))}"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>Gadget<span class="brand-accent">Ku</span></span>
+      </a>
+      <div id="dash-header-actions" class="dash-header-actions" hidden>
+        <div class="mode-switch" role="group" aria-label="Mode dashboard">
+          <button type="button" class="mode-btn" data-mode-btn="stats" aria-pressed="true">Statistik</button>
+          <button type="button" class="mode-btn" data-mode-btn="manage" aria-pressed="false">Kelola</button>
+        </div>
+        <button type="button" id="logout-btn" class="btn btn-secondary btn-sm dash-logout">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container dash-main">
+    <div id="dash-alert" class="dash-alert" role="alert" hidden></div>
+
+    <section id="auth-gate" class="auth-card" aria-labelledby="auth-title">
+      <h2 id="auth-title">Login</h2>
+      <button type="button" id="google-login-btn" class="btn btn-google">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.58-5.17 3.58-8.83z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.94-2.91l-3.88-3c-1.08.72-2.45 1.16-4.06 1.16-3.12 0-5.77-2.11-6.71-4.96H1.29v3.09A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.29 14.29a7.2 7.2 0 0 1 0-4.58V6.62H1.29a12 12 0 0 0 0 10.76l4-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l4 3.09c.94-2.85 3.59-4.96 6.71-4.96z"/></svg>
+        Login with Google
+      </button>
+      <div id="auth-fallback" class="auth-fallback" hidden>
+        <p id="auth-fallback-text"></p>
+        <a id="auth-fallback-link" href="https://gadgetku.web.app/dashboard" target="_blank" rel="noopener noreferrer">Buka di Tab Browser untuk Login</a>
+      </div>
+      <a class="auth-back-link" href="/">Back</a>
+    </section>
+
+    <section id="denied-view" class="auth-card" hidden aria-labelledby="denied-title">
+      <div class="auth-icon" style="background:var(--danger);" aria-hidden="true">!</div>
+      <h2 id="denied-title">Akses Ditolak</h2>
+      <p class="auth-sub">Akun <strong id="denied-email"></strong> tidak memiliki akses ke halaman ini.</p>
+      <button type="button" id="denied-logout-btn" class="btn btn-secondary">Keluar &amp; Ganti Akun</button>
+      <br>
+      <a class="auth-back-link" href="/">Back</a>
+    </section>
+
+    <section id="dashboard-view" hidden>
+      <div class="dash-head">
+        <h1>Dashboard</h1>
+        <div class="dash-toolbar">
+          <div class="range-group" role="group" aria-label="Rentang waktu">
+            <button type="button" class="range-btn" data-range-days="7" aria-pressed="false">7H</button>
+            <button type="button" class="range-btn" data-range-days="30" aria-pressed="true">30H</button>
+            <button type="button" class="range-btn" data-range-days="0" aria-pressed="false">Semua</button>
+          </div>
+          <button type="button" id="refresh-btn" class="btn btn-secondary btn-sm btn-icon" aria-label="Refresh" title="Refresh">&#8635;</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Views</span>
+          <span id="kpi-views" class="kpi-val">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Clicks</span>
+          <span id="kpi-clicks" class="kpi-val kpi-accent">0</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">CTR</span>
+          <span id="kpi-ctr" class="kpi-val kpi-verdict">0.0%</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Sessions</span>
+          <span id="kpi-sessions" class="kpi-val">0</span>
+        </div>
+      </div>
+
+      <div class="dash-body">
+        <section class="dash-card dash-chart-card">
+          <div class="dash-card-head">
+            <h2>Tren</h2>
+            <div class="dash-legend">
+              <span><span class="legend-dot" style="background:#0D7367;"></span>Views</span>
+              <span><span class="legend-dot" style="background:#D0430C;"></span>Clicks</span>
+            </div>
+          </div>
+          <div id="trend-chart" class="chart-wrap"></div>
+        </section>
+
+        <div class="dash-side">
+          <section class="dash-card">
+            <div class="dash-card-head"><h2>Top Artikel</h2></div>
+            <ul id="top-articles" class="mini-list"></ul>
+          </section>
+
+          <section class="dash-card">
+            <div class="dash-card-head"><h2>Perangkat</h2></div>
+            <div id="device-split" class="split-block"></div>
+            <p id="top-referrer" class="ref-line">Sumber: —</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="manage-view" hidden>
+      <div class="manage-tablist" role="tablist" aria-label="Pengelolaan website">
+        <button type="button" role="tab" id="mtab-write" data-manage-tab class="manage-tab" aria-selected="true" tabindex="0">Tulis</button>
+        <button type="button" role="tab" id="mtab-articles" data-manage-tab class="manage-tab" aria-selected="false" tabindex="-1">Artikel</button>
+        <button type="button" role="tab" id="mtab-auto" data-manage-tab class="manage-tab" aria-selected="false" tabindex="-1">Auto</button>
+        <button type="button" role="tab" id="mtab-site" data-manage-tab class="manage-tab" aria-selected="false" tabindex="-1">Situs</button>
+      </div>
+
+      <div role="tabpanel" aria-labelledby="mtab-write" data-manage-panel>
+        <div class="manage-card">
+          <h2 id="editor-heading">Buat Artikel Manual</h2>
+          <div class="yt-fetch-row">
+            <input type="url" id="art-yt-url" class="input" placeholder="URL YouTube (opsional) — contoh: https://www.youtube.com/watch?v=...">
+            <button type="button" id="yt-fetch-btn" class="btn btn-secondary btn-sm">Ambil Info</button>
+          </div>
+          <form id="article-form" class="cms-form" novalidate>
+            <input type="hidden" id="art-yt-title">
+            <div class="field">
+              <label for="art-product">Nama Produk *</label>
+              <input type="text" id="art-product" class="input" required minlength="2" maxlength="120" data-error="err-product">
+              <span id="err-product" class="error-msg">Wajib diisi (2–120 karakter).</span>
+            </div>
+            <div class="field">
+              <label for="art-slug">Slug URL *</label>
+              <input type="text" id="art-slug" class="input mono" required pattern="[a-z0-9-]{2,80}" maxlength="80" data-error="err-slug">
+              <span id="err-slug" class="error-msg">Hanya huruf kecil, angka, dan tanda hubung (2–80 karakter).</span>
+            </div>
+            <div class="field full">
+              <label for="art-title">Judul Artikel *</label>
+              <input type="text" id="art-title" class="input" required minlength="3" maxlength="200" data-error="err-title">
+              <span id="err-title" class="error-msg">Judul wajib diisi (3–200 karakter).</span>
+            </div>
+            <div class="field">
+              <label for="art-brand">Brand *</label>
+              <input type="text" id="art-brand" class="input" required maxlength="60" placeholder="Xiaomi, Samsung, POCO...">
+            </div>
+            <div class="field">
+              <label for="art-category">Kategori</label>
+              <select id="art-category" class="select">
+                ${config.categories.map((c) => `<option value="${esc(c.slug)}">${esc(c.name)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label for="art-price">Estimasi Harga (Rp) *</label>
+              <input type="number" id="art-price" class="input mono" required min="0" max="500000000" step="1000" placeholder="3999000">
+            </div>
+            <div class="field">
+              <label for="art-score">Skor (0–10)</label>
+              <input type="number" id="art-score" class="input mono" required min="0" max="10" step="0.1" value="8.5">
+            </div>
+            <div class="field">
+              <label for="art-badge">Label Verdict</label>
+              <input type="text" id="art-badge" class="input" maxlength="40" placeholder="Most Worth It">
+            </div>
+            <div class="field">
+              <label for="art-seller">Tier Toko Shopee</label>
+              <select id="art-seller" class="select">
+                <option value="Shopee Mall">Shopee Mall</option>
+                <option value="Shopee Supermarket">Shopee Supermarket</option>
+                <option value="Star+">Star+</option>
+                <option value="Star Seller">Star Seller</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="art-affiliate">Link Affiliate Shopee (https://) *</label>
+              <input type="url" id="art-affiliate" class="input mono" required pattern="https://.*" maxlength="500" placeholder="https://s.shopee.co.id/..." data-error="err-aff">
+              <span id="err-aff" class="error-msg">Wajib diawali https:// yang valid.</span>
+            </div>
+            <div class="field">
+              <label for="art-subid">Sub ID Pelacakan</label>
+              <input type="text" id="art-subid" class="input mono" maxlength="80" pattern="[a-zA-Z0-9_-]*" placeholder="webapp_gadgetku_...">
+            </div>
+            <div class="field">
+              <label for="art-video-date">Tanggal Video / Posting</label>
+              <input type="date" id="art-video-date" class="input mono" required>
+            </div>
+            <div class="field">
+              <label for="art-image">URL / File Gambar</label>
+              <input type="text" id="art-image" class="input" maxlength="500" placeholder="https://i.ytimg.com/vi/.../maxresdefault.jpg">
+            </div>
+            <div class="field">
+              <label for="art-image-alt">Alt Text Gambar</label>
+              <input type="text" id="art-image-alt" class="input" maxlength="240">
+            </div>
+            <div class="field full">
+              <label for="art-tldr">Ringkasan (TL;DR) *</label>
+              <textarea id="art-tldr" required minlength="10" maxlength="600" placeholder="Kesimpulan padat 1–2 kalimat apakah gadget ini worth it." data-error="err-tldr"></textarea>
+              <span id="err-tldr" class="error-msg">TL;DR minimal 10 karakter.</span>
+            </div>
+            <div class="field full">
+              <label for="art-highlights">Poin Inti (1 baris = 1 poin)</label>
+              <textarea id="art-highlights" placeholder="Poin 1&#10;Poin 2&#10;Poin 3"></textarea>
+            </div>
+            <div class="field">
+              <label for="art-pros">Kelebihan (1 baris = 1 poin)</label>
+              <textarea id="art-pros"></textarea>
+            </div>
+            <div class="field">
+              <label for="art-cons">Kekurangan (1 baris = 1 poin)</label>
+              <textarea id="art-cons"></textarea>
+            </div>
+            <div class="field">
+              <label for="art-buyif">Cocok Buat Kamu Jika</label>
+              <input type="text" id="art-buyif" class="input" maxlength="300">
+            </div>
+            <div class="field">
+              <label for="art-skipif">Mending Skip Jika</label>
+              <input type="text" id="art-skipif" class="input" maxlength="300">
+            </div>
+            <div class="field">
+              <label for="art-status">Status</label>
+              <select id="art-status" class="select">
+                <option value="publish">Publish (Tampil Publik)</option>
+                <option value="draft">Draft (Simpan Privat)</option>
+              </select>
+            </div>
+            <div class="form-actions">
+              <button type="submit" id="art-submit-btn" class="btn btn-primary btn-sm">Posting Sekarang</button>
+              <button type="button" id="art-cancel-btn" class="btn btn-secondary btn-sm" hidden>Batal Edit</button>
+              <a id="art-published-link" href="/" target="_blank" rel="noopener noreferrer" style="font-size:0.82rem; font-weight:700; color:var(--verdict); text-decoration:underline;" hidden>Lihat Artikel →</a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div role="tabpanel" aria-labelledby="mtab-articles" data-manage-panel hidden="until-found">
+        <div class="manage-card">
+          <div class="dash-card-head">
+            <h2>Daftar Artikel &amp; Link Shopee</h2>
+            <span id="manage-articles-summary" style="font-size:0.78rem; color:var(--ink-3);">0 artikel</span>
+          </div>
+          <input type="search" id="manage-art-search" class="input" style="width:100%; margin-bottom:0.65rem;" placeholder="Cari produk, slug, atau sub_id...">
+          <div id="manage-articles-list"></div>
+        </div>
+      </div>
+
+      <div role="tabpanel" aria-labelledby="mtab-auto" data-manage-panel hidden="until-found">
+        <div class="manage-card">
+          <h2>Auto-Publisher YouTube GadgetIn (Tiap 1 Jam)</h2>
+          <div class="auto-grid">
+            <div class="kpi-card"><span class="kpi-label">Total Video</span><span id="auto-total" class="kpi-val">—</span></div>
+            <div class="kpi-card"><span class="kpi-label">Diposting</span><span id="auto-done" class="kpi-val kpi-verdict">—</span></div>
+            <div class="kpi-card"><span class="kpi-label">Dilewati</span><span id="auto-skip" class="kpi-val">—</span></div>
+            <div class="kpi-card"><span class="kpi-label">Tersisa</span><span id="auto-rem" class="kpi-val kpi-accent">—</span></div>
+          </div>
+          <div id="auto-next-box" class="auto-next">Status antrean belum dimuat.</div>
+          <div class="toggle-row">
+            <label for="auto-publish-toggle">Aktifkan Auto-Poster 1 Artikel/Jam</label>
+            <input type="checkbox" id="auto-publish-toggle" checked>
+          </div>
+          <div class="toggle-row">
+            <label for="auto-skip-toggle">Lewati Video Non-Review &amp; Produk Terlarang Shopee</label>
+            <input type="checkbox" id="auto-skip-toggle" checked>
+          </div>
+          <div style="margin-top:0.85rem;">
+            <a class="btn btn-secondary btn-sm" href="https://github.com/alharo/gadgetku/actions" target="_blank" rel="noopener noreferrer">Buka GitHub Actions →</a>
+          </div>
+        </div>
+      </div>
+
+      <div role="tabpanel" aria-labelledby="mtab-site" data-manage-panel hidden="until-found">
+        <div class="manage-card">
+          <h2>Pengaturan Situs</h2>
+          <form id="site-settings-form" class="cms-form" novalidate>
+            <div class="field full">
+              <label for="site-tagline">Subjudul Beranda</label>
+              <input type="text" id="site-tagline" class="input" maxlength="240">
+            </div>
+            <div class="field full">
+              <label for="site-notice">Teks Notice Bar Atas</label>
+              <input type="text" id="site-notice" class="input" maxlength="240">
+            </div>
+            <div class="field full">
+              <label for="site-disclosure">Teks Disclosure Afiliasi (Footer)</label>
+              <textarea id="site-disclosure" maxlength="500"></textarea>
+            </div>
+            <div class="field">
+              <label for="site-subid">Default Prefix Sub ID</label>
+              <input type="text" id="site-subid" class="input mono" required pattern="[a-zA-Z0-9_-]{1,40}" maxlength="40">
+            </div>
+            <div class="field" style="justify-content:center;">
+              <div class="toggle-row" style="border:0; padding:0;">
+                <label for="site-banner-enabled">Tampilkan Banner Promo</label>
+                <input type="checkbox" id="site-banner-enabled">
+              </div>
+            </div>
+            <div class="field">
+              <label for="site-banner-text">Teks Banner Promo</label>
+              <input type="text" id="site-banner-text" class="input" maxlength="200" placeholder="Promo gajian Shopee aktif hari ini!">
+            </div>
+            <div class="field">
+              <label for="site-banner-url">URL Banner Promo (opsional https://)</label>
+              <input type="url" id="site-banner-url" class="input mono" maxlength="400" placeholder="https://s.shopee.co.id/...">
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-sm">Simpan Pengaturan</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="manage-card danger-card">
+          <h2>Data Statistik</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+            <button type="button" id="export-csv-btn" class="btn btn-secondary btn-sm">Export CSV</button>
+            <button type="button" id="open-reset-btn" class="btn btn-danger btn-sm">Reset Statistik</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="confirm-dialog" closedby="any" aria-labelledby="confirm-title">
+    <div class="dialog-head"><h2 id="confirm-title">Konfirmasi</h2></div>
+    <p id="confirm-msg" class="confirm-body"></p>
+    <form method="dialog" class="confirm-actions">
+      <button type="submit" value="cancel" class="btn btn-secondary btn-sm">Batal</button>
+      <button type="submit" value="confirm" class="btn btn-danger btn-sm">Lanjutkan</button>
+    </form>
+  </dialog>
+
+
+  <div id="app-toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
+`;
+  await writePage('dashboard/index.html', dashboardHtml);
+
+  // 5c. Dynamic article fallback page (for manually posted articles before static rebuild)
+  await writePage(
+    'review-view.html',
+    renderLayout({
+      config,
+      title: `Review Gadget — ${config.siteName}`,
+      description: 'Halaman ringkasan review gadget terbaru dari GadgetKu.',
+      canonicalPath: '/',
+      currentNav: 'home',
+      noindex: true,
+      assetVersions,
+      telemetryMeta,
+      body: `
+        <div class="container">
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Beranda</a><span aria-hidden="true">/</span><span>Review</span></nav>
+        </div>
+        <article id="dynamic-article" class="container article-wrap">
+          <p style="padding-block:2rem; text-align:center; color:var(--ink-3);">Memuat artikel review...</p>
+        </article>
+      `,
+    })
+  );
+
+  // 6. sitemap.xml & robots.txt
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapUrls
+  .map(
+    (u) => `  <url>
+    <loc>${esc(u.loc)}</loc>
+    <lastmod>${u.lastmod}</lastmod>
+    <changefreq>${u.changefreq}</changefreq>
+    <priority>${u.priority}</priority>
+  </url>`
+  )
+  .join('\n')}
+</urlset>
+`;
+  await fs.writeFile(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
+  await fs.writeFile(
+    path.join(DIST_DIR, 'robots.txt'),
+    `User-agent: *\nAllow: /\n\nSitemap: ${config.siteUrl}/sitemap.xml\n`,
+    'utf8'
+  );
+
+  console.log(`[build] Selesai! ${sitemapUrls.length} URL masuk sitemap.xml (total ${articles.length} artikel review).`);
+}
+
+build().catch((err) => {
+  console.error(`[build] ERROR: ${err.message}`);
+  process.exit(1);
+});

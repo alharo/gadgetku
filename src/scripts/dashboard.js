@@ -1,0 +1,1089 @@
+import { initializeApp } from 'firebase/app';
+import {
+  getAuth,
+  GoogleAuthProvider,
+  onAuthStateChanged,
+  signInWithPopup,
+  signOut,
+} from 'firebase/auth';
+import {
+  collection,
+  deleteDoc,
+  doc,
+  getFirestore,
+  limit,
+  onSnapshot,
+  orderBy,
+  query,
+  serverTimestamp,
+  setDoc,
+  writeBatch,
+} from 'firebase/firestore';
+import firebaseConfig from '../../firebase-applet-config.json';
+
+const ADMIN_EMAIL = 'alh4ro@gmail.com';
+const MAX_EVENTS_FETCH = 1500;
+const DAY_MS = 24 * 60 * 60 * 1000;
+const WIB_DAY_FMT = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Jakarta',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+const WIB_TIME_FMT = new Intl.DateTimeFormat('id-ID', {
+  timeZone: 'Asia/Jakarta',
+  day: '2-digit',
+  month: 'short',
+  hour: '2-digit',
+  minute: '2-digit',
+});
+const NUM_FMT = new Intl.NumberFormat('id-ID');
+
+const DEFAULT_SITE_SETTINGS = {
+  tagline: 'Ringkasan 2 menit smartphone dan gadget terbaru dari referensi video publik GadgetIn: plus-minus jujur, estimasi harga, dan link toko resmi.',
+  noticeText: 'Ringkasan review independen — bukan situs resmi channel YouTube GadgetIn.',
+  disclosureText: 'Tautan tombol Shopee di situs ini menggunakan tautan afiliasi yang membantu operasional situs tanpa biaya tambahan bagi pembeli. Harga dan stok dapat berubah sewaktu-waktu sesuai toko resmi Shopee.',
+  bannerEnabled: false,
+  bannerText: '',
+  bannerUrl: '',
+  defaultSubId: 'webapp_gadgetku',
+  autoPublishEnabled: true,
+  autoSkipNonReview: true,
+  hiddenSlugs: [],
+};
+
+// Normalize 127.0.0.1 -> localhost for Firebase Auth authorized domains
+const standaloneUrl = new URL(window.location.href);
+if (standaloneUrl.hostname === '127.0.0.1') {
+  standaloneUrl.hostname = 'localhost';
+  window.location.replace(standaloneUrl.toString());
+}
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+
+const state = {
+  user: null,
+  mode: 'stats', // 'stats' | 'manage'
+  rangeDays: 30,
+  events: [],
+  staticArticles: [],
+  fsArticles: new Map(),
+  siteSettings: { ...DEFAULT_SITE_SETTINGS },
+  schedulerStatus: null,
+  editingSlug: null,
+  editingSource: 'manual',
+  articleFilter: '',
+  pendingConfirm: null,
+  unsubEvents: null,
+  unsubArticles: null,
+  unsubSite: null,
+};
+
+const $ = (id) => document.getElementById(id);
+
+function esc(v) {
+  return String(v ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function sanitizeSlug(value) {
+  return String(value ?? '')
+    .toLowerCase()
+    .trim()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80)
+    .replace(/-+$/g, '');
+}
+
+function extractYouTubeId(url) {
+  try {
+    const parsed = new URL(String(url || '').trim());
+    const host = parsed.hostname.replace(/^www\./, '').toLowerCase();
+    let cand = '';
+    if (host === 'youtu.be') cand = parsed.pathname.split('/').filter(Boolean)[0] || '';
+    else if (host === 'youtube.com' || host === 'm.youtube.com') {
+      if (parsed.pathname === '/watch') cand = parsed.searchParams.get('v') || '';
+      else {
+        const parts = parsed.pathname.split('/').filter(Boolean);
+        if (parts[0] === 'shorts' || parts[0] === 'embed') cand = parts[1] || '';
+      }
+    }
+    return /^[A-Za-z0-9_-]{11}$/.test(cand) ? cand : '';
+  } catch {
+    return '';
+  }
+}
+
+function formatPriceLabel(priceIdr) {
+  const n = Number(priceIdr) || 0;
+  if (!n) return 'Cek Harga';
+  if (n >= 1_000_000) {
+    const jt = n / 1_000_000;
+    const str = Number.isInteger(jt) ? String(jt) : jt.toFixed(1).replace('.', ',').replace(/,0$/, '');
+    return `~Rp ${str} jt`;
+  }
+  return `~Rp ${Math.round(n / 1000)} rb`;
+}
+
+function showAlert(msg) {
+  const el = $('dash-alert');
+  if (!el) return;
+  if (!msg) {
+    el.textContent = '';
+    el.hidden = true;
+    return;
+  }
+  el.textContent = msg;
+  el.hidden = false;
+}
+
+function toast(msg) {
+  const el = $('app-toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { el.hidden = true; }, 2200);
+}
+
+function handleFirestoreError(error, operationType, path) {
+  const u = auth.currentUser;
+  const errInfo = {
+    error: error instanceof Error ? error.message : String(error),
+    operationType,
+    path,
+    authInfo: {
+      userId: u?.uid ?? null,
+      email: u?.email ?? null,
+      emailVerified: u?.emailVerified ?? null,
+      isAnonymous: u?.isAnonymous ?? null,
+      tenantId: u?.tenantId ?? null,
+      providerInfo: (u?.providerData || []).map((p) => ({
+        providerId: p.providerId,
+        email: p.email,
+      })),
+    },
+  };
+  console.error('Firestore Error: ', JSON.stringify(errInfo));
+  showAlert(`Error (${operationType} ${path}): ${errInfo.error}`);
+  return new Error(JSON.stringify(errInfo));
+}
+
+function isAuthorizedAdmin(user) {
+  return Boolean(
+    user &&
+      typeof user.email === 'string' &&
+      user.email.toLowerCase() === ADMIN_EMAIL &&
+      user.emailVerified === true
+  );
+}
+
+function showAuthFallback(msg) {
+  const box = $('auth-fallback');
+  const link = $('auth-fallback-link');
+  const text = $('auth-fallback-text');
+  if (!box || !link || !text) return;
+  text.textContent = msg;
+  link.href = standaloneUrl.toString();
+  box.hidden = false;
+}
+
+function switchAuthScreen(screen) {
+  const gate = $('auth-gate');
+  const denied = $('denied-view');
+  const dash = $('dashboard-view');
+  const manage = $('manage-view');
+  const hdrActions = $('dash-header-actions');
+  if (gate) gate.hidden = screen !== 'auth';
+  if (denied) denied.hidden = screen !== 'denied';
+  if (hdrActions) hdrActions.hidden = screen !== 'app';
+  if (screen !== 'app') {
+    if (dash) dash.hidden = true;
+    if (manage) manage.hidden = true;
+  } else {
+    setMode(state.mode);
+  }
+}
+
+function setMode(mode) {
+  state.mode = mode === 'manage' ? 'manage' : 'stats';
+  const dash = $('dashboard-view');
+  const manage = $('manage-view');
+  if (dash) dash.hidden = state.mode !== 'stats';
+  if (manage) manage.hidden = state.mode !== 'manage';
+  document.querySelectorAll('[data-mode-btn]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.modeBtn === state.mode));
+  });
+}
+
+function detachListeners() {
+  state.unsubEvents?.(); state.unsubEvents = null;
+  state.unsubArticles?.(); state.unsubArticles = null;
+  state.unsubSite?.(); state.unsubSite = null;
+}
+
+function wibDayOffset(daysAgo) {
+  return WIB_DAY_FMT.format(new Date(Date.now() - daysAgo * DAY_MS));
+}
+
+function todayWib() {
+  return WIB_DAY_FMT.format(new Date());
+}
+
+function eventWibDay(ev) {
+  const ts = ev?.createdAt?.toDate ? ev.createdAt.toDate() : null;
+  if (ts && !Number.isNaN(ts.getTime())) return WIB_DAY_FMT.format(ts);
+  return typeof ev?.day === 'string' ? ev.day : '';
+}
+
+function filterEventsByRange(events, rangeDays) {
+  if (!rangeDays || rangeDays <= 0) return events;
+  const minDay = wibDayOffset(rangeDays - 1);
+  return events.filter((ev) => {
+    const d = eventWibDay(ev);
+    return d && d >= minDay;
+  });
+}
+
+function getLinkStatus(url) {
+  if (typeof url !== 'string') return { label: 'Default', isPrivate: false };
+  if (/^https:\/\/s\.shopee\.co\.id\//i.test(url)) return { label: 'Link Pribadi', isPrivate: true };
+  if (/shopee\.co\.id\/search/i.test(url)) return { label: 'Default', isPrivate: false };
+  return { label: 'Kustom', isPrivate: true };
+}
+
+function mergedArticlesList() {
+  const hidden = new Set(state.siteSettings.hiddenSlugs || []);
+  const map = new Map();
+  for (const a of state.staticArticles) {
+    if (!a.slug || hidden.has(a.slug)) continue;
+    map.set(a.slug, { ...a, source: a.source || 'seed', status: a.status || 'publish', _origin: 'static' });
+  }
+  for (const [slug, a] of state.fsArticles.entries()) {
+    const prev = map.get(slug) || {};
+    map.set(slug, { ...prev, ...a, slug, _origin: 'firestore' });
+  }
+  return Array.from(map.values()).sort((a, b) =>
+    String(b.videoDate || '').localeCompare(String(a.videoDate || ''))
+  );
+}
+
+function renderTrendChart(events) {
+  const container = $('trend-chart');
+  if (!container) return;
+
+  const days = [];
+  if (state.rangeDays > 0) {
+    const count = Math.min(state.rangeDays, 30);
+    for (let i = count - 1; i >= 0; i -= 1) days.push(wibDayOffset(i));
+  } else {
+    const uniq = Array.from(new Set(events.map((e) => eventWibDay(e)).filter(Boolean))).sort();
+    const tail = uniq.slice(-14);
+    if (tail.length) days.push(...tail);
+    else for (let i = 6; i >= 0; i -= 1) days.push(wibDayOffset(i));
+  }
+
+  const byDay = new Map(days.map((d) => [d, { views: 0, clicks: 0 }]));
+  for (const ev of events) {
+    const row = byDay.get(eventWibDay(ev));
+    if (!row) continue;
+    if (ev.type === 'page_view') row.views += 1;
+    else if (ev.type === 'affiliate_click') row.clicks += 1;
+  }
+
+  const maxVal = Math.max(
+    1,
+    ...Array.from(byDay.values()).map((r) => Math.max(r.views, r.clicks))
+  );
+  const ticks =
+    maxVal <= 1 ? [0, 1] : maxVal === 2 ? [0, 1, 2] : [0, Math.round(maxVal / 2), maxVal];
+
+  const w = 560;
+  const h = 185;
+  const padL = 28;
+  const padR = 14;
+  const padT = 12;
+  const padB = 28;
+  const plotW = w - padL - padR;
+  const plotH = h - padT - padB;
+  const step = plotW / days.length;
+  const barW = Math.max(3, Math.min(14, step * 0.34));
+  const labelEvery = days.length > 16 ? Math.ceil(days.length / 6) : days.length > 9 ? 2 : 1;
+  const minGap = Math.max(2, Math.ceil(labelEvery * 0.65));
+
+  const gridLines = ticks
+    .map((val) => {
+      const y = (padT + plotH * (1 - val / maxVal)).toFixed(1);
+      return `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#E5E1D8" stroke-width="1"/>
+        <text x="${padL - 6}" y="${Number(y) + 4}" text-anchor="end" font-size="11" fill="#6C665D" font-family="ui-monospace,monospace">${val}</text>`;
+    })
+    .join('');
+
+  const bars = days
+    .map((d, idx) => {
+      const r = byDay.get(d);
+      const cx = padL + step * idx + step / 2;
+      const vh = (r.views / maxVal) * plotH;
+      const ch = (r.clicks / maxVal) * plotH;
+      const vy = padT + plotH - vh;
+      const cy = padT + plotH - ch;
+      const showLbl =
+        idx === days.length - 1 || (idx % labelEvery === 0 && days.length - 1 - idx >= minGap);
+      return `<g>
+        <title>${esc(d)}: ${r.views} views, ${r.clicks} clicks</title>
+        <rect x="${(cx - barW - 1).toFixed(1)}" y="${vy.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(r.views ? 2 : 0, vh).toFixed(1)}" rx="2" fill="#0D7367"/>
+        <rect x="${(cx + 1).toFixed(1)}" y="${cy.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(r.clicks ? 2 : 0, ch).toFixed(1)}" rx="2" fill="#D0430C"/>
+        ${showLbl ? `<text x="${cx.toFixed(1)}" y="${h - 8}" text-anchor="middle" font-size="11" fill="#6C665D" font-family="ui-monospace,monospace">${esc(d.slice(5))}</text>` : ''}
+      </g>`;
+    })
+    .join('');
+
+  container.innerHTML = `<svg class="chart-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Grafik tren views dan clicks">${gridLines}${bars}</svg>`;
+}
+
+function renderTopArticles(events) {
+  const el = $('top-articles');
+  if (!el) return;
+
+  const viewsBySlug = new Map();
+  const clicksBySlug = new Map();
+  for (const ev of events) {
+    if (!ev.slug) continue;
+    if (ev.type === 'page_view') viewsBySlug.set(ev.slug, (viewsBySlug.get(ev.slug) || 0) + 1);
+    else if (ev.type === 'affiliate_click') clicksBySlug.set(ev.slug, (clicksBySlug.get(ev.slug) || 0) + 1);
+  }
+
+  const rows = mergedArticlesList()
+    .filter((a) => a.status === 'publish')
+    .map((a) => ({
+      name: a.productName || a.slug,
+      views: viewsBySlug.get(a.slug) || 0,
+      clicks: clicksBySlug.get(a.slug) || 0,
+      score: Number(a.score) || 0,
+    }))
+    .sort((a, b) => b.clicks - a.clicks || b.views - a.views || b.score - a.score)
+    .slice(0, 3);
+
+  if (!rows.length) {
+    el.innerHTML = '<li class="mini-item"><span class="mini-name">—</span><span class="mini-stat">0 · 0</span></li>';
+    return;
+  }
+  el.innerHTML = rows
+    .map(
+      (r) =>
+        `<li class="mini-item"><span class="mini-name">${esc(r.name)}</span><span class="mini-stat">${NUM_FMT.format(r.views)} · ${NUM_FMT.format(r.clicks)}</span></li>`
+    )
+    .join('');
+}
+
+function renderDeviceAndReferrer(events) {
+  const devEl = $('device-split');
+  const refEl = $('top-referrer');
+  let mobile = 0;
+  let desktop = 0;
+  const refMap = new Map();
+
+  for (const ev of events) {
+    if (ev.device === 'mobile') mobile += 1;
+    else if (ev.device === 'desktop') desktop += 1;
+    if (ev.type === 'page_view') {
+      const rh = ev.referrerHost || 'direct';
+      refMap.set(rh, (refMap.get(rh) || 0) + 1);
+    }
+  }
+
+  if (devEl) {
+    const total = mobile + desktop;
+    const mPct = total > 0 ? Math.round((mobile / total) * 100) : 0;
+    const dPct = total > 0 ? 100 - mPct : 0;
+    const label = total > 0
+      ? `<span>Mobile ${mPct}%</span><span>Desktop ${dPct}%</span>`
+      : '<span>Mobile —</span><span>Desktop —</span>';
+    devEl.innerHTML = `<div class="split-labels">${label}</div>
+      <div class="split-bar">
+        <div class="split-seg-mobile" style="width:${mPct}%"></div>
+        <div class="split-seg-desktop" style="width:${dPct}%"></div>
+      </div>`;
+  }
+
+  if (refEl) {
+    const topRef = Array.from(refMap.entries()).sort((a, b) => b[1] - a[1])[0];
+    const name = topRef ? (topRef[0] === 'direct' ? 'Direct' : topRef[0]) : '—';
+    refEl.innerHTML = `Sumber: <strong>${esc(name)}</strong>`;
+  }
+}
+
+function renderStats() {
+  const filtered = filterEventsByRange(state.events, state.rangeDays);
+  const views = filtered.filter((e) => e.type === 'page_view').length;
+  const clicks = filtered.filter((e) => e.type === 'affiliate_click').length;
+  const sessions = new Set(filtered.map((e) => e.sessionHash).filter(Boolean)).size;
+  const ctr = views > 0 ? (clicks / views) * 100 : 0;
+
+  $('kpi-views').textContent = NUM_FMT.format(views);
+  $('kpi-clicks').textContent = NUM_FMT.format(clicks);
+  $('kpi-ctr').textContent = `${ctr.toFixed(1)}%`;
+  $('kpi-sessions').textContent = NUM_FMT.format(sessions);
+
+  renderTrendChart(filtered);
+  renderTopArticles(filtered);
+  renderDeviceAndReferrer(filtered);
+}
+
+function renderManageArticles() {
+  const listEl = $('manage-articles-list');
+  const sumEl = $('manage-articles-summary');
+  if (!listEl) return;
+
+  const all = mergedArticlesList();
+  const privateCnt = all.filter((a) => getLinkStatus(a.affiliateUrl).isPrivate).length;
+  if (sumEl) {
+    sumEl.textContent = `${all.length} artikel · ${privateCnt} link pribadi (s.shopee.co.id)`;
+  }
+
+  const q = state.articleFilter.trim().toLowerCase();
+  const shown = q
+    ? all.filter((a) => `${a.productName} ${a.slug} ${a.title} ${a.subId}`.toLowerCase().includes(q))
+    : all;
+
+  if (!shown.length) {
+    listEl.innerHTML = '<p style="font-size:0.84rem; color:var(--ink-3); padding:0.75rem 0;">Tidak ada artikel yang cocok.</p>';
+    return;
+  }
+
+  listEl.innerHTML = shown
+    .map((a) => {
+      const ls = getLinkStatus(a.affiliateUrl);
+      const statusBadge =
+        a.status === 'draft'
+          ? '<span class="badge badge-draft">Draft</span>'
+          : '<span class="badge badge-private">Publish</span>';
+      const linkBadge = `<span class="badge ${ls.isPrivate ? 'badge-private' : 'badge-default'}">${esc(ls.label)}</span>`;
+      return `<div class="manage-art-row">
+        <div class="manage-art-info">
+          <div class="manage-art-title">${esc(a.productName || a.title)}</div>
+          <div class="manage-art-meta">
+            ${statusBadge}
+            ${linkBadge}
+            <span>${esc(a.priceLabel || '')}</span>
+            <span>${esc(a.slug)}</span>
+          </div>
+        </div>
+        <div class="manage-art-actions">
+          <button type="button" class="btn btn-secondary btn-sm" data-edit-slug="${esc(a.slug)}">Edit</button>
+          <a class="btn btn-secondary btn-sm" href="/review/${esc(a.slug)}" target="_blank" rel="noopener noreferrer">Buka</a>
+          <button type="button" class="btn btn-danger btn-sm" data-del-slug="${esc(a.slug)}">Hapus</button>
+        </div>
+      </div>`;
+    })
+    .join('');
+
+  listEl.querySelectorAll('[data-edit-slug]').forEach((b) =>
+    b.addEventListener('click', () => loadIntoEditor(b.dataset.editSlug))
+  );
+  listEl.querySelectorAll('[data-del-slug]').forEach((b) =>
+    b.addEventListener('click', () => promptDeleteArticle(b.dataset.delSlug))
+  );
+}
+
+function renderAutoPanel() {
+  const st = state.schedulerStatus;
+  if ($('auto-total')) $('auto-total').textContent = st ? NUM_FMT.format(st.totalDiscovered || 0) : '—';
+  if ($('auto-done')) $('auto-done').textContent = st ? NUM_FMT.format(st.processedCount || 0) : '—';
+  if ($('auto-skip')) $('auto-skip').textContent = st ? NUM_FMT.format(st.skippedCount || 0) : '—';
+  if ($('auto-rem')) $('auto-rem').textContent = st ? NUM_FMT.format(st.remainingCount || 0) : '—';
+  if ($('auto-next-box')) {
+    if (!st) $('auto-next-box').textContent = 'Status antrean belum dimuat.';
+    else {
+      const next = st.nextVideo ? `"${st.nextVideo.title}" (${st.nextVideo.publishedAt || ''})` : 'Menunggu video baru di channel GadgetIn';
+      const last = st.lastRunAt ? WIB_TIME_FMT.format(new Date(st.lastRunAt)) : '—';
+      $('auto-next-box').textContent = `Berikutnya: ${next} · Terakhir: ${last} WIB (${st.lastResult || '-'})`;
+    }
+  }
+  const pubChk = $('auto-publish-toggle');
+  const skipChk = $('auto-skip-toggle');
+  if (pubChk && document.activeElement !== pubChk) pubChk.checked = state.siteSettings.autoPublishEnabled !== false;
+  if (skipChk && document.activeElement !== skipChk) skipChk.checked = state.siteSettings.autoSkipNonReview !== false;
+}
+
+function hydrateSiteForm() {
+  const s = state.siteSettings;
+  const setVal = (id, v) => {
+    const el = $(id);
+    if (el && document.activeElement !== el) el.value = String(v ?? '');
+  };
+  setVal('site-tagline', s.tagline);
+  setVal('site-notice', s.noticeText);
+  setVal('site-disclosure', s.disclosureText);
+  setVal('site-subid', s.defaultSubId);
+  setVal('site-banner-text', s.bannerText);
+  setVal('site-banner-url', s.bannerUrl);
+  const bChk = $('site-banner-enabled');
+  if (bChk && document.activeElement !== bChk) bChk.checked = Boolean(s.bannerEnabled);
+}
+
+function activateManageTab(tabId) {
+  const tabs = Array.from(document.querySelectorAll('[data-manage-tab]'));
+  const panels = Array.from(document.querySelectorAll('[data-manage-panel]'));
+  tabs.forEach((t) => {
+    const active = t.id === tabId;
+    t.setAttribute('aria-selected', String(active));
+    t.tabIndex = active ? 0 : -1;
+  });
+  panels.forEach((p) => {
+    const active = p.getAttribute('aria-labelledby') === tabId;
+    if (active) p.removeAttribute('hidden');
+    else p.hidden = 'until-found';
+  });
+}
+
+function resetEditorForm() {
+  state.editingSlug = null;
+  state.editingSource = 'manual';
+  const form = $('article-form');
+  form?.reset();
+  if ($('art-video-date')) $('art-video-date').value = todayWib();
+  if ($('art-score')) $('art-score').value = '8.5';
+  if ($('art-status')) $('art-status').value = 'publish';
+  if ($('art-seller')) $('art-seller').value = 'Shopee Mall';
+  if ($('art-submit-btn')) $('art-submit-btn').textContent = 'Posting Sekarang';
+  if ($('art-cancel-btn')) $('art-cancel-btn').hidden = true;
+  if ($('editor-heading')) $('editor-heading').textContent = 'Buat Artikel Manual';
+  if ($('art-slug')) $('art-slug').readOnly = false;
+  if ($('art-published-link')) $('art-published-link').hidden = true;
+}
+
+function loadIntoEditor(slug) {
+  const a = mergedArticlesList().find((x) => x.slug === slug);
+  if (!a) return;
+  state.editingSlug = a.slug;
+  state.editingSource = a.source || 'seed';
+  setMode('manage');
+  activateManageTab('mtab-write');
+
+  $('art-yt-url').value = a.youtubeUrl || '';
+  $('art-yt-title').value = a.youtubeTitle || '';
+  $('art-product').value = a.productName || '';
+  $('art-slug').value = a.slug;
+  $('art-slug').readOnly = true;
+  $('art-title').value = a.title || '';
+  $('art-brand').value = a.brand || '';
+  $('art-category').value = a.category || 'midrange';
+  $('art-price').value = String(a.priceIdr || 0);
+  $('art-score').value = String(a.score ?? 8.5);
+  $('art-badge').value = a.verdictBadge || '';
+  $('art-seller').value = a.sellerTier || 'Shopee Mall';
+  $('art-image').value = a.image || '';
+  $('art-image-alt').value = a.imageAlt || '';
+  $('art-video-date').value = a.videoDate || todayWib();
+  $('art-affiliate').value = a.affiliateUrl || '';
+  $('art-subid').value = a.subId || '';
+  $('art-tldr').value = a.tldr || '';
+  $('art-highlights').value = Array.isArray(a.highlights) ? a.highlights.join('\n') : '';
+  $('art-pros').value = Array.isArray(a.pros) ? a.pros.join('\n') : '';
+  $('art-cons').value = Array.isArray(a.cons) ? a.cons.join('\n') : '';
+  $('art-buyif').value = a.buyIf || '';
+  $('art-skipif').value = a.skipIf || '';
+  $('art-status').value = a.status || 'publish';
+
+  $('editor-heading').textContent = `Edit: ${a.productName || a.slug}`;
+  $('art-submit-btn').textContent = 'Simpan Perubahan';
+  $('art-cancel-btn').hidden = false;
+  $('art-published-link').hidden = true;
+  toast(`Memuat "${a.productName}"`);
+}
+
+function openConfirm(title, message, onConfirm) {
+  state.pendingConfirm = onConfirm;
+  $('confirm-title').textContent = title;
+  $('confirm-msg').textContent = message;
+  $('confirm-dialog').showModal();
+}
+
+async function saveSiteSettingsPatch(patch, successMsg = 'Pengaturan situs tersimpan.') {
+  const next = {
+    ...DEFAULT_SITE_SETTINGS,
+    ...state.siteSettings,
+    ...patch,
+    updatedAt: serverTimestamp(),
+  };
+  try {
+    await setDoc(doc(db, 'site_settings', 'general'), next);
+    toast(successMsg);
+  } catch (err) {
+    handleFirestoreError(err, 'write', 'site_settings/general');
+  }
+}
+
+function promptDeleteArticle(slug) {
+  const art = mergedArticlesList().find((x) => x.slug === slug);
+  openConfirm(
+    'Hapus Artikel',
+    `Hapus "${art?.productName || slug}" dari tampilan situs publik?`,
+    async () => {
+      try {
+        if (state.fsArticles.has(slug)) {
+          await deleteDoc(doc(db, 'articles', slug));
+        }
+        const isStatic = state.staticArticles.some((x) => x.slug === slug);
+        if (isStatic) {
+          const existingHidden = state.siteSettings.hiddenSlugs || [];
+          if (!existingHidden.includes(slug) && existingHidden.length >= 50) {
+            showAlert('Batas 50 artikel statis tersembunyi tercapai. Hapus permanen melalui repository GitHub.');
+            return;
+          }
+          const nextHidden = Array.from(new Set([...existingHidden, slug]));
+          await saveSiteSettingsPatch({ hiddenSlugs: nextHidden }, 'Artikel disembunyikan.');
+        } else {
+          toast('Artikel dihapus.');
+        }
+      } catch (err) {
+        handleFirestoreError(err, 'delete', `articles/${slug}`);
+      }
+    }
+  );
+}
+
+function promptResetStats() {
+  if (!state.events.length) {
+    toast('Tidak ada data statistik.');
+    return;
+  }
+  openConfirm(
+    'Reset Statistik',
+    `Hapus seluruh ${state.events.length} event statistik yang tersimpan? Tindakan ini tidak bisa dibatalkan.`,
+    async () => {
+      try {
+        for (let i = 0; i < state.events.length; i += 400) {
+          const batch = writeBatch(db);
+          for (const ev of state.events.slice(i, i + 400)) {
+            batch.delete(doc(db, 'telemetry_events', ev.id));
+          }
+          await batch.commit();
+        }
+        toast('Statistik berhasil direset.');
+      } catch (err) {
+        handleFirestoreError(err, 'delete', 'telemetry_events');
+      }
+    }
+  );
+}
+
+function exportCsv() {
+  const filtered = filterEventsByRange(state.events, state.rangeDays);
+  const escCsv = (v) => { const str = String(v ?? ''); const safe = /^[=+\-@]/.test(str) ? `'${str}` : str; return `"${safe.replace(/"/g, '""')}"`; };
+  const lines = [
+    ['day', 'type', 'path', 'slug', 'subId', 'category', 'device', 'referrerHost', 'sessionHash'].join(','),
+    ...filtered.map((ev) =>
+      [eventWibDay(ev), ev.type, ev.path, ev.slug, ev.subId, ev.category, ev.device, ev.referrerHost, ev.sessionHash]
+        .map(escCsv)
+        .join(',')
+    ),
+  ];
+  const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `gadgetku-statistik-${todayWib()}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('CSV diunduh.');
+}
+
+function initFormAriaSync() {
+  const linkError = (el, shown) => {
+    const errorId = el.dataset.error;
+    if (!errorId) return;
+    const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== errorId);
+    if (shown) ids.push(errorId);
+    if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+    else el.removeAttribute('aria-describedby');
+  };
+  const flagged = new WeakSet();
+  const syncAria = (el) => {
+    if (!el?.matches?.('input, select, textarea')) return;
+    let invalid = false;
+    try { invalid = el.matches(':user-invalid'); } catch { invalid = el.classList.contains('user-invalid-fallback'); }
+    if (invalid) {
+      el.setAttribute('aria-invalid', 'true');
+      linkError(el, true);
+      flagged.add(el);
+    } else if (flagged.has(el) || el.getAttribute('aria-invalid') !== 'true') {
+      el.setAttribute('aria-invalid', 'false');
+      linkError(el, false);
+      flagged.delete(el);
+    }
+  };
+  document.querySelectorAll('#manage-view input, #manage-view select, #manage-view textarea').forEach((el) => {
+    el.setAttribute('aria-invalid', 'false');
+  });
+  document.addEventListener('blur', (e) => syncAria(e.target), true);
+  document.addEventListener('input', (e) => {
+    if (e.target?.hasAttribute?.('aria-invalid')) syncAria(e.target);
+  });
+  document.addEventListener('invalid', (e) => syncAria(e.target), true);
+  document.addEventListener('reset', (e) => {
+    setTimeout(() => Array.from(e.target.elements || []).forEach(syncAria));
+  }, true);
+}
+
+function attachAdminListeners() {
+  detachListeners();
+
+  state.unsubEvents = onSnapshot(
+    query(collection(db, 'telemetry_events'), orderBy('createdAt', 'desc'), limit(MAX_EVENTS_FETCH)),
+    (snap) => {
+      showAlert('');
+      state.events = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      renderStats();
+    },
+    (err) => handleFirestoreError(err, 'list', 'telemetry_events')
+  );
+
+  state.unsubArticles = onSnapshot(
+    collection(db, 'articles'),
+    (snap) => {
+      const next = new Map();
+      snap.docs.forEach((d) => next.set(d.id, d.data()));
+      state.fsArticles = next;
+      renderStats();
+      renderManageArticles();
+    },
+    (err) => handleFirestoreError(err, 'list', 'articles')
+  );
+
+  state.unsubSite = onSnapshot(
+    doc(db, 'site_settings', 'general'),
+    (snap) => {
+      if (snap.exists()) {
+        const d = snap.data();
+        state.siteSettings = {
+          tagline: typeof d.tagline === 'string' ? d.tagline : DEFAULT_SITE_SETTINGS.tagline,
+          noticeText: typeof d.noticeText === 'string' ? d.noticeText : DEFAULT_SITE_SETTINGS.noticeText,
+          disclosureText: typeof d.disclosureText === 'string' ? d.disclosureText : DEFAULT_SITE_SETTINGS.disclosureText,
+          bannerEnabled: Boolean(d.bannerEnabled),
+          bannerText: typeof d.bannerText === 'string' ? d.bannerText : '',
+          bannerUrl: typeof d.bannerUrl === 'string' ? d.bannerUrl : '',
+          defaultSubId: typeof d.defaultSubId === 'string' ? d.defaultSubId : DEFAULT_SITE_SETTINGS.defaultSubId,
+          autoPublishEnabled: d.autoPublishEnabled !== false,
+          autoSkipNonReview: d.autoSkipNonReview !== false,
+          hiddenSlugs: Array.isArray(d.hiddenSlugs) ? d.hiddenSlugs : [],
+        };
+      }
+      hydrateSiteForm();
+      renderAutoPanel();
+      renderManageArticles();
+      renderStats();
+    },
+    (err) => handleFirestoreError(err, 'get', 'site_settings/general')
+  );
+}
+
+async function loadLocalData() {
+  try {
+    const [ar, sr] = await Promise.all([
+      fetch('/data/articles.json'),
+      fetch('/data/scheduler-status.json'),
+    ]);
+    if (ar.ok) {
+      const j = await ar.json();
+      state.staticArticles = Array.isArray(j.articles) ? j.articles : [];
+    }
+    if (sr.ok) state.schedulerStatus = await sr.json();
+  } catch {}
+}
+
+function wireControls() {
+  if (window.self !== window.top) {
+    showAuthFallback('Pratinjau tersemat dapat memblokir popup Google Sign-In. Buka di tab browser baru untuk login.');
+  }
+
+  $('google-login-btn')?.addEventListener('click', async () => {
+    showAlert('');
+    try {
+      await signInWithPopup(auth, new GoogleAuthProvider());
+    } catch (err) {
+      const code = err?.code || '';
+      if (
+        code === 'auth/popup-blocked' ||
+        code === 'auth/popup-closed-by-user' ||
+        code === 'auth/cancelled-popup-request' ||
+        code === 'auth/unauthorized-domain'
+      ) {
+        showAuthFallback(
+          code === 'auth/unauthorized-domain'
+            ? 'Domain belum terotorisasi. Coba lagi beberapa saat di gadgetku.web.app/dashboard.'
+            : 'Popup login diblokir atau ditutup. Buka di tab browser baru untuk login.'
+        );
+      } else {
+        showAlert(`Login gagal: ${err?.message || code || 'Error tidak diketahui'}`);
+      }
+    }
+  });
+
+  const doLogout = async () => {
+    detachListeners();
+    state.events = [];
+    state.fsArticles = new Map();
+    await signOut(auth);
+  };
+  $('logout-btn')?.addEventListener('click', doLogout);
+  $('denied-logout-btn')?.addEventListener('click', doLogout);
+
+  document.querySelectorAll('[data-mode-btn]').forEach((btn) =>
+    btn.addEventListener('click', () => setMode(btn.dataset.modeBtn))
+  );
+
+  document.querySelectorAll('[data-range-days]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.rangeDays = Number(btn.dataset.rangeDays);
+      document.querySelectorAll('[data-range-days]').forEach((b) =>
+        b.setAttribute('aria-pressed', String(b === btn))
+      );
+      renderStats();
+    });
+  });
+
+  $('refresh-btn')?.addEventListener('click', () => {
+    if (isAuthorizedAdmin(state.user)) {
+      attachAdminListeners();
+      loadLocalData().then(() => { renderAutoPanel(); renderManageArticles(); renderStats(); });
+      toast('Diperbarui');
+    }
+  });
+
+  // Manage sub-tabs
+  const mTabs = Array.from(document.querySelectorAll('[data-manage-tab]'));
+  mTabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => activateManageTab(tab.id));
+    tab.addEventListener('keydown', (e) => {
+      let n = -1;
+      if (e.key === 'ArrowRight') n = (idx + 1) % mTabs.length;
+      else if (e.key === 'ArrowLeft') n = (idx - 1 + mTabs.length) % mTabs.length;
+      if (n >= 0) { e.preventDefault(); activateManageTab(mTabs[n].id); mTabs[n].focus(); }
+    });
+  });
+
+  // YouTube oEmbed quick fetch
+  $('yt-fetch-btn')?.addEventListener('click', async () => {
+    const url = $('art-yt-url').value.trim();
+    const vid = extractYouTubeId(url);
+    if (!vid) {
+      showAlert('URL YouTube tidak valid.');
+      return;
+    }
+    showAlert('');
+    try {
+      const res = await fetch(`https://www.youtube.com/oembed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${vid}`)}&format=json`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const oe = await res.json();
+      const ytTitle = String(oe.title || '').trim();
+      $('art-yt-title').value = ytTitle;
+      const prod = ytTitle.replace(/^unboxing\s+/i, '').replace(/[!?.]{2,}/g, '').slice(0, 70);
+      if (!$('art-product').value) $('art-product').value = prod;
+      if (!$('art-title').value) $('art-title').value = `${prod}: Ringkasan Review & Harga`;
+      if (!$('art-slug').value && !state.editingSlug) $('art-slug').value = sanitizeSlug(prod);
+      if (!$('art-image').value) $('art-image').value = `https://i.ytimg.com/vi/${vid}/maxresdefault.jpg`;
+      if (!$('art-image-alt').value) $('art-image-alt').value = `Thumbnail video YouTube: ${prod}`;
+      if (!$('art-affiliate').value) $('art-affiliate').value = `https://shopee.co.id/search?keyword=${encodeURIComponent(prod)}`;
+      if (!$('art-subid').value) $('art-subid').value = `${state.siteSettings.defaultSubId}_${sanitizeSlug(prod).replace(/-/g, '').slice(0, 12)}`;
+      toast('Info video diambil.');
+    } catch (err) {
+      showAlert(`Gagal ambil info YouTube: ${err.message}`);
+    }
+  });
+
+  $('art-product')?.addEventListener('input', () => {
+    if (state.editingSlug) return;
+    const prod = $('art-product').value.trim();
+    if (!prod) return;
+    if (!$('art-slug').dataset.manual) $('art-slug').value = sanitizeSlug(prod);
+  });
+  $('art-slug')?.addEventListener('input', () => {
+    $('art-slug').dataset.manual = $('art-slug').value.trim() ? '1' : '';
+  });
+  $('art-cancel-btn')?.addEventListener('click', resetEditorForm);
+
+  // Manual article publish / update
+  $('article-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+
+    const slug = sanitizeSlug($('art-slug').value);
+    if (!slug || slug.length < 2) {
+      showAlert('Slug wajib minimal 2 karakter (huruf kecil, angka, tanda hubung).');
+      return;
+    }
+    const affiliateUrl = $('art-affiliate').value.trim().replace(/^https:\/\//i, 'https://');
+    if (!/^https:\/\//i.test(affiliateUrl)) {
+      showAlert('Link affiliate wajib diawali https://');
+      return;
+    }
+    const priceIdr = Math.round(Number($('art-price').value) || 0);
+    const score = Math.min(10, Math.max(0, Number(Number($('art-score').value || 8.5).toFixed(1))));
+    const linesOf = (id, max, len) =>
+      String($(id).value || '')
+        .split('\n')
+        .map((x) => x.trim().slice(0, len))
+        .filter(Boolean)
+        .slice(0, max);
+
+    const payload = {
+      slug,
+      title: $('art-title').value.trim().slice(0, 200),
+      productName: $('art-product').value.trim().slice(0, 120),
+      brand: ($('art-brand').value.trim() || 'Gadget').slice(0, 60),
+      category: $('art-category').value,
+      priceIdr: Math.max(0, Math.min(500000000, priceIdr)),
+      priceLabel: formatPriceLabel(priceIdr),
+      score,
+      verdictBadge: $('art-badge').value.trim().slice(0, 40),
+      sellerTier: $('art-seller').value,
+      readTime: '2 mnt baca',
+      videoDate: $('art-video-date').value || todayWib(),
+      youtubeUrl: $('art-yt-url').value.trim().replace(/^https:\/\//i, 'https://').slice(0, 300),
+      youtubeTitle: $('art-yt-title').value.trim().slice(0, 200),
+      image: $('art-image').value.trim().replace(/^https:\/\//i, 'https://').slice(0, 500),
+      imageAlt: ($('art-image-alt').value.trim() || $('art-product').value.trim()).slice(0, 240),
+      affiliateUrl: affiliateUrl.slice(0, 500),
+      subId: $('art-subid').value.trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 80),
+      tldr: $('art-tldr').value.trim().slice(0, 600),
+      highlights: linesOf('art-highlights', 10, 280),
+      pros: linesOf('art-pros', 8, 240),
+      cons: linesOf('art-cons', 8, 240),
+      buyIf: $('art-buyif').value.trim().slice(0, 300),
+      skipIf: $('art-skipif').value.trim().slice(0, 300),
+      status: $('art-status').value === 'draft' ? 'draft' : 'publish',
+      source: state.editingSlug ? state.editingSource : 'manual',
+      updatedAt: serverTimestamp(),
+    };
+
+    showAlert('');
+    try {
+      await setDoc(doc(db, 'articles', slug), payload);
+      // Unhide if previously hidden
+      if (payload.status === 'publish' && (state.siteSettings.hiddenSlugs || []).includes(slug)) {
+        await saveSiteSettingsPatch({
+          hiddenSlugs: state.siteSettings.hiddenSlugs.filter((x) => x !== slug),
+        });
+      }
+      toast(state.editingSlug ? 'Perubahan disimpan.' : 'Artikel diposting!');
+      const link = $('art-published-link');
+      if (link) {
+        link.href = `/review/${slug}`;
+        link.textContent = `Lihat /review/${slug} →`;
+        link.hidden = payload.status !== 'publish';
+      }
+      if (!state.editingSlug) {
+        $('art-slug').dataset.manual = '';
+      }
+    } catch (err) {
+      handleFirestoreError(err, 'write', `articles/${slug}`);
+    }
+  });
+
+  // Article manager filter
+  $('manage-art-search')?.addEventListener('input', (e) => {
+    state.articleFilter = e.target.value;
+    renderManageArticles();
+  });
+
+  // Auto-publisher toggles
+  $('auto-publish-toggle')?.addEventListener('change', (e) =>
+    saveSiteSettingsPatch({ autoPublishEnabled: e.target.checked }, e.target.checked ? 'Auto-poster diaktifkan.' : 'Auto-poster dijeda.')
+  );
+  $('auto-skip-toggle')?.addEventListener('change', (e) =>
+    saveSiteSettingsPatch({ autoSkipNonReview: e.target.checked }, 'Filter non-review diperbarui.')
+  );
+
+  // Site settings form
+  $('site-settings-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const bUrl = $('site-banner-url').value.trim().replace(/^https:\/\//i, 'https://');
+    if (bUrl && !/^https:\/\//i.test(bUrl)) {
+      showAlert('URL banner wajib diawali https:// atau dikosongkan.');
+      return;
+    }
+    const subId = $('site-subid').value.trim();
+    if (!/^[a-zA-Z0-9_-]{1,40}$/.test(subId)) {
+      showAlert('Default Sub ID hanya boleh huruf, angka, _ dan - (1–40 karakter).');
+      return;
+    }
+    showAlert('');
+    await saveSiteSettingsPatch({
+      tagline: $('site-tagline').value.trim().slice(0, 240),
+      noticeText: $('site-notice').value.trim().slice(0, 240),
+      disclosureText: $('site-disclosure').value.trim().slice(0, 500),
+      defaultSubId: subId,
+      bannerEnabled: Boolean($('site-banner-enabled').checked),
+      bannerText: $('site-banner-text').value.trim().slice(0, 200),
+      bannerUrl: bUrl.slice(0, 400),
+    });
+  });
+
+  $('export-csv-btn')?.addEventListener('click', exportCsv);
+  $('open-reset-btn')?.addEventListener('click', promptResetStats);
+
+  // Shared confirmation dialog
+  const confirmDialog = $('confirm-dialog');
+  confirmDialog?.addEventListener('close', () => {
+    const val = confirmDialog.returnValue;
+    confirmDialog.returnValue = '';
+    const fn = state.pendingConfirm;
+    state.pendingConfirm = null;
+    if (val === 'confirm' && typeof fn === 'function') fn();
+  });
+  if (confirmDialog && !('closedBy' in HTMLDialogElement.prototype)) {
+    const outside = (ev, el) => {
+      const r = el.getBoundingClientRect();
+      return ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom;
+    };
+    let downOut = false;
+    confirmDialog.addEventListener('pointerdown', (ev) => { downOut = outside(ev, confirmDialog); });
+    confirmDialog.addEventListener('pointerup', (ev) => { if (downOut && outside(ev, confirmDialog)) confirmDialog.close(); });
+  }
+
+  initFormAriaSync();
+}
+
+async function init() {
+  wireControls();
+  resetEditorForm();
+  await loadLocalData();
+  renderAutoPanel();
+  renderManageArticles();
+
+  onAuthStateChanged(auth, (user) => {
+    state.user = user;
+    detachListeners();
+    showAlert('');
+
+    if (!user) {
+      switchAuthScreen('auth');
+      return;
+    }
+    if (!isAuthorizedAdmin(user)) {
+      const emailEl = $('denied-email');
+      if (emailEl) emailEl.textContent = user.email || '(tanpa email)';
+      switchAuthScreen('denied');
+      return;
+    }
+    switchAuthScreen('app');
+    renderStats();
+    renderManageArticles();
+    renderAutoPanel();
+    attachAdminListeners();
+  });
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();

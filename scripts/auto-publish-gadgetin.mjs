@@ -1,0 +1,1009 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import sharp from 'sharp';
+import { GoogleGenAI } from '@google/genai';
+import {
+  extractYouTubeId,
+  parseCsv,
+  sanitizeSlug,
+  validateProductCompliance,
+} from './sync.mjs';
+
+const ROOT_DIR = path.resolve(import.meta.dirname, '..');
+const DATA_DIR = path.join(ROOT_DIR, 'data');
+const CSV_PATH = path.join(DATA_DIR, 'articles.csv');
+const QUEUE_PATH = path.join(DATA_DIR, 'channel-queue.json');
+const IMG_DIR = path.join(ROOT_DIR, 'src', 'assets', 'images');
+const FB_CFG_PATH = path.join(ROOT_DIR, 'firebase-applet-config.json');
+
+const CHANNEL_ID = 'UC1dI4tO13ApuSX0QeX8pHng';
+const CHANNEL_URL = 'https://www.youtube.com/@GadgetIn/videos';
+const RSS_URL = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
+const UA =
+  'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36';
+const HDRS = { 'User-Agent': UA, 'Accept-Language': 'id-ID,id;q=0.9,en;q=0.8' };
+
+const CSV_HEADERS = [
+  'slug',
+  'title',
+  'product_name',
+  'brand',
+  'category',
+  'price_idr',
+  'price_label',
+  'score',
+  'verdict_badge',
+  'seller_tier',
+  'read_time',
+  'video_date',
+  'youtube_url',
+  'youtube_title',
+  'image',
+  'image_alt',
+  'affiliate_url',
+  'sub_id',
+  'tldr',
+  'highlights',
+  'pros',
+  'cons',
+  'buy_if',
+  'skip_if',
+  'specs_json',
+  'featured',
+  'status',
+];
+
+const FORBIDDEN_VIDEO_PATTERNS = [
+  /\bkw\b/i,
+  /\bsupercopy\b/i,
+  /\breplika\b/i,
+  /\bpalsu\b/i,
+  /\brokok\b/i,
+  /\bvape\b/i,
+  /\bliquid\s+vape\b/i,
+  /\bpod\b/i,
+  /\btembakau\b/i,
+  /\bsusu\s+formula\b/i,
+  /\bsufor\b/i,
+  /\bsenjata\b/i,
+  /\bjudi\b/i,
+  /\bslot\b/i,
+  /\bjasa\b/i,
+];
+
+const NON_REVIEW_PATTERNS = [
+  /^soal\s+/i,
+  /\bklarifikasi\b/i,
+  /\bmaaf\b/i,
+  /\bterima\s+kasih\b/i,
+  /\bgiveaway\b/i,
+  /\bq\s*&\s*a\b/i,
+  /\bvlog\b/i,
+  /\bbehind\s+the\s+scenes\b/i,
+  /\btour\s+(?:studio|kantor|rumah)\b/i,
+  /\bsalaam\b/i,
+  /\blive\s+stream\b/i,
+  /\bpengumuman\b/i,
+  /\bpodcast\b/i,
+];
+
+const REVIEW_SIGNAL_PATTERNS = [
+  /\bunboxing\b/i,
+  /\breview\b/i,
+  /\bhands[- ]?on\b/i,
+  /\btes\b/i,
+  /\bvs\b/i,
+  /\brekomendasi\b/i,
+  /\biphone\b/i,
+  /\bsamsung\b/i,
+  /\bgalaxy\b/i,
+  /\bxiaomi\b/i,
+  /\bredmi\b/i,
+  /\bpoco\b/i,
+  /\boppo\b/i,
+  /\bvivo\b/i,
+  /\biqoo\b/i,
+  /\brealme\b/i,
+  /\binfinix\b/i,
+  /\btecno\b/i,
+  /\bitel\b/i,
+  /\basus\b/i,
+  /\brog\b/i,
+  /\bhuawei\b/i,
+  /\bhonor\b/i,
+  /\bmacbook\b/i,
+  /\bipad\b/i,
+  /\blaptop\b/i,
+  /\btablet\b/i,
+  /\btws\b/i,
+  /\bsmartwatch\b/i,
+  /\bcharger\b/i,
+  /\bpower\s*bank\b/i,
+  /\bcamera|kamera\b/i,
+  /\bmonitor\b/i,
+  /\bmouse\b/i,
+  /\bkeyboard\b/i,
+  /\bheadphone\b/i,
+  /\bplaystation|ps5|nintendo|switch\b/i,
+  /\bhp\b/i,
+  /\bandroid\b/i,
+];
+
+const KNOWN_BRANDS = [
+  'Samsung',
+  'Apple',
+  'iPhone',
+  'iPad',
+  'MacBook',
+  'Xiaomi',
+  'Redmi',
+  'POCO',
+  'OPPO',
+  'vivo',
+  'iQOO',
+  'realme',
+  'Infinix',
+  'TECNO',
+  'itel',
+  'ASUS',
+  'ROG',
+  'Lenovo',
+  'Acer',
+  'HP',
+  'Huawei',
+  'HONOR',
+  'Google',
+  'Pixel',
+  'Nothing',
+  'CMF',
+  'Motorola',
+  'Nokia',
+  'Sony',
+  'Nintendo',
+  'Anker',
+  'Baseus',
+  'Ugreen',
+  'Soundcore',
+  'JBL',
+  'Sennheiser',
+  'Edifier',
+  'Garmin',
+  'Amazfit',
+  'DJI',
+  'Insta360',
+  'Sharp',
+  'Nubia',
+  'ZTE',
+  'Meizu',
+  'OnePlus',
+];
+
+function decodeXml(str = '') {
+  return String(str)
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&apos;/g, "'");
+}
+
+function csvCell(val) {
+  const s = String(val ?? '').replace(/\r?\n/g, ' ').trim();
+  if (/[",]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+  return s;
+}
+
+function serializeCsv(headers, rows) {
+  const lines = [headers.join(',')];
+  for (const r of rows) {
+    lines.push(headers.map((h) => csvCell(r[h])).join(','));
+  }
+  return `${lines.join('\n')}\n`;
+}
+
+function parseDurationSec(text = '') {
+  const clean = String(text).trim().replace(/\./g, ':');
+  if (!/^\d+(?::\d{2}){1,2}$/.test(clean)) return null;
+  const parts = clean.split(':').map(Number);
+  if (parts.length === 2) return parts[0] * 60 + parts[1];
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  return null;
+}
+
+function parseRelativeDateWib(text = '') {
+  const t = String(text).toLowerCase();
+  const now = Date.now();
+  const num = Number((t.match(/(\d+)/) || [])[1] || 0);
+  let deltaDays = 0;
+  if (/detik|menit|jam|hari ini/.test(t)) deltaDays = 0;
+  else if (/hari/.test(t)) deltaDays = num || 1;
+  else if (/minggu/.test(t)) deltaDays = (num || 1) * 7;
+  else if (/bulan/.test(t)) deltaDays = (num || 1) * 30;
+  else if (/tahun/.test(t)) deltaDays = (num || 1) * 365;
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Jakarta',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date(now - deltaDays * 86400000));
+}
+
+function extractLockupVideos(obj, out = [], seen = new Set()) {
+  if (!obj || typeof obj !== 'object') return out;
+  if (Array.isArray(obj)) {
+    for (const item of obj) extractLockupVideos(item, out, seen);
+    return out;
+  }
+  if (obj.lockupViewModel && typeof obj.lockupViewModel === 'object') {
+    const lm = obj.lockupViewModel;
+    const vid = lm.contentId || '';
+    if (/^[A-Za-z0-9_-]{11}$/.test(vid) && !seen.has(vid)) {
+      const meta = lm.metadata?.lockupMetadataViewModel || {};
+      const title = meta.title?.content || '';
+      const rows = meta.metadata?.contentMetadataViewModel?.metadataRows || [];
+      let publishedText = '';
+      for (const row of rows) {
+        for (const p of row.metadataParts || []) {
+          const txt = p?.text?.content || '';
+          if (/lalu|ago|hari|minggu|bulan|tahun|jam|menit/i.test(txt)) publishedText = txt;
+        }
+      }
+      const overlays = lm.contentImage?.thumbnailViewModel?.overlays || [];
+      let durationText = '';
+      for (const ov of overlays) {
+        for (const b of ov.thumbnailBottomOverlayViewModel?.badges || []) {
+          const bt = b.thumbnailBadgeViewModel?.text || '';
+          if (/^\d+[:.]\d{2}/.test(bt)) durationText = bt;
+        }
+      }
+      if (title) {
+        seen.add(vid);
+        out.push({
+          videoId: vid,
+          title,
+          publishedAt: parseRelativeDateWib(publishedText),
+          publishedText,
+          durationSec: parseDurationSec(durationText),
+          description: '',
+        });
+      }
+    }
+  }
+  if (obj.videoRenderer && typeof obj.videoRenderer === 'object') {
+    const vr = obj.videoRenderer;
+    const vid = vr.videoId || '';
+    if (/^[A-Za-z0-9_-]{11}$/.test(vid) && !seen.has(vid)) {
+      const title = (vr.title?.runs || []).map((r) => r.text || '').join('') || vr.title?.simpleText || '';
+      const publishedText = vr.publishedTimeText?.simpleText || '';
+      const durationText = vr.lengthText?.simpleText || '';
+      if (title) {
+        seen.add(vid);
+        out.push({
+          videoId: vid,
+          title,
+          publishedAt: parseRelativeDateWib(publishedText),
+          publishedText,
+          durationSec: parseDurationSec(durationText),
+          description: '',
+        });
+      }
+    }
+  }
+  for (const val of Object.values(obj)) {
+    if (val && typeof val === 'object') extractLockupVideos(val, out, seen);
+  }
+  return out;
+}
+
+function findContinuationToken(obj) {
+  if (!obj || typeof obj !== 'object') return null;
+  if (Array.isArray(obj)) {
+    for (const item of obj) {
+      const tok = findContinuationToken(item);
+      if (tok) return tok;
+    }
+    return null;
+  }
+  if (obj.continuationCommand?.token && typeof obj.continuationCommand.token === 'string') {
+    return obj.continuationCommand.token;
+  }
+  for (const val of Object.values(obj)) {
+    if (val && typeof val === 'object') {
+      const tok = findContinuationToken(val);
+      if (tok) return tok;
+    }
+  }
+  return null;
+}
+
+function findInitialData(html) {
+  const marker = 'var ytInitialData = ';
+  const idx = html.indexOf(marker);
+  if (idx === -1) return null;
+  let start = html.indexOf('{', idx + marker.length);
+  if (start === -1) return null;
+  let depth = 0;
+  let inStr = false;
+  let esc = false;
+  for (let i = start; i < html.length; i += 1) {
+    const ch = html[i];
+    if (inStr) {
+      if (esc) esc = false;
+      else if (ch === '\\') esc = true;
+      else if (ch === '"') inStr = false;
+      continue;
+    }
+    if (ch === '"') inStr = true;
+    else if (ch === '{') depth += 1;
+    else if (ch === '}') {
+      depth -= 1;
+      if (depth === 0) return JSON.parse(html.slice(start, i + 1));
+    }
+  }
+  return null;
+}
+
+async function fetchRssVideos() {
+  const res = await fetch(RSS_URL, { headers: HDRS });
+  if (!res.ok) throw new Error(`RSS HTTP ${res.status}`);
+  const xml = await res.text();
+  const entries = xml.match(/<entry>[\s\S]*?<\/entry>/g) || [];
+  const videos = [];
+  for (const entry of entries) {
+    const videoId = (entry.match(/<yt:videoId>([^<]+)<\/yt:videoId>/) || [])[1]?.trim() || '';
+    const title = decodeXml((entry.match(/<title>([\s\S]*?)<\/title>/) || [])[1]?.trim() || '');
+    const published = (entry.match(/<published>([^<]+)<\/published>/) || [])[1]?.trim() || '';
+    const description = decodeXml(
+      (entry.match(/<media:description>([\s\S]*?)<\/media:description>/) || [])[1]?.trim() || ''
+    );
+    if (/^[A-Za-z0-9_-]{11}$/.test(videoId) && title) {
+      videos.push({
+        videoId,
+        title,
+        publishedAt: published.slice(0, 10) || parseRelativeDateWib(''),
+        publishedText: '',
+        durationSec: null,
+        description: description.slice(0, 2000),
+      });
+    }
+  }
+  return videos;
+}
+
+async function fetchAllChannelVideos(maxPages = 45) {
+  const htmlRes = await fetch(CHANNEL_URL, { headers: HDRS });
+  if (!htmlRes.ok) throw new Error(`Channel page HTTP ${htmlRes.status}`);
+  const html = await htmlRes.text();
+  const apiKey = (html.match(/"INNERTUBE_API_KEY":"([^"]+)"/) || [])[1] || '';
+  const initialData = findInitialData(html);
+  if (!initialData) throw new Error('ytInitialData tidak ditemukan di halaman channel');
+
+  const seen = new Set();
+  const videos = [];
+  extractLockupVideos(initialData, videos, seen);
+  let token = findContinuationToken(initialData);
+  let page = 1;
+  let backfillComplete = !token;
+
+  while (token && apiKey && page < maxPages) {
+    page += 1;
+    const payload = {
+      context: {
+        client: {
+          clientName: 'WEB',
+          clientVersion: '2.20261201.00.00',
+          hl: 'id',
+          gl: 'ID',
+        },
+      },
+      continuation: token,
+    };
+    const res = await fetch(`https://www.youtube.com/youtubei/v1/browse?key=${apiKey}`, {
+      method: 'POST',
+      headers: { ...HDRS, 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) {
+      console.warn(`[auto] Paginasi berhenti di halaman ${page} (HTTP ${res.status})`);
+      break;
+    }
+    const json = await res.json();
+    const before = videos.length;
+    extractLockupVideos(json, videos, seen);
+    const nextToken = findContinuationToken(json);
+    if (!nextToken || nextToken === token || videos.length === before) {
+      backfillComplete = !nextToken || videos.length === before;
+      token = null;
+      break;
+    }
+    token = nextToken;
+    await new Promise((r) => setTimeout(r, 150));
+  }
+  if (!token) backfillComplete = true;
+  return { videos, backfillComplete, pagesFetched: page };
+}
+
+export function classifyVideoEligibility(video, { skipNonReview = true } = {}) {
+  const title = String(video.title || '');
+  const hay = `${title} ${video.description || ''}`;
+  for (const rx of FORBIDDEN_VIDEO_PATTERNS) {
+    if (rx.test(title)) {
+      return { eligible: false, reason: `forbidden:${rx.source}` };
+    }
+  }
+  if (video.durationSec !== null && video.durationSec !== undefined && video.durationSec > 0 && video.durationSec < 120) {
+    if (skipNonReview) return { eligible: false, reason: `short_video:${video.durationSec}s` };
+  }
+  if (skipNonReview) {
+    const looksNonReview = NON_REVIEW_PATTERNS.some((rx) => rx.test(title));
+    const hasReviewSignal = REVIEW_SIGNAL_PATTERNS.some((rx) => rx.test(hay));
+    if (looksNonReview && !/\bunboxing|review|tes\s+kamera|vs\b/i.test(title)) {
+      return { eligible: false, reason: 'non_review_title' };
+    }
+    if (!hasReviewSignal) {
+      return { eligible: false, reason: 'no_gadget_review_signal' };
+    }
+  }
+  return { eligible: true, reason: 'ok' };
+}
+
+async function fetchRemoteSiteSettings() {
+  try {
+    const cfg = JSON.parse(await fs.readFile(FB_CFG_PATH, 'utf8'));
+    const dbId = encodeURIComponent(cfg.firestoreDatabaseId || '(default)');
+    const url = `https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/${dbId}/documents/site_settings/general?key=${encodeURIComponent(cfg.apiKey)}`;
+    const res = await fetch(url);
+    if (!res.ok) return { autoPublishEnabled: true, autoSkipNonReview: true, defaultSubId: 'webapp_gadgetku' };
+    const doc = await res.json();
+    const f = doc.fields || {};
+    return {
+      autoPublishEnabled: f.autoPublishEnabled?.booleanValue !== false,
+      autoSkipNonReview: f.autoSkipNonReview?.booleanValue !== false,
+      defaultSubId: f.defaultSubId?.stringValue || 'webapp_gadgetku',
+    };
+  } catch {
+    return { autoPublishEnabled: true, autoSkipNonReview: true, defaultSubId: 'webapp_gadgetku' };
+  }
+}
+
+async function fetchPublishedFirestoreVideoIds() {
+  const ids = new Set();
+  try {
+    const cfg = JSON.parse(await fs.readFile(FB_CFG_PATH, 'utf8'));
+    const dbId = encodeURIComponent(cfg.firestoreDatabaseId || '(default)');
+    const url = `https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/${dbId}/documents:runQuery?key=${encodeURIComponent(cfg.apiKey)}`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        structuredQuery: {
+          from: [{ collectionId: 'articles' }],
+          where: {
+            fieldFilter: {
+              field: { fieldPath: 'status' },
+              op: 'EQUAL',
+              value: { stringValue: 'publish' },
+            },
+          },
+          limit: 500,
+        },
+      }),
+    });
+    if (!res.ok) return ids;
+    const rows = await res.json();
+    for (const row of rows) {
+      const ytUrl = row?.document?.fields?.youtubeUrl?.stringValue || '';
+      const ytId = extractYouTubeId(ytUrl);
+      if (ytId) ids.add(ytId);
+    }
+  } catch {}
+  return ids;
+}
+
+async function loadQueue() {
+  try {
+    return JSON.parse(await fs.readFile(QUEUE_PATH, 'utf8'));
+  } catch {
+    return {
+      channelId: CHANNEL_ID,
+      channelHandle: '@GadgetIn',
+      backfillComplete: false,
+      lastCatalogSyncAt: '',
+      lastRunAt: '',
+      lastResult: 'initialized',
+      processedIds: [],
+      skipped: [],
+      videos: [],
+    };
+  }
+}
+
+async function downloadThumbnailWebp(videoId, slug) {
+  await fs.mkdir(IMG_DIR, { recursive: true });
+  const candidates = [
+    `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`,
+    `https://i.ytimg.com/vi/${videoId}/sddefault.jpg`,
+    `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+  ];
+  let rawBuf = null;
+  for (const url of candidates) {
+    try {
+      const res = await fetch(url, { headers: HDRS });
+      if (!res.ok) continue;
+      const buf = Buffer.from(await res.arrayBuffer());
+      if (buf.length < 4000) continue;
+      const meta = await sharp(buf).metadata();
+      if ((meta.width || 0) >= 320) {
+        rawBuf = buf;
+        break;
+      }
+    } catch {}
+  }
+  if (!rawBuf) throw new Error(`Gagal mengunduh thumbnail untuk video ${videoId}`);
+
+  const outFile = `${slug}.webp`;
+  const outPath = path.join(IMG_DIR, outFile);
+  let quality = 80;
+  let webpBuf = await sharp(rawBuf)
+    .resize(800, 450, { fit: 'cover', position: 'center' })
+    .webp({ quality })
+    .toBuffer();
+  while (webpBuf.length > 88 * 1024 && quality > 45) {
+    quality -= 8;
+    webpBuf = await sharp(rawBuf)
+      .resize(800, 450, { fit: 'cover', position: 'center' })
+      .webp({ quality })
+      .toBuffer();
+  }
+  await fs.writeFile(outPath, webpBuf);
+  return { filename: outFile, bytes: webpBuf.length };
+}
+
+function guessBrand(title) {
+  for (const b of KNOWN_BRANDS) {
+    if (b === 'HP' && !/\bHP\s+(?:Laptop|Pavilion|Victus|Omen|Envy|EliteBook|ProBook|Spectre|OmniBook)\b/i.test(title)) continue;
+    const rx = new RegExp(`\\b${b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+    if (rx.test(title)) {
+      if (/^iphone$/i.test(b) || /^ipad$/i.test(b) || /^macbook$/i.test(b)) return 'Apple';
+      if (/^pixel$/i.test(b)) return 'Google';
+      if (/^rog$/i.test(b)) return 'ASUS';
+      if (/^soundcore$/i.test(b)) return 'Anker';
+      return b;
+    }
+  }
+  return 'Gadget';
+}
+
+function guessPriceIdr(text) {
+  const clean = String(text || '');
+  const jt = clean.match(/rp\s*(\d{1,3}(?:[.,]\d{1,2})?)\s*(?:jt|juta)/i) || clean.match(/(\d{1,2}(?:[.,]\d{1,2})?)\s*jutaan/i);
+  if (jt) {
+    const n = Number(jt[1].replace(',', '.'));
+    if (Number.isFinite(n) && n >= 0.3 && n <= 200) return Math.round(n * 1_000_000);
+  }
+  const rb = clean.match(/rp\s*(\d{2,3})\s*(?:rb|ribu)/i);
+  if (rb) {
+    const n = Number(rb[1]);
+    if (Number.isFinite(n) && n >= 20 && n <= 999) return n * 1000;
+  }
+  return 3999000;
+}
+
+function formatPriceLabel(priceIdr) {
+  if (!priceIdr) return 'Cek Harga';
+  if (priceIdr >= 1_000_000) {
+    const jt = priceIdr / 1_000_000;
+    const str = Number.isInteger(jt) ? String(jt) : jt.toFixed(1).replace('.', ',').replace(/,0$/, '');
+    return `~Rp ${str} jt`;
+  }
+  return `~Rp ${Math.round(priceIdr / 1000)} rb`;
+}
+
+function guessCategory(title, priceIdr) {
+  if (/\btws|earbud|headphone|speaker|laptop|macbook|notebook|ipad|tablet|smartwatch|watch|charger|power\s*bank|mouse|keyboard|monitor|kamera|drone|console|ps5|switch\b/i.test(title)) {
+    return 'aksesoris';
+  }
+  if (/\bfold|flip|lipat|robot|duo|tri[- ]?fold|unik\b/i.test(title)) {
+    return 'lipat-unik';
+  }
+  if (priceIdr > 0 && priceIdr <= 2_900_000) return 'budget';
+  if (priceIdr >= 8_000_000) return 'flagship';
+  return 'midrange';
+}
+
+function cleanProductName(title) {
+  let s = String(title || '')
+    .replace(/\s*[-–|—]\s*unboxing.*$/i, '')
+    .replace(/^unboxing\s+(?:&\s*review\s+|singkat\s+)?/i, '')
+    .replace(/^review\s+(?:singkat\s+|lengkap\s+)?/i, '')
+    .replace(/\s*indonesia!*\s*$/i, '')
+    .replace(/[!?.]+$/g, '').replace(/[!?.]{2,}/g, '')
+    .trim();
+  const dashSplit = s.split(/\s+[-–|—]\s+/);
+  if (dashSplit.length > 1) {
+    const candidate = dashSplit[dashSplit.length - 1].trim();
+    if (candidate.length >= 4 && candidate.length <= 60) s = candidate;
+    else s = dashSplit[0].trim();
+  }
+  return s.slice(0, 65).trim() || 'Gadget Pilihan';
+}
+
+function buildDeterministicArticle(video, existingSlugs, defaultSubId) {
+  const ytTitle = video.title.trim();
+  const productName = cleanProductName(ytTitle);
+  const brand = guessBrand(`${ytTitle} ${video.description || ''}`);
+  const priceIdr = guessPriceIdr(`${ytTitle} ${video.description || ''}`);
+  const category = guessCategory(ytTitle, priceIdr);
+  let slug = sanitizeSlug(productName) || sanitizeSlug(`gadget-${video.videoId}`);
+  if (existingSlugs.has(slug)) slug = sanitizeSlug(`${slug}-${video.videoId.slice(0, 4)}`);
+
+  const shortDesc = (video.description || '')
+    .split('\n')
+    .map((l) => l.trim())
+    .filter((l) => l.length > 20 && !/https?:\/\//i.test(l) && !/^#/.test(l))
+    .slice(0, 2)
+    .join(' ')
+    .slice(0, 260);
+
+  const subId = `${defaultSubId}_${category.replace(/-/g, '')}_${slug.replace(/-/g, '').slice(0, 12)}`;
+  const kw = encodeURIComponent(`${productName} official`);
+  const catLabel =
+    category === 'flagship'
+      ? 'Flagship & Performa'
+      : category === 'lipat-unik'
+        ? 'Lipat & Unik'
+        : category === 'budget'
+          ? '2 Jutaan'
+          : category === 'aksesoris'
+            ? 'Aksesoris & Lainnya'
+            : 'Midrange';
+
+  return {
+    slug,
+    title: `${productName}: Ringkasan Review, Harga & Plus-Minus`,
+    product_name: productName,
+    brand,
+    category,
+    price_idr: String(priceIdr),
+    price_label: formatPriceLabel(priceIdr),
+    score: '8.4',
+    verdict_badge: 'Review Terbaru',
+    seller_tier: 'Shopee Mall',
+    read_time: '2 mnt baca',
+    video_date: video.publishedAt || parseRelativeDateWib(''),
+    youtube_url: `https://www.youtube.com/watch?v=${video.videoId}`,
+    youtube_title: ytTitle,
+    image: `${slug}.webp`,
+    image_alt: `Thumbnail video YouTube GadgetIn: ${productName}`,
+    affiliate_url: `https://shopee.co.id/search?keyword=${kw}`,
+    sub_id: subId,
+    tldr:
+      shortDesc ||
+      `Ringkasan cepat ${productName} berdasarkan video publik GadgetIn: cek poin utama, kelebihan, dan link toko resmi sebelum membeli.`,
+    highlights: [
+      `Pembahasan utama mengacu pada video publik GadgetIn berjudul "${ytTitle}"`,
+      `Masuk segmen ${catLabel} dengan estimasi harga ${formatPriceLabel(priceIdr)}`,
+      'Perhatikan promo voucher toko resmi untuk mendapatkan harga terbaik',
+      'Bandingkan varian memori dan garansi resmi sebelum checkout',
+      'Cek ulasan pembeli terbaru di tautan resmi Shopee',
+    ].join('|'),
+    pros: [
+      `Menarik di kelas ${catLabel}`,
+      'Banyak dibahas dalam video ulasan GadgetIn',
+      'Opsi produk resmi tersedia di Shopee Mall / Star+',
+    ].join('|'),
+    cons: [
+      'Harga dan stok dapat berubah cepat mengikuti promo',
+      'Tonton video lengkap referensi untuk detail pengujian lapangan',
+    ].join('|'),
+    buy_if: `Kamu sedang mencari ${productName} atau pembanding sekelas ${catLabel}`,
+    skip_if: 'Kamu sudah memakai unit serupa atau menunggu penyesuaian harga promo',
+    specs_json: JSON.stringify({
+      Brand: brand,
+      Kategori: catLabel,
+      Estimasi: formatPriceLabel(priceIdr),
+      Sumber: 'Ringkasan Video GadgetIn',
+    }),
+    featured: 'false',
+    status: 'publish',
+  };
+}
+
+async function generateArticleWithGemini(video, existingSlugs, defaultSubId) {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) return null;
+
+  const ai = new GoogleGenAI({ apiKey });
+  const schema = {
+    type: 'object',
+    properties: {
+      title: { type: 'string' },
+      product_name: { type: 'string' },
+      brand: { type: 'string' },
+      category: { type: 'string', enum: ['flagship', 'lipat-unik', 'midrange', 'budget', 'aksesoris'] },
+      price_idr: { type: 'integer' },
+      score: { type: 'number' },
+      verdict_badge: { type: 'string' },
+      tldr: { type: 'string' },
+      highlights: { type: 'array', items: { type: 'string' } },
+      pros: { type: 'array', items: { type: 'string' } },
+      cons: { type: 'array', items: { type: 'string' } },
+      buy_if: { type: 'string' },
+      skip_if: { type: 'string' },
+      specs: {
+        type: 'object',
+        additionalProperties: { type: 'string' },
+      },
+    },
+    required: [
+      'title',
+      'product_name',
+      'brand',
+      'category',
+      'price_idr',
+      'score',
+      'verdict_badge',
+      'tldr',
+      'highlights',
+      'pros',
+      'cons',
+      'buy_if',
+      'skip_if',
+      'specs',
+    ],
+  };
+
+  const prompt = [
+    'Tulis ringkasan artikel review gadget berbahasa Indonesia yang padat, objektif, orisinal, dan ramah pembaca HP berdasarkan metadata video publik YouTube GadgetIn berikut.',
+    'Aturan ketat: JANGAN menyalin link afiliasi siapa pun, JANGAN menyebut tahun secara kaku (evergreen), JANGAN mengarang fakta spesifik yang tidak masuk akal.',
+    `Judul video: ${video.title}`,
+    `Tanggal: ${video.publishedAt}`,
+    `Deskripsi: ${(video.description || '(tidak ada deskripsi)').slice(0, 1400)}`,
+    'Format: highlights (5 poin), pros (3 poin), cons (2-3 poin), score (7.0-9.5), price_idr (estimasi realistis Rupiah bulat), verdict_badge (maks 3 kata tanpa tahun).',
+  ].join('\n');
+
+  const res = await ai.interactions.create({
+    model: 'gemini-helium',
+    input: prompt,
+    response_format: {
+      type: 'text',
+      mime_type: 'application/json',
+      schema,
+    },
+  });
+
+  const rawText = res?.output_text || '';
+  const data = JSON.parse(rawText);
+  const productName = String(data.product_name || cleanProductName(video.title)).slice(0, 70);
+  let slug = sanitizeSlug(productName) || sanitizeSlug(`gadget-${video.videoId}`);
+  if (existingSlugs.has(slug)) slug = sanitizeSlug(`${slug}-${video.videoId.slice(0, 4)}`);
+  const priceIdr = Math.max(50000, Math.min(200000000, Math.round(Number(data.price_idr) || guessPriceIdr(video.title))));
+  const category = ['flagship', 'lipat-unik', 'midrange', 'budget', 'aksesoris'].includes(data.category)
+    ? data.category
+    : guessCategory(video.title, priceIdr);
+  const score = Math.min(9.8, Math.max(6.0, Number(data.score) || 8.4)).toFixed(1);
+  const subId = `${defaultSubId}_${category.replace(/-/g, '')}_${slug.replace(/-/g, '').slice(0, 12)}`;
+
+  return {
+    slug,
+    title: String(data.title || `${productName}: Ringkasan Review & Harga`).slice(0, 140),
+    product_name: productName,
+    brand: String(data.brand || guessBrand(video.title)).slice(0, 40),
+    category,
+    price_idr: String(priceIdr),
+    price_label: formatPriceLabel(priceIdr),
+    score,
+    verdict_badge: String(data.verdict_badge || 'Review Terbaru').replace(/\b20\d{2}\b/g, '').trim().slice(0, 30),
+    seller_tier: 'Shopee Mall',
+    read_time: '2 mnt baca',
+    video_date: video.publishedAt || parseRelativeDateWib(''),
+    youtube_url: `https://www.youtube.com/watch?v=${video.videoId}`,
+    youtube_title: video.title.trim(),
+    image: `${slug}.webp`,
+    image_alt: `Thumbnail video YouTube GadgetIn: ${productName}`,
+    affiliate_url: `https://shopee.co.id/search?keyword=${encodeURIComponent(`${productName} official`)}`,
+    sub_id: subId,
+    tldr: String(data.tldr || '').slice(0, 380),
+    highlights: (Array.isArray(data.highlights) ? data.highlights : []).slice(0, 5).map((x) => String(x).replace(/\|/g, '/').trim()).filter(Boolean).join('|'),
+    pros: (Array.isArray(data.pros) ? data.pros : []).slice(0, 4).map((x) => String(x).replace(/\|/g, '/').trim()).filter(Boolean).join('|'),
+    cons: (Array.isArray(data.cons) ? data.cons : []).slice(0, 4).map((x) => String(x).replace(/\|/g, '/').trim()).filter(Boolean).join('|'),
+    buy_if: String(data.buy_if || '').slice(0, 220),
+    skip_if: String(data.skip_if || '').slice(0, 220),
+    specs_json: JSON.stringify(data.specs && typeof data.specs === 'object' ? data.specs : { Brand: guessBrand(video.title) }),
+    featured: 'false',
+    status: 'publish',
+  };
+}
+
+function mergeVideos(existing, incoming, prepend = false) {
+  const byId = new Map(existing.map((v) => [v.videoId, v]));
+  const added = [];
+  for (const v of incoming) {
+    if (!v?.videoId) continue;
+    const prev = byId.get(v.videoId);
+    if (prev) {
+      if (!prev.description && v.description) prev.description = v.description;
+      if (v.publishedAt && (!prev.publishedAt || prev.publishedText)) {
+        prev.publishedAt = v.publishedAt;
+        prev.publishedText = '';
+      }
+      if (!prev.durationSec && v.durationSec) prev.durationSec = v.durationSec;
+    } else {
+      byId.set(v.videoId, v);
+      added.push(v);
+    }
+  }
+  return prepend ? [...added, ...existing] : [...existing, ...added];
+}
+
+async function main() {
+  const args = new Set(process.argv.slice(2));
+  const initOnly = args.has('--init-queue');
+  const dryRun = args.has('--dry-run');
+
+  const settings = await fetchRemoteSiteSettings();
+  if (!initOnly && !dryRun && !settings.autoPublishEnabled) {
+    console.log('[auto] Auto-poster sedang dijeda (autoPublishEnabled=false). Keluar.');
+    return;
+  }
+
+  const csvRaw = await fs.readFile(CSV_PATH, 'utf8');
+  const csvRows = parseCsv(csvRaw);
+  const existingSlugs = new Set(csvRows.map((r) => sanitizeSlug(r.slug)));
+  const existingVideoIds = new Set(
+    csvRows.map((r) => extractYouTubeId(r.youtube_url)).filter(Boolean)
+  );
+  const remoteVideoIds = await fetchPublishedFirestoreVideoIds();
+  const queue = await loadQueue();
+  const processedSet = new Set([...(queue.processedIds || []), ...existingVideoIds, ...remoteVideoIds]);
+  const skippedMap = new Map((queue.skipped || []).map((s) => [s.videoId, s]));
+
+  // 1. Always check RSS feed first for brand-new uploads
+  try {
+    const rssVideos = await fetchRssVideos();
+    queue.videos = mergeVideos(queue.videos || [], rssVideos, true);
+    console.log(`[auto] RSS feed diperiksa: ${rssVideos.length} video terbaru.`);
+  } catch (err) {
+    console.warn(`[auto] Gagal fetch RSS: ${err.message}`);
+  }
+
+  // 2. Full catalog backfill when initializing, empty, or stale (> 24h while incomplete)
+  const lastSyncMs = queue.lastCatalogSyncAt ? Date.parse(queue.lastCatalogSyncAt) : 0;
+  const needCatalog =
+    initOnly ||
+    !queue.videos?.length ||
+    (!queue.backfillComplete && Date.now() - lastSyncMs > 24 * 3600 * 1000);
+
+  if (needCatalog) {
+    try {
+      const cat = await fetchAllChannelVideos(65);
+      queue.videos = mergeVideos(queue.videos || [], cat.videos, false);
+      queue.backfillComplete = cat.backfillComplete;
+      queue.lastCatalogSyncAt = new Date().toISOString();
+      console.log(
+        `[auto] Katalog channel diindeks: ${cat.videos.length} video (${cat.pagesFetched} halaman, backfillComplete=${cat.backfillComplete}).`
+      );
+    } catch (err) {
+      console.warn(`[auto] Gagal indeks penuh channel: ${err.message}`);
+    }
+  }
+
+  queue.processedIds = Array.from(processedSet);
+
+  if (initOnly) {
+    // Also pre-record obvious ineligible items in summary? Keep unprocessed until run, just save index cleanly.
+    queue.lastRunAt = new Date().toISOString();
+    queue.lastResult = `queue_initialized:${queue.videos.length}`;
+    await fs.writeFile(QUEUE_PATH, `${JSON.stringify(queue, null, 2)}\n`, 'utf8');
+    console.log(
+      `[auto] Antrean disimpan: total=${queue.videos.length}, sudah_diposting=${queue.processedIds.length}.`
+    );
+    return;
+  }
+
+  // 3. Pick exactly 1 next eligible video
+  let chosen = null;
+  let newlySkipped = 0;
+  for (const video of queue.videos || []) {
+    if (processedSet.has(video.videoId) || skippedMap.has(video.videoId)) continue;
+    const verdict = classifyVideoEligibility(video, { skipNonReview: settings.autoSkipNonReview });
+    if (!verdict.eligible) {
+      skippedMap.set(video.videoId, {
+        videoId: video.videoId,
+        title: video.title,
+        reason: verdict.reason,
+        at: new Date().toISOString(),
+      });
+      newlySkipped += 1;
+      console.log(`[auto] SKIP ${video.videoId} (${verdict.reason}): ${video.title}`);
+      continue;
+    }
+    chosen = video;
+    break;
+  }
+
+  queue.skipped = Array.from(skippedMap.values());
+  queue.lastRunAt = new Date().toISOString();
+
+  if (!chosen) {
+    queue.lastResult = 'idle: menunggu video baru';
+    console.log(`[auto] Tidak ada video baru yang memenuhi syarat (baru dilewati: ${newlySkipped}).`);
+    if (!dryRun) {
+      await fs.writeFile(QUEUE_PATH, `${JSON.stringify(queue, null, 2)}\n`, 'utf8');
+    }
+    return;
+  }
+
+  console.log(`[auto] TERPILIH: ${chosen.videoId} — "${chosen.title}" (${chosen.publishedAt})`);
+
+  let article = null;
+  if (process.env.GEMINI_API_KEY) {
+    try {
+      article = await generateArticleWithGemini(chosen, existingSlugs, settings.defaultSubId);
+      console.log('[auto] Artikel diringkas dengan Gemini API (gemini-helium).');
+    } catch (err) {
+      console.warn(`[auto] Gemini API gagal (${err.message}), memakai fallback terstruktur.`);
+    }
+  }
+  if (!article) {
+    article = buildDeterministicArticle(chosen, existingSlugs, settings.defaultSubId);
+    console.log('[auto] Artikel dibuat dengan generator fallback deterministik.');
+  }
+
+  const check = validateProductCompliance({
+    ...article,
+    productName: article.product_name,
+    sellerTier: article.seller_tier,
+    affiliateUrl: article.affiliate_url,
+  });
+  if (!check.valid) {
+    console.warn(`[auto] Artikel gagal kepatuhan Shopee (${check.reasons.join('; ')}) -> tandai skip.`);
+    skippedMap.set(chosen.videoId, {
+      videoId: chosen.videoId,
+      title: chosen.title,
+      reason: `compliance:${check.reasons.join(',')}`,
+      at: new Date().toISOString(),
+    });
+    queue.skipped = Array.from(skippedMap.values());
+    queue.lastResult = `skipped_compliance:${chosen.videoId}`;
+    if (!dryRun) await fs.writeFile(QUEUE_PATH, `${JSON.stringify(queue, null, 2)}\n`, 'utf8');
+    return;
+  }
+
+  if (dryRun) {
+    console.log('[auto] DRY-RUN hasil artikel:', JSON.stringify({
+      slug: article.slug,
+      title: article.title,
+      product_name: article.product_name,
+      brand: article.brand,
+      category: article.category,
+      price_label: article.price_label,
+      affiliate_url: article.affiliate_url,
+      sub_id: article.sub_id,
+      youtube_url: article.youtube_url,
+      newlySkipped,
+    }, null, 2));
+    return;
+  }
+
+  const thumb = await downloadThumbnailWebp(chosen.videoId, article.slug);
+  article.image = thumb.filename;
+  console.log(`[auto] Thumbnail tersimpan: ${thumb.filename} (${(thumb.bytes / 1024).toFixed(1)} KB)`);
+
+  const updatedRows = [article, ...csvRows];
+  await fs.writeFile(CSV_PATH, serializeCsv(CSV_HEADERS, updatedRows), 'utf8');
+
+  processedSet.add(chosen.videoId);
+  queue.processedIds = Array.from(processedSet);
+  queue.lastResult = `published:${article.slug}`;
+  await fs.writeFile(QUEUE_PATH, `${JSON.stringify(queue, null, 2)}\n`, 'utf8');
+  console.log(`[auto] Selesai! Artikel "${article.slug}" ditambahkan ke data/articles.csv.`);
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main().catch((err) => {
+    console.error(`[auto] ERROR: ${err.message}`);
+    process.exit(1);
+  });
+}
