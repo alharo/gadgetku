@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": false,
   "lastCatalogSyncAt": "2026-12-29T12:53:23.038Z",
-  "lastRunAt": "2026-12-29T15:07:24.276Z",
-  "lastResult": "published:keyboard-mekanikal-kelas-20-jutaan",
+  "lastRunAt": "2026-12-29T16:01:48.513Z",
+  "lastResult": "published:5 (rekomendasi-hp-terbaik-buat-oktober-2026...)",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -17,7 +17,12 @@
     "v1p1DBuGm1E",
     "DiQW2_q5S5M",
     "6QL6bQ8-T3E",
-    "odtdgijeAxM"
+    "odtdgijeAxM",
+    "QxUnueSg1Rs",
+    "oPZY7nKtUTc",
+    "NoDG4oewwjg",
+    "hXVY84C5wuc",
+    "BQIwRiMxHXc"
   ],
   "skipped": [
     {
@@ -37,6 +42,18 @@
       "title": "Inovasi beda level 🥶",
       "reason": "no_gadget_review_signal",
       "at": "2026-12-29T15:07:24.275Z"
+    },
+    {
+      "videoId": "y60ZgnnzkMw",
+      "title": "Nothing yg harganya something 🙂",
+      "reason": "no_gadget_review_signal",
+      "at": "2026-12-29T15:59:22.206Z"
+    },
+    {
+      "videoId": "Ft1ROWvjcz8",
+      "title": "Rp5 JUTA buat barang yg isinya ga jelas... MYSTERY BOX 2026!",
+      "reason": "no_gadget_review_signal",
+      "at": "2026-12-29T16:00:14.726Z"
     }
   ],
   "videos": [
