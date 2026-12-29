@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 import { GoogleGenAI } from '@google/genai';
 import {
@@ -212,22 +213,54 @@ function parseDurationSec(text = '') {
   return null;
 }
 
-function parseRelativeDateWib(text = '') {
-  const t = String(text).toLowerCase();
-  const now = Date.now();
-  const num = Number((t.match(/(\d+)/) || [])[1] || 0);
-  let deltaDays = 0;
-  if (/detik|menit|jam|hari ini/.test(t)) deltaDays = 0;
-  else if (/hari/.test(t)) deltaDays = num || 1;
-  else if (/minggu/.test(t)) deltaDays = (num || 1) * 7;
-  else if (/bulan/.test(t)) deltaDays = (num || 1) * 30;
-  else if (/tahun/.test(t)) deltaDays = (num || 1) * 365;
+const MONTH_MAP = {
+  jan: '01',
+  feb: '02',
+  mar: '03',
+  apr: '04',
+  may: '05',
+  jun: '06',
+  jul: '07',
+  aug: '08',
+  sep: '09',
+  oct: '10',
+  nov: '11',
+  dec: '12',
+};
+
+export function formatIsoDateWib(dateInput) {
+  const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
+  if (Number.isNaN(d.getTime())) return '';
   return new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Jakarta',
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
-  }).format(new Date(now - deltaDays * 86400000));
+  }).format(d);
+}
+
+export function parseEnglishDateToIso(text = '') {
+  const m = String(text || '').match(
+    /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{1,2}),\s+(\d{4})\b/i
+  );
+  if (!m) return '';
+  const mm = MONTH_MAP[m[1].slice(0, 3).toLowerCase()];
+  if (!mm) return '';
+  const dd = String(Number(m[2])).padStart(2, '0');
+  const yyyy = m[3];
+  return `${yyyy}-${mm}-${dd}`;
+}
+
+export function parseRelativeDateWib(text = '', nowMs = Date.now()) {
+  const t = String(text).toLowerCase();
+  const num = Number((t.match(/(\d+)/) || [])[1] || 0);
+  let deltaDays = 0;
+  if (/(?:detik|dtk|\bsec\b|menit|mnt|\bmin\b|\bjam\b|\bhour|hari ini|today)/i.test(t)) deltaDays = 0;
+  else if (/(?:hari|\bhr\b|\bday)/i.test(t)) deltaDays = num || 1;
+  else if (/(?:minggu|mgg|\bweek)/i.test(t)) deltaDays = (num || 1) * 7;
+  else if (/(?:bulan|bln|\bmonth)/i.test(t)) deltaDays = (num || 1) * 30;
+  else if (/(?:tahun|thn|\byear)/i.test(t)) deltaDays = (num || 1) * 365;
+  return formatIsoDateWib(new Date(nowMs - deltaDays * 86400000));
 }
 
 function extractLockupVideos(obj, out = [], seen = new Set()) {
@@ -247,7 +280,7 @@ function extractLockupVideos(obj, out = [], seen = new Set()) {
       for (const row of rows) {
         for (const p of row.metadataParts || []) {
           const txt = p?.text?.content || '';
-          if (/lalu|ago|hari|minggu|bulan|tahun|jam|menit/i.test(txt)) publishedText = txt;
+          if (/lalu|ago|hari|\bhr\b|minggu|mgg|bulan|bln|tahun|thn|jam|menit|mnt/i.test(txt)) publishedText = txt;
         }
       }
       const overlays = lm.contentImage?.thumbnailViewModel?.overlays || [];
@@ -265,6 +298,7 @@ function extractLockupVideos(obj, out = [], seen = new Set()) {
           title,
           publishedAt: parseRelativeDateWib(publishedText),
           publishedText,
+          publishedExact: false,
           durationSec: parseDurationSec(durationText),
           description: '',
         });
@@ -285,6 +319,7 @@ function extractLockupVideos(obj, out = [], seen = new Set()) {
           title,
           publishedAt: parseRelativeDateWib(publishedText),
           publishedText,
+          publishedExact: false,
           durationSec: parseDurationSec(durationText),
           description: '',
         });
@@ -355,6 +390,7 @@ async function fetchRssVideos() {
     const videoId = (entry.match(/<yt:videoId>([^<]+)<\/yt:videoId>/) || [])[1]?.trim() || '';
     const title = decodeXml((entry.match(/<title>([\s\S]*?)<\/title>/) || [])[1]?.trim() || '');
     const published = (entry.match(/<published>([^<]+)<\/published>/) || [])[1]?.trim() || '';
+    const wibDate = formatIsoDateWib(published);
     const description = decodeXml(
       (entry.match(/<media:description>([\s\S]*?)<\/media:description>/) || [])[1]?.trim() || ''
     );
@@ -362,14 +398,96 @@ async function fetchRssVideos() {
       videos.push({
         videoId,
         title,
-        publishedAt: published.slice(0, 10) || parseRelativeDateWib(''),
+        publishedAt: wibDate || parseRelativeDateWib(''),
         publishedText: '',
+        publishedExact: Boolean(wibDate),
         durationSec: null,
         description: description.slice(0, 2000),
       });
     }
   }
   return videos;
+}
+
+async function fetchInnertubeApiKey() {
+  const htmlRes = await fetch(CHANNEL_URL, { headers: HDRS });
+  if (!htmlRes.ok) throw new Error(`Channel page HTTP ${htmlRes.status}`);
+  const html = await htmlRes.text();
+  const apiKey = (html.match(/"INNERTUBE_API_KEY":"([^"]+)"/) || [])[1] || '';
+  if (!apiKey) throw new Error('INNERTUBE_API_KEY tidak ditemukan di halaman channel');
+  return apiKey;
+}
+
+async function fetchExactVideoMeta(videoId, apiKey) {
+  const url = `https://www.youtube.com/youtubei/v1/next?key=${encodeURIComponent(apiKey)}`;
+  const body = JSON.stringify({
+    context: {
+      client: {
+        clientName: 'WEB',
+        clientVersion: '2.20261201.00.00',
+        hl: 'en',
+        gl: 'ID',
+        timeZone: 'Asia/Jakarta',
+        utcOffsetMinutes: 420,
+      },
+    },
+    videoId,
+  });
+
+  let lastErr = null;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'User-Agent': UA,
+          'Accept-Language': 'en-US,en;q=0.9',
+          'Content-Type': 'application/json',
+        },
+        body,
+      });
+      if (!res.ok) throw new Error(`InnerTube /next HTTP ${res.status}`);
+      const json = await res.json();
+
+      let panelDateText = '';
+      let description = '';
+      for (const p of json?.engagementPanels || []) {
+        const items =
+          p?.engagementPanelSectionListRenderer?.content?.structuredDescriptionContentRenderer?.items || [];
+        for (const item of items) {
+          if (item?.videoDescriptionHeaderRenderer?.publishDate?.simpleText && !panelDateText) {
+            panelDateText = item.videoDescriptionHeaderRenderer.publishDate.simpleText;
+          }
+          const descBody = item?.expandableVideoDescriptionBodyRenderer?.attributedDescriptionBodyText?.content;
+          if (descBody && !description) description = String(descBody).slice(0, 2000);
+        }
+      }
+
+      let primaryDateText = '';
+      const contents = json?.contents?.twoColumnWatchNextResults?.results?.results?.contents || [];
+      for (const c of contents) {
+        if (c?.videoPrimaryInfoRenderer?.dateText?.simpleText && !primaryDateText) {
+          primaryDateText = c.videoPrimaryInfoRenderer.dateText.simpleText;
+        }
+        const secDesc = c?.videoSecondaryInfoRenderer?.attributedDescription?.content;
+        if (secDesc && !description) description = String(secDesc).slice(0, 2000);
+      }
+
+      const rawDateText = panelDateText || primaryDateText;
+      const exactIso = parseEnglishDateToIso(panelDateText) || parseEnglishDateToIso(primaryDateText);
+      const publishedAt = exactIso || (rawDateText ? parseRelativeDateWib(rawDateText) : '');
+      return {
+        publishedAt,
+        publishedExact: Boolean(exactIso),
+        rawDateText,
+        description,
+      };
+    } catch (err) {
+      lastErr = err;
+      if (attempt === 0) await new Promise((r) => setTimeout(r, 500));
+    }
+  }
+  throw lastErr || new Error(`Gagal mengambil tanggal video ${videoId}`);
 }
 
 async function fetchAllChannelVideos(maxPages = 45) {
@@ -422,7 +540,7 @@ async function fetchAllChannelVideos(maxPages = 45) {
     await new Promise((r) => setTimeout(r, 150));
   }
   if (!token) backfillComplete = true;
-  return { videos, backfillComplete, pagesFetched: page };
+  return { videos, backfillComplete, pagesFetched: page, apiKey };
 }
 
 export function classifyVideoEligibility(video, { skipNonReview = true } = {}) {
@@ -900,9 +1018,17 @@ function mergeVideos(existing, incoming, prepend = false) {
     const prev = byId.get(v.videoId);
     if (prev) {
       if (!prev.description && v.description) prev.description = v.description;
-      if (v.publishedAt && (!prev.publishedAt || prev.publishedText)) {
+      if (v.publishedExact && v.publishedAt) {
         prev.publishedAt = v.publishedAt;
+        prev.publishedExact = true;
         prev.publishedText = '';
+      } else if (!prev.publishedExact) {
+        if (v.publishedText) {
+          prev.publishedText = v.publishedText;
+          prev.publishedAt = parseRelativeDateWib(v.publishedText);
+        } else if (v.publishedAt && !prev.publishedAt) {
+          prev.publishedAt = v.publishedAt;
+        }
       }
       if (!prev.durationSec && v.durationSec) prev.durationSec = v.durationSec;
     } else {
@@ -913,12 +1039,131 @@ function mergeVideos(existing, incoming, prepend = false) {
   return prepend ? [...added, ...existing] : [...existing, ...added];
 }
 
+function sortRowsByVideoDateDesc(rows) {
+  return [...rows].sort((a, b) => String(b.video_date || '').localeCompare(String(a.video_date || '')));
+}
+
+async function runSyncDates(csvRows, queue) {
+  const rssMap = new Map();
+  try {
+    const rssVideos = await fetchRssVideos();
+    queue.videos = mergeVideos(queue.videos || [], rssVideos, true);
+    for (const v of rssVideos) {
+      if (v.publishedExact && v.publishedAt) rssMap.set(v.videoId, v);
+    }
+    console.log(`[sync-dates] RSS feed diperiksa: ${rssVideos.length} video terbaru.`);
+  } catch (err) {
+    console.warn(`[sync-dates] Gagal fetch RSS: ${err.message}`);
+  }
+
+  let cachedApiKey = '';
+  const getApiKey = async () => {
+    if (!cachedApiKey) cachedApiKey = await fetchInnertubeApiKey();
+    return cachedApiKey;
+  };
+
+  const queueById = new Map((queue.videos || []).map((v) => [v.videoId, v]));
+  let checked = 0;
+  let updated = 0;
+  let unchanged = 0;
+  let failed = 0;
+
+  for (const row of csvRows) {
+    const vid = extractYouTubeId(row.youtube_url);
+    if (!vid) {
+      console.warn(`[sync-dates] SKIP ${row.slug}: tidak ada URL YouTube valid.`);
+      continue;
+    }
+    checked += 1;
+    const oldDate = String(row.video_date || '').trim();
+
+    let exactDate = '';
+    let source = '';
+    let desc = '';
+
+    const rssHit = rssMap.get(vid);
+    if (rssHit) {
+      exactDate = rssHit.publishedAt;
+      source = 'rss';
+      desc = rssHit.description || '';
+    } else {
+      try {
+        const apiKey = await getApiKey();
+        const meta = await fetchExactVideoMeta(vid, apiKey);
+        if (meta.publishedExact && meta.publishedAt) {
+          exactDate = meta.publishedAt;
+          source = 'innertube';
+          desc = meta.description || '';
+        } else {
+          console.warn(`[sync-dates] WARN ${row.slug} (${vid}): tanggal eksak tidak ditemukan (raw="${meta.rawDateText}")`);
+          failed += 1;
+        }
+        await new Promise((r) => setTimeout(r, 150));
+      } catch (err) {
+        console.warn(`[sync-dates] ERROR ${row.slug} (${vid}): ${err.message}`);
+        failed += 1;
+      }
+    }
+
+    if (!exactDate) continue;
+
+    if (oldDate !== exactDate) {
+      row.video_date = exactDate;
+      updated += 1;
+      console.log(`[sync-dates] UPDATE ${row.slug} (${vid}, ${source}): ${oldDate || '(kosong)'} -> ${exactDate}`);
+    } else {
+      unchanged += 1;
+      console.log(`[sync-dates] OK ${row.slug} (${vid}, ${source}): ${exactDate}`);
+    }
+
+    const qEntry = queueById.get(vid);
+    if (qEntry) {
+      qEntry.publishedAt = exactDate;
+      qEntry.publishedExact = true;
+      qEntry.publishedText = '';
+      if (!qEntry.description && desc) qEntry.description = desc;
+    }
+  }
+
+  const baseMs = Date.parse(queue.lastCatalogSyncAt) || Date.now();
+  let queueRecomputed = 0;
+  for (const v of queue.videos || []) {
+    if (!v.publishedExact && v.publishedText) {
+      const nextDate = parseRelativeDateWib(v.publishedText, baseMs);
+      if (nextDate && nextDate !== v.publishedAt) {
+        v.publishedAt = nextDate;
+        queueRecomputed += 1;
+      }
+    }
+  }
+
+  const sortedRows = sortRowsByVideoDateDesc(csvRows);
+  await fs.writeFile(CSV_PATH, serializeCsv(CSV_HEADERS, sortedRows), 'utf8');
+  await fs.writeFile(QUEUE_PATH, `${JSON.stringify(queue, null, 2)}\n`, 'utf8');
+  console.log(
+    `[sync-dates] Selesai: checked=${checked}, updated=${updated}, unchanged=${unchanged}, failed=${failed}, queueRecomputed=${queueRecomputed}.`
+  );
+  if (failed > 0) {
+    process.exitCode = 1;
+  }
+}
+
 async function main() {
   const rawArgs = process.argv.slice(2);
   const args = new Set(rawArgs);
   const initOnly = args.has('--init-queue');
+  const syncDatesOnly = args.has('--sync-dates');
   const dryRun = args.has('--dry-run');
   const forceRun = args.has('--force') || process.env.GITHUB_EVENT_NAME === 'workflow_dispatch';
+
+  const csvRaw = await fs.readFile(CSV_PATH, 'utf8');
+  const csvRows = parseCsv(csvRaw);
+  const queue = await loadQueue();
+
+  if (syncDatesOnly) {
+    await runSyncDates(csvRows, queue);
+    return;
+  }
 
   const settings = await fetchRemoteSiteSettings();
   if (!initOnly && !dryRun && !settings.autoPublishEnabled) {
@@ -930,8 +1175,6 @@ async function main() {
   }
   const batchSize = parseBatchSize(rawArgs, settings.autoBatchSize);
 
-  const csvRaw = await fs.readFile(CSV_PATH, 'utf8');
-  const csvRows = parseCsv(csvRaw);
   const existingSlugs = new Set(csvRows.map((r) => sanitizeSlug(r.slug)));
   const existingProductNames = new Set(
     csvRows.map((r) => String(r.product_name || '').trim().toLowerCase()).filter(Boolean)
@@ -940,7 +1183,6 @@ async function main() {
     csvRows.map((r) => extractYouTubeId(r.youtube_url)).filter(Boolean)
   );
   const remoteVideoIds = await fetchPublishedFirestoreVideoIds();
-  const queue = await loadQueue();
   const processedSet = new Set([...(queue.processedIds || []), ...existingVideoIds, ...remoteVideoIds]);
   const skippedMap = new Map((queue.skipped || []).map((s) => [s.videoId, s]));
 
@@ -953,6 +1195,12 @@ async function main() {
     console.warn(`[auto] Gagal fetch RSS: ${err.message}`);
   }
 
+  let cachedApiKey = '';
+  const getApiKey = async () => {
+    if (!cachedApiKey) cachedApiKey = await fetchInnertubeApiKey();
+    return cachedApiKey;
+  };
+
   // 2. Full catalog backfill when initializing, empty, or stale (> 24h while incomplete)
   const lastSyncMs = queue.lastCatalogSyncAt ? Date.parse(queue.lastCatalogSyncAt) : 0;
   const needCatalog =
@@ -963,6 +1211,7 @@ async function main() {
   if (needCatalog) {
     try {
       const cat = await fetchAllChannelVideos(65);
+      if (cat.apiKey) cachedApiKey = cat.apiKey;
       queue.videos = mergeVideos(queue.videos || [], cat.videos, false);
       queue.backfillComplete = cat.backfillComplete;
       queue.lastCatalogSyncAt = new Date().toISOString();
@@ -1012,6 +1261,23 @@ async function main() {
       newlySkipped += 1;
       console.log(`[auto] SKIP ${video.videoId} (${verdict.reason}): ${video.title}`);
       continue;
+    }
+
+    if (!video.publishedExact) {
+      try {
+        const meta = await fetchExactVideoMeta(video.videoId, await getApiKey());
+        if (meta.publishedAt) {
+          video.publishedAt = meta.publishedAt;
+          video.publishedExact = meta.publishedExact;
+          video.publishedText = '';
+          console.log(`[auto] Tanggal YouTube disamakan: ${video.videoId} -> ${video.publishedAt} (exact=${video.publishedExact})`);
+        }
+        if (!video.description && meta.description) {
+          video.description = meta.description;
+        }
+      } catch (err) {
+        console.warn(`[auto] Gagal ambil tanggal eksak ${video.videoId} (${err.message}), memakai ${video.publishedAt}.`);
+      }
     }
 
     console.log(
@@ -1100,6 +1366,7 @@ async function main() {
       articles: publishedArticles.map((a) => ({
         slug: a.slug,
         product_name: a.product_name,
+        video_date: a.video_date,
         category: a.category,
         price_label: a.price_label,
         affiliate_url: a.affiliate_url,
@@ -1111,7 +1378,7 @@ async function main() {
   }
 
   if (publishedArticles.length > 0) {
-    const updatedRows = [...publishedArticles, ...csvRows];
+    const updatedRows = sortRowsByVideoDateDesc([...publishedArticles, ...csvRows]);
     await fs.writeFile(CSV_PATH, serializeCsv(CSV_HEADERS, updatedRows), 'utf8');
     queue.lastResult =
       publishedArticles.length === 1
@@ -1126,7 +1393,7 @@ async function main() {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   main().catch((err) => {
     console.error(`[auto] ERROR: ${err.message}`);
     process.exit(1);

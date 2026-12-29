@@ -340,7 +340,7 @@ function renderArticleCard(a, { priority = false, headingTag = 'h2', assetVersio
       <p class="card-tldr">${esc(a.tldr)}</p>
       <div class="card-price-row">
         <span class="price-tag">${esc(a.priceLabel)}</span>
-        <span>${esc(a.readTime)} &middot; ${esc(formatDateShort(a.videoDate))}</span>
+        <span>${esc(a.readTime)} &middot; <time datetime="${esc(a.videoDate)}">${esc(formatDateShort(a.videoDate))}</time></span>
       </div>
     </div>
     <footer>
@@ -661,7 +661,7 @@ async function build() {
     const cat = config.categories.find((c) => c.slug === a.category);
     const catName = cat?.name || a.category;
     const pubDate = isIsoDate(a.videoDate) ? a.videoDate : syncDate;
-    const modDate = syncDate >= pubDate ? syncDate : pubDate;
+    const modDate = pubDate;
     const canonImg = canonicalImgUrl(config, a.image);
     const related = [
       ...articles.filter((x) => x.slug !== a.slug && x.category === a.category),
@@ -695,7 +695,7 @@ async function build() {
             ${a.verdictBadge ? `<span class="badge badge-verdict">${esc(a.verdictBadge)}</span>` : ''}
           </div>
           <h1>${esc(a.title)}</h1>
-          <p class="article-meta">${esc(a.readTime)} &middot; Referensi video <time datetime="${esc(pubDate)}">${esc(formatDateShort(pubDate))}</time> &middot; Diperbarui <time datetime="${esc(modDate)}">${esc(formatDateShort(modDate))}</time> &middot; Estimasi ${esc(a.priceLabel)}</p>
+          <p class="article-meta">${esc(a.readTime)} &middot; Diposting <time datetime="${esc(pubDate)}">${esc(formatDateShort(pubDate))}</time> &middot; Estimasi ${esc(a.priceLabel)}</p>
         </header>
 
         <figure class="article-hero">

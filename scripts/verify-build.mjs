@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { formatShopeeSubId, validateProductCompliance, wrapShopeeAffiliateUrl } from './sync.mjs';
+import { formatIsoDateWib, parseEnglishDateToIso, parseRelativeDateWib } from './auto-publish-gadgetin.mjs';
 
 const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
@@ -73,6 +74,19 @@ function testAffiliateWrapping() {
   console.log('[verify] OK: Unit test pembungkusan Shopee an_redir (7 skenario)');
 }
 
+function testVideoDateParsing() {
+  assert.equal(formatIsoDateWib('2026-12-26T18:30:00+00:00'), '2026-12-27', 'Harus konversi UTC ke tanggal WIB (+7)');
+  assert.equal(parseEnglishDateToIso('Sep 15, 2026'), '2026-09-15');
+  assert.equal(parseEnglishDateToIso('Premiered Oct 3, 2026'), '2026-10-03');
+  assert.equal(parseEnglishDateToIso('Streamed live on Aug 18, 2026'), '2026-08-18');
+  const fixedNow = Date.parse('2026-12-29T00:00:00Z');
+  assert.equal(parseRelativeDateWib('2 bln lalu', fixedNow), '2026-10-30');
+  assert.notEqual(parseRelativeDateWib('3 bln lalu', fixedNow), '2026-12-29');
+  assert.notEqual(parseRelativeDateWib('1 thn lalu', fixedNow), '2026-12-29');
+  assert.notEqual(parseRelativeDateWib('2 mgg lalu', fixedNow), '2026-12-29');
+  console.log('[verify] OK: Unit test parsing tanggal YouTube WIB (8 skenario)');
+}
+
 async function checkWeightBudget() {
   const cssSize = (await fs.stat(path.join(DIST_DIR, 'assets', 'css', 'main.css'))).size;
   const jsSize = (await fs.stat(path.join(DIST_DIR, 'assets', 'js', 'app.js'))).size;
@@ -95,6 +109,9 @@ async function checkPages() {
   const config = JSON.parse(await fs.readFile(path.join(ROOT_DIR, 'site.config.json'), 'utf8'));
   const data = JSON.parse(await fs.readFile(path.join(DATA_DIR, 'articles.json'), 'utf8'));
   assert.ok(data.articles.length >= 1, 'Wajib minimal 1 artikel review');
+  for (const art of data.articles) {
+    assert.match(String(art.videoDate || ''), /^\d{4}-\d{2}-\d{2}$/, `Artikel ${art.slug}: videoDate tidak valid (${art.videoDate})`);
+  }
 
   const catPages = config.categories.map((c) => `kategori/${c.slug}/index.html`);
   const pages = [
@@ -172,6 +189,8 @@ async function checkPages() {
       const faqLd = ldObjects.find((o) => o['@type'] === 'FAQPage');
       const bcLd = ldObjects.find((o) => o['@type'] === 'BreadcrumbList');
       assert.ok(artLd && artLd.mainEntityOfPage, `${rel}: Article JSON-LD / mainEntityOfPage hilang`);
+      assert.equal(artLd.datePublished, art?.videoDate, `${rel}: datePublished (${artLd.datePublished}) != videoDate (${art?.videoDate})`);
+      assert.equal(artLd.dateModified, art?.videoDate, `${rel}: dateModified (${artLd.dateModified}) != videoDate (${art?.videoDate})`);
       assert.ok(prodLd && prodLd.review && prodLd.review.reviewRating?.worstRating === 1, `${rel}: Product.reviewRating.worstRating wajib 1`);
       const prosCount = (art?.pros || []).filter((x) => String(x || '').trim()).length;
       const consCount = (art?.cons || []).filter((x) => String(x || '').trim()).length;
@@ -245,6 +264,7 @@ async function checkPages() {
 async function main() {
   testCompliance();
   testAffiliateWrapping();
+  testVideoDateParsing();
   await checkWeightBudget();
   await checkPages();
 }

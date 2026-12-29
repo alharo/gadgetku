@@ -560,6 +560,7 @@ function renderManageArticles() {
           <div class="manage-art-meta">
             ${statusBadge}
             ${linkBadge}
+            <span>${esc(a.videoDate || '')}</span>
             <span>${esc(a.priceLabel || '')}</span>
             <span>${esc(a.slug)}</span>
           </div>
