@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": false,
   "lastCatalogSyncAt": "2026-12-29T12:53:23.038Z",
-  "lastRunAt": "2026-12-29T12:53:23.039Z",
-  "lastResult": "queue_initialized:1354",
+  "lastRunAt": "2026-12-29T14:44:48.718Z",
+  "lastResult": "published:kompilasi-barang-aneh-episode-38",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -15,9 +15,23 @@
     "8h9mr7EZiA4",
     "PfOfGb2pD64",
     "v1p1DBuGm1E",
-    "DiQW2_q5S5M"
+    "DiQW2_q5S5M",
+    "6QL6bQ8-T3E"
   ],
-  "skipped": [],
+  "skipped": [
+    {
+      "videoId": "xpP57cI4Tmo",
+      "title": "iPhone KW Rp2 juta vs iPhone asli Rp30 JUTA...",
+      "reason": "forbidden:\\bkw\\b",
+      "at": "2026-12-29T14:44:48.716Z"
+    },
+    {
+      "videoId": "KMGQfq4w7Yw",
+      "title": "Soal vivo V80...",
+      "reason": "non_review_title",
+      "at": "2026-12-29T14:44:48.717Z"
+    }
+  ],
   "videos": [
     {
       "videoId": "xpP57cI4Tmo",

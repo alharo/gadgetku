@@ -1,7 +1,7 @@
 {
-  "lastSyncedAt": "2026-12-29T14:37:20.058Z",
+  "lastSyncedAt": "2026-12-29T14:45:02.554Z",
   "source": "csv",
-  "totalArticles": 10,
+  "totalArticles": 11,
   "articles": [
     {
       "slug": "iqoo-16",
@@ -50,6 +50,57 @@
         "Kategori": "Flagship Performa"
       },
       "featured": true,
+      "status": "publish"
+    },
+    {
+      "slug": "kompilasi-barang-aneh-episode-38",
+      "title": "Rangkuman Barang Aneh Episode 38: Dari Casing Pisang hingga Kotak Sampah 1,5 Jutaan",
+      "productName": "Kompilasi Barang Aneh Episode 38",
+      "brand": "Multi-Brand",
+      "category": "aksesoris",
+      "priceIdr": 1500000,
+      "priceLabel": "~Rp 1,5 jt",
+      "score": 7.8,
+      "verdictBadge": "Unik dan Menghibur",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-11-28",
+      "youtubeUrl": "https://www.youtube.com/watch?v=6QL6bQ8-T3E",
+      "youtubeTitle": "Selipin di mulut, dan... Cobain barang Aneh Episode 38!",
+      "image": "kompilasi-barang-aneh-episode-38.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Kompilasi Barang Aneh Episode 38",
+      "affiliateUrl": "https://shopee.co.id/search?keyword=Kompilasi%20Barang%20Aneh%20Episode%2038%20official",
+      "subId": "webapp_gadgetku_aksesoris_kompilasibar",
+      "tldr": "Episode ini mengulas lima barang unik dari aksesori receh hingga perlengkapan rumah seharga sekitar 1,5 jutaan. Cocok bagi pembaca yang mencari hiburan sekaligus inspirasi produk nyeleneh, meski tidak semuanya menawarkan nilai guna optimal untuk pemakaian harian.",
+      "highlights": [
+        "Barang pertama adalah casing berbentuk pisang yang mengandalkan desain visual mencolok dan nuansa humor.",
+        "Barang kedua berupa sikat gigi berbentuk mulut yang menghadirkan konsep penggunaan tidak biasa untuk aktivitas harian.",
+        "Barang ketiga adalah penjepit kertas dengan desain unik sebagai variasi kreatif untuk perlengkapan meja kerja.",
+        "Barang keempat merupakan cat air berkonsep anti berantakan yang dirancang agar kegiatan melukis lebih praktis.",
+        "Barang kelima sekaligus paling mahal adalah kotak sampah di kisaran harga 1,5 jutaan sebagai item penutup episode."
+      ],
+      "pros": [
+        "Pilihan produk sangat beragam, mencakup aksesori ponsel, alat tulis, seni, hingga perlengkapan rumah.",
+        "Cocok menjadi referensi ide hadiah yang beda dari biasanya atau sekadar hiburan santai.",
+        "Menghadirkan kombinasi barang unik terjangkau hingga item bernilai lebih tinggi di kisaran 1,5 jutaan."
+      ],
+      "cons": [
+        "Daya tarik sebagian produk lebih condong ke sisi keunikan ketimbang kepraktisan pemakaian rutin.",
+        "Harga kotak sampah sekitar 1,5 jutaan terasa tinggi dibanding produk standar berfungsional serupa.",
+        "Ringkasan metadata tidak memuat rincian teknis material maupun ketahanan jangka panjang tiap produk."
+      ],
+      "buyIf": "Cocok dibeli jika kamu gemar mengoleksi barang nyeleneh, ingin mencari hadiah yang memicu senyum, atau tertarik mencoba aksesori dengan konsep berbeda.",
+      "skipIf": "Sebaiknya dilewati jika kamu mengutamakan fungsi dasar, ketahanan yang sudah teruji, serta efisiensi harga dibanding sekadar bentuk unik.",
+      "specs": {
+        "Format Konten": "Kompilasi 5 barang unik",
+        "Item 1": "Casing berbentuk pisang",
+        "Item 2": "Sikat gigi bentuk mulut",
+        "Item 3": "Penjepit kertas desain baru",
+        "Item 4": "Cat air anti berantakan",
+        "Item 5": "Kotak sampah kisaran 1,5 jutaan",
+        "Estimasi Harga Tertinggi": "Sekitar Rp1.500.000"
+      },
+      "featured": false,
       "status": "publish"
     },
     {
