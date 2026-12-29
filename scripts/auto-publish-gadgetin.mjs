@@ -631,14 +631,56 @@ function cleanProductName(title) {
   return s.slice(0, 65).trim() || 'Gadget Pilihan';
 }
 
-function buildDeterministicArticle(video, existingSlugs, defaultSubId, shopeeAffiliateId = '') {
+const DEFAULT_BATCH_SIZE = 10;
+const MAX_BATCH_SIZE = 25;
+
+function parseBatchSize(argv) {
+  let raw = process.env.AUTO_PUBLISH_COUNT;
+  for (const arg of argv) {
+    if (arg.startsWith('--count=')) raw = arg.slice('--count='.length);
+    else if (arg.startsWith('--limit=')) raw = arg.slice('--limit='.length);
+  }
+  const n = Number.parseInt(String(raw ?? ''), 10);
+  if (!Number.isFinite(n) || n <= 0) return DEFAULT_BATCH_SIZE;
+  return Math.min(MAX_BATCH_SIZE, Math.max(1, n));
+}
+
+function ensureUniqueSlug(baseName, videoId, existingSlugs) {
+  let slug = sanitizeSlug(baseName);
+  if (!slug || slug.length < 2) slug = sanitizeSlug(`gadget-${videoId.toLowerCase()}`);
+  if (!existingSlugs.has(slug)) return slug;
+  const withShortId = sanitizeSlug(`${slug}-${videoId.slice(0, 4).toLowerCase()}`);
+  if (!existingSlugs.has(withShortId)) return withShortId;
+  return sanitizeSlug(`${slug}-${videoId.toLowerCase()}`);
+}
+
+function sanitizeUniqueProductName(rawName, videoId, publishedAt, existingProductNames) {
+  const base = String(rawName ?? '')
+    .replace(/"/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 65)
+    .trim() || 'Gadget Pilihan';
+  if (!existingProductNames.has(base.toLowerCase())) return base;
+  const dateSuffix = String(publishedAt || '').slice(0, 7) || videoId.slice(0, 4);
+  const candidate = `${base.slice(0, 52).trim()} (${dateSuffix})`;
+  if (!existingProductNames.has(candidate.toLowerCase())) return candidate;
+  return `${base.slice(0, 52).trim()} (${videoId.slice(0, 4)})`;
+}
+
+function ensureTldr(rawTldr, productName) {
+  const clean = String(rawTldr ?? '').replace(/\s+/g, ' ').trim().slice(0, 380);
+  if (clean.length >= 30) return clean;
+  return `Ringkasan cepat ${productName} berdasarkan video publik GadgetIn: cek poin utama, kelebihan, dan link toko resmi sebelum membeli.`.slice(0, 380);
+}
+
+function buildDeterministicArticle(video, existingSlugs, existingProductNames, defaultSubId, shopeeAffiliateId = '') {
   const ytTitle = video.title.trim();
-  const productName = cleanProductName(ytTitle);
+  const productName = sanitizeUniqueProductName(cleanProductName(ytTitle), video.videoId, video.publishedAt, existingProductNames);
   const brand = guessBrand(`${ytTitle} ${video.description || ''}`);
   const priceIdr = guessPriceIdr(`${ytTitle} ${video.description || ''}`);
   const category = guessCategory(ytTitle, priceIdr);
-  let slug = sanitizeSlug(productName) || sanitizeSlug(`gadget-${video.videoId}`);
-  if (existingSlugs.has(slug)) slug = sanitizeSlug(`${slug}-${video.videoId.slice(0, 4)}`);
+  const slug = ensureUniqueSlug(productName, video.videoId, existingSlugs);
 
   const shortDesc = (video.description || '')
     .split('\n')
@@ -681,9 +723,7 @@ function buildDeterministicArticle(video, existingSlugs, defaultSubId, shopeeAff
     image_alt: `Thumbnail video YouTube GadgetIn: ${productName}`,
     affiliate_url: wrapShopeeAffiliateUrl(baseShopeeUrl, shopeeAffiliateId, subId, { defaultSubId, category, slug }),
     sub_id: subId,
-    tldr:
-      shortDesc ||
-      `Ringkasan cepat ${productName} berdasarkan video publik GadgetIn: cek poin utama, kelebihan, dan link toko resmi sebelum membeli.`,
+    tldr: ensureTldr(shortDesc, productName),
     highlights: [
       `Pembahasan utama mengacu pada video publik GadgetIn berjudul "${ytTitle}"`,
       `Masuk segmen ${catLabel} dengan estimasi harga ${formatPriceLabel(priceIdr)}`,
@@ -713,7 +753,7 @@ function buildDeterministicArticle(video, existingSlugs, defaultSubId, shopeeAff
   };
 }
 
-async function generateArticleWithGemini(video, existingSlugs, defaultSubId, shopeeAffiliateId = '') {
+async function generateArticleWithGemini(video, existingSlugs, existingProductNames, defaultSubId, shopeeAffiliateId = '') {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return null;
 
@@ -778,9 +818,8 @@ async function generateArticleWithGemini(video, existingSlugs, defaultSubId, sho
 
   const rawText = res?.output_text || '';
   const data = JSON.parse(rawText);
-  const productName = String(data.product_name || cleanProductName(video.title)).slice(0, 70);
-  let slug = sanitizeSlug(productName) || sanitizeSlug(`gadget-${video.videoId}`);
-  if (existingSlugs.has(slug)) slug = sanitizeSlug(`${slug}-${video.videoId.slice(0, 4)}`);
+  const productName = sanitizeUniqueProductName(data.product_name || cleanProductName(video.title), video.videoId, video.publishedAt, existingProductNames);
+  const slug = ensureUniqueSlug(productName, video.videoId, existingSlugs);
   const priceIdr = Math.max(50000, Math.min(200000000, Math.round(Number(data.price_idr) || guessPriceIdr(video.title))));
   const category = ['flagship', 'lipat-unik', 'midrange', 'budget', 'aksesoris'].includes(data.category)
     ? data.category
@@ -808,7 +847,7 @@ async function generateArticleWithGemini(video, existingSlugs, defaultSubId, sho
     image_alt: `Thumbnail video YouTube GadgetIn: ${productName}`,
     affiliate_url: wrapShopeeAffiliateUrl(baseShopeeUrl, shopeeAffiliateId, subId, { defaultSubId, category, slug }),
     sub_id: subId,
-    tldr: String(data.tldr || '').slice(0, 380),
+    tldr: ensureTldr(data.tldr, productName),
     highlights: (Array.isArray(data.highlights) ? data.highlights : []).slice(0, 5).map((x) => String(x).replace(/\|/g, '/').trim()).filter(Boolean).join('|'),
     pros: (Array.isArray(data.pros) ? data.pros : []).slice(0, 4).map((x) => String(x).replace(/\|/g, '/').trim()).filter(Boolean).join('|'),
     cons: (Array.isArray(data.cons) ? data.cons : []).slice(0, 4).map((x) => String(x).replace(/\|/g, '/').trim()).filter(Boolean).join('|'),
@@ -842,9 +881,11 @@ function mergeVideos(existing, incoming, prepend = false) {
 }
 
 async function main() {
-  const args = new Set(process.argv.slice(2));
+  const rawArgs = process.argv.slice(2);
+  const args = new Set(rawArgs);
   const initOnly = args.has('--init-queue');
   const dryRun = args.has('--dry-run');
+  const batchSize = parseBatchSize(rawArgs);
 
   const settings = await fetchRemoteSiteSettings();
   if (!initOnly && !dryRun && !settings.autoPublishEnabled) {
@@ -855,6 +896,9 @@ async function main() {
   const csvRaw = await fs.readFile(CSV_PATH, 'utf8');
   const csvRows = parseCsv(csvRaw);
   const existingSlugs = new Set(csvRows.map((r) => sanitizeSlug(r.slug)));
+  const existingProductNames = new Set(
+    csvRows.map((r) => String(r.product_name || '').trim().toLowerCase()).filter(Boolean)
+  );
   const existingVideoIds = new Set(
     csvRows.map((r) => extractYouTubeId(r.youtube_url)).filter(Boolean)
   );
@@ -896,7 +940,6 @@ async function main() {
   queue.processedIds = Array.from(processedSet);
 
   if (initOnly) {
-    // Also pre-record obvious ineligible items in summary? Keep unprocessed until run, just save index cleanly.
     queue.lastRunAt = new Date().toISOString();
     queue.lastResult = `queue_initialized:${queue.videos.length}`;
     await fs.writeFile(QUEUE_PATH, `${JSON.stringify(queue, null, 2)}\n`, 'utf8');
@@ -906,11 +949,21 @@ async function main() {
     return;
   }
 
-  // 3. Pick exactly 1 next eligible video
-  let chosen = null;
+  const shopeeAffiliateId =
+    settings.shopeeAffiliateId || String(process.env.SHOPEE_AFFILIATE_ID || '').trim();
+  console.log(
+    `[auto] Target batch: hingga ${batchSize} artikel · Shopee Affiliate auto-wrap: ${/^[0-9]{4,24}$/.test(shopeeAffiliateId) ? 'aktif' : 'belum diatur'}.`
+  );
+
+  // 3. Process up to batchSize eligible videos
+  const publishedArticles = [];
   let newlySkipped = 0;
+  let geminiCalls = 0;
+
   for (const video of queue.videos || []) {
+    if (publishedArticles.length >= batchSize) break;
     if (processedSet.has(video.videoId) || skippedMap.has(video.videoId)) continue;
+
     const verdict = classifyVideoEligibility(video, { skipNonReview: settings.autoSkipNonReview });
     if (!verdict.eligible) {
       skippedMap.set(video.videoId, {
@@ -923,92 +976,117 @@ async function main() {
       console.log(`[auto] SKIP ${video.videoId} (${verdict.reason}): ${video.title}`);
       continue;
     }
-    chosen = video;
-    break;
+
+    console.log(
+      `[auto] [${publishedArticles.length + 1}/${batchSize}] TERPILIH: ${video.videoId} — "${video.title}" (${video.publishedAt})`
+    );
+
+    let article = null;
+    if (process.env.GEMINI_API_KEY) {
+      if (geminiCalls > 0) await new Promise((r) => setTimeout(r, 400));
+      geminiCalls += 1;
+      try {
+        article = await generateArticleWithGemini(
+          video,
+          existingSlugs,
+          existingProductNames,
+          settings.defaultSubId,
+          shopeeAffiliateId
+        );
+        console.log('[auto] Artikel diringkas dengan Gemini API (gemini-helium).');
+      } catch (err) {
+        console.warn(`[auto] Gemini API gagal (${err.message}), memakai fallback terstruktur.`);
+      }
+    }
+    if (!article) {
+      article = buildDeterministicArticle(
+        video,
+        existingSlugs,
+        existingProductNames,
+        settings.defaultSubId,
+        shopeeAffiliateId
+      );
+      console.log('[auto] Artikel dibuat dengan generator fallback deterministik.');
+    }
+
+    const check = validateProductCompliance({
+      ...article,
+      productName: article.product_name,
+      sellerTier: article.seller_tier,
+      affiliateUrl: article.affiliate_url,
+    });
+    if (!check.valid) {
+      console.warn(`[auto] Artikel gagal kepatuhan Shopee (${check.reasons.join('; ')}) -> tandai skip.`);
+      skippedMap.set(video.videoId, {
+        videoId: video.videoId,
+        title: video.title,
+        reason: `compliance:${check.reasons.join(',')}`,
+        at: new Date().toISOString(),
+      });
+      newlySkipped += 1;
+      continue;
+    }
+
+    if (!dryRun) {
+      try {
+        const thumb = await downloadThumbnailWebp(video.videoId, article.slug);
+        article.image = thumb.filename;
+        console.log(`[auto] Thumbnail tersimpan: ${thumb.filename} (${(thumb.bytes / 1024).toFixed(1)} KB)`);
+      } catch (err) {
+        console.warn(`[auto] Gagal thumbnail ${video.videoId} (${err.message}) -> tandai skip.`);
+        skippedMap.set(video.videoId, {
+          videoId: video.videoId,
+          title: video.title,
+          reason: `thumbnail_failed:${err.message}`,
+          at: new Date().toISOString(),
+        });
+        newlySkipped += 1;
+        continue;
+      }
+    }
+
+    existingSlugs.add(article.slug);
+    existingProductNames.add(article.product_name.toLowerCase());
+    processedSet.add(video.videoId);
+    publishedArticles.push(article);
   }
 
   queue.skipped = Array.from(skippedMap.values());
+  queue.processedIds = Array.from(processedSet);
   queue.lastRunAt = new Date().toISOString();
 
-  if (!chosen) {
-    queue.lastResult = 'idle: menunggu video baru';
-    console.log(`[auto] Tidak ada video baru yang memenuhi syarat (baru dilewati: ${newlySkipped}).`);
-    if (!dryRun) {
-      await fs.writeFile(QUEUE_PATH, `${JSON.stringify(queue, null, 2)}\n`, 'utf8');
-    }
-    return;
-  }
-
-  console.log(`[auto] TERPILIH: ${chosen.videoId} — "${chosen.title}" (${chosen.publishedAt})`);
-
-  const shopeeAffiliateId =
-    settings.shopeeAffiliateId || String(process.env.SHOPEE_AFFILIATE_ID || '').trim();
-  if (/^[0-9]{4,24}$/.test(shopeeAffiliateId)) {
-    console.log('[auto] Shopee Affiliate auto-wrap: aktif.');
-  }
-
-  let article = null;
-  if (process.env.GEMINI_API_KEY) {
-    try {
-      article = await generateArticleWithGemini(chosen, existingSlugs, settings.defaultSubId, shopeeAffiliateId);
-      console.log('[auto] Artikel diringkas dengan Gemini API (gemini-helium).');
-    } catch (err) {
-      console.warn(`[auto] Gemini API gagal (${err.message}), memakai fallback terstruktur.`);
-    }
-  }
-  if (!article) {
-    article = buildDeterministicArticle(chosen, existingSlugs, settings.defaultSubId, shopeeAffiliateId);
-    console.log('[auto] Artikel dibuat dengan generator fallback deterministik.');
-  }
-
-  const check = validateProductCompliance({
-    ...article,
-    productName: article.product_name,
-    sellerTier: article.seller_tier,
-    affiliateUrl: article.affiliate_url,
-  });
-  if (!check.valid) {
-    console.warn(`[auto] Artikel gagal kepatuhan Shopee (${check.reasons.join('; ')}) -> tandai skip.`);
-    skippedMap.set(chosen.videoId, {
-      videoId: chosen.videoId,
-      title: chosen.title,
-      reason: `compliance:${check.reasons.join(',')}`,
-      at: new Date().toISOString(),
-    });
-    queue.skipped = Array.from(skippedMap.values());
-    queue.lastResult = `skipped_compliance:${chosen.videoId}`;
-    if (!dryRun) await fs.writeFile(QUEUE_PATH, `${JSON.stringify(queue, null, 2)}\n`, 'utf8');
-    return;
-  }
-
   if (dryRun) {
-    console.log('[auto] DRY-RUN hasil artikel:', JSON.stringify({
-      slug: article.slug,
-      title: article.title,
-      product_name: article.product_name,
-      brand: article.brand,
-      category: article.category,
-      price_label: article.price_label,
-      affiliate_url: article.affiliate_url,
-      sub_id: article.sub_id,
-      youtube_url: article.youtube_url,
+    console.log('[auto] DRY-RUN hasil batch:', JSON.stringify({
+      batchTarget: batchSize,
+      publishedCount: publishedArticles.length,
       newlySkipped,
+      articles: publishedArticles.map((a) => ({
+        slug: a.slug,
+        product_name: a.product_name,
+        category: a.category,
+        price_label: a.price_label,
+        affiliate_url: a.affiliate_url,
+        sub_id: a.sub_id,
+        youtube_url: a.youtube_url,
+      })),
     }, null, 2));
     return;
   }
 
-  const thumb = await downloadThumbnailWebp(chosen.videoId, article.slug);
-  article.image = thumb.filename;
-  console.log(`[auto] Thumbnail tersimpan: ${thumb.filename} (${(thumb.bytes / 1024).toFixed(1)} KB)`);
-
-  const updatedRows = [article, ...csvRows];
-  await fs.writeFile(CSV_PATH, serializeCsv(CSV_HEADERS, updatedRows), 'utf8');
-
-  processedSet.add(chosen.videoId);
-  queue.processedIds = Array.from(processedSet);
-  queue.lastResult = `published:${article.slug}`;
-  await fs.writeFile(QUEUE_PATH, `${JSON.stringify(queue, null, 2)}\n`, 'utf8');
-  console.log(`[auto] Selesai! Artikel "${article.slug}" ditambahkan ke data/articles.csv.`);
+  if (publishedArticles.length > 0) {
+    const updatedRows = [...publishedArticles, ...csvRows];
+    await fs.writeFile(CSV_PATH, serializeCsv(CSV_HEADERS, updatedRows), 'utf8');
+    queue.lastResult =
+      publishedArticles.length === 1
+        ? `published:${publishedArticles[0].slug}`
+        : `published:${publishedArticles.length} (${publishedArticles[0].slug}...)`;
+    await fs.writeFile(QUEUE_PATH, `${JSON.stringify(queue, null, 2)}\n`, 'utf8');
+    console.log(`[auto] Selesai! ${publishedArticles.length} artikel baru ditambahkan ke data/articles.csv (skip baru: ${newlySkipped}).`);
+  } else {
+    queue.lastResult = 'idle: menunggu video baru';
+    await fs.writeFile(QUEUE_PATH, `${JSON.stringify(queue, null, 2)}\n`, 'utf8');
+    console.log(`[auto] Tidak ada video baru yang memenuhi syarat (baru dilewati: ${newlySkipped}).`);
+  }
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

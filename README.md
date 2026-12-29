@@ -8,18 +8,18 @@ Situs rangkuman **review gadget terbaru** bergaya ringkas, padat, dan ringan di 
 
 ```bash
 npm run sync -- --source=csv   # Validasi & konversi CSV + overlay Firestore -> data/articles.json
-npm run auto-article -- --dry-run  # Uji pemilihan 1 video review berikutnya dari YouTube GadgetIn
+npm run auto-article -- --dry-run --count=10  # Uji pemilihan hingga 10 video review berikutnya dari YouTube GadgetIn
 npm run build                  # Build halaman statis + review-view.html + scheduler-status.json
 npm run verify                 # Uji kepatuhan Shopee, SEO & anggaran bobot mobile
 npm run deploy                 # Build, verify, & deploy ke gadgetku.web.app
 ```
 
-## Setup GitHub Actions (Auto-Publish 1 Artikel / Jam)
+## Setup GitHub Actions (Auto-Publish 10 Artikel / Jam)
 
 Workflow `.github/workflows/hourly-gadgetin.yml` berjalan **setiap 1 jam (`0 * * * *`)** untuk:
 1. Mengecek video baru (RSS) dan mengindeks antrean channel `@GadgetIn` (`data/channel-queue.json`).
 2. Otomatis melewati video non-review (vlog/pengumuman) dan produk terlarang Shopee (KW/replika/vape).
-3. Membuat **1 artikel baru** + mengonversi thumbnail YouTube ke WebP `800x450` (memakai Gemini `gemini-helium` bila `GEMINI_API_KEY` diset, atau generator deterministik bila kosong).
+3. Membuat **hingga 10 artikel baru** sekaligus (bisa diatur `1–25` via input `count` saat *Run workflow* manual atau flag `--count=N` di CLI) + mengonversi thumbnail YouTube ke WebP `800x450` (memakai Gemini `gemini-helium` bila `GEMINI_API_KEY` diset, atau generator deterministik bila kosong).
 4. Melakukan `sync` (termasuk edit/artikel manual dari Dashboard Firestore), `build`, `verify`, commit `[skip ci]`, dan deploy ke `https://gadgetku.web.app`.
 
 Tambahkan **Repository Secrets** di **Settings &rarr; Secrets and variables &rarr; Actions**:

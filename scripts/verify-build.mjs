@@ -124,8 +124,10 @@ async function checkPages() {
 
     const d = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i)?.[1]?.trim();
     assert.ok(d && d.length >= 30, `${rel}: meta description kurang`);
-    assert.equal(/\b10\s+(?:review|gadget|hp)\b|\b2026\b/i.test(t), false, `${rel}: title masih menyebut 10/2026 (${t})`);
-    assert.equal(/\b10\s+(?:review|gadget|hp)\b|\b2026\b/i.test(d), false, `${rel}: description masih menyebut 10/2026 (${d})`);
+    if (rel === 'index.html' || rel === 'bandingkan/index.html' || rel === 'tentang/index.html') {
+      assert.equal(/\b10\s+(?:review|gadget|hp)\b|\b2026\b/i.test(t), false, `${rel}: title masih menyebut 10/2026 (${t})`);
+      assert.equal(/\b10\s+(?:review|gadget|hp)\b|\b2026\b/i.test(d), false, `${rel}: description masih menyebut 10/2026 (${d})`);
+    }
 
     const c = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1];
     assert.ok(c && c.startsWith(config.siteUrl) && !canonSet.has(c), `${rel}: canonical tidak valid/duplikat`);

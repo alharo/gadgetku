@@ -401,6 +401,7 @@ async function build() {
 
   // Scheduler queue status summary for Dashboard Auto panel
   let schedulerSummary = {
+    batchSize: 10,
     totalDiscovered: 0,
     processedCount: articles.length,
     skippedCount: 0,
@@ -416,6 +417,7 @@ async function build() {
     const skippedSet = new Set((qRaw.skipped || []).map((x) => x.videoId));
     const unprocessed = (qRaw.videos || []).filter((v) => !processedSet.has(v.videoId) && !skippedSet.has(v.videoId));
     schedulerSummary = {
+      batchSize: 10,
       totalDiscovered: (qRaw.videos || []).length,
       processedCount: processedSet.size,
       skippedCount: skippedSet.size,
@@ -714,9 +716,9 @@ async function build() {
     ...groupDefs.map((d) => ({
       id: d.id,
       title: d.title,
-      items: articles.filter((a) => d.cats.includes(a.category)),
+      items: articles.filter((a) => d.cats.includes(a.category)).slice(0, 12),
     })),
-    ...(otherItems.length ? [{ id: 'cmp-lainnya', title: 'Gadget Lainnya', items: otherItems }] : []),
+    ...(otherItems.length ? [{ id: 'cmp-lainnya', title: 'Gadget Lainnya', items: otherItems.slice(0, 12) }] : []),
   ]) {
     if (!g.items.length) continue;
     const totalParts = Math.ceil(g.items.length / chunkSize);
@@ -1087,7 +1089,7 @@ async function build() {
           </div>
           <div id="auto-next-box" class="auto-next">Status antrean belum dimuat.</div>
           <div class="toggle-row">
-            <label for="auto-publish-toggle">Aktifkan Auto-Poster 1 Artikel/Jam</label>
+            <label for="auto-publish-toggle">Aktifkan Auto-Poster (10 Artikel/Jam)</label>
             <input type="checkbox" id="auto-publish-toggle" checked>
           </div>
           <div class="toggle-row">
