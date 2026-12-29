@@ -633,11 +633,14 @@ function guessCategory(title, priceIdr) {
 
 function cleanProductName(title) {
   let s = String(title || '')
+    .replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, '')
     .replace(/\s*[-–|—]\s*unboxing.*$/i, '')
     .replace(/^unboxing\s+(?:&\s*review\s+|singkat\s+)?/i, '')
     .replace(/^review\s+(?:singkat\s+|lengkap\s+)?/i, '')
     .replace(/\s*indonesia!*\s*$/i, '')
+    .replace(/^[+\-–—|:,./\s]+/, '')
     .replace(/[!?.]+$/g, '').replace(/[!?.]{2,}/g, '')
+    .replace(/\s+/g, ' ')
     .trim();
   const dashSplit = s.split(/\s+[-–|—]\s+/);
   if (dashSplit.length > 1) {
@@ -645,6 +648,7 @@ function cleanProductName(title) {
     if (candidate.length >= 4 && candidate.length <= 60) s = candidate;
     else s = dashSplit[0].trim();
   }
+  s = s.replace(/^[+\-–—|:,./\s]+/, '').replace(/\s+/g, ' ').trim();
   return s.slice(0, 65).trim() || 'Gadget Pilihan';
 }
 
@@ -679,7 +683,9 @@ function ensureUniqueSlug(baseName, videoId, existingSlugs) {
 
 function sanitizeUniqueProductName(rawName, videoId, publishedAt, existingProductNames) {
   const base = String(rawName ?? '')
+    .replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, '')
     .replace(/"/g, '')
+    .replace(/^[+\-–—|:,./\s]+/, '')
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, 65)
@@ -823,6 +829,10 @@ async function generateArticleWithGemini(video, existingSlugs, existingProductNa
   const prompt = [
     'Tulis ringkasan artikel review gadget berbahasa Indonesia yang padat, objektif, orisinal, dan ramah pembaca HP berdasarkan metadata video publik YouTube GadgetIn berikut.',
     'Aturan ketat: JANGAN menyalin link afiliasi siapa pun, JANGAN menyebut tahun secara kaku (evergreen), JANGAN mengarang fakta spesifik yang tidak masuk akal.',
+    'Aturan SEO & AI Search:',
+    '- product_name: nama produk bersih yang mudah dicari di Google, TANPA emoji, TANPA tanda baca aneh, dan TANPA huruf kapital berlebihan (ALL CAPS clickbait).',
+    '- title: 50-65 karakter, natural dan informatif, memuat nama produk serta nilai jual utama (tanpa clickbait berlebihan).',
+    '- tldr: 120-160 karakter, jawaban langsung (direct answer) apakah gadget ini worth it, estimasi harga, dan siapa target pembeli yang cocok.',
     `Judul video: ${video.title}`,
     `Tanggal: ${video.publishedAt}`,
     `Deskripsi: ${(video.description || '(tidak ada deskripsi)').slice(0, 1400)}`,

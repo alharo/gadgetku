@@ -96,16 +96,18 @@ async function checkPages() {
   const data = JSON.parse(await fs.readFile(path.join(DATA_DIR, 'articles.json'), 'utf8'));
   assert.ok(data.articles.length >= 1, 'Wajib minimal 1 artikel review');
 
+  const catPages = config.categories.map((c) => `kategori/${c.slug}/index.html`);
   const pages = [
     'index.html',
     'bandingkan/index.html',
     'tentang/index.html',
+    ...catPages,
     '404.html',
     'dashboard/index.html',
     ...data.articles.map((a) => `review/${a.slug}/index.html`),
   ];
 
-  for (const f of [...pages, 'review-view.html', 'sitemap.xml', 'robots.txt', 'data/articles.json', 'data/scheduler-status.json', 'assets/css/dashboard.css', 'assets/js/dashboard.js']) {
+  for (const f of [...pages, 'review-view.html', 'sitemap.xml', 'robots.txt', 'rss.xml', 'llms.txt', 'llms-full.txt', 'data/articles.json', 'data/scheduler-status.json', 'assets/css/dashboard.css', 'assets/js/dashboard.js']) {
     assert.equal(await exists(path.join(DIST_DIR, f)), true, `Hilang di dist/: ${f}`);
   }
 
@@ -113,6 +115,7 @@ async function checkPages() {
   const canonSet = new Set();
   let affCount = 0;
   let assetCount = 0;
+  let ldBlockCount = 0;
 
   for (const rel of pages) {
     const html = await fs.readFile(path.join(DIST_DIR, rel), 'utf8');
@@ -124,7 +127,9 @@ async function checkPages() {
 
     const d = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i)?.[1]?.trim();
     assert.ok(d && d.length >= 30, `${rel}: meta description kurang`);
-    if (rel === 'index.html' || rel === 'bandingkan/index.html' || rel === 'tentang/index.html') {
+    const isEvergreenPage =
+      rel === 'index.html' || rel === 'bandingkan/index.html' || rel === 'tentang/index.html' || rel.startsWith('kategori/');
+    if (isEvergreenPage) {
       assert.equal(/\b10\s+(?:review|gadget|hp)\b|\b2026\b/i.test(t), false, `${rel}: title masih menyebut 10/2026 (${t})`);
       assert.equal(/\b10\s+(?:review|gadget|hp)\b|\b2026\b/i.test(d), false, `${rel}: description masih menyebut 10/2026 (${d})`);
     }
@@ -139,6 +144,48 @@ async function checkPages() {
       assert.equal(html.includes('gk-telemetry'), false, 'dashboard tidak boleh melacak dirinya sendiri');
     } else if (rel !== '404.html') {
       assert.equal(html.includes('dashboard.js'), false, `${rel}: tidak boleh memuat dashboard.js`);
+      assert.match(html, /max-image-preview:large/i, `${rel}: robots meta wajib max-image-preview:large`);
+      assert.match(html, /hreflang="id"/i, `${rel}: wajib hreflang="id"`);
+      assert.match(html, /application\/rss\+xml/i, `${rel}: wajib link alternate RSS`);
+      assert.match(html, /property="og:image:width"\s+content="\d+"/i, `${rel}: wajib og:image:width`);
+    }
+
+    // Parse and validate every JSON-LD script block
+    const ldObjects = [];
+    for (const m of html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
+      let parsed;
+      try {
+        parsed = JSON.parse(m[1]);
+      } catch (err) {
+        throw new Error(`${rel}: JSON-LD tidak valid (${err.message})`);
+      }
+      ldBlockCount += 1;
+      ldObjects.push(parsed);
+    }
+
+    if (rel.startsWith('review/')) {
+      const slug = rel.slice('review/'.length, -'/index.html'.length);
+      const art = data.articles.find((a) => a.slug === slug);
+      assert.ok(html.includes('<time datetime="'), `${rel}: wajib <time datetime="...">`);
+      const artLd = ldObjects.find((o) => o['@type'] === 'Article');
+      const prodLd = ldObjects.find((o) => o['@type'] === 'Product');
+      const faqLd = ldObjects.find((o) => o['@type'] === 'FAQPage');
+      const bcLd = ldObjects.find((o) => o['@type'] === 'BreadcrumbList');
+      assert.ok(artLd && artLd.mainEntityOfPage, `${rel}: Article JSON-LD / mainEntityOfPage hilang`);
+      assert.ok(prodLd && prodLd.review && prodLd.review.reviewRating?.worstRating === 1, `${rel}: Product.reviewRating.worstRating wajib 1`);
+      const prosCount = (art?.pros || []).filter((x) => String(x || '').trim()).length;
+      const consCount = (art?.cons || []).filter((x) => String(x || '').trim()).length;
+      if (prosCount + consCount >= 2) {
+        if (prosCount > 0) assert.ok(prodLd.review.positiveNotes?.itemListElement?.length >= 1, `${rel}: positiveNotes hilang`);
+        if (consCount > 0) assert.ok(prodLd.review.negativeNotes?.itemListElement?.length >= 1, `${rel}: negativeNotes hilang`);
+      }
+      assert.ok(faqLd && faqLd.mainEntity?.length === 3, `${rel}: FAQPage wajib 3 pertanyaan`);
+      assert.ok(bcLd && bcLd.itemListElement?.length === 3, `${rel}: BreadcrumbList review wajib 3 level`);
+    }
+
+    if (rel.startsWith('kategori/')) {
+      assert.ok(ldObjects.some((o) => o['@type'] === 'CollectionPage'), `${rel}: kategori wajib CollectionPage JSON-LD`);
+      assert.ok(ldObjects.some((o) => o['@type'] === 'BreadcrumbList'), `${rel}: kategori wajib BreadcrumbList JSON-LD`);
     }
 
     for (const tag of html.match(/<a\b[^>]*data-affiliate-link="true"[^>]*>/gi) ?? []) {
@@ -165,16 +212,34 @@ async function checkPages() {
     }
   }
 
+  const robots = await fs.readFile(path.join(DIST_DIR, 'robots.txt'), 'utf8');
+  for (const token of ['Disallow: /dashboard', 'Disallow: /review-view', 'OAI-SearchBot', 'PerplexityBot', 'Claude-SearchBot', 'Google-Extended', `Sitemap: ${config.siteUrl}/sitemap.xml`]) {
+    assert.ok(robots.includes(token), `robots.txt wajib memuat "${token}"`);
+  }
+
   const sitemap = await fs.readFile(path.join(DIST_DIR, 'sitemap.xml'), 'utf8');
+  assert.ok(sitemap.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'), 'sitemap.xml wajib namespace image');
+  assert.ok(sitemap.includes('<image:image>'), 'sitemap.xml wajib memuat <image:image>');
   assert.equal(sitemap.includes('/404'), false, '404 tidak boleh masuk sitemap.xml');
   assert.equal(sitemap.includes('/dashboard'), false, '/dashboard tidak boleh masuk sitemap.xml');
   assert.equal(sitemap.includes('/review-view'), false, '/review-view tidak boleh masuk sitemap.xml');
+  for (const c of config.categories) {
+    assert.ok(sitemap.includes(`${config.siteUrl}/kategori/${c.slug}`), `sitemap.xml wajib memuat /kategori/${c.slug}`);
+  }
   const locs = (sitemap.match(/<loc>/g) ?? []).length;
   assert.equal(locs, pages.length - 2, `Jumlah URL sitemap (${locs}) != halaman publik (${pages.length - 2})`);
 
-  console.log(`[verify] OK: ${pages.length} halaman HTML valid (unik, 1 <h1>, 0 external font)`);
+  const rss = await fs.readFile(path.join(DIST_DIR, 'rss.xml'), 'utf8');
+  assert.ok(rss.includes('<rss version="2.0"') && rss.includes('<channel>') && rss.includes('<item>'), 'rss.xml tidak valid');
+
+  const llms = await fs.readFile(path.join(DIST_DIR, 'llms.txt'), 'utf8');
+  const llmsFull = await fs.readFile(path.join(DIST_DIR, 'llms-full.txt'), 'utf8');
+  assert.ok(llms.length > 100 && llms.includes(`${config.siteUrl}/review/`), 'llms.txt tidak valid');
+  assert.ok(llmsFull.length > 200 && llmsFull.includes(`${config.siteUrl}/review/`), 'llms-full.txt tidak valid');
+
+  console.log(`[verify] OK: ${pages.length} halaman HTML valid (${ldBlockCount} blok JSON-LD, 1 <h1>, 0 external font)`);
   console.log(`[verify] OK: ${affCount} tautan afiliasi valid & ${assetCount} aset lokal terverifikasi`);
-  console.log(`[verify] OK: sitemap.xml (${locs} URL) & robots.txt valid`);
+  console.log(`[verify] OK: sitemap.xml (${locs} URL + image), robots.txt (AI bots), rss.xml, llms.txt & llms-full.txt valid`);
 }
 
 async function main() {

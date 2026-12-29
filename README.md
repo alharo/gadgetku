@@ -44,3 +44,12 @@ Akses melalui tautan **Login** di footer situs (khusus akun Google admin `alh4ro
   - **Artikel:** cari, edit cepat link `s.shopee.co.id/...`, buka, atau hapus/sembunyikan artikel.
   - **Auto:** pantau antrean channel GadgetIn, atur jumlah artikel otomatis per jam (`1–25`), toggle jeda/aktifkan scheduler & filter non-review, serta jalankan cron manual 1-klik (memakai Fine-Grained GitHub Token lokal di browser dengan izin `Actions: Read and write` khusus repo `alharo/gadgetku`).
   - **Situs:** atur **Shopee Affiliate ID**, default prefix `sub_id`, subjudul beranda, notice bar, disclosure footer, banner promo, export CSV, dan reset statistik.
+
+## SEO & Kesiapan AI Search
+
+Build otomatis (`npm run build`) menghasilkan artefak penemuan mesin pencari & AI:
+- **Halaman Kategori Statis:** `/kategori/flagship`, `/kategori/lipat-unik`, `/kategori/midrange`, `/kategori/budget`, `/kategori/aksesoris` dengan `CollectionPage` + `ItemList` + `BreadcrumbList`.
+- **Rich Results & GEO per Review:** `Article`, `Product` (`worstRating: 1`, `positiveNotes`, `negativeNotes`), `FAQPage` (selaras dengan blok *Pertanyaan Cepat*), `BreadcrumbList` 3 level, serta `<time datetime="...">`.
+- **Discovery Files:** `/sitemap.xml` (dengan Image Sitemap), `/robots.txt` (izin crawler pencarian & AI serta `Disallow` pada `/dashboard` & `/review-view`), `/rss.xml` (RSS 2.0 terbaru), `/llms.txt`, dan `/llms-full.txt`.
+- **Verifikasi Google Search Console (opsional):** isi `googleSiteVerification` di `site.config.json` atau set env `GOOGLE_SITE_VERIFICATION` saat build.
+

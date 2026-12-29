@@ -57,6 +57,80 @@ function safeJsonLd(obj) {
   return JSON.stringify(obj).replace(/</g, '\\u003c');
 }
 
+function isIsoDate(s) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(String(s ?? ''));
+}
+
+function toRfc822Date(isoDate) {
+  const clean = isIsoDate(isoDate) ? `${isoDate}T00:00:00Z` : String(isoDate ?? '');
+  const d = new Date(clean);
+  return Number.isNaN(d.getTime()) ? new Date().toUTCString() : d.toUTCString();
+}
+
+function canonicalImgUrl(config, img) {
+  return /^https?:\/\//i.test(img) ? img : `${config.siteUrl}/assets/images/${img}`;
+}
+
+function inferImageMime(url) {
+  const clean = String(url ?? '').split(/[?#]/)[0].toLowerCase();
+  if (clean.endsWith('.webp')) return 'image/webp';
+  if (clean.endsWith('.jpg') || clean.endsWith('.jpeg')) return 'image/jpeg';
+  if (clean.endsWith('.png')) return 'image/png';
+  return '';
+}
+
+function organizationLd(config) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${config.siteUrl}/#organization`,
+    name: config.siteName,
+    url: config.siteUrl,
+    description: config.description,
+  };
+}
+
+function orgRef(config) {
+  return {
+    '@type': 'Organization',
+    '@id': `${config.siteUrl}/#organization`,
+    name: config.siteName,
+    url: config.siteUrl,
+  };
+}
+
+function buildReviewFaqs(a, catName) {
+  const cleanPros = (a.pros || []).map((x) => String(x || '').trim()).filter(Boolean);
+  const cleanCons = (a.cons || []).map((x) => String(x || '').trim()).filter(Boolean);
+  const scoreStr = `${Number(a.score || 0).toFixed(1)}/10`;
+
+  const priceAnswer =
+    a.priceIdr > 0
+      ? `Estimasi harga ${a.productName} di Indonesia berada di kisaran ${rupiah(a.priceIdr)} (${a.priceLabel}) untuk kelas ${catName}. Cek tautan ${a.sellerTier || 'toko resmi Shopee'} di halaman ini untuk promo voucher dan harga terbaru.`
+      : `Harga ${a.productName} dapat berbeda tergantung varian dan promo yang berjalan di ${a.sellerTier || 'toko resmi Shopee'}. Klik tombol Cek Shopee di halaman ini untuk melihat harga terkini.`;
+
+  const prosConsParts = [];
+  if (cleanPros.length) prosConsParts.push(`Kelebihan utama: ${cleanPros.slice(0, 3).join('; ')}.`);
+  if (cleanCons.length) prosConsParts.push(`Kekurangan yang perlu dicatat: ${cleanCons.slice(0, 2).join('; ')}.`);
+  const prosConsAnswer =
+    prosConsParts.join(' ') || `Lihat ringkasan poin inti dan spesifikasi kunci ${a.productName} pada bagian atas artikel.`;
+
+  return [
+    {
+      q: `Apakah ${a.productName} worth it dibeli?`,
+      a: `${a.tldr} Skor ringkas ${scoreStr}.${a.buyIf ? ` Cocok jika: ${a.buyIf}.` : ''}`,
+    },
+    {
+      q: `Berapa estimasi harga ${a.productName} di Indonesia?`,
+      a: priceAnswer,
+    },
+    {
+      q: `Apa kelebihan dan kekurangan utama ${a.productName}?`,
+      a: prosConsAnswer,
+    },
+  ];
+}
+
 function renderLayout({
   config,
   title,
@@ -64,7 +138,9 @@ function renderLayout({
   canonicalPath,
   currentNav = '',
   ogImage = 'iqoo-16.webp',
+  ogImageAlt = '',
   ogType = 'website',
+  articleMeta = null,
   jsonLd = [],
   noindex = false,
   body,
@@ -73,7 +149,10 @@ function renderLayout({
   telemetryMeta = null,
 }) {
   const canonicalUrl = `${config.siteUrl}${canonicalPath}`;
-  const ogImgUrl = /^https?:\/\//i.test(ogImage) ? ogImage : `${config.siteUrl}${imgSrc(ogImage, assetVersions)}`;
+  const ogImgUrl = canonicalImgUrl(config, ogImage);
+  const ogImgMime = inferImageMime(ogImgUrl);
+  const resolvedImgAlt = ogImageAlt || title;
+  const gscToken = String(process.env.GOOGLE_SITE_VERIFICATION || config.googleSiteVerification || '').trim();
   const favicon =
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161614'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='18' fill='%23FFFFFF'%3EG%3C/text%3E%3C/svg%3E";
 
@@ -87,6 +166,20 @@ function renderLayout({
     .map((o) => `<script type="application/ld+json">${safeJsonLd(o)}</script>`)
     .join('\n  ');
 
+  const alternateLinks = noindex
+    ? ''
+    : `
+  <link rel="alternate" hreflang="id" href="${esc(canonicalUrl)}">
+  <link rel="alternate" hreflang="x-default" href="${esc(canonicalUrl)}">
+  <link rel="alternate" type="application/rss+xml" title="${esc(config.siteName)} — Review Gadget Terbaru" href="${esc(config.siteUrl)}/rss.xml">`;
+
+  const articleMetaTags = articleMeta
+    ? `
+  ${articleMeta.publishedTime ? `<meta property="article:published_time" content="${esc(articleMeta.publishedTime)}">` : ''}
+  ${articleMeta.modifiedTime ? `<meta property="article:modified_time" content="${esc(articleMeta.modifiedTime)}">` : ''}
+  ${articleMeta.section ? `<meta property="article:section" content="${esc(articleMeta.section)}">` : ''}`
+    : '';
+
   return `<!DOCTYPE html>
 <html lang="id">
 <head>
@@ -94,9 +187,10 @@ function renderLayout({
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
-  <link rel="canonical" href="${esc(canonicalUrl)}">
+  <link rel="canonical" href="${esc(canonicalUrl)}">${alternateLinks}
   <link rel="icon" type="image/svg+xml" href="${favicon}">
-  ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow">'}
+  ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">'}
+  ${gscToken ? `<meta name="google-site-verification" content="${esc(gscToken)}">` : ''}
   <meta property="og:type" content="${esc(ogType)}">
   <meta property="og:locale" content="${esc(config.locale)}">
   <meta property="og:site_name" content="${esc(config.siteName)}">
@@ -104,10 +198,15 @@ function renderLayout({
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${esc(canonicalUrl)}">
   <meta property="og:image" content="${esc(ogImgUrl)}">
+  <meta property="og:image:width" content="${IMG_W}">
+  <meta property="og:image:height" content="${IMG_H}">
+  ${ogImgMime ? `<meta property="og:image:type" content="${esc(ogImgMime)}">` : ''}
+  <meta property="og:image:alt" content="${esc(resolvedImgAlt)}">${articleMetaTags}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${esc(ogImgUrl)}">
+  <meta name="twitter:image:alt" content="${esc(resolvedImgAlt)}">
   <link rel="stylesheet" href="${esc(assetUrl('/assets/css/main.css', assetVersions))}">
   <script src="${esc(assetUrl('/assets/js/app.js', assetVersions))}" defer></script>
   ${telemetryMeta ? `<meta name="gk-telemetry" content="${esc(telemetryMeta)}">` : ''}
@@ -150,9 +249,15 @@ function renderLayout({
           <a href="/bandingkan">Bandingkan</a>
           <a href="/tentang">Tentang &amp; Disclaimer</a>
           <a href="/sitemap.xml">Sitemap</a>
+          <a href="/rss.xml">RSS</a>
+          <a href="/llms.txt">llms.txt</a>
           <a href="/dashboard">Login</a>
         </div>
       </div>
+      <nav class="footer-cats" aria-label="Kategori review">
+        <span>Kategori:</span>
+        ${(config.categories || []).map((c) => `<a href="/kategori/${esc(c.slug)}">${esc(c.name)}</a>`).join('\n        ')}
+      </nav>
       <p class="footer-note">${esc(config.independenceNotice)} ${esc(config.disclosure)}</p>
     </div>
   </footer>
@@ -437,13 +542,18 @@ async function build() {
     'utf8'
   );
 
+  const syncDate = isIsoDate(String(data.lastSyncedAt || '').slice(0, 10))
+    ? String(data.lastSyncedAt).slice(0, 10)
+    : new Date().toISOString().slice(0, 10);
+
   const sitemapUrls = [];
-  const addUrl = (p, priority, changefreq) => {
+  const addUrl = (p, priority, changefreq, opts = {}) => {
     sitemapUrls.push({
       loc: `${config.siteUrl}${p}`,
-      lastmod: data.lastSyncedAt.slice(0, 10),
+      lastmod: isIsoDate(opts.lastmod) ? opts.lastmod : syncDate,
       priority,
       changefreq,
+      image: opts.image || null,
     });
   };
 
@@ -495,6 +605,26 @@ async function build() {
     </section>
   `;
 
+  const homeCollectionLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `${config.siteName} — Review Gadget Terbaru`,
+    description: config.description,
+    url: `${config.siteUrl}/`,
+    inLanguage: 'id-ID',
+    isPartOf: { '@id': `${config.siteUrl}/#website` },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: Math.min(20, articles.length),
+      itemListElement: articles.slice(0, 20).map((a, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: a.productName,
+        url: `${config.siteUrl}/review/${a.slug}`,
+      })),
+    },
+  };
+
   await writePage(
     'index.html',
     renderLayout({
@@ -503,25 +633,36 @@ async function build() {
       description: config.description,
       canonicalPath: '/',
       currentNav: 'home',
+      ogImage: articles[0]?.image || 'iqoo-16.webp',
+      ogImageAlt: articles[0]?.imageAlt || config.siteName,
       assetVersions,
       telemetryMeta,
       jsonLd: [
+        organizationLd(config),
         {
           '@context': 'https://schema.org',
           '@type': 'WebSite',
+          '@id': `${config.siteUrl}/#website`,
           name: config.siteName,
           url: config.siteUrl,
+          description: config.description,
           inLanguage: 'id-ID',
+          publisher: orgRef(config),
         },
+        homeCollectionLd,
       ],
       body: homeBody,
     })
   );
-  addUrl('/', '1.0', 'daily');
+  addUrl('/', '1.0', 'daily', { lastmod: syncDate });
 
   // 2. Review Article Pages (dist/review/<slug>/index.html)
   for (const a of articles) {
     const cat = config.categories.find((c) => c.slug === a.category);
+    const catName = cat?.name || a.category;
+    const pubDate = isIsoDate(a.videoDate) ? a.videoDate : syncDate;
+    const modDate = syncDate >= pubDate ? syncDate : pubDate;
+    const canonImg = canonicalImgUrl(config, a.image);
     const related = [
       ...articles.filter((x) => x.slug !== a.slug && x.category === a.category),
       ...articles.filter((x) => x.slug !== a.slug && x.category !== a.category),
@@ -529,12 +670,17 @@ async function build() {
 
     const crumbs = [
       { name: 'Beranda', path: '/' },
+      { name: catName, path: `/kategori/${a.category}` },
       { name: a.productName, path: `/review/${a.slug}` },
     ];
 
     const specRows = Object.entries(a.specs || {})
       .map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`)
       .join('\n            ');
+
+    const faqs = buildReviewFaqs(a, catName);
+    const cleanPros = (a.pros || []).map((x) => String(x || '').trim()).filter(Boolean);
+    const cleanCons = (a.cons || []).map((x) => String(x || '').trim()).filter(Boolean);
 
     const body = `
       <div class="container">
@@ -544,12 +690,12 @@ async function build() {
       <article class="container article-wrap" data-page-slug="${esc(a.slug)}" data-page-category="${esc(a.category)}">
         <header class="article-head">
           <div class="badges">
-            <span class="badge">${esc(cat?.name || a.category)}</span>
+            <a class="badge" href="/kategori/${esc(a.category)}">${esc(catName)}</a>
             <span class="badge badge-score">${a.score.toFixed(1)}/10</span>
             ${a.verdictBadge ? `<span class="badge badge-verdict">${esc(a.verdictBadge)}</span>` : ''}
           </div>
           <h1>${esc(a.title)}</h1>
-          <p class="article-meta">${esc(a.readTime)} &middot; Referensi video ${esc(formatDateShort(a.videoDate))} &middot; Estimasi ${esc(a.priceLabel)}</p>
+          <p class="article-meta">${esc(a.readTime)} &middot; Referensi video <time datetime="${esc(pubDate)}">${esc(formatDateShort(pubDate))}</time> &middot; Diperbarui <time datetime="${esc(modDate)}">${esc(formatDateShort(modDate))}</time> &middot; Estimasi ${esc(a.priceLabel)}</p>
         </header>
 
         <figure class="article-hero">
@@ -615,6 +761,20 @@ async function build() {
           </table>
         </section>
 
+        <section class="block faq-block" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Pertanyaan Cepat</h2>
+          <dl class="faq-list">
+            ${faqs
+              .map(
+                (item) => `<div class="faq-item">
+              <dt>${esc(item.q)}</dt>
+              <dd>${esc(item.a)}</dd>
+            </div>`
+              )
+              .join('\n            ')}
+          </dl>
+        </section>
+
         <section class="closing-cta">
           <div>
             <strong>Tertarik dengan ${esc(a.productName)}?</strong>
@@ -651,33 +811,81 @@ async function build() {
     const articleLd = {
       '@context': 'https://schema.org',
       '@type': 'Article',
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': `${config.siteUrl}/review/${a.slug}`,
+      },
+      url: `${config.siteUrl}/review/${a.slug}`,
       headline: a.title,
       description: a.tldr,
-      image: `${config.siteUrl}${imgSrc(a.image, assetVersions)}`,
-      datePublished: a.videoDate,
-      dateModified: data.lastSyncedAt.slice(0, 10),
-      author: { '@type': 'Organization', name: config.siteName },
-      publisher: { '@type': 'Organization', name: config.siteName },
+      image: canonImg,
+      inLanguage: 'id-ID',
+      articleSection: catName,
+      keywords: [a.productName, a.brand, catName, 'review gadget'].filter(Boolean).join(', '),
+      datePublished: pubDate,
+      dateModified: modDate,
+      ...(a.youtubeUrl ? { citation: a.youtubeUrl } : {}),
+      author: orgRef(config),
+      publisher: orgRef(config),
     };
+
+    const reviewObj = {
+      '@type': 'Review',
+      name: a.title,
+      reviewBody: a.tldr,
+      datePublished: pubDate,
+      reviewRating: { '@type': 'Rating', ratingValue: a.score, bestRating: 10, worstRating: 1 },
+      author: orgRef(config),
+    };
+    if (cleanPros.length + cleanCons.length >= 2) {
+      if (cleanPros.length) {
+        reviewObj.positiveNotes = {
+          '@type': 'ItemList',
+          itemListElement: cleanPros.map((name, i) => ({ '@type': 'ListItem', position: i + 1, name })),
+        };
+      }
+      if (cleanCons.length) {
+        reviewObj.negativeNotes = {
+          '@type': 'ItemList',
+          itemListElement: cleanCons.map((name, i) => ({ '@type': 'ListItem', position: i + 1, name })),
+        };
+      }
+    }
+
     const productLd = {
       '@context': 'https://schema.org',
       '@type': 'Product',
       name: a.productName,
-      image: `${config.siteUrl}${imgSrc(a.image, assetVersions)}`,
+      url: `${config.siteUrl}/review/${a.slug}`,
+      category: catName,
+      image: canonImg,
       description: a.tldr,
       brand: { '@type': 'Brand', name: a.brand },
-      offers: {
-        '@type': 'Offer',
-        priceCurrency: 'IDR',
-        price: a.priceIdr,
-        availability: 'https://schema.org/InStock',
-        url: `${config.siteUrl}/review/${a.slug}`,
-      },
-      review: {
-        '@type': 'Review',
-        reviewRating: { '@type': 'Rating', ratingValue: a.score, bestRating: 10 },
-        author: { '@type': 'Organization', name: config.siteName },
-      },
+      ...(a.priceIdr > 0
+        ? {
+            offers: {
+              '@type': 'Offer',
+              priceCurrency: 'IDR',
+              price: a.priceIdr,
+              availability: 'https://schema.org/InStock',
+              url: `${config.siteUrl}/review/${a.slug}`,
+            },
+          }
+        : {}),
+      review: reviewObj,
+    };
+
+    const faqLd = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
     };
 
     await writePage(
@@ -689,15 +897,107 @@ async function build() {
         canonicalPath: `/review/${a.slug}`,
         currentNav: 'home',
         ogImage: a.image,
+        ogImageAlt: a.imageAlt,
         ogType: 'article',
-        jsonLd: [articleLd, productLd, breadcrumbJsonLd(config, crumbs)],
+        articleMeta: {
+          publishedTime: pubDate,
+          modifiedTime: modDate,
+          section: catName,
+        },
+        jsonLd: [articleLd, productLd, faqLd, breadcrumbJsonLd(config, crumbs)],
         body,
         afterFooter: mobileBuyBar,
         assetVersions,
         telemetryMeta,
       })
     );
-    addUrl(`/review/${a.slug}`, '0.9', 'weekly');
+    addUrl(`/review/${a.slug}`, '0.9', 'weekly', {
+      lastmod: pubDate,
+      image: { loc: canonImg, title: a.productName },
+    });
+  }
+
+  // 2b. Static Category Hub Pages (dist/kategori/<slug>/index.html)
+  for (const c of config.categories) {
+    const catArticles = articles.filter((a) => a.category === c.slug);
+    const catDesc =
+      c.description ||
+      `Ringkasan review gadget kategori ${c.name}: kelebihan, kekurangan jujur, spesifikasi inti, dan link toko resmi Shopee.`;
+    const catCrumbs = [
+      { name: 'Beranda', path: '/' },
+      { name: c.name, path: `/kategori/${c.slug}` },
+    ];
+    const newestDate = catArticles.map((a) => a.videoDate).filter(isIsoDate).sort().reverse()[0] || syncDate;
+
+    const catBody = `
+      <div class="container">
+        ${renderBreadcrumbs(catCrumbs)}
+        <section class="hero" style="padding-top:0.5rem;">
+          <h1>Review Gadget ${esc(c.name)}</h1>
+          <p class="hero-sub">${esc(catDesc)}</p>
+        </section>
+
+        <nav class="cat-hub-nav" aria-label="Kategori gadget">
+          <a class="cat-hub-link" href="/">Semua (${articles.length})</a>
+          ${config.categories
+            .map((item) => {
+              const cnt = articles.filter((a) => a.category === item.slug).length;
+              const isCurrent = item.slug === c.slug;
+              return `<a class="cat-hub-link" href="/kategori/${esc(item.slug)}"${isCurrent ? ' aria-current="page"' : ''}>${esc(item.name)} (${cnt})</a>`;
+            })
+            .join('\n          ')}
+        </nav>
+
+        ${
+          catArticles.length
+            ? `<div id="feed-grid" class="feed-grid">
+          ${catArticles.map((a, idx) => renderArticleCard(a, { priority: idx === 0, headingTag: 'h2', assetVersions })).join('\n          ')}
+        </div>`
+            : `<div class="empty-state">
+          <p style="margin-bottom:0.65rem;">Belum ada review di kategori ${esc(c.name)} saat ini.</p>
+          <a class="btn btn-secondary btn-sm" href="/">Lihat Semua Review</a>
+        </div>`
+        }
+      </div>
+    `;
+
+    const catCollectionLd = {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: `Review Gadget ${c.name} — ${config.siteName}`,
+      description: catDesc,
+      url: `${config.siteUrl}/kategori/${c.slug}`,
+      inLanguage: 'id-ID',
+      isPartOf: { '@id': `${config.siteUrl}/#website` },
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: catArticles.length,
+        itemListElement: catArticles.map((a, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: a.productName,
+          url: `${config.siteUrl}/review/${a.slug}`,
+        })),
+      },
+    };
+
+    await writePage(
+      `kategori/${c.slug}/index.html`,
+      renderLayout({
+        config,
+        title: `Review Gadget ${c.name} Terbaru — ${config.siteName}`,
+        description: catDesc,
+        canonicalPath: `/kategori/${c.slug}`,
+        currentNav: 'home',
+        ogImage: catArticles[0]?.image || articles[0]?.image || 'iqoo-16.webp',
+        ogImageAlt: catArticles[0]?.imageAlt || `Review Gadget ${c.name}`,
+        assetVersions,
+        telemetryMeta,
+        jsonLd: [organizationLd(config), catCollectionLd, breadcrumbJsonLd(config, catCrumbs)],
+        body: catBody,
+      })
+    );
+    addUrl(`/kategori/${c.slug}`, '0.8', 'daily', { lastmod: newestDate });
   }
 
   // 3. Comparison Hub (dist/bandingkan/index.html)
@@ -745,38 +1045,71 @@ async function build() {
     </div>
   `;
 
+  const cmpDesc = 'Tabel perbandingan cepat gadget dan smartphone terbaru dari kelas Rp 2 jutaan, midrange, flagship, hingga ponsel lipat dan unik.';
+  const cmpCollectionLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `Perbandingan Gadget Terbaru — ${config.siteName}`,
+    description: cmpDesc,
+    url: `${config.siteUrl}/bandingkan`,
+    inLanguage: 'id-ID',
+    isPartOf: { '@id': `${config.siteUrl}/#website` },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: Math.min(20, articles.length),
+      itemListElement: articles.slice(0, 20).map((a, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: a.productName,
+        url: `${config.siteUrl}/review/${a.slug}`,
+      })),
+    },
+  };
+
   await writePage(
     'bandingkan/index.html',
     renderLayout({
       config,
       title: `Perbandingan Gadget Terbaru — ${config.siteName}`,
-      description: 'Tabel perbandingan cepat gadget dan smartphone terbaru dari kelas Rp 2 jutaan, midrange, flagship, hingga ponsel lipat dan unik.',
+      description: cmpDesc,
       canonicalPath: '/bandingkan',
       currentNav: 'bandingkan',
+      ogImage: articles[0]?.image || 'iqoo-16.webp',
+      ogImageAlt: articles[0]?.imageAlt || config.siteName,
       assetVersions,
       telemetryMeta,
-      jsonLd: [breadcrumbJsonLd(config, cmpCrumbs)],
+      jsonLd: [cmpCollectionLd, breadcrumbJsonLd(config, cmpCrumbs)],
       body: cmpBody,
     })
   );
-  addUrl('/bandingkan', '0.9', 'weekly');
+  addUrl('/bandingkan', '0.9', 'weekly', { lastmod: syncDate });
 
   // 4. About / Independence Page (dist/tentang/index.html)
   const aboutCrumbs = [
     { name: 'Beranda', path: '/' },
     { name: 'Tentang & Disclaimer', path: '/tentang' },
   ];
+  const aboutDesc = 'Penjelasan independen GadgetKu sebagai situs ringkasan review gadget ringan untuk mobile serta keterbukaan tautan afiliasi Shopee.';
+  const aboutPageLd = {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: `Tentang, Metodologi & Disclaimer — ${config.siteName}`,
+    description: aboutDesc,
+    url: `${config.siteUrl}/tentang`,
+    inLanguage: 'id-ID',
+    mainEntity: orgRef(config),
+  };
   await writePage(
     'tentang/index.html',
     renderLayout({
       config,
       title: `Tentang, Metodologi & Disclaimer — ${config.siteName}`,
-      description: 'Penjelasan independen GadgetKu sebagai situs ringkasan review gadget ringan untuk mobile serta keterbukaan tautan afiliasi Shopee.',
+      description: aboutDesc,
       canonicalPath: '/tentang',
       currentNav: 'tentang',
       assetVersions,
       telemetryMeta,
-      jsonLd: [breadcrumbJsonLd(config, aboutCrumbs)],
+      jsonLd: [aboutPageLd, organizationLd(config), breadcrumbJsonLd(config, aboutCrumbs)],
       body: `
         <div class="container" style="padding-bottom:1.5rem;">
           ${renderBreadcrumbs(aboutCrumbs)}
@@ -792,6 +1125,7 @@ async function build() {
             <ul>
               <li>Setiap ulasan dirancang selesai dibaca dalam <strong>2 menit</strong>: langsung ke kesimpulan <em>worth it / nggak</em>, 5 poin inti, plus-minus jujur, dan siapa yang cocok membeli.</li>
               <li>Seluruh gambar memakai format <strong>WebP terkompresi ringan</strong> dan tanpa font eksternal berat agar hemat kuota saat dibuka dari jaringan seluler.</li>
+              <li>Indeks ringkasan juga tersedia melalui feed <a href="/rss.xml">RSS</a> dan direktori teks terstruktur <a href="/llms.txt">llms.txt</a> untuk memudahkan pembaca serta mesin pencari memahami katalog review.</li>
             </ul>
 
             <h2>3. Keterbukaan Tautan Afiliasi &amp; Harga</h2>
@@ -802,7 +1136,7 @@ async function build() {
       `,
     })
   );
-  addUrl('/tentang', '0.5', 'monthly');
+  addUrl('/tentang', '0.5', 'monthly', { lastmod: syncDate });
 
   // 5. 404 Page
   await writePage(
@@ -1225,29 +1559,169 @@ async function build() {
     })
   );
 
-  // 6. sitemap.xml & robots.txt
+  // 6. sitemap.xml, robots.txt, rss.xml, llms.txt, llms-full.txt
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${sitemapUrls
   .map(
     (u) => `  <url>
     <loc>${esc(u.loc)}</loc>
     <lastmod>${u.lastmod}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
-    <priority>${u.priority}</priority>
+    <priority>${u.priority}</priority>${
+      u.image
+        ? `
+    <image:image>
+      <image:loc>${esc(u.image.loc)}</image:loc>
+      <image:title>${esc(u.image.title)}</image:title>
+    </image:image>`
+        : ''
+    }
   </url>`
   )
   .join('\n')}
 </urlset>
 `;
   await fs.writeFile(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
-  await fs.writeFile(
-    path.join(DIST_DIR, 'robots.txt'),
-    `User-agent: *\nAllow: /\n\nSitemap: ${config.siteUrl}/sitemap.xml\n`,
-    'utf8'
-  );
 
-  console.log(`[build] Selesai! ${sitemapUrls.length} URL masuk sitemap.xml (total ${articles.length} artikel review).`);
+  const crawlerAgents = [
+    '*',
+    'Googlebot',
+    'Google-Extended',
+    'Bingbot',
+    'OAI-SearchBot',
+    'GPTBot',
+    'ChatGPT-User',
+    'PerplexityBot',
+    'Claude-SearchBot',
+    'ClaudeBot',
+    'Applebot-Extended',
+  ];
+  const robotsTxt = [
+    ...crawlerAgents.map((ua) => `User-agent: ${ua}\nAllow: /\nDisallow: /dashboard\nDisallow: /review-view`),
+    `Sitemap: ${config.siteUrl}/sitemap.xml`,
+  ].join('\n\n') + '\n';
+  await fs.writeFile(path.join(DIST_DIR, 'robots.txt'), robotsTxt, 'utf8');
+
+  // RSS 2.0 Feed (latest 30 reviews)
+  const sortedArticles = [...articles].sort((a, b) => String(b.videoDate || '').localeCompare(String(a.videoDate || '')));
+  const rssItems = [];
+  for (const a of sortedArticles.slice(0, 30)) {
+    const catName = config.categories.find((c) => c.slug === a.category)?.name || a.category;
+    const itemUrl = `${config.siteUrl}/review/${a.slug}`;
+    const itemImgUrl = canonicalImgUrl(config, a.image);
+    const pubDate = isIsoDate(a.videoDate) ? a.videoDate : syncDate;
+    let enclosureTag = '';
+    if (!/^https?:\/\//i.test(a.image) && a.image.toLowerCase().endsWith('.webp')) {
+      try {
+        const st = await fs.stat(path.join(DIST_DIR, 'assets', 'images', a.image));
+        enclosureTag = `\n      <enclosure url="${esc(itemImgUrl)}" length="${st.size}" type="image/webp"/>`;
+      } catch {}
+    }
+    const itemDesc = `${a.tldr} Estimasi harga: ${a.priceLabel}. Skor ringkas: ${Number(a.score || 0).toFixed(1)}/10.`;
+    rssItems.push(`    <item>
+      <title>${esc(a.title)}</title>
+      <link>${esc(itemUrl)}</link>
+      <guid isPermaLink="true">${esc(itemUrl)}</guid>
+      <pubDate>${esc(toRfc822Date(pubDate))}</pubDate>
+      <category>${esc(catName)}</category>
+      <description>${esc(itemDesc)}</description>${enclosureTag}
+    </item>`);
+  }
+  const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${esc(config.siteName)} — Review Gadget Terbaru</title>
+    <link>${esc(config.siteUrl)}/</link>
+    <description>${esc(config.description)}</description>
+    <language>id</language>
+    <lastBuildDate>${esc(toRfc822Date(syncDate))}</lastBuildDate>
+    <atom:link href="${esc(config.siteUrl)}/rss.xml" rel="self" type="application/rss+xml"/>
+${rssItems.join('\n')}
+  </channel>
+</rss>
+`;
+  await fs.writeFile(path.join(DIST_DIR, 'rss.xml'), rssXml, 'utf8');
+
+  // llms.txt (concise directory, latest 50 reviews)
+  const llmsLines = [
+    `# ${config.siteName}`,
+    '',
+    `> ${config.description}`,
+    '',
+    `${config.independenceNotice}`,
+    '',
+    '## Halaman Utama',
+    '',
+    `- [Beranda — Review Gadget Terbaru](${config.siteUrl}/): Daftar ringkasan review gadget terbaru dengan filter dan pencarian.`,
+    `- [Bandingkan Gadget](${config.siteUrl}/bandingkan): Tabel perbandingan cepat gadget berdasarkan kelas harga dan performa.`,
+    `- [Tentang & Disclaimer](${config.siteUrl}/tentang): Penjelasan independensi, metodologi ringkasan, dan keterbukaan afiliasi.`,
+    `- [Feed RSS](${config.siteUrl}/rss.xml): Feed RSS 2.0 untuk artikel review terbaru.`,
+    `- [Ringkasan Lengkap (llms-full.txt)](${config.siteUrl}/llms-full.txt): Digest lengkap ulasan, kelebihan, kekurangan, dan spesifikasi kunci.`,
+    '',
+    '## Kategori',
+    '',
+    ...config.categories.map(
+      (c) => `- [${c.name}](${config.siteUrl}/kategori/${c.slug}): ${c.description || `Review gadget kategori ${c.name}.`}`
+    ),
+    '',
+    '## Review Terbaru',
+    '',
+    ...sortedArticles.slice(0, 50).map(
+      (a) =>
+        `- [${a.productName}](${config.siteUrl}/review/${a.slug}): ${a.tldr} (Skor ${Number(a.score || 0).toFixed(1)}/10, estimasi ${a.priceLabel}).`
+    ),
+    '',
+  ];
+  await fs.writeFile(path.join(DIST_DIR, 'llms.txt'), llmsLines.join('\n'), 'utf8');
+
+  // llms-full.txt (structured knowledge digest, latest 100 reviews)
+  const llmsFullLines = [
+    `# ${config.siteName} — Full Review Digest`,
+    '',
+    `> ${config.description}`,
+    '',
+    `Situs: ${config.siteUrl}`,
+    `Pembaruan data: ${syncDate}`,
+    `${config.independenceNotice}`,
+    '',
+    '---',
+    '',
+  ];
+  for (const a of sortedArticles.slice(0, 100)) {
+    const catName = config.categories.find((c) => c.slug === a.category)?.name || a.category;
+    llmsFullLines.push(`## ${a.productName}`);
+    llmsFullLines.push('');
+    llmsFullLines.push(`- Judul: ${a.title}`);
+    llmsFullLines.push(`- URL: ${config.siteUrl}/review/${a.slug}`);
+    llmsFullLines.push(`- Kategori: ${catName}`);
+    llmsFullLines.push(`- Brand: ${a.brand}`);
+    llmsFullLines.push(`- Skor Ringkas: ${Number(a.score || 0).toFixed(1)}/10`);
+    llmsFullLines.push(`- Estimasi Harga: ${a.priceIdr > 0 ? `${rupiah(a.priceIdr)} (${a.priceLabel})` : a.priceLabel}`);
+    llmsFullLines.push(`- Tanggal Video Referensi: ${isIsoDate(a.videoDate) ? a.videoDate : syncDate}`);
+    if (a.youtubeUrl) llmsFullLines.push(`- Referensi Video: ${a.youtubeUrl}`);
+    llmsFullLines.push(`- Ringkasan: ${a.tldr}`);
+    if ((a.highlights || []).length) {
+      llmsFullLines.push(`- Poin Inti: ${a.highlights.join(' | ')}`);
+    }
+    if ((a.pros || []).length) {
+      llmsFullLines.push(`- Kelebihan: ${a.pros.join('; ')}`);
+    }
+    if ((a.cons || []).length) {
+      llmsFullLines.push(`- Kekurangan: ${a.cons.join('; ')}`);
+    }
+    if (a.buyIf) llmsFullLines.push(`- Cocok Buat: ${a.buyIf}`);
+    if (a.skipIf) llmsFullLines.push(`- Skip Jika: ${a.skipIf}`);
+    const specEntries = Object.entries(a.specs || {});
+    if (specEntries.length) {
+      llmsFullLines.push(`- Spesifikasi Kunci: ${specEntries.map(([k, v]) => `${k}: ${v}`).join('; ')}`);
+    }
+    llmsFullLines.push('');
+  }
+  await fs.writeFile(path.join(DIST_DIR, 'llms-full.txt'), llmsFullLines.join('\n'), 'utf8');
+
+  console.log(`[build] Selesai! ${sitemapUrls.length} URL masuk sitemap.xml (total ${articles.length} artikel review, ${rssItems.length} RSS item).`);
 }
 
 build().catch((err) => {

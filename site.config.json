@@ -5,15 +5,36 @@
   "tagline": "Ringkasan Review Gadget Terbaru — Padat, Jujur, Ringan di HP",
   "description": "Ringkasan review gadget dan smartphone terbaru: kelebihan, kekurangan jujur, spesifikasi inti, dan link toko resmi Shopee. Ringan dibuka dari HP.",
   "locale": "id_ID",
+  "googleSiteVerification": "",
   "defaultSubId": "webapp_gadgetku",
   "independenceNotice": "GadgetKu adalah situs rangkuman ulasan gadget independen (bukan situs resmi channel YouTube GadgetIn). Artikel diringkas ulang secara orisinal dengan menyertakan tautan referensi video publik.",
   "disclosure": "Tautan tombol Shopee di situs ini menggunakan tautan afiliasi yang membantu operasional situs tanpa biaya tambahan bagi pembeli. Harga dan stok dapat berubah sewaktu-waktu sesuai toko resmi Shopee.",
   "categories": [
-    { "slug": "flagship", "name": "Flagship & Performa" },
-    { "slug": "lipat-unik", "name": "Lipat & Unik" },
-    { "slug": "midrange", "name": "Midrange" },
-    { "slug": "budget", "name": "2 Jutaan" },
-    { "slug": "aksesoris", "name": "Aksesoris & Lainnya" }
+    {
+      "slug": "flagship",
+      "name": "Flagship & Performa",
+      "description": "Ringkasan review smartphone flagship dan HP performa tinggi: skor pengujian, kelebihan, kekurangan jujur, spesifikasi inti, dan link toko resmi Shopee."
+    },
+    {
+      "slug": "lipat-unik",
+      "name": "Lipat & Unik",
+      "description": "Kumpulan ringkasan review HP lipat dan gadget konsep unik terbaru lengkap dengan estimasi harga Indonesia, poin plus-minus, dan tautan resmi Shopee."
+    },
+    {
+      "slug": "midrange",
+      "name": "Midrange",
+      "description": "Ringkasan review HP midrange terbaik di kelas menengah: analisis nilai harga, perbandingan kamera serta baterai, dan tautan pembelian toko resmi Shopee."
+    },
+    {
+      "slug": "budget",
+      "name": "2 Jutaan",
+      "description": "Rekomendasi dan ringkasan review HP budget kelas dua jutaan yang paling worth it untuk pemakaian harian lengkap dengan plus-minus dan link resmi Shopee."
+    },
+    {
+      "slug": "aksesoris",
+      "name": "Aksesoris & Lainnya",
+      "description": "Ringkasan review aksesoris gadget, perangkat audio, keyboard, dan teknologi pendukung pilihan lengkap dengan estimasi harga serta tautan resmi Shopee."
+    }
   ],
   "shopeeOpenApi": {
     "endpoint": "https://open-api.affiliate.shopee.co.id/graphql",

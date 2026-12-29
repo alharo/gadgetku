@@ -624,3 +624,40 @@ body:has(#compare-tray:not([hidden])) .site-footer { padding-bottom: 5.5rem; }
   box-shadow: var(--shadow-lg);
 }
 .toast[hidden] { display: none; }
+
+/* FAQ Block & Category Hubs (SEO / AI Search) */
+.faq-list { margin: 0; display: grid; gap: 0.6rem; }
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 0.85rem 1rem;
+}
+.faq-item dt { font-weight: 700; font-size: 0.94rem; color: var(--ink); margin-bottom: 0.28rem; }
+.faq-item dd { margin: 0; font-size: 0.88rem; color: var(--ink-2); line-height: 1.5; }
+.cat-hub-nav { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem; }
+.cat-hub-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.cat-hub-link:hover { border-color: var(--ink); color: var(--ink); }
+.cat-hub-link[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.footer-cats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+  padding-top: 0.75rem;
+  font-size: 0.78rem;
+  color: #b9b3a7;
+}
+.footer-cats a { color: #d5cfc3; }
+.footer-cats a:hover { color: #fff; text-decoration: underline; }
+
