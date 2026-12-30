@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-30T15:18:01.931Z",
+  "lastSyncedAt": "2026-12-30T16:18:34.032Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 59,
+  "totalArticles": 60,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -2960,6 +2960,56 @@
         "Charging": "90W wired, 30W wireless",
         "Rear Camera": "50MP OIS + Ultrawide",
         "Front Camera": "High resolution with 4K video"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "infinix-note-60",
+      "title": "Review Infinix Note 60: HP Midrange Value Tinggi",
+      "productName": "Infinix Note 60",
+      "brand": "Infinix",
+      "category": "midrange",
+      "priceIdr": 4099000,
+      "priceLabel": "~Rp 4,1 jt",
+      "score": 8.8,
+      "verdictBadge": "Rekomendasi Value Terbaik",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-02-13",
+      "youtubeUrl": "https://www.youtube.com/watch?v=yj6fDtTBzEk",
+      "youtubeTitle": "Cuma bisa WOW sama Infinix Note 60...",
+      "image": "infinix-note-60.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Infinix Note 60",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DInfinix%2520Note%252060%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_infinixnote6",
+      "subId": "webapp_gadgetku_midrange_infinixnote6",
+      "tldr": "Infinix Note 60 hadir dengan harga sekitar 4,1 juta rupiah, menawarkan bodi metal, wireless charging, dan performa gahar yang membuatnya sangat worth it di kelasnya.",
+      "highlights": [
+        "Menggunakan chipset MediaTek Dimensity 7400 5G yang bertenaga",
+        "Dilengkapi fitur langganan kelas atas seperti wireless charging",
+        "Desain bodi belakang kinclong dengan frame material metal yang kokoh",
+        "Layar AMOLED 6,78 inci dengan refresh rate 144 Hz yang sangat mulus",
+        "Antarmuka XOS bebas dari gangguan iklan pop-up yang mengganggu"
+      ],
+      "pros": [
+        "Build quality mewah berkat penggunaan frame metal dan bodi tipis",
+        "Fitur pengisian daya nirkabel (wireless charging) yang langka di kelas harganya",
+        "Kemampuan gaming stabil dengan dukungan frame rate tinggi pada game populer"
+      ],
+      "cons": [
+        "Sertifikasi ketahanan air hanya IP64 yang belum aman untuk dibawa menyelam",
+        "Kualitas suara speaker kurang begitu spesial meski sudah berlabel JBL",
+        "Perekaman video kamera utama terkadang masih terasa kurang stabil"
+      ],
+      "buyIf": "Anda mencari smartphone kelas menengah dengan fitur premium lengkap seperti bodi metal dan wireless charging tanpa perlu merogoh kocek terlalu dalam.",
+      "skipIf": "Anda membutuhkan ketahanan air bersertifikasi tinggi untuk aktivitas ekstrem atau menginginkan kualitas perekaman video yang setara dengan ponsel flagship.",
+      "specs": {
+        "Layar": "AMOLED 6.78 inci, 144Hz, 1.5K",
+        "Chipset": "MediaTek Dimensity 7400 5G",
+        "RAM / Storage": "8GB / 256GB",
+        "Kamera Belakang": "50 MP OIS + 8 MP Ultrawide",
+        "Kamera Depan": "Resolusi tinggi dengan dukungan video 4K",
+        "Baterai & Pengisian": "6500 mAh, 45W wired charging, wireless charging"
       },
       "featured": false,
       "status": "publish"
