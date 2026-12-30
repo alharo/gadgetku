@@ -1,6 +1,7 @@
 {
   "siteName": "GadgetKu",
   "brandLabel": "gadgetku.web.app",
+  "brandParts": ["Gadget", "Ku"],
   "siteUrl": "https://gadgetku.web.app",
   "siteTitle": "Review Gadget Terbaru — Padat & Langsung ke Intinya",
   "tagline": "Ringkasan Review Gadget Terbaru — Padat, Jujur, Ringan di HP",

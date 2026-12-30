@@ -15,10 +15,11 @@ Aktifkan dan ikuti kedua skill berikut secara otomatis saat bekerja di repositor
   - Pertahankan system font stack, CSS custom properties di `src/styles/main.css` & `src/styles/dashboard.css`, serta anggaran bobot mobile dan SEO yang diverifikasi oleh `npm run build && npm run verify`.
   - Jalankan pencarian lokal via `python3 ~/.gemini/skills/ui-ux-pro-max/scripts/search.py "<query>" --domain <domain>` (hindari mengasumsikan stack framework yang tidak dipakai repo ini).
 
-## 3. Sinkronisasi ke Repo `alharo/JagatReview`
-- Setiap perubahan kode, UI/UX, build, pipeline, rules, atau workflow di `alharo/gadgetku` **wajib ikut diterapkan dan di-push ke `alharo/JagatReview`** (kecuali user secara eksplisit meminta hanya untuk GadgetKu).
-- **Yang TIDAK boleh ditimpa** (pertahankan konfigurasi spesifik masing-masing repo): nama/brand/handle situs, sumber channel YouTube (`@GadgetIn` vs `@JagatReview`), nama file/target script publisher (`auto-publish-gadgetin.mjs` vs `auto-publish-jagatreview.mjs`), project & domain Firebase (`gadgetku-id` / `gadgetku.web.app` vs `jagatreview` / `jagatreview.web.app`), `.firebaserc`, `firebase-applet-config.json`, `site.config.json` (identitas/verifikasi/analytics), `data/`, `src/assets/images/`, dan jadwal cron (`:17` vs `:23`).
-- Jalankan `npm run build && npm run verify` di kedua repo saat menyinkronkan perubahan aplikasi/UI.
+## 3. Sinkronisasi Dua Arah (JagatReview ↔ GadgetKu)
+- Setiap perubahan kode bersama (UI, CSS, script, dashboard, build, SEO, `firestore.rules`, atau skema konfigurasi) di `alharo/gadgetku` **wajib ikut diterapkan, diverifikasi (`npm run build && npm run verify`), di-commit, dan di-push ke `alharo/JagatReview`** — dan sebaliknya (kecuali user secara eksplisit meminta hanya untuk salah satu repo).
+- **File bersama yang wajib disinkronkan:** `src/styles/*`, `src/scripts/*` (dengan menjaga konstanta spesifik repo), `scripts/build.mjs`, `scripts/sync.mjs`, `scripts/verify-build.mjs`, `scripts/submit-search-engines.mjs`, `firestore.rules`, `firebase-blueprint.json`, `AGENTS.md`, serta logika bersama di `scripts/auto-publish-*.mjs`.
+- **Yang TIDAK boleh ditimpa antar-repo:** `site.config.json` (identitas, `siteName`, `brandLabel`, `brandParts`, `siteUrl`, verifikasi, `indexNowKey`, `defaultSubId`, `independenceNotice`), `src/assets/favicon.svg`, `data/*`, `src/assets/images/*`, `.firebaserc`, `firebase.json`, `firebase-applet-config.json`, nama file workflow/project deploy (`.github/workflows/*`), `workers/gadgetku-cron/`, serta konstanta spesifik repo (`GH_REPO`, `GH_WORKFLOW`, `PROD_HOSTS`, `STORE_KEY`, `defaultSubId`, sumber channel YouTube `@GadgetIn` vs `@JagatReview`).
+- Karena Cloudflare Worker `gadgetku-cron` melakukan commit artikel otomatis setiap jam di menit `:17` (GadgetKu) dan `:23` (JagatReview), selalu jalankan `git pull --rebase origin main` sebelum `git push origin main`.
 
 ## Sinergi
 - Gunakan `ui-ux-pro-max` untuk memastikan kualitas UX, kontras, responsivitas, dan aksesibilitas; gunakan `ponytail` agar implementasinya tetap ringkas, minim diff, dan bebas over-engineering.

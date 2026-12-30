@@ -20,7 +20,7 @@ import {
   parseRelativeDateWib,
   selectBestShopeeCandidate,
 } from './auto-publish-gadgetin.mjs';
-import { buildRobotsTxt, formatReviewTitle } from './build.mjs';
+import { buildIcoFromPng, buildRobotsTxt, formatReviewTitle } from './build.mjs';
 
 const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
@@ -261,6 +261,19 @@ function testSeoAndLogHelpers() {
   console.log('[verify] OK: Unit test SEO, AI Answers robots.txt & runLogs (14 skenario)');
 }
 
+function testIcoBuilder() {
+  const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  const ico = buildIcoFromPng(png, 48);
+  assert.equal(ico.length, 22 + png.length, 'Ukuran buffer ICO wajib 22 + panjang PNG');
+  assert.deepEqual([...ico.subarray(0, 6)], [0, 0, 1, 0, 1, 0], 'Header ICONDIR ICO wajib valid');
+  assert.equal(ico[6], 48, 'Lebar ikon ICO wajib 48');
+  assert.equal(ico[7], 48, 'Tinggi ikon ICO wajib 48');
+  assert.equal(ico.readUInt32LE(14), png.length, 'Ukuran data PNG di header ICO harus cocok');
+  assert.equal(ico.readUInt32LE(18), 22, 'Offset data PNG di header ICO wajib 22');
+  assert.deepEqual(ico.subarray(22), png, 'Payload PNG dalam ICO harus identik');
+  console.log('[verify] OK: Unit test buildIcoFromPng (header, dimensi & payload)');
+}
+
 async function checkWeightBudget() {
   const cssSize = (await fs.stat(path.join(DIST_DIR, 'assets', 'css', 'main.css'))).size;
   const jsSize = (await fs.stat(path.join(DIST_DIR, 'assets', 'js', 'app.js'))).size;
@@ -326,9 +339,24 @@ async function checkPages() {
     ...data.articles.map((a) => `review/${a.slug}/index.html`),
   ];
 
-  for (const f of [...pages, 'review-view.html', 'sitemap.xml', 'robots.txt', 'rss.xml', 'llms.txt', 'llms-full.txt', 'data/articles.json', 'data/scheduler-status.json', 'assets/css/dashboard.css', 'assets/js/dashboard.js', 'assets/js/review-view.js']) {
+  const faviconFiles = ['favicon.svg', 'favicon-48x48.png', 'favicon.ico', 'apple-touch-icon.png'];
+  for (const f of [...pages, ...faviconFiles, 'review-view.html', 'sitemap.xml', 'robots.txt', 'rss.xml', 'llms.txt', 'llms-full.txt', 'data/articles.json', 'data/scheduler-status.json', 'assets/css/dashboard.css', 'assets/js/dashboard.js', 'assets/js/review-view.js']) {
     assert.equal(await exists(path.join(DIST_DIR, f)), true, `Hilang di dist/: ${f}`);
   }
+  const favSvg = await fs.readFile(path.join(DIST_DIR, 'favicon.svg'), 'utf8');
+  assert.ok(favSvg.includes('<svg') && Buffer.byteLength(favSvg, 'utf8') < 4096, 'favicon.svg tidak valid atau terlalu besar');
+  const pngMagic = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
+  for (const pngName of ['favicon-48x48.png', 'apple-touch-icon.png']) {
+    const pBuf = await fs.readFile(path.join(DIST_DIR, pngName));
+    assert.deepEqual(pBuf.subarray(0, 4), pngMagic, `${pngName} bukan file PNG valid`);
+  }
+  const icoBuf = await fs.readFile(path.join(DIST_DIR, 'favicon.ico'));
+  assert.deepEqual([...icoBuf.subarray(0, 4)], [0x00, 0x00, 0x01, 0x00], 'favicon.ico bukan file ICO valid');
+
+  const brandParts = Array.isArray(config.brandParts) && config.brandParts.length ? config.brandParts : [config.siteName, ''];
+  const expectedBrand = brandParts[1]
+    ? `<span>${brandParts[0]}<span class="brand-accent">${brandParts[1]}</span></span>`
+    : `<span>${brandParts[0]}</span>`;
 
   const titles = new Set();
   const canonSet = new Set();
@@ -339,6 +367,13 @@ async function checkPages() {
   for (const rel of pages) {
     const html = await fs.readFile(path.join(DIST_DIR, rel), 'utf8');
     assert.equal(html.includes('fonts.googleapis.com'), false, `${rel}: jangan muat font eksternal agar ringan di HP`);
+    assert.ok(html.includes('<link rel="icon" href="/favicon.svg'), `${rel}: link favicon.svg hilang`);
+    assert.ok(html.includes('<link rel="apple-touch-icon" href="/apple-touch-icon.png'), `${rel}: link apple-touch-icon.png hilang`);
+    assert.equal(html.includes('data:image/svg+xml'), false, `${rel}: masih memakai data-URI favicon lama`);
+    assert.ok(html.includes(expectedBrand), `${rel}: header brand tidak sesuai config.brandParts (${expectedBrand})`);
+    if (config.siteName === 'JagatReview') {
+      assert.equal(html.includes('Gadget<span class="brand-accent">Ku</span>'), false, `${rel}: tidak boleh lagi menampilkan brand GadgetKu`);
+    }
 
     const t = html.match(/<title>([^<]+)<\/title>/i)?.[1]?.trim();
     assert.ok(t && !titles.has(t), `${rel}: title kosong atau duplikat`);
@@ -549,6 +584,7 @@ async function main() {
   testShopeeCleaningAndExtraction();
   testAiCascadeHelpers();
   testSeoAndLogHelpers();
+  testIcoBuilder();
   await checkWeightBudget();
   await checkPages();
 }

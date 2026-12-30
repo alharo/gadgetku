@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build as esbuild } from 'esbuild';
+import sharp from 'sharp';
 import { extractYouTubeId, normalizeSeoSettings } from './sync.mjs';
 
 const ROOT_DIR = path.resolve(import.meta.dirname, '..');
@@ -191,6 +192,47 @@ const RAIL_ITEMS = [
   { key: 'rss', href: '/rss.xml', label: 'RSS', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5.5" cy="18.5" r="1.5" fill="currentColor"/></svg>' },
 ];
 
+export function buildIcoFromPng(pngBuf, size) {
+  const buf = Buffer.isBuffer(pngBuf) ? pngBuf : Buffer.from(pngBuf);
+  const header = Buffer.alloc(22);
+  header.writeUInt16LE(0, 0);
+  header.writeUInt16LE(1, 2);
+  header.writeUInt16LE(1, 4);
+  header.writeUInt8(size === 256 ? 0 : size, 6);
+  header.writeUInt8(size === 256 ? 0 : size, 7);
+  header.writeUInt8(0, 8);
+  header.writeUInt8(0, 9);
+  header.writeUInt16LE(1, 10);
+  header.writeUInt16LE(32, 12);
+  header.writeUInt32LE(buf.length, 14);
+  header.writeUInt32LE(22, 18);
+  return Buffer.concat([header, buf]);
+}
+
+function renderFaviconHead(assetVersions) {
+  return `<link rel="icon" href="${esc(assetUrl('/favicon.svg', assetVersions))}" type="image/svg+xml">
+  <link rel="icon" href="${esc(assetUrl('/favicon-48x48.png', assetVersions))}" type="image/png" sizes="48x48">
+  <link rel="icon" href="${esc(assetUrl('/favicon.ico', assetVersions))}" sizes="any">
+  <link rel="apple-touch-icon" href="${esc(assetUrl('/apple-touch-icon.png', assetVersions))}" sizes="180x180">
+  <meta name="theme-color" content="#0f0f0f">`;
+}
+
+function renderBrandLink(config, brandSvg = '') {
+  const parts = Array.isArray(config.brandParts) && config.brandParts.length
+    ? config.brandParts
+    : [config.siteName || '', ''];
+  const lead = String(parts[0] ?? '');
+  const accent = String(parts[1] ?? '');
+  const fallbackInitial = esc(String(config.siteName || lead || 'G').trim().charAt(0).toUpperCase());
+  const labelHtml = accent
+    ? `<span>${esc(lead)}<span class="brand-accent">${esc(accent)}</span></span>`
+    : `<span>${esc(lead)}</span>`;
+  return `<a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">${brandSvg || fallbackInitial}</span>
+        ${labelHtml}
+      </a>`;
+}
+
 function renderLayout({
   config,
   seo = null,
@@ -207,6 +249,7 @@ function renderLayout({
   body,
   afterFooter = '',
   assetVersions,
+  brandSvg = '',
   telemetryMeta = null,
   headExtra = '',
 }) {
@@ -230,8 +273,6 @@ function renderLayout({
     ? seo.robotsMaxImagePreview
     : 'large';
   const llmsEnabled = seo?.llmsEnabled !== false;
-  const favicon =
-    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161614'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='18' fill='%23FFFFFF'%3EG%3C/text%3E%3C/svg%3E";
 
   const jsonLdHtml = jsonLd
     .map((o) => `<script type="application/ld+json">${safeJsonLd(o)}</script>`)
@@ -269,7 +310,7 @@ function renderLayout({
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${esc(canonicalUrl)}">${alternateLinks}${headExtra}
-  <link rel="icon" type="image/svg+xml" href="${favicon}">
+  ${renderFaviconHead(assetVersions)}
   <meta name="robots" content="${esc(robotsContent)}">
   ${gscToken ? `<meta name="google-site-verification" content="${esc(gscToken)}">` : ''}
   ${bingToken ? `<meta name="msvalidate.01" content="${esc(bingToken)}">` : ''}
@@ -301,10 +342,7 @@ function renderLayout({
 
   <header class="site-header">
     <div class="header-inner masthead-inner">
-      <a class="brand" href="/">
-        <span class="brand-mark" aria-hidden="true">G</span>
-        <span>Gadget<span class="brand-accent">Ku</span></span>
-      </a>
+      ${renderBrandLink(config, brandSvg)}
       <form class="yt-search" role="search" action="/" method="get">
         <label for="filter-search" class="sr-only">Cari review gadget</label>
         <input type="search" id="filter-search" name="q" class="yt-search-input" placeholder="Telusuri review gadget (iQOO, Xiaomi, POCO...)">
@@ -645,7 +683,32 @@ async function copyAssets() {
     if (name.startsWith('.')) continue;
     await copyWithHash(path.join(imgDir, name), path.join(DIST_DIR, 'assets', 'images', name), `/assets/images/${name}`, versions);
   }
-  return versions;
+
+  const svgClean = (await fs.readFile(path.join(SRC_DIR, 'assets', 'favicon.svg'), 'utf8'))
+    .replace(/^\s*<\?xml[^?]*\?>\s*/i, '')
+    .trim();
+  const svgBuf = Buffer.from(svgClean, 'utf8');
+  await fs.writeFile(path.join(DIST_DIR, 'favicon.svg'), svgBuf);
+  versions.set('/favicon.svg', crypto.createHash('sha256').update(svgBuf).digest('hex').slice(0, 8));
+
+  const png48 = await sharp(svgBuf, { density: 300 }).resize(48, 48).png().toBuffer();
+  await fs.writeFile(path.join(DIST_DIR, 'favicon-48x48.png'), png48);
+  versions.set('/favicon-48x48.png', crypto.createHash('sha256').update(png48).digest('hex').slice(0, 8));
+
+  const icoBuf = buildIcoFromPng(png48, 48);
+  await fs.writeFile(path.join(DIST_DIR, 'favicon.ico'), icoBuf);
+  versions.set('/favicon.ico', crypto.createHash('sha256').update(icoBuf).digest('hex').slice(0, 8));
+
+  const applePng = await sharp(svgBuf, { density: 300 }).resize(180, 180).png().toBuffer();
+  await fs.writeFile(path.join(DIST_DIR, 'apple-touch-icon.png'), applePng);
+  versions.set('/apple-touch-icon.png', crypto.createHash('sha256').update(applePng).digest('hex').slice(0, 8));
+
+  const brandSvg = svgClean.replace(
+    /<svg\b([^>]*)>/i,
+    (_m, attrs) => `<svg${/\bwidth=/i.test(attrs) ? '' : ' width="26"'}${/\bheight=/i.test(attrs) ? '' : ' height="26"'}${/\bfocusable=/i.test(attrs) ? '' : ' focusable="false"'}${attrs}>`
+  );
+
+  return { versions, brandSvg };
 }
 
 async function build() {
@@ -664,7 +727,7 @@ async function build() {
   config.footerText = typeof data.footerText === 'string' && data.footerText.trim() ? data.footerText.trim() : config.tagline || '';
 
   await fs.rm(DIST_DIR, { recursive: true, force: true });
-  const assetVersions = await copyAssets();
+  const { versions: assetVersions, brandSvg } = await copyAssets();
 
   // Public JSON for client-side comparator modal
   await fs.writeFile(
@@ -931,6 +994,7 @@ async function build() {
       ogImage: defaultOgImg,
       ogImageAlt: articles[0]?.imageAlt || config.siteName,
       assetVersions,
+      brandSvg,
       telemetryMeta,
       jsonLd: [
         organizationLd(config, seo),
@@ -1260,6 +1324,7 @@ async function build() {
         body,
         afterFooter: mobileBuyBar,
         assetVersions,
+        brandSvg,
         telemetryMeta,
       })
     );
@@ -1352,6 +1417,7 @@ async function build() {
         ogImage: catCover,
         ogImageAlt: catCoverAlt,
         assetVersions,
+        brandSvg,
         telemetryMeta,
         jsonLd: [organizationLd(config, seo), catCollectionLd, breadcrumbJsonLd(config, catCrumbs)],
         body: catBody,
@@ -1438,6 +1504,7 @@ async function build() {
       ogImage: defaultOgImg,
       ogImageAlt: articles[0]?.imageAlt || config.siteName,
       assetVersions,
+      brandSvg,
       telemetryMeta,
       jsonLd: [cmpCollectionLd, breadcrumbJsonLd(config, cmpCrumbs)],
       body: cmpBody,
@@ -1471,6 +1538,7 @@ async function build() {
       currentNav: 'tentang',
       ogImage: defaultOgImg,
       assetVersions,
+      brandSvg,
       telemetryMeta,
       jsonLd: [aboutPageLd, organizationLd(config, seo), breadcrumbJsonLd(config, aboutCrumbs)],
       body: `
@@ -1511,6 +1579,7 @@ async function build() {
       canonicalPath: '/404',
       noindex: true,
       assetVersions,
+      brandSvg,
       body: `
         <div class="container" style="padding-block:2.5rem;">
           <div class="prose" style="margin-inline:auto; text-align:center; align-items:center;">
@@ -1524,8 +1593,6 @@ async function build() {
   );
 
   // 5b. Admin Dashboard Page (dist/dashboard/index.html — NOT linked publicly & NOT in sitemap.xml)
-  const favicon =
-    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161614'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='18' fill='%23FFFFFF'%3EG%3C/text%3E%3C/svg%3E";
   const dashboardHtml = `<!DOCTYPE html>
 <html lang="id">
 <head>
@@ -1534,7 +1601,7 @@ async function build() {
   <title>Admin Dashboard — ${esc(config.siteName)}</title>
   <meta name="description" content="Dashboard statistik internal khusus administrator ${esc(config.siteName)} untuk memantau tayangan, klik afiliasi, dan performa review.">
   <link rel="canonical" href="${esc(config.siteUrl)}/dashboard">
-  <link rel="icon" type="image/svg+xml" href="${favicon}">
+  ${renderFaviconHead(assetVersions)}
   <meta name="robots" content="noindex, nofollow">
   <link rel="stylesheet" href="${esc(assetUrl('/assets/css/main.css', assetVersions))}">
   <link rel="stylesheet" href="${esc(assetUrl('/assets/css/dashboard.css', assetVersions))}">
@@ -1543,10 +1610,7 @@ async function build() {
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/">
-        <span class="brand-mark" aria-hidden="true">G</span>
-        <span>Gadget<span class="brand-accent">Ku</span></span>
-      </a>
+      ${renderBrandLink(config, brandSvg)}
       <div id="dash-header-actions" class="dash-header-actions" hidden>
         <div class="mode-switch" role="group" aria-label="Mode dashboard">
           <button type="button" class="mode-btn" data-mode-btn="stats" aria-pressed="true">Statistik</button>
@@ -2267,6 +2331,7 @@ async function build() {
       currentNav: 'home',
       noindex: true,
       assetVersions,
+      brandSvg,
       telemetryMeta,
       headExtra: `\n  <script src="${esc(assetUrl('/assets/js/review-view.js', assetVersions))}" defer></script>`,
       body: `
