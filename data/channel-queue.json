@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2026-12-30T22:17:51.406Z",
-  "lastResult": "published:infinix-note-edge",
+  "lastRunAt": "2026-12-30T23:18:26.370Z",
+  "lastResult": "published:redmi-note-15-pro-5g",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -71,7 +71,8 @@
     "eJ_7n-swXaM",
     "AK5EBg_l-WQ",
     "PcHA1r-KXgk",
-    "nrjGNEZoPxI"
+    "nrjGNEZoPxI",
+    "OHGnsJYi4tQ"
   ],
   "skipped": [
     {
@@ -829,10 +830,11 @@
     {
       "videoId": "OHGnsJYi4tQ",
       "title": "Saya suka sama harga Redmi Note 15 Pro 5G!",
-      "publishedAt": "2026-02-03",
-      "publishedText": "11 bulan yang lalu",
+      "publishedAt": "2026-01-22",
+      "publishedText": "",
       "durationSec": 1002,
-      "description": ""
+      "description": "Emang andalan.\n\nLink pembelian di Tiktok Shop:\nhttps://vt.tokopedia.com/t/ZS9hNVLEHh...\nhttps://vt.tokopedia.com/t/ZS9hNVFs5p...\n\n00:00 Perang 2026 dimulai!\n00:42 Harga aman bang?\n02:40 Upgrade yang disukai semua orang\n03:53 \"Upgrade\" yang bisa didebatin\n05:00 Display bagusss\n05:40 Semoga dipatch Xiaomi...\n06:33 Soal iklan & software\n06:57 HP DURABLE TITAN TOUGH\n09:26 Pesan buat brand \"Durable\"\n10:05 Kelengkapan port + fitur\n10:35 Chipset naik, tapi...\n11:52 Kamera tetep cakep + tajem\n14:58 Kesimpulan Redmi Note 15 Pro 5G\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "7oCTHaQCZqg",
@@ -14418,6 +14420,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2026-12-30T23:18:26.370Z",
+      "trigger": "cron",
+      "runId": "52860493752",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "redmi-note-15-pro-5g",
+          "productName": "Redmi Note 15 Pro 5G",
+          "videoId": "OHGnsJYi4tQ",
+          "videoDate": "2026-01-22",
+          "category": "midrange",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2026-12-30T22:17:51.406Z",
       "trigger": "cron",

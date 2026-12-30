@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-30T22:17:53.519Z",
+  "lastSyncedAt": "2026-12-30T23:18:29.597Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 66,
+  "totalArticles": 67,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -3308,6 +3308,56 @@
         "Kamera Utama": "50 Megapixel",
         "Baterai": "6500 mAh, Fast Charging 45W",
         "OS": "XOS 16 berbasis Android"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "redmi-note-15-pro-5g",
+      "title": "Review Redmi Note 15 Pro 5G: Midrange All-Rounder Andal",
+      "productName": "Redmi Note 15 Pro 5G",
+      "brand": "Xiaomi",
+      "category": "midrange",
+      "priceIdr": 4500000,
+      "priceLabel": "~Rp 4,5 jt",
+      "score": 8.7,
+      "verdictBadge": "Worth It",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-01-22",
+      "youtubeUrl": "https://www.youtube.com/watch?v=OHGnsJYi4tQ",
+      "youtubeTitle": "Saya suka sama harga Redmi Note 15 Pro 5G!",
+      "image": "redmi-note-15-pro-5g.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Redmi Note 15 Pro 5G",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DRedmi%2520Note%252015%2520Pro%25205G&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_redminote15p",
+      "subId": "webapp_gadgetku_midrange_redminote15p",
+      "tldr": "Redmi Note 15 Pro 5G hadir dengan kenaikan harga yang wajar serta baterai badak 6580 mAh dan layar rata 1,5K yang sangat memuaskan di kelas midrange.",
+      "highlights": [
+        "Kapasitas baterai besar 6580 mAh dengan dukungan silicon carbon",
+        "Layar AMOLED 6,83 inci beresolusi 1,5K dengan refresh rate 120 Hz",
+        "Kamera utama 200 megapiksel dengan stabilisasi OIS yang andal",
+        "Fitur pendukung lengkap termasuk NFC, IR Blaster, dan eSIM",
+        "Jaminan update software Android hingga 4 tahun"
+      ],
+      "pros": [
+        "Daya tahan baterai jauh lebih awet dibanding pendahulunya",
+        "Kualitas layar tajam dan terang di bawah sinar matahari",
+        "Kenaikan harga terasa masuk akal sebanding dengan upgrade spek"
+      ],
+      "cons": [
+        "Dimensi bodi lebih besar dan berat yang mungkin kurang nyaman untuk sebagian tangan",
+        "Kamera ultrawide memiliki detail yang jauh tertinggal dari kamera utama",
+        "Masih terdapat iklan pada aplikasi bawaan sistem Xiaomi"
+      ],
+      "buyIf": "Anda mencari HP midrange all-rounder dengan baterai sangat awet dan layar luas untuk penggunaan harian.",
+      "skipIf": "Anda tidak menyukai HP berukuran besar dan berat atau terganggu dengan keberadaan iklan bawaan.",
+      "specs": {
+        "Layar": "AMOLED 6.83 inci, 1.5K, 120Hz, Gorilla Glass Victus 2",
+        "Chipset": "MediaTek Dimensity 7400 Ultra",
+        "Baterai": "6580 mAh, pengisian daya 45W",
+        "Kamera Belakang": "200 MP utama dengan OIS + 8 MP ultrawide",
+        "Kamera Depan": "1080p 60fps",
+        "OS": "Android 15, HyperOS 2"
       },
       "featured": false,
       "status": "publish"
