@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-30T16:18:34.032Z",
+  "lastSyncedAt": "2026-12-30T17:17:47.697Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 60,
+  "totalArticles": 61,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -3010,6 +3010,58 @@
         "Kamera Belakang": "50 MP OIS + 8 MP Ultrawide",
         "Kamera Depan": "Resolusi tinggi dengan dukungan video 4K",
         "Baterai & Pengisian": "6500 mAh, 45W wired charging, wireless charging"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "poco-f8-ultra",
+      "title": "Review POCO F8 Ultra: Speaker Bose Juara & Harga Terbaik",
+      "productName": "POCO F8 Ultra",
+      "brand": "POCO",
+      "category": "flagship",
+      "priceIdr": 11999000,
+      "priceLabel": "~Rp 12 jt",
+      "score": 9,
+      "verdictBadge": "Flagship Paling Worth It",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-02-08",
+      "youtubeUrl": "https://www.youtube.com/watch?v=6rNbXz7_YVU",
+      "youtubeTitle": "Harus denger speakernya, terus liat harganya 🤯 - POCO F8 Ultra Indonesia!",
+      "image": "poco-f8-ultra.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: POCO F8 Ultra",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DPOCO%2520F8%2520Ultra%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_pocof8ultra",
+      "subId": "webapp_gadgetku_flagship_pocof8ultra",
+      "tldr": "POCO F8 Ultra hadir dengan harga Rp11.999.000, menawarkan speaker Bose bersubwoofer terbaik, performa Snapdragon bertenaga, dan kamera flagship mumpuni.",
+      "highlights": [
+        "Sistem speaker 2.1 hasil tuning Bose dengan subwoofer khusus yang sangat kencang dan nendang",
+        "Ditenagai chipset Snapdragon kelas pucuk dengan RAM 16GB dan storage 512GB",
+        "Kamera utama dan periskop 50 megapiksel yang menghasilkan detail foto sangat tajam",
+        "Baterai jumbo 6500 mAh dengan dukungan fast charging 100W dan wireless charging 50W",
+        "Desain bodi unik dengan varian tekstur ala denim dan sertifikasi ketahanan air IP68"
+      ],
+      "pros": [
+        "Kualitas audio terbaik di kelasnya mengalahkan banyak kompetitor",
+        "Nilai harga yang sangat kompetitif untuk spesifikasi kelas atas yang ditawarkan",
+        "Daya tahan baterai besar dengan pengisian daya yang sangat cepat"
+      ],
+      "cons": [
+        "Masih ada kemunculan notifikasi promosi atau iklan di sistem bawaan yang perlu dimatikan",
+        "Layar belum mengusung teknologi LTPO untuk efisiensi refresh rate yang lebih optimal",
+        "Dimensi bodi yang cukup bongsor dan berat di tangan"
+      ],
+      "buyIf": "Anda mencari HP flagship dengan kualitas audio speaker terbaik, performa gaming tanpa kompromi, dan harga yang masuk akal.",
+      "skipIf": "Anda terganggu dengan ukuran bodi yang besar atau tidak menyukai adanya potensi notifikasi aplikasi rekomendasi di sistem.",
+      "specs": {
+        "Chipset": "Snapdragon 8 Elite Gen 5",
+        "RAM": "16 GB LPDDR5X",
+        "Storage": "512 GB UFS 4.1",
+        "Display": "Resolusi 1.5K, Refresh Rate 120Hz",
+        "Battery": "6500 mAh, 100W Fast Charging, 50W Wireless Charging",
+        "Rear Camera": "Triple 50 MP (Main, Periscope Telephoto, Ultrawide)",
+        "Audio": "Stereo Speaker tuned by Bose with Subwoofer",
+        "IP Rating": "IP68 Water and Dust Resistant"
       },
       "featured": false,
       "status": "publish"
