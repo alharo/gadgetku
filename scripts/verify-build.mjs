@@ -5,7 +5,11 @@ import { cleanShopeeOriginUrl, formatShopeeSubId, validateProductCompliance, wra
 import {
   extractProductNameFromDescription,
   formatIsoDateWib,
+  getGeminiCascade,
+  isDailyQuotaError,
+  isQuotaOrRateLimitError,
   parseEnglishDateToIso,
+  parseJsonFromModelOutput,
   parseRelativeDateWib,
   selectBestShopeeCandidate,
 } from './auto-publish-gadgetin.mjs';
@@ -152,6 +156,36 @@ function testShopeeCleaningAndExtraction() {
   console.log('[verify] OK: Unit test pembersihan Shopee, seleksi kandidat & ekstraksi produk (8 skenario)');
 }
 
+function testAiCascadeHelpers() {
+  const def = getGeminiCascade('');
+  assert.equal(def[0]?.model, 'gemini-3.5-flash-lite', 'Model utama cascade wajib gemini-3.5-flash-lite');
+  assert.equal(def[0]?.supportsVideo, true);
+  assert.equal(def[1]?.model, 'gemini-3.1-flash-lite', 'Cadangan #2 wajib gemini-3.1-flash-lite');
+  assert.ok(def.some((e) => e.model === 'gemini-helium'), 'Cascade wajib menyertakan gemini-helium');
+  const gemma = def.find((e) => e.model === 'gemma-4-31b-it');
+  assert.ok(gemma && gemma.supportsVideo === false, 'gemma-4-31b-it wajib masuk fallback teks (supportsVideo=false)');
+
+  const custom = getGeminiCascade('gemini-3.1-flash-lite, gemma-4-31b-it');
+  assert.equal(custom.length, 2);
+  assert.equal(custom[0].model, 'gemini-3.1-flash-lite');
+  assert.equal(custom[0].supportsVideo, true);
+  assert.equal(custom[1].model, 'gemma-4-31b-it');
+  assert.equal(custom[1].supportsVideo, false);
+
+  const dailyErr = new Error('429 Rate limit exceeded for model gemini-helium (limit: 20 requests per day on Free Tier). Please retry in 6h15m55s');
+  assert.equal(isQuotaOrRateLimitError(dailyErr), true);
+  assert.equal(isDailyQuotaError(dailyErr), true);
+
+  const rpmErr = new Error('429 Too many requests per minute');
+  assert.equal(isQuotaOrRateLimitError(rpmErr), true);
+  assert.equal(isDailyQuotaError(rpmErr), false);
+
+  assert.deepEqual(parseJsonFromModelOutput('{"product_name":"Test"}'), { product_name: 'Test' });
+  assert.deepEqual(parseJsonFromModelOutput('```json\n{"product_name":"Test"}\n```'), { product_name: 'Test' });
+
+  console.log('[verify] OK: Unit test cascade AI, deteksi limit 429 & parser JSON (8 skenario)');
+}
+
 async function checkWeightBudget() {
   const cssSize = (await fs.stat(path.join(DIST_DIR, 'assets', 'css', 'main.css'))).size;
   const jsSize = (await fs.stat(path.join(DIST_DIR, 'assets', 'js', 'app.js'))).size;
@@ -182,6 +216,18 @@ async function checkPages() {
       /Ringkasan cepat .* berdasarkan video publik GadgetIn|video reupload/i.test(String(art.tldr || '')),
       false,
       `Artikel ${art.slug}: tldr masih memakai fallback/reupload placeholder`
+    );
+    const highlightsText = Array.isArray(art.highlights) ? art.highlights.join(' ') : String(art.highlights || '');
+    assert.equal(
+      highlightsText.includes('Pembahasan utama mengacu pada video publik GadgetIn'),
+      false,
+      `Artikel ${art.slug}: highlights masih memakai teks fallback deterministik`
+    );
+    const specsText = typeof art.specs === 'object' && art.specs !== null ? JSON.stringify(art.specs) : String(art.specs || '');
+    assert.equal(
+      /hapus klausa/i.test(specsText),
+      false,
+      `Artikel ${art.slug}: specs mengandung catatan prompt yang bocor ("hapus klausa")`
     );
   }
 
@@ -344,6 +390,7 @@ async function main() {
   testAffiliateWrapping();
   testVideoDateParsing();
   testShopeeCleaningAndExtraction();
+  testAiCascadeHelpers();
   await checkWeightBudget();
   await checkPages();
 }

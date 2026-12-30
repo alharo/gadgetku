@@ -1307,7 +1307,221 @@ async function buildDeterministicArticle(video, existingSlugs, existingProductNa
   };
 }
 
-async function generateArticleWithGemini(video, existingSlugs, existingProductNames, defaultSubId, shopeeAffiliateId = '') {
+export const DEFAULT_GEMINI_CASCADE = [
+  { model: 'gemini-3.5-flash-lite', supportsVideo: true, label: 'Gemini 3.5 Flash-Lite' },
+  { model: 'gemini-3.1-flash-lite', supportsVideo: true, label: 'Gemini 3.1 Flash-Lite' },
+  { model: 'gemini-helium', supportsVideo: true, label: 'Gemini Helium' },
+  { model: 'gemini-4-hydrogen', supportsVideo: true, label: 'Gemini 4 Hydrogen' },
+  { model: 'gemini-3.8-flash', supportsVideo: true, label: 'Gemini 3.8 Flash' },
+  { model: 'gemma-4-31b-it', supportsVideo: false, label: 'Gemma 4 31B' },
+  { model: 'gemma-4-26b-a4b-it', supportsVideo: false, label: 'Gemma 4 26B' },
+];
+
+export function getGeminiCascade(envValue = process.env.GEMINI_MODELS) {
+  const raw = String(envValue || '').trim();
+  if (!raw) return DEFAULT_GEMINI_CASCADE;
+  const parsed = raw
+    .split(',')
+    .map((m) => m.trim())
+    .filter(Boolean)
+    .map((model) => ({
+      model,
+      supportsVideo: !/^gemma-/i.test(model),
+      label: model,
+    }));
+  return parsed.length > 0 ? parsed : DEFAULT_GEMINI_CASCADE;
+}
+
+export function isQuotaOrRateLimitError(err) {
+  const status = Number(err?.status || err?.statusCode || 0);
+  if (status === 429) return true;
+  const msg = String(err?.message || err || '');
+  return /\b429\b|rate.?limit|quota|RESOURCE_EXHAUSTED|too many requests/i.test(msg);
+}
+
+export function isDailyQuotaError(err) {
+  if (!isQuotaOrRateLimitError(err)) return false;
+  const msg = String(err?.message || err || '');
+  return /per day|daily|\brpd\b|retry in \d+\s*h/i.test(msg);
+}
+
+export function isModelUnavailableError(err) {
+  const status = Number(err?.status || err?.statusCode || 0);
+  if (status === 403 || status === 404) return true;
+  const msg = String(err?.message || err || '');
+  return /model.*not found|not supported for|deprecated|permission denied|\b404\b/i.test(msg);
+}
+
+export function parseJsonFromModelOutput(rawText) {
+  const text = String(rawText || '').trim();
+  if (!text) throw new Error('Output JSON kosong');
+
+  const unfenced = text
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim();
+  try {
+    return JSON.parse(unfenced);
+  } catch {
+    // Extract first balanced {...} JSON object if model added extra commentary
+    const start = unfenced.indexOf('{');
+    if (start < 0) throw new Error('Tidak ditemukan objek JSON pada output model');
+    let depth = 0;
+    let inStr = false;
+    let escaped = false;
+    for (let i = start; i < unfenced.length; i += 1) {
+      const ch = unfenced[i];
+      if (inStr) {
+        if (escaped) {
+          escaped = false;
+        } else if (ch === '\\') {
+          escaped = true;
+        } else if (ch === '"') {
+          inStr = false;
+        }
+        continue;
+      }
+      if (ch === '"') {
+        inStr = true;
+      } else if (ch === '{') {
+        depth += 1;
+      } else if (ch === '}') {
+        depth -= 1;
+        if (depth === 0) {
+          return JSON.parse(unfenced.slice(start, i + 1));
+        }
+      }
+    }
+    throw new Error('Objek JSON tidak seimbang pada output model');
+  }
+}
+
+function cleanAiText(value) {
+  return String(value || '')
+    .replace(/\s*[-–—]\s*hapus klausa[^)]*(?=\)|$)/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function buildAiPrompt(video, mainDesc) {
+  const commentLines = Array.isArray(video.topComments) && video.topComments.length
+    ? `\nKomentar penonton teratas (bantu identifikasi produk jika deskripsi kosong):\n- ${video.topComments.slice(0, 12).join('\n- ')}`
+    : '';
+
+  return [
+    'Tulis ringkasan artikel review gadget berbahasa Indonesia yang padat, objektif, orisinal, dan ramah pembaca HP berdasarkan video publik YouTube GadgetIn berikut.',
+    'Aturan ketat:',
+    '- WAJIB ekstrak nama merek dan seri produk spesifik dari transkrip/subtitle video, deskripsi/chapter, dan komentar penonton.',
+    '- DILARANG memakai nama atau merek generik/placeholder seperti "Tidak Disebutkan", "Edisi Kolaborasi", "Kustom / Butik", "Tablet Audio Unggulan", atau "HP Budget ...".',
+    '- JANGAN pernah menyalin link afiliasi siapa pun, JANGAN menyebut tahun secara kaku (evergreen), JANGAN menyebut "video reupload", dan JANGAN mengarang fakta spesifik yang tidak masuk akal.',
+    'Aturan SEO & AI Search:',
+    '- product_name: nama produk bersih yang mudah dicari di Google, TANPA emoji, TANPA tanda baca aneh, dan TANPA huruf kapital berlebihan (ALL CAPS clickbait).',
+    '- title: 50-65 karakter, natural dan informatif, memuat nama produk serta nilai jual utama (tanpa clickbait berlebihan).',
+    '- tldr: 120-160 karakter, jawaban langsung (direct answer) apakah gadget ini worth it, estimasi harga, dan siapa target pembeli yang cocok.',
+    `Judul video: ${video.title}`,
+    `Tanggal: ${video.publishedAt}`,
+    `Deskripsi & chapter video:\n${mainDesc || '(deskripsi kosong)'}${commentLines}`,
+    'Format: highlights (5 poin), pros (3 poin), cons (2-3 poin), score (7.0-9.5), price_idr (estimasi realistis Rupiah bulat), verdict_badge (maks 3 kata tanpa tahun).',
+  ].join('\n');
+}
+
+async function finalizeAiArticleData({
+  data,
+  video,
+  mainDesc,
+  youtubeUrl,
+  existingSlugs,
+  existingProductNames,
+  defaultSubId,
+  shopeeAffiliateId,
+  aiModel,
+  aiMode,
+}) {
+  const extractedFallback = extractProductNameFromDescription(video.title, mainDesc);
+  const rawProdName =
+    data.product_name && !/tidak disebutkan|edisi kolaborasi|kustom\s*\/\s*butik|unggulan/i.test(data.product_name)
+      ? cleanAiText(data.product_name)
+      : extractedFallback;
+  const productName = sanitizeUniqueProductName(rawProdName, video.videoId, video.publishedAt, existingProductNames);
+  const slug = ensureUniqueSlug(productName, video.videoId, existingSlugs);
+  const priceIdr = Math.max(50000, Math.min(200000000, Math.round(Number(data.price_idr) || guessPriceIdr(`${video.title} ${mainDesc}`))));
+  const category = ['flagship', 'lipat-unik', 'midrange', 'budget', 'aksesoris'].includes(data.category)
+    ? data.category
+    : guessCategory(`${productName} ${video.title}`, priceIdr);
+  const score = Math.min(9.8, Math.max(6.0, Number(data.score) || 8.4)).toFixed(1);
+  const subId = `${defaultSubId}_${category.replace(/-/g, '')}_${slug.replace(/-/g, '').slice(0, 12)}`;
+  const shopeeRes = await resolveArticleShopeeUrl({
+    mainDescription: mainDesc,
+    descriptionLinks: video.descriptionLinks || [],
+    productName,
+    videoTitle: video.title,
+    category,
+    shopeeAffiliateId,
+    subId,
+    defaultSubId,
+    slug,
+  });
+
+  const cleanBrandRaw = cleanAiText(data.brand);
+  const brand =
+    cleanBrandRaw && !/tidak disebutkan|edisi kolaborasi|kustom\s*\/\s*butik/i.test(cleanBrandRaw)
+      ? cleanBrandRaw.slice(0, 40)
+      : guessBrand(`${productName} ${video.title}`);
+
+  const cleanSpecs = {};
+  if (data.specs && typeof data.specs === 'object' && !Array.isArray(data.specs)) {
+    for (const [k, v] of Object.entries(data.specs)) {
+      const ck = cleanAiText(k);
+      const cv = cleanAiText(v);
+      if (ck && cv) cleanSpecs[ck] = cv;
+    }
+  }
+  if (Object.keys(cleanSpecs).length === 0) {
+    cleanSpecs.Brand = brand;
+  }
+
+  return {
+    slug,
+    title: cleanAiText(data.title || `${productName}: Ringkasan Review & Harga`).slice(0, 140),
+    product_name: productName,
+    brand,
+    category,
+    price_idr: String(priceIdr),
+    price_label: formatPriceLabel(priceIdr),
+    score,
+    verdict_badge: cleanAiText(data.verdict_badge || 'Review Terbaru').replace(/\b20\d{2}\b/g, '').trim().slice(0, 30),
+    seller_tier: 'Shopee Mall',
+    read_time: '2 mnt baca',
+    video_date: video.publishedAt || parseRelativeDateWib(''),
+    youtube_url: youtubeUrl,
+    youtube_title: video.title.trim(),
+    image: `${slug}.webp`,
+    image_alt: `Thumbnail video YouTube GadgetIn: ${productName}`,
+    affiliate_url: shopeeRes.affiliateUrl,
+    affiliate_url_source: shopeeRes.source,
+    ai_model: aiModel,
+    ai_mode: aiMode,
+    sub_id: subId,
+    tldr: ensureTldr(cleanAiText(data.tldr), productName),
+    highlights: (Array.isArray(data.highlights) ? data.highlights : []).slice(0, 5).map((x) => cleanAiText(x).replace(/\|/g, '/')).filter(Boolean).join('|'),
+    pros: (Array.isArray(data.pros) ? data.pros : []).slice(0, 4).map((x) => cleanAiText(x).replace(/\|/g, '/')).filter(Boolean).join('|'),
+    cons: (Array.isArray(data.cons) ? data.cons : []).slice(0, 4).map((x) => cleanAiText(x).replace(/\|/g, '/')).filter(Boolean).join('|'),
+    buy_if: cleanAiText(data.buy_if).slice(0, 220),
+    skip_if: cleanAiText(data.skip_if).slice(0, 220),
+    specs_json: JSON.stringify(cleanSpecs),
+    featured: 'false',
+    status: 'publish',
+  };
+}
+
+async function generateArticleWithGemini(
+  video,
+  existingSlugs,
+  existingProductNames,
+  defaultSubId,
+  shopeeAffiliateId = '',
+  exhaustedModels = new Set()
+) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return null;
 
@@ -1352,26 +1566,7 @@ async function generateArticleWithGemini(video, existingSlugs, existingProductNa
   };
 
   const mainDesc = String(video.mainDescription || video.description || '').slice(0, 3500);
-  const commentLines = Array.isArray(video.topComments) && video.topComments.length
-    ? `\nKomentar penonton teratas (bantu identifikasi produk jika deskripsi kosong):\n- ${video.topComments.slice(0, 12).join('\n- ')}`
-    : '';
-
-  const prompt = [
-    'Tulis ringkasan artikel review gadget berbahasa Indonesia yang padat, objektif, orisinal, dan ramah pembaca HP berdasarkan video publik YouTube GadgetIn berikut.',
-    'Aturan ketat:',
-    '- WAJIB ekstrak nama merek dan seri produk spesifik dari transkrip/subtitle video, deskripsi/chapter, dan komentar penonton.',
-    '- DILARANG memakai nama atau merek generik/placeholder seperti "Tidak Disebutkan", "Edisi Kolaborasi", "Kustom / Butik", "Tablet Audio Unggulan", atau "HP Budget ...".',
-    '- JANGAN pernah menyalin link afiliasi siapa pun, JANGAN menyebut tahun secara kaku (evergreen), JANGAN menyebut "video reupload", dan JANGAN mengarang fakta spesifik yang tidak masuk akal.',
-    'Aturan SEO & AI Search:',
-    '- product_name: nama produk bersih yang mudah dicari di Google, TANPA emoji, TANPA tanda baca aneh, dan TANPA huruf kapital berlebihan (ALL CAPS clickbait).',
-    '- title: 50-65 karakter, natural dan informatif, memuat nama produk serta nilai jual utama (tanpa clickbait berlebihan).',
-    '- tldr: 120-160 karakter, jawaban langsung (direct answer) apakah gadget ini worth it, estimasi harga, dan siapa target pembeli yang cocok.',
-    `Judul video: ${video.title}`,
-    `Tanggal: ${video.publishedAt}`,
-    `Deskripsi & chapter video:\n${mainDesc || '(deskripsi kosong)'}${commentLines}`,
-    'Format: highlights (5 poin), pros (3 poin), cons (2-3 poin), score (7.0-9.5), price_idr (estimasi realistis Rupiah bulat), verdict_badge (maks 3 kata tanpa tahun).',
-  ].join('\n');
-
+  const prompt = buildAiPrompt(video, mainDesc);
   const youtubeUrl = `https://www.youtube.com/watch?v=${video.videoId}`;
   const responseFormat = {
     type: 'text',
@@ -1379,114 +1574,239 @@ async function generateArticleWithGemini(video, existingSlugs, existingProductNa
     schema,
   };
 
-  let res = null;
-  let usedMode = '';
-  const attempts = [
-    {
-      mode: 'video_transcript',
-      input: [
-        {
-          type: 'video',
-          uri: youtubeUrl,
-          processing: { type: 'static', content_layers: ['transcript'] },
-        },
-        { type: 'text', text: prompt },
-      ],
-    },
-    {
-      mode: 'video_low_180s',
-      input: [
-        {
-          type: 'video',
-          uri: youtubeUrl,
-          resolution: 'low',
-          processing: { type: 'static', start_offset: '0s', end_offset: '180s', fps: 0.2 },
-        },
-        { type: 'text', text: prompt },
-      ],
-    },
-    {
-      mode: 'text_only',
-      input: prompt,
-    },
-  ];
+  const jsonFallbackPrompt = `${prompt}\n\nKembalikan HANYA objek JSON valid tanpa teks tambahan atau markdown fence, dengan kunci: title, product_name, brand, category (flagship|lipat-unik|midrange|budget|aksesoris), price_idr (integer), score (number), verdict_badge, tldr, highlights (array 5 string), pros (array 3 string), cons (array 2-3 string), buy_if, skip_if, specs (object key-value string).`;
 
+  let parsedData = null;
+  let usedModel = '';
+  let usedMode = '';
   let lastErr = null;
-  for (const att of attempts) {
-    try {
-      res = await ai.interactions.create({
-        model: 'gemini-helium',
-        input: att.input,
-        response_format: responseFormat,
-      });
-      if (res?.output_text) {
-        usedMode = att.mode;
-        break;
+  let sawQuotaError = false;
+  const cascade = getGeminiCascade();
+
+  outer: for (const entry of cascade) {
+    if (exhaustedModels.has(entry.model)) continue;
+
+    const attempts = entry.supportsVideo
+      ? [
+          {
+            mode: 'video_transcript',
+            input: [
+              {
+                type: 'video',
+                uri: youtubeUrl,
+                processing: { type: 'static', content_layers: ['transcript'] },
+              },
+              { type: 'text', text: prompt },
+            ],
+          },
+          {
+            mode: 'video_low_180s',
+            input: [
+              {
+                type: 'video',
+                uri: youtubeUrl,
+                resolution: 'low',
+                processing: { type: 'static', start_offset: '0s', end_offset: '180s', fps: 0.2 },
+              },
+              { type: 'text', text: prompt },
+            ],
+          },
+          {
+            mode: 'text_only',
+            input: prompt,
+          },
+        ]
+      : [
+          {
+            mode: 'text_only',
+            input: prompt,
+          },
+        ];
+
+    for (const att of attempts) {
+      try {
+        const res = await ai.interactions.create({
+          model: entry.model,
+          input: att.input,
+          response_format: responseFormat,
+        });
+        if (res?.output_text) {
+          parsedData = parseJsonFromModelOutput(res.output_text);
+          usedModel = entry.model;
+          usedMode = att.mode;
+          break outer;
+        }
+      } catch (err) {
+        lastErr = err;
+        const msg = String(err?.message || err || '');
+
+        if (isQuotaOrRateLimitError(err)) {
+          sawQuotaError = true;
+          if (isDailyQuotaError(err)) exhaustedModels.add(entry.model);
+          console.warn(`[auto] Model ${entry.model} kena limit 429 (${msg}), langsung pindah ke model berikutnya...`);
+          break;
+        }
+
+        if (isModelUnavailableError(err)) {
+          exhaustedModels.add(entry.model);
+          console.warn(`[auto] Model ${entry.model} tidak tersedia (${msg}), pindah ke model berikutnya...`);
+          break;
+        }
+
+        if (!entry.supportsVideo && /response_format|schema|json/i.test(msg)) {
+          try {
+            const retryRes = await ai.interactions.create({
+              model: entry.model,
+              input: jsonFallbackPrompt,
+            });
+            if (retryRes?.output_text) {
+              parsedData = parseJsonFromModelOutput(retryRes.output_text);
+              usedModel = entry.model;
+              usedMode = `${att.mode}_plain_json`;
+              break outer;
+            }
+          } catch (retryErr) {
+            lastErr = retryErr;
+            if (isQuotaOrRateLimitError(retryErr)) {
+              sawQuotaError = true;
+              if (isDailyQuotaError(retryErr)) exhaustedModels.add(entry.model);
+              console.warn(`[auto] Model ${entry.model} kena limit 429 (${retryErr.message}), langsung pindah ke model berikutnya...`);
+              break;
+            }
+          }
+        }
+
+        console.warn(`[auto] Gemini ${entry.model} mode ${att.mode} gagal (${msg}), mencoba fallback...`);
       }
-    } catch (err) {
-      lastErr = err;
-      console.warn(`[auto] Gemini mode ${att.mode} gagal (${err.message}), mencoba fallback...`);
     }
   }
-  if (!res?.output_text) throw lastErr || new Error('Gemini tidak mengembalikan output_text');
-  console.log(`[auto] Gemini berhasil via mode=${usedMode}.`);
 
-  const data = JSON.parse(res.output_text);
-  const extractedFallback = extractProductNameFromDescription(video.title, mainDesc);
-  const rawProdName =
-    data.product_name && !/tidak disebutkan|edisi kolaborasi|kustom\s*\/\s*butik|unggulan/i.test(data.product_name)
-      ? data.product_name
-      : extractedFallback;
-  const productName = sanitizeUniqueProductName(rawProdName, video.videoId, video.publishedAt, existingProductNames);
-  const slug = ensureUniqueSlug(productName, video.videoId, existingSlugs);
-  const priceIdr = Math.max(50000, Math.min(200000000, Math.round(Number(data.price_idr) || guessPriceIdr(`${video.title} ${mainDesc}`))));
-  const category = ['flagship', 'lipat-unik', 'midrange', 'budget', 'aksesoris'].includes(data.category)
-    ? data.category
-    : guessCategory(`${productName} ${video.title}`, priceIdr);
-  const score = Math.min(9.8, Math.max(6.0, Number(data.score) || 8.4)).toFixed(1);
-  const subId = `${defaultSubId}_${category.replace(/-/g, '')}_${slug.replace(/-/g, '').slice(0, 12)}`;
-  const shopeeRes = await resolveArticleShopeeUrl({
-    mainDescription: mainDesc,
-    descriptionLinks: video.descriptionLinks || [],
-    productName,
-    videoTitle: video.title,
-    category,
-    shopeeAffiliateId,
-    subId,
+  if (!parsedData) {
+    const outErr = lastErr || new Error('Semua model Gemini tidak mengembalikan output JSON valid');
+    outErr.aiQuotaExhausted = sawQuotaError;
+    outErr.allModelsExhausted = true;
+    throw outErr;
+  }
+
+  console.log(`[auto] Gemini berhasil via model=${usedModel} mode=${usedMode}.`);
+  return finalizeAiArticleData({
+    data: parsedData,
+    video,
+    mainDesc,
+    youtubeUrl,
+    existingSlugs,
+    existingProductNames,
     defaultSubId,
-    slug,
+    shopeeAffiliateId,
+    aiModel: usedModel,
+    aiMode: usedMode,
   });
+}
 
-  return {
-    slug,
-    title: String(data.title || `${productName}: Ringkasan Review & Harga`).slice(0, 140),
-    product_name: productName,
-    brand: String(data.brand && !/tidak disebutkan|edisi kolaborasi/i.test(data.brand) ? data.brand : guessBrand(`${productName} ${video.title}`)).slice(0, 40),
-    category,
-    price_idr: String(priceIdr),
-    price_label: formatPriceLabel(priceIdr),
-    score,
-    verdict_badge: String(data.verdict_badge || 'Review Terbaru').replace(/\b20\d{2}\b/g, '').trim().slice(0, 30),
-    seller_tier: 'Shopee Mall',
-    read_time: '2 mnt baca',
-    video_date: video.publishedAt || parseRelativeDateWib(''),
-    youtube_url: youtubeUrl,
-    youtube_title: video.title.trim(),
-    image: `${slug}.webp`,
-    image_alt: `Thumbnail video YouTube GadgetIn: ${productName}`,
-    affiliate_url: shopeeRes.affiliateUrl,
-    affiliate_url_source: shopeeRes.source,
-    sub_id: subId,
-    tldr: ensureTldr(data.tldr, productName),
-    highlights: (Array.isArray(data.highlights) ? data.highlights : []).slice(0, 5).map((x) => String(x).replace(/\|/g, '/').trim()).filter(Boolean).join('|'),
-    pros: (Array.isArray(data.pros) ? data.pros : []).slice(0, 4).map((x) => String(x).replace(/\|/g, '/').trim()).filter(Boolean).join('|'),
-    cons: (Array.isArray(data.cons) ? data.cons : []).slice(0, 4).map((x) => String(x).replace(/\|/g, '/').trim()).filter(Boolean).join('|'),
-    buy_if: String(data.buy_if || '').slice(0, 220),
-    skip_if: String(data.skip_if || '').slice(0, 220),
-    specs_json: JSON.stringify(data.specs && typeof data.specs === 'object' ? data.specs : { Brand: guessBrand(productName) }),
-    featured: 'false',
-    status: 'publish',
-  };
+async function generateArticleWithExternalLlm(
+  video,
+  existingSlugs,
+  existingProductNames,
+  defaultSubId,
+  shopeeAffiliateId = '',
+  exhaustedModels = new Set()
+) {
+  const providers = [];
+  if (process.env.GROQ_API_KEY) {
+    providers.push({
+      provider: 'groq',
+      endpoint: 'https://api.groq.com/openai/v1/chat/completions',
+      apiKey: process.env.GROQ_API_KEY,
+      models: ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'],
+      headers: {},
+    });
+  }
+  if (process.env.OPENROUTER_API_KEY) {
+    providers.push({
+      provider: 'openrouter',
+      endpoint: 'https://openrouter.ai/api/v1/chat/completions',
+      apiKey: process.env.OPENROUTER_API_KEY,
+      models: ['google/gemma-4-31b-it:free', 'nvidia/nemotron-3-ultra-550b-a55b:free'],
+      headers: {
+        'HTTP-Referer': 'https://gadgetku.web.app',
+        'X-Title': 'GadgetKu Auto-Publisher',
+      },
+    });
+  }
+  if (providers.length === 0) return null;
+
+  const mainDesc = String(video.mainDescription || video.description || '').slice(0, 3500);
+  const youtubeUrl = `https://www.youtube.com/watch?v=${video.videoId}`;
+  const prompt = `${buildAiPrompt(video, mainDesc)}\n\nKembalikan HANYA objek JSON valid tanpa markdown dengan kunci wajib: title, product_name, brand, category (flagship|lipat-unik|midrange|budget|aksesoris), price_idr (integer), score (number), verdict_badge, tldr, highlights (array 5 string), pros (array 3 string), cons (array 2-3 string), buy_if, skip_if, specs (object key-value string).`;
+
+  let lastErr = null;
+  let sawQuotaError = false;
+
+  for (const cfg of providers) {
+    for (const model of cfg.models) {
+      const key = `${cfg.provider}:${model}`;
+      if (exhaustedModels.has(key)) continue;
+
+      try {
+        const res = await fetch(cfg.endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${cfg.apiKey}`,
+            ...cfg.headers,
+          },
+          body: JSON.stringify({
+            model,
+            messages: [
+              { role: 'system', content: 'Kamu adalah editor teknologi Indonesia yang hanya membalas JSON valid.' },
+              { role: 'user', content: prompt },
+            ],
+            response_format: { type: 'json_object' },
+            temperature: 0.4,
+          }),
+        });
+        const bodyText = await res.text();
+        if (!res.ok) {
+          const err = new Error(`HTTP ${res.status}: ${bodyText.slice(0, 260)}`);
+          err.status = res.status;
+          throw err;
+        }
+        const json = JSON.parse(bodyText);
+        const content = json?.choices?.[0]?.message?.content || '';
+        const parsedData = parseJsonFromModelOutput(content);
+        console.log(`[auto] External LLM berhasil via ${cfg.provider}/${model} mode=text_only.`);
+        return finalizeAiArticleData({
+          data: parsedData,
+          video,
+          mainDesc,
+          youtubeUrl,
+          existingSlugs,
+          existingProductNames,
+          defaultSubId,
+          shopeeAffiliateId,
+          aiModel: `${cfg.provider}/${model}`,
+          aiMode: 'text_only',
+        });
+      } catch (err) {
+        lastErr = err;
+        if (isQuotaOrRateLimitError(err)) {
+          sawQuotaError = true;
+          if (isDailyQuotaError(err)) exhaustedModels.add(key);
+          console.warn(`[auto] External ${key} kena limit 429 (${err.message}), pindah ke model berikutnya...`);
+        } else if (isModelUnavailableError(err)) {
+          exhaustedModels.add(key);
+          console.warn(`[auto] External ${key} tidak tersedia (${err.message}), pindah ke model berikutnya...`);
+        } else {
+          console.warn(`[auto] External ${key} gagal (${err.message}), mencoba model berikutnya...`);
+        }
+      }
+    }
+  }
+
+  const outErr = lastErr || new Error('Semua external LLM gagal menghasilkan JSON valid');
+  outErr.aiQuotaExhausted = sawQuotaError;
+  outErr.allModelsExhausted = true;
+  throw outErr;
 }
 
 function mergeVideos(existing, incoming, prepend = false) {
@@ -1724,6 +2044,12 @@ async function main() {
   const publishedArticles = [];
   let newlySkipped = 0;
   let geminiCalls = 0;
+  const exhaustedModels = new Set();
+  let deferredByAiLimit = false;
+  const allowFallback = process.argv.includes('--allow-fallback');
+  const hasAnyAiKey = Boolean(
+    process.env.GEMINI_API_KEY || process.env.GROQ_API_KEY || process.env.OPENROUTER_API_KEY
+  );
 
   for (const video of queue.videos || []) {
     if (publishedArticles.length >= batchSize) break;
@@ -1779,6 +2105,7 @@ async function main() {
     );
 
     let article = null;
+    let lastAiErr = null;
     if (process.env.GEMINI_API_KEY) {
       if (geminiCalls > 0) await new Promise((r) => setTimeout(r, 400));
       geminiCalls += 1;
@@ -1788,14 +2115,44 @@ async function main() {
           existingSlugs,
           existingProductNames,
           settings.defaultSubId,
-          shopeeAffiliateId
+          shopeeAffiliateId,
+          exhaustedModels
         );
-        console.log(`[auto] Artikel diringkas dengan Gemini API (gemini-helium), sumber link: ${article.affiliate_url_source || 'shopee_search'}.`);
       } catch (err) {
-        console.warn(`[auto] Gemini API gagal (${err.message}), memakai fallback terstruktur.`);
+        lastAiErr = err;
+        console.warn(`[auto] Semua model Gemini gagal (${err.message}).`);
       }
     }
-    if (!article) {
+    if (!article && (process.env.GROQ_API_KEY || process.env.OPENROUTER_API_KEY)) {
+      try {
+        article = await generateArticleWithExternalLlm(
+          videoForGen,
+          existingSlugs,
+          existingProductNames,
+          settings.defaultSubId,
+          shopeeAffiliateId,
+          exhaustedModels
+        );
+      } catch (err) {
+        lastAiErr = err;
+        console.warn(`[auto] External LLM gagal (${err.message}).`);
+      }
+    }
+    if (article) {
+      console.log(
+        `[auto] Artikel diringkas dengan ${article.ai_model || 'gemini'} (mode=${article.ai_mode || 'unknown'}), sumber link: ${article.affiliate_url_source || 'shopee_search'}.`
+      );
+    } else if (hasAnyAiKey && !allowFallback) {
+      if (lastAiErr?.aiQuotaExhausted) {
+        console.warn(
+          `[auto] Semua model AI mencapai batas kuota (429). Menghentikan batch sementara (${publishedArticles.length} artikel berhasil) agar video tersisa diproses otomatis di jadwal berikutnya.`
+        );
+        deferredByAiLimit = true;
+        break;
+      }
+      console.warn(`[auto] Melewati sementara ${video.videoId} agar dicoba lagi di jadwal berikutnya (anti-fallback generik).`);
+      continue;
+    } else {
       article = await buildDeterministicArticle(
         videoForGen,
         existingSlugs,
@@ -1803,6 +2160,8 @@ async function main() {
         settings.defaultSubId,
         shopeeAffiliateId
       );
+      article.ai_model = 'deterministic';
+      article.ai_mode = 'fallback';
       console.log(`[auto] Artikel dibuat dengan generator fallback deterministik, sumber link: ${article.affiliate_url_source || 'shopee_search'}.`);
     }
 
@@ -1857,6 +2216,7 @@ async function main() {
       batchTarget: batchSize,
       publishedCount: publishedArticles.length,
       newlySkipped,
+      deferredByAiLimit,
       articles: publishedArticles.map((a) => ({
         slug: a.slug,
         product_name: a.product_name,
@@ -1865,6 +2225,8 @@ async function main() {
         price_label: a.price_label,
         affiliate_url: a.affiliate_url,
         affiliate_url_source: a.affiliate_url_source || 'shopee_search',
+        ai_model: a.ai_model || 'deterministic',
+        ai_mode: a.ai_mode || 'fallback',
         sub_id: a.sub_id,
         youtube_url: a.youtube_url,
       })),
@@ -1882,9 +2244,13 @@ async function main() {
     await fs.writeFile(QUEUE_PATH, `${JSON.stringify(queue, null, 2)}\n`, 'utf8');
     console.log(`[auto] Selesai! ${publishedArticles.length} artikel baru ditambahkan ke data/articles.csv (skip baru: ${newlySkipped}).`);
   } else {
-    queue.lastResult = 'idle: menunggu video baru';
+    queue.lastResult = deferredByAiLimit ? 'deferred:ai_rate_limit' : 'idle: menunggu video baru';
     await fs.writeFile(QUEUE_PATH, `${JSON.stringify(queue, null, 2)}\n`, 'utf8');
-    console.log(`[auto] Tidak ada video baru yang memenuhi syarat (baru dilewati: ${newlySkipped}).`);
+    console.log(
+      deferredByAiLimit
+        ? `[auto] Batch ditunda karena kuota AI (429) habis (baru dilewati: ${newlySkipped}).`
+        : `[auto] Tidak ada video baru yang memenuhi syarat (baru dilewati: ${newlySkipped}).`
+    );
   }
 }
 

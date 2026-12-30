@@ -1,7 +1,8 @@
 {
-  "lastSyncedAt": "2026-12-30T01:46:48.853Z",
+  "lastSyncedAt": "2026-12-30T01:55:36.689Z",
   "source": "csv",
   "autoBatchSize": 1,
+  "siteTitle": "Review Gadget Terbaru",
   "totalArticles": 30,
   "articles": [
     {
@@ -1366,7 +1367,7 @@
       "specs": {
         "Layar": "IPS LCD FHD+, 144 Hz, Alive Matrix LED belakang",
         "Chipset": "MediaTek Dimensity 7100",
-        "RAM dan Memori": "6 GB atau 8 GB / 128 GB atau 256 GB (tanpa microSD, bonus cloud 256 GB selama 3 tahun jika aktif sesuai ketentuan promo ritel terkait unit resmi tertentu saja - hapus klausa panjang!)",
+        "RAM dan Memori": "6GB / 8GB RAM · 128GB / 256GB (tanpa microSD)",
         "Kamera Belakang": "50 MP Sony LYT-600",
         "Video Depan": "Hingga 2K (stabilizer aktif di 1080p 30 fps) dan 1080p 60 fps",
         "Baterai dan Pengisian": "8000 mAh, Fast Charging 45W",
@@ -1380,94 +1381,97 @@
     },
     {
       "slug": "spesies-hp-baru-yang-bakal-diikutin-iphone-samsung",
-      "title": "Spesies HP baru yang bakal diikutin iPhone & Samsung: Ringkasan Review, Harga & Plus-Minus",
-      "productName": "Spesies HP baru yang bakal diikutin iPhone & Samsung",
-      "brand": "Samsung",
-      "category": "midrange",
-      "priceIdr": 3999000,
-      "priceLabel": "~Rp 4 jt",
-      "score": 8.4,
-      "verdictBadge": "Review Terbaru",
+      "title": "HUAWEI Pura X Max: Wide Foldable Perdana dengan Layar 7,7 Inci & Kamera Telefoto 3,5x",
+      "productName": "HUAWEI Pura X Max",
+      "brand": "Huawei",
+      "category": "lipat-unik",
+      "priceIdr": 27500000,
+      "priceLabel": "~Rp 27,5 jt",
+      "score": 8.6,
+      "verdictBadge": "Pelopor Wide Fold",
       "sellerTier": "Shopee Mall",
       "readTime": "2 mnt baca",
       "videoDate": "2026-06-28",
       "youtubeUrl": "https://www.youtube.com/watch?v=29H4Mp_-Z7k",
       "youtubeTitle": "Unboxing Spesies HP baru yang bakal diikutin iPhone & Samsung.",
       "image": "spesies-hp-baru-yang-bakal-diikutin-iphone-samsung.webp",
-      "imageAlt": "Thumbnail video YouTube GadgetIn: Spesies HP baru yang bakal diikutin iPhone & Samsung",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: HUAWEI Pura X Max wide foldable",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fshopyz.id&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_spesieshpbar",
       "subId": "webapp_gadgetku_midrange_spesieshpbar",
-      "tldr": "Mau motor X Max, mau HP, X Max, mahal semua. Thanks to Shopyz ID yang udah minjemin HP ini:",
+      "tldr": "HUAWEI Pura X Max menjadi pelopor wide foldable dengan layar dalam 7,7 inci LTPO OLED, layar luar lebar 5,4 inci, dan kamera telefoto 3,5x—unik serta mewah, meski belum tersedia resmi di Indonesia.",
       "highlights": [
-        "Pembahasan utama mengacu pada video publik GadgetIn berjudul \"Unboxing Spesies HP baru yang bakal diikutin iPhone & Samsung.\"",
-        "Masuk segmen Midrange dengan estimasi harga ~Rp 4 jt",
-        "Perhatikan promo voucher toko resmi untuk mendapatkan harga terbaik",
-        "Bandingkan varian memori dan garansi resmi sebelum checkout",
-        "Cek ulasan pembeli terbaru di tautan resmi Shopee"
+        "Format wide foldable rasio lebar dengan layar dalam 7,7 inci LTPO OLED 1–120Hz yang lebih nyaman untuk menonton YouTube, membaca, dan bermain game",
+        "Layar luar lebar 5,4 inci LTPO OLED berlapis Kunlun Glass 2 tetap proporsional dipakai mengetik dan navigasi satu tangan",
+        "Tiga kamera belakang berstandar flagship: 50MP aperture variabel F1.4–F4.0 OIS, 50MP telefoto periskop 3,5x OIS, dan 12,5MP ultrawide",
+        "Ditenagai Kirin 9030 Pro dengan baterai 5.300 mAh, fast charging 66W kabel dan 50W nirkabel, serta ketahanan IP58/IP59",
+        "Belum dipasarkan resmi di Indonesia saat video dibuat; unit ulasan dipinjamkan oleh Shopyz ID di Shopee"
       ],
       "pros": [
-        "Menarik di kelas Midrange",
-        "Banyak dibahas dalam video ulasan GadgetIn",
-        "Opsi produk resmi tersedia di Shopee Mall / Star+"
+        "Desain wide foldable lebih lega dan natural untuk video, baca artikel, dan game dibanding HP lipat rasio kotak",
+        "Kualitas foto dan video khas flagship Huawei dengan lensa telefoto periskop 3,5x ber-aperture besar",
+        "Layar depan dan dalam sama-sama 120Hz LTPO plus sertifikasi IP58/IP59 dan speaker kelas atas"
       ],
       "cons": [
-        "Harga dan stok dapat berubah cepat mengikuti promo",
-        "Bandingkan varian dan garansi resmi sebelum membeli"
+        "Belum dijual resmi di Indonesia sehingga harga unit impor tinggi (~Rp 27,5 jt) dan layanan garansi terbatas",
+        "Ekosistem HarmonyOS memerlukan adaptasi bagi pengguna yang bergantung penuh pada layanan Google"
       ],
-      "buyIf": "Kamu sedang mencari Spesies HP baru yang bakal diikutin iPhone & Samsung atau pembanding sekelas Midrange",
-      "skipIf": "Kamu sudah memakai unit serupa atau menunggu penyesuaian harga promo",
+      "buyIf": "Kamu kolektor gadget atau menginginkan HP lipat wide foldable pertama dengan kamera telefoto flagship dan layar lebar nyaman",
+      "skipIf": "Kamu membutuhkan garansi resmi Indonesia, harga di bawah Rp 25 juta, atau akses bawaan Google Play Store",
       "specs": {
-        "Brand": "Samsung",
-        "Kategori": "Midrange",
-        "Estimasi": "~Rp 4 jt",
-        "Sumber": "Ringkasan Video GadgetIn"
+        "Layar Dalam": "7,7 inci LTPO OLED 1–120Hz (rasio lebar)",
+        "Layar Luar": "5,4 inci LTPO OLED (Kunlun Glass 2)",
+        "Chipset": "Kirin 9030 Pro",
+        "Kamera": "50MP F1.4–F4.0 OIS + 50MP 3.5x Telefoto + 12.5MP Ultrawide",
+        "Baterai": "5.300 mAh (66W Kabel / 50W Wireless)",
+        "Ketahanan": "IP58 / IP59",
+        "Status": "Belum resmi Indonesia (unit pinjaman Shopyz ID)"
       },
       "featured": false,
       "status": "publish"
     },
     {
       "slug": "harga-hp-naik-terus-ini-saran-dari-saya",
-      "title": "Harga HP naik terus Ini saran dari saya: Ringkasan Review, Harga & Plus-Minus",
-      "productName": "Harga HP naik terus Ini saran dari saya",
-      "brand": "Gadget",
+      "title": "Harga HP Naik Terus: Analisis Penyebab & Saran Bijak Sebelum Ganti HP",
+      "productName": "Panduan Beli HP Saat Harga Naik Terus",
+      "brand": "Multi-Brand",
       "category": "midrange",
-      "priceIdr": 3999000,
+      "priceIdr": 4000000,
       "priceLabel": "~Rp 4 jt",
-      "score": 8.4,
-      "verdictBadge": "Review Terbaru",
+      "score": 8.5,
+      "verdictBadge": "Panduan Beli Bijak",
       "sellerTier": "Shopee Mall",
       "readTime": "2 mnt baca",
       "videoDate": "2026-06-25",
       "youtubeUrl": "https://www.youtube.com/watch?v=SW8iUBMeito",
       "youtubeTitle": "Harga HP naik terus... Ini saran dari saya.",
       "image": "harga-hp-naik-terus-ini-saran-dari-saya.webp",
-      "imageAlt": "Thumbnail video YouTube GadgetIn: Harga HP naik terus Ini saran dari saya",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DHarga%2520HP%2520naik%2520terus%2520Ini%2520saran%2520dari%2520saya%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_hargahpnaikt",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Saran beli HP saat harga naik terus",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DHP%2520resmi%2520garansi%2520Indonesia&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_hargahpnaikt",
       "subId": "webapp_gadgetku_midrange_hargahpnaikt",
-      "tldr": "Semoga pendapatan juga makin naik.",
+      "tldr": "Di tengah badai kenaikan harga RAM dan komponen akibat lonjakan permintaan AI, saran paling aman adalah tahan nafsu upgrade selama HP lama masih layak—atau incar promo varian yang paling pas di kelas ~Rp 4 jutaan.",
       "highlights": [
-        "Pembahasan utama mengacu pada video publik GadgetIn berjudul \"Harga HP naik terus... Ini saran dari saya.\"",
-        "Masuk segmen Midrange dengan estimasi harga ~Rp 4 jt",
-        "Perhatikan promo voucher toko resmi untuk mendapatkan harga terbaik",
-        "Bandingkan varian memori dan garansi resmi sebelum checkout",
-        "Cek ulasan pembeli terbaru di tautan resmi Shopee"
+        "Kenaikan harga smartphone dipicu tekanan biaya komponen global dan RAM yang terserap besar-besaran oleh infrastruktur AI",
+        "Produsen global ikut merasakan dampak serupa sehingga belum terlihat tanda penurunan harga drastis dalam waktu dekat",
+        "Sebelum membeli, evaluasi ulang apakah HP saat ini benar-benar menghambat aktivitas atau sekadar dorongan FOMO",
+        "Jika terpaksa ganti HP, fokus pada varian memori yang realistis dan bandingkan seri resmi keluaran sebelumnya saat promo",
+        "Prioritaskan daya tahan jangka panjang (garansi resmi, baterai awet, dan dukungan pembaruan software) dibanding mengejar spesifikasi musiman"
       ],
       "pros": [
-        "Menarik di kelas Midrange",
-        "Banyak dibahas dalam video ulasan GadgetIn",
-        "Opsi produk resmi tersedia di Shopee Mall / Star+"
+        "Menjelaskan akar masalah kenaikan harga komponen dengan bahasa awam dan mudah dicerna",
+        "Memberi panduan praktis agar pembeli tidak impulsif membayar terlalu mahal di saat pasar sedang tinggi",
+        "Relevan untuk semua kelas anggaran dari HP harian hingga flagship"
       ],
       "cons": [
-        "Harga dan stok dapat berubah cepat mengikuti promo",
-        "Bandingkan varian dan garansi resmi sebelum membeli"
+        "Tidak mengulas satu produk spesifik sehingga tetap perlu mengecek review tiap model sebelum checkout",
+        "Arah harga komponen global bisa berubah sewaktu-waktu tergantung pasokan dan permintaan industri"
       ],
-      "buyIf": "Kamu sedang mencari Harga HP naik terus Ini saran dari saya atau pembanding sekelas Midrange",
-      "skipIf": "Kamu sudah memakai unit serupa atau menunggu penyesuaian harga promo",
+      "buyIf": "Kamu berencana mengganti HP saat harga naik dan ingin strategi memilih unit resmi paling bernilai tanpa menyesal",
+      "skipIf": "HP lama sudah rusak total dan kamu hanya mencari satu ulasan mendalam produk tertentu",
       "specs": {
-        "Brand": "Gadget",
-        "Kategori": "Midrange",
-        "Estimasi": "~Rp 4 jt",
-        "Sumber": "Ringkasan Video GadgetIn"
+        "Topik": "Analisis pasar & panduan beli smartphone",
+        "Pemicu": "Lonjakan biaya komponen & RAM (dampak AI)",
+        "Strategi": "Tahan upgrade bila HP lama masih layak",
+        "Tips Belanja": "Incar promo & bandingkan varian resmi"
       },
       "featured": false,
       "status": "publish"
