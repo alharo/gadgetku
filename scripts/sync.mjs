@@ -59,6 +59,12 @@ const SHOPEE_STRIP_KEYS = new Set([
   'pid',
   'affiliate_id',
   'sub_id',
+  'mmp_pid',
+  'd_id',
+  'smtt',
+  'deep_and_web',
+  'exp_group',
+  'extraparams',
 ]);
 
 function cleanSubSlot(val) {
@@ -85,7 +91,7 @@ export function formatShopeeSubId(
   return built || 'webapp_gadgetku';
 }
 
-function cleanShopeeOriginUrl(candidate) {
+export function cleanShopeeOriginUrl(candidate) {
   let u;
   try {
     u = new URL(String(candidate ?? '').trim());
@@ -97,12 +103,22 @@ function cleanShopeeOriginUrl(candidate) {
   if (host !== 'shopee.co.id' && host !== 'www.shopee.co.id' && host !== 'm.shopee.co.id') {
     return '';
   }
+  if (/^\/universal-link\/product\//i.test(u.pathname)) {
+    u.pathname = u.pathname.replace(/^\/universal-link/i, '');
+  }
   for (const key of Array.from(u.searchParams.keys())) {
     const lk = key.toLowerCase();
-    if (lk.startsWith('utm_') || lk.startsWith('gads_') || lk.startsWith('af_') || SHOPEE_STRIP_KEYS.has(lk)) {
+    if (
+      lk.startsWith('utm_') ||
+      lk.startsWith('gads_') ||
+      lk.startsWith('af_') ||
+      SHOPEE_STRIP_KEYS.has(lk) ||
+      ((key === '/' || key === '') && !u.searchParams.get(key))
+    ) {
       u.searchParams.delete(key);
     }
   }
+  if (u.search === '?/' || u.search === '?') u.search = '';
   return u.toString();
 }
 

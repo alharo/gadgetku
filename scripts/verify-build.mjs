@@ -1,8 +1,14 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { formatShopeeSubId, validateProductCompliance, wrapShopeeAffiliateUrl } from './sync.mjs';
-import { formatIsoDateWib, parseEnglishDateToIso, parseRelativeDateWib } from './auto-publish-gadgetin.mjs';
+import { cleanShopeeOriginUrl, formatShopeeSubId, validateProductCompliance, wrapShopeeAffiliateUrl } from './sync.mjs';
+import {
+  extractProductNameFromDescription,
+  formatIsoDateWib,
+  parseEnglishDateToIso,
+  parseRelativeDateWib,
+  selectBestShopeeCandidate,
+} from './auto-publish-gadgetin.mjs';
 
 const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
@@ -87,6 +93,65 @@ function testVideoDateParsing() {
   console.log('[verify] OK: Unit test parsing tanggal YouTube WIB (8 skenario)');
 }
 
+function testShopeeCleaningAndExtraction() {
+  // cleanShopeeOriginUrl: strip creator tracking params + normalize universal-link & stray ?/
+  const dirtyUniv = 'https://shopee.co.id/universal-link/product/1568183210/49272345069?mmp_pid=an_999&d_id=abc&smtt=0.1&deep_and_web=1&extraParams=%7B%7D&utm_source=yt&gads_t_sig=xyz';
+  assert.equal(cleanShopeeOriginUrl(dirtyUniv), 'https://shopee.co.id/product/1568183210/49272345069', 'Harus bersihkan param pelacak & universal-link');
+  assert.equal(cleanShopeeOriginUrl('https://shopee.co.id/studioponsel?/'), 'https://shopee.co.id/studioponsel', 'Harus bersihkan akhiran ?/');
+
+  // selectBestShopeeCandidate: prefer iQOO 16 over iQOO 16s
+  const iqooDesc = 'Beli iQOO 16 di sini:\niQOO 16: https://id.shp.ee/6PSQNCx1\niQOO 16s: https://id.shp.ee/zTigEMMg\n\nBarang bekas review: https://shopee.co.id/bekas';
+  const iqooLinks = [
+    { url: 'https://id.shp.ee/6PSQNCx1', line: 'iQOO 16: https://id.shp.ee/6PSQNCx1', start: 21 },
+    { url: 'https://id.shp.ee/zTigEMMg', line: 'iQOO 16s: https://id.shp.ee/zTigEMMg', start: 57 },
+    { url: 'https://shopee.co.id/bekas', line: 'Barang bekas review: https://shopee.co.id/bekas', start: 95 },
+  ];
+  assert.equal(
+    selectBestShopeeCandidate(iqooDesc, iqooLinks, { productName: 'iQOO 16', videoTitle: 'Android paling KENCENG', category: 'flagship' }),
+    'https://id.shp.ee/6PSQNCx1',
+    'Harus pilih link iQOO 16 daripada iQOO 16s atau barang bekas review'
+  );
+
+  // selectBestShopeeCandidate: skip sponsored Spigen/Sharge/UniTAG links, pick studioponsel
+  const ipDesc = 'Pinjaman unit: https://shopee.co.id/studioponsel?/\nCase Spigen: https://id.shp.ee/spigen1\nCharger Sharge: https://id.shp.ee/sharge1\nUniTAG stand: https://id.shp.ee/unitag1\n\nBarang bekas review: https://shopee.co.id/oldshop';
+  const ipLinks = [
+    { url: 'https://shopee.co.id/studioponsel?/', line: 'Pinjaman unit: https://shopee.co.id/studioponsel?/', start: 0 },
+    { url: 'https://id.shp.ee/spigen1', line: 'Case Spigen: https://id.shp.ee/spigen1', start: 52 },
+    { url: 'https://id.shp.ee/sharge1', line: 'Charger Sharge: https://id.shp.ee/sharge1', start: 90 },
+    { url: 'https://id.shp.ee/unitag1', line: 'UniTAG stand: https://id.shp.ee/unitag1', start: 130 },
+    { url: 'https://shopee.co.id/oldshop', line: 'Barang bekas review: https://shopee.co.id/oldshop', start: 171 },
+  ];
+  assert.equal(
+    selectBestShopeeCandidate(ipDesc, ipLinks, { productName: 'iPhone 18 Pro Max', videoTitle: 'Unboxing + tes fitur baru iPhone 18 Pro & Pro Max!', category: 'flagship' }),
+    'https://shopee.co.id/studioponsel?/',
+    'Harus lewati link aksesoris sponsor dan pilih studioponsel'
+  );
+
+  // selectBestShopeeCandidate: ignore links after Barang bekas review
+  const onlyBoiler = 'Cuma cerita biasa\n\nBarang bekas review:\nhttps://shopee.co.id/bekasreview';
+  assert.equal(
+    selectBestShopeeCandidate(onlyBoiler, [{ url: 'https://shopee.co.id/bekasreview', line: 'https://shopee.co.id/bekasreview', start: 40 }], { productName: 'HP Tes', category: 'midrange' }),
+    '',
+    'Harus abaikan link Shopee setelah Barang bekas review'
+  );
+
+  // extractProductNameFromDescription
+  assert.equal(
+    extractProductNameFromDescription('GA PERNAH COBAIN TABLET SEPECAH INI!!!', '00:00 Intro\n08:15 Kesimpulan Lenovo Tab Plus Gen 2\n\nBarang bekas review:'),
+    'Lenovo Tab Plus Gen 2'
+  );
+  assert.equal(
+    extractProductNameFromDescription('Berasa kolab iPhone & Xiaomi...', '00:00 Unboxing\n02:10 Fitur Itel A300+\n06:40 Tes gaming'),
+    'Itel A300+'
+  );
+  assert.equal(
+    extractProductNameFromDescription('HP SPECIAL EDITION HARRY POTTER!!!', '00:00 Intro\n01:30 Unboxing realme 16 Pro Harry Potter Edition\n09:00 Kesimpulan'),
+    'realme 16 Pro Harry Potter Edition'
+  );
+
+  console.log('[verify] OK: Unit test pembersihan Shopee, seleksi kandidat & ekstraksi produk (8 skenario)');
+}
+
 async function checkWeightBudget() {
   const cssSize = (await fs.stat(path.join(DIST_DIR, 'assets', 'css', 'main.css'))).size;
   const jsSize = (await fs.stat(path.join(DIST_DIR, 'assets', 'js', 'app.js'))).size;
@@ -109,8 +174,15 @@ async function checkPages() {
   const config = JSON.parse(await fs.readFile(path.join(ROOT_DIR, 'site.config.json'), 'utf8'));
   const data = JSON.parse(await fs.readFile(path.join(DATA_DIR, 'articles.json'), 'utf8'));
   assert.ok(data.articles.length >= 1, 'Wajib minimal 1 artikel review');
+  const forbiddenBrands = new Set(['Tidak Disebutkan', 'Edisi Kolaborasi', 'Kustom / Butik']);
   for (const art of data.articles) {
     assert.match(String(art.videoDate || ''), /^\d{4}-\d{2}-\d{2}$/, `Artikel ${art.slug}: videoDate tidak valid (${art.videoDate})`);
+    assert.equal(forbiddenBrands.has(String(art.brand || '').trim()), false, `Artikel ${art.slug}: brand placeholder terlarang (${art.brand})`);
+    assert.equal(
+      /Ringkasan cepat .* berdasarkan video publik GadgetIn|video reupload/i.test(String(art.tldr || '')),
+      false,
+      `Artikel ${art.slug}: tldr masih memakai fallback/reupload placeholder`
+    );
   }
 
   const catPages = config.categories.map((c) => `kategori/${c.slug}/index.html`);
@@ -265,6 +337,7 @@ async function main() {
   testCompliance();
   testAffiliateWrapping();
   testVideoDateParsing();
+  testShopeeCleaningAndExtraction();
   await checkWeightBudget();
   await checkPages();
 }

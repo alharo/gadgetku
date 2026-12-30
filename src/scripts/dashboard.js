@@ -266,7 +266,7 @@ function filterEventsByRange(events, rangeDays) {
   });
 }
 
-const SHOPEE_STRIP_KEYS = new Set(['sp_atk', 'xptdk', 'uls_trackid', 'c', 'pid', 'affiliate_id', 'sub_id']);
+const SHOPEE_STRIP_KEYS = new Set(['sp_atk', 'xptdk', 'uls_trackid', 'c', 'pid', 'affiliate_id', 'sub_id', 'mmp_pid', 'd_id', 'smtt', 'deep_and_web', 'exp_group', 'extraparams']);
 
 function cleanSubSlot(val) {
   return String(val ?? '').trim().replace(/[^a-zA-Z0-9_]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 45);
@@ -288,12 +288,16 @@ function cleanShopeeOriginUrl(candidate) {
     if (u.protocol !== 'https:') return '';
     const h = u.hostname.toLowerCase();
     if (h !== 'shopee.co.id' && h !== 'www.shopee.co.id' && h !== 'm.shopee.co.id') return '';
+    if (/^\/universal-link\/product\//i.test(u.pathname)) {
+      u.pathname = u.pathname.replace(/^\/universal-link/i, '');
+    }
     for (const k of Array.from(u.searchParams.keys())) {
       const lk = k.toLowerCase();
-      if (lk.startsWith('utm_') || lk.startsWith('gads_') || lk.startsWith('af_') || SHOPEE_STRIP_KEYS.has(lk)) {
+      if (lk.startsWith('utm_') || lk.startsWith('gads_') || lk.startsWith('af_') || SHOPEE_STRIP_KEYS.has(lk) || ((k === '/' || k === '') && !u.searchParams.get(k))) {
         u.searchParams.delete(k);
       }
     }
+    if (u.search === '?/' || u.search === '?') u.search = '';
     return u.toString();
   } catch {
     return '';
