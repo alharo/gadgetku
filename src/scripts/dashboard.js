@@ -1221,8 +1221,9 @@ function renderCronRuns(runs) {
     list.innerHTML = '';
     return;
   }
-  list.innerHTML = runs
-    .slice(0, 8)
+  const primary = runs.filter((r) => r.event === 'workflow_dispatch' || r.event === 'schedule');
+  const displayRuns = (primary.length >= 4 ? primary : [...primary, ...runs.filter((r) => r.event !== 'workflow_dispatch' && r.event !== 'schedule')]).slice(0, 4);
+  list.innerHTML = displayRuns
     .map((r) => {
       const statusText =
         r.status !== 'completed'
@@ -1431,10 +1432,15 @@ async function triggerManualCron() {
       startCronPolling({ prevDispatchRunId, dispatchedAt });
     } else {
       const ghMsg = await parseGhErrorMessage(res);
+      if (res.status === 401 || res.status === 403) {
+        const det = $('gh-token-details');
+        if (det) det.open = true;
+        $('gh-pat-input')?.focus();
+      }
       if (res.status === 401) {
         showAlert(`Token GitHub tidak valid atau kedaluwarsa${ghMsg ? ` (${ghMsg})` : ''}. Perbarui token di bagian Token GitHub.`);
       } else if (res.status === 403) {
-        showAlert(`Token tidak punya izin${ghMsg ? ` (${ghMsg})` : ''}. Pastikan Fine-Grained Token mencakup repo alharo/gadgetku dengan Actions: Read and write (atau Classic Token scope workflow).`);
+        showAlert(`Token tidak punya izin${ghMsg ? ` (${ghMsg})` : ''}. Pastikan Fine-Grained Token memilih Only select repositories → alharo/gadgetku dengan Actions: Read and write (atau Classic Token scope workflow + public_repo).`);
       } else if (res.status === 404) {
         showAlert(`Workflow tidak ditemukan atau token tidak punya akses ke repo alharo/gadgetku${ghMsg ? ` (${ghMsg})` : ''}.`);
       } else if (res.status === 422) {

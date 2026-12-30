@@ -1983,10 +1983,9 @@ async function build() {
             <a class="btn btn-secondary btn-sm" href="https://github.com/alharo/gadgetku/actions/workflows/hourly-gadgetin.yml" target="_blank" rel="noopener noreferrer">Buka GitHub Actions →</a>
           </div>
           <div id="manual-cron-status" class="auto-next" hidden></div>
-          <ul id="manual-cron-runs" class="mini-list cron-runs-list"></ul>
           <details id="gh-token-details" class="token-details">
             <summary>Token GitHub untuk Eksekusi 1-Klik <span id="gh-token-badge" class="badge badge-default">Belum diatur</span></summary>
-            <p class="hint" style="margin:0.45rem 0;">Disimpan lokal di browser ini saja (tidak dikirim ke Firestore). Gunakan <strong>Fine-Grained Token</strong> untuk repo <code>alharo/gadgetku</code> dengan izin <strong>Actions: Read and write</strong>, atau Classic Token dengan scope <code>workflow</code>. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:700;">Buat Token →</a></p>
+            <p class="hint" style="margin:0.45rem 0;">Disimpan lokal di browser ini saja (tidak dikirim ke Firestore). Gunakan <strong>Fine-Grained Token</strong>: pilih <strong>Only select repositories → <code>alharo/gadgetku</code></strong> dengan izin <strong>Actions: Read and write</strong>, atau Classic Token dengan scope <code>workflow</code> + <code>public_repo</code>. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:700;">Buat Token →</a></p>
             <div class="token-row">
               <input type="password" id="gh-pat-input" class="input mono" autocomplete="off" spellcheck="false" placeholder="github_pat_... atau ghp_...">
               <button type="button" id="gh-pat-save-btn" class="btn btn-secondary btn-sm">Simpan Token</button>
@@ -1994,6 +1993,7 @@ async function build() {
             </div>
             <p id="gh-token-verify-msg" class="hint" style="margin-top:0.35rem;" hidden></p>
           </details>
+          <ul id="manual-cron-runs" class="mini-list cron-runs-list"></ul>
         </div>
 
         <div id="auto-logs-card" class="manage-card">
