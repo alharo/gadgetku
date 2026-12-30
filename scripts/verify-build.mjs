@@ -233,14 +233,11 @@ async function checkPages() {
 
   const catPages = config.categories.map((c) => `kategori/${c.slug}/index.html`);
   const pageSize = 12;
-  const totalPages = Math.max(1, Math.ceil(data.articles.length / pageSize));
-  const archivePages = Array.from({ length: Math.max(0, totalPages - 1) }, (_, i) => `halaman/${i + 2}/index.html`);
   const pages = [
     'index.html',
     'bandingkan/index.html',
     'tentang/index.html',
     ...catPages,
-    ...archivePages,
     '404.html',
     'dashboard/index.html',
     ...data.articles.map((a) => `review/${a.slug}/index.html`),
@@ -267,7 +264,7 @@ async function checkPages() {
     const d = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i)?.[1]?.trim();
     assert.ok(d && d.length >= 30, `${rel}: meta description kurang`);
     const isEvergreenPage =
-      rel === 'index.html' || rel === 'bandingkan/index.html' || rel === 'tentang/index.html' || rel.startsWith('kategori/') || rel.startsWith('halaman/');
+      rel === 'index.html' || rel === 'bandingkan/index.html' || rel === 'tentang/index.html' || rel.startsWith('kategori/');
     if (isEvergreenPage) {
       assert.equal(/\b10\s+(?:review|gadget|hp)\b|\b2026\b/i.test(t), false, `${rel}: title masih menyebut 10/2026 (${t})`);
       assert.equal(/\b10\s+(?:review|gadget|hp)\b|\b2026\b/i.test(d), false, `${rel}: description masih menyebut 10/2026 (${d})`);
@@ -282,17 +279,20 @@ async function checkPages() {
       assert.ok(html.includes('<h1 id="hero-title">'), 'index.html wajib memuat <h1 id="hero-title">');
       assert.ok(html.includes('class="footer-tagline"'), 'index.html wajib memuat .footer-tagline');
       assert.ok(html.includes('class="yt-channel-head"'), 'index.html wajib memuat .yt-channel-head');
-      assert.ok(html.includes('yt-tabs'), 'index.html wajib memuat tab channel .yt-tabs');
+      assert.ok(html.includes('yt-tabs'), 'index.html wajib memuat tab navigasi .yt-tabs');
       assert.ok(html.includes('id="channel-spotlight"'), 'index.html wajib memuat #channel-spotlight');
-      assert.ok(html.includes('id="channel-about-dialog"'), 'index.html wajib memuat #channel-about-dialog');
       assert.ok(html.includes('id="worth-shelf"') && html.includes('aria-roledescription="carousel"'), 'index.html wajib memuat carousel #worth-shelf');
-      assert.ok(html.includes('id="load-more-btn"'), 'index.html wajib memuat #load-more-btn');
-      assert.ok(html.includes('class="cat-explore"'), 'index.html wajib memuat .cat-explore');
+      assert.ok(html.includes('id="feed-sentinel"'), 'index.html wajib memuat #feed-sentinel untuk lazy loading');
+      assert.ok(html.includes('>Review</button>'), 'index.html wajib memuat tab Review');
+      assert.ok(html.includes('>Kategori</button>'), 'index.html wajib memuat tab Kategori');
+      assert.match(html, /<section class="cat-explore"[^>]*\bhidden\b/, 'index.html .cat-explore wajib hidden secara default');
+      for (const bad of ['id="load-more-btn"', 'id="pager-nav"', 'id="open-about-btn"', 'yt-avatar-badge', 'site-nav', 'GadgetKu Channel', 'Terbaru di Channel', 'Playlist Kategori', 'selengkapnya']) {
+        assert.equal(html.includes(bad), false, `index.html tidak boleh lagi memuat "${bad}"`);
+      }
       assert.match(html, /id="feed-grid"[^>]*data-paged="1"/, 'index.html #feed-grid wajib data-paged="1"');
       const feedBlock = html.match(/<div id="feed-grid"[\s\S]*?<\/div>\s*<div id="empty-state"/i)?.[0] || '';
       const feedCardCount = (feedBlock.match(/<article\b[^>]*data-article-card/gi) ?? []).length;
       assert.ok(feedCardCount >= 1 && feedCardCount <= pageSize, `index.html #feed-grid wajib 1..${pageSize} kartu awal (aktual: ${feedCardCount})`);
-      if (totalPages > 1) assert.ok(html.includes('href="/halaman/2"'), 'index.html wajib memuat tautan /halaman/2');
     }
     if (rel === 'dashboard/index.html') {
       assert.match(html, /noindex,\s*nofollow/i, 'dashboard wajib noindex, nofollow');
@@ -348,12 +348,6 @@ async function checkPages() {
       assert.ok(ldObjects.some((o) => o['@type'] === 'BreadcrumbList'), `${rel}: kategori wajib BreadcrumbList JSON-LD`);
     }
 
-    if (rel.startsWith('halaman/')) {
-      assert.ok(ldObjects.some((o) => o['@type'] === 'CollectionPage'), `${rel}: halaman arsip wajib CollectionPage JSON-LD`);
-      assert.ok(ldObjects.some((o) => o['@type'] === 'BreadcrumbList'), `${rel}: halaman arsip wajib BreadcrumbList JSON-LD`);
-      assert.ok(html.includes('rel="prev"'), `${rel}: halaman arsip wajib link rel="prev"`);
-    }
-
     for (const tag of html.match(/<a\b[^>]*data-affiliate-link="true"[^>]*>/gi) ?? []) {
       affCount += 1;
       assert.match(tag, /rel="sponsored nofollow noopener noreferrer"/, `${rel}: rel afiliasi salah`);
@@ -391,9 +385,6 @@ async function checkPages() {
   assert.equal(sitemap.includes('/review-view'), false, '/review-view tidak boleh masuk sitemap.xml');
   for (const c of config.categories) {
     assert.ok(sitemap.includes(`${config.siteUrl}/kategori/${c.slug}`), `sitemap.xml wajib memuat /kategori/${c.slug}`);
-  }
-  if (totalPages > 1) {
-    assert.ok(sitemap.includes(`${config.siteUrl}/halaman/2`), 'sitemap.xml wajib memuat /halaman/2');
   }
   const locs = (sitemap.match(/<loc>/g) ?? []).length;
   assert.equal(locs, pages.length - 2, `Jumlah URL sitemap (${locs}) != halaman publik (${pages.length - 2})`);

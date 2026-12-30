@@ -155,7 +155,7 @@
       if (spot) spot.hidden = filtering || tab !== 'home';
       if (shelf) shelf.hidden = filtering || tab !== 'home';
       if (videos) videos.hidden = !filtering && tab === 'playlists';
-      if (playlists) playlists.hidden = filtering || tab === 'videos';
+      if (playlists) playlists.hidden = filtering || tab !== 'playlists';
     };
     applyTabFn = setTab;
     tabBtns.forEach((b) => b.addEventListener('click', () => setTab(b.dataset.chTab || 'home')));
@@ -163,7 +163,6 @@
       const s = $('filter-search');
       if (s) { s.scrollIntoView({ block: 'center' }); s.focus(); }
     });
-    qsa('[data-open-about]').forEach((b) => b.addEventListener('click', () => $('channel-about-dialog')?.showModal()));
   }
 
   function initFilters() {
@@ -175,12 +174,16 @@
     const chips = Array.from(qsa('[data-cat-chip]'));
     const countEl = $('results-count');
     const emptyEl = $('empty-state');
-    const moreBtn = $('load-more-btn');
-    const moreBar = $('feed-more-bar');
-    const pager = $('pager-nav');
+    const sentinel = $('feed-sentinel');
+    const videos = $('channel-videos');
     const isPaged = grid.dataset.paged === '1';
     const pageSize = Number(grid.dataset.pageSize) || 12;
     let visibleLimit = pageSize;
+    let lastShown = [];
+    let renderedCount = qsa('[data-article-card]', grid).length;
+    let lastTotal = Number(grid.dataset.total) || renderedCount;
+    let lastFiltering = false;
+    let wantMore = false;
 
     const sortList = (list, s, getScore, getPrice, getDate, tie) => {
       if (s === 'score-desc') list.sort((a, b) => getScore(b) - getScore(a));
@@ -189,6 +192,29 @@
       else list.sort((a, b) => String(getDate(b) || '').localeCompare(String(getDate(a) || '')) || tie(a, b));
     };
 
+    const updateCount = () => {
+      if (countEl) countEl.textContent = `Menampilkan ${renderedCount} dari ${lastShown.length} review${lastFiltering ? ` (total ${lastTotal})` : ''}`;
+    };
+    const updateSentinel = () => {
+      if (sentinel) sentinel.hidden = !isPaged || renderedCount >= lastShown.length;
+    };
+    const nearBottom = () => sentinel && !sentinel.hidden && sentinel.getBoundingClientRect().top <= window.innerHeight + 420;
+
+    function loadMore() {
+      if (!isPaged || videos?.hidden) return;
+      if (!articles.length) { wantMore = true; return; }
+      if (renderedCount >= lastShown.length) { wantMore = false; updateSentinel(); return; }
+      wantMore = false;
+      const next = lastShown.slice(renderedCount, renderedCount + pageSize);
+      if (!next.length) { updateSentinel(); return; }
+      visibleLimit = Math.max(visibleLimit, renderedCount + next.length);
+      renderedCount += next.length;
+      grid.insertAdjacentHTML('beforeend', next.map(buildCardHtml).join(''));
+      updateCompareUI();
+      updateCount();
+      updateSentinel();
+    }
+
     function apply(force = false) {
       const q = (search?.value ?? '').trim().toLowerCase();
       const s = sort?.value ?? 'latest';
@@ -196,27 +222,28 @@
 
       if (isPaged && filtering && activeChTab === 'playlists') activeChTab = 'videos';
       if (applyTabFn) applyTabFn(activeChTab);
-      if (pager) pager.hidden = filtering;
 
       if (isPaged && articles.length) {
         const live = articles.filter((a) => !hiddenSet.has(a.slug));
         const shown = live.filter((a) => (activeCat === 'all' || a.category === activeCat) && (!q || `${a.productName} ${a.brand} ${a.title} ${a.tldr}`.toLowerCase().includes(q)));
         sortList(shown, s, (x) => Number(x.score) || 0, (x) => Number(x.priceIdr) || 0, (x) => x.videoDate, () => 0);
-        const visible = shown.slice(0, visibleLimit);
+        lastShown = shown;
+        lastTotal = live.length;
+        lastFiltering = filtering;
 
         if (force || filtering || s !== 'latest' || visibleLimit > pageSize) {
+          const visible = shown.slice(0, visibleLimit);
           grid.innerHTML = visible.map(buildCardHtml).join('');
+          renderedCount = visible.length;
           updateCompareUI();
+        } else {
+          renderedCount = qsa('[data-article-card]', grid).length;
         }
 
-        const rem = shown.length - visible.length;
-        if (moreBtn) {
-          moreBtn.hidden = rem <= 0;
-          if (rem > 0) moreBtn.textContent = `Muat ${Math.min(pageSize, rem)} Review Berikutnya (${rem} tersisa)`;
-        }
-        if (moreBar) moreBar.hidden = (!moreBtn || moreBtn.hidden) && (!pager || pager.hidden);
-        if (countEl) countEl.textContent = `Menampilkan ${visible.length} dari ${shown.length} review${filtering ? ` (total ${live.length})` : ''}`;
+        updateCount();
         if (emptyEl) emptyEl.hidden = shown.length > 0;
+        updateSentinel();
+        if (wantMore || nearBottom()) loadMore();
         return;
       }
 
@@ -254,7 +281,6 @@
       if ((search.value || '').trim().length >= 2) stT = setTimeout(() => sendTelemetry('search', { category: activeCat === 'all' ? '' : activeCat }), 900);
     });
     sort?.addEventListener('change', onChange);
-    moreBtn?.addEventListener('click', () => { userFiltered = true; visibleLimit += pageSize; apply(true); });
     $('filter-reset')?.addEventListener('click', () => {
       activeCat = 'all';
       chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.catChip === 'all')));
@@ -263,6 +289,16 @@
       activeChTab = 'home';
       onChange();
     });
+
+    if (isPaged && sentinel) {
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          if (entries.some((e) => e.isIntersecting)) loadMore();
+        }, { rootMargin: '420px 0px' }).observe(sentinel);
+      } else {
+        window.addEventListener('scroll', () => { if (nearBottom()) loadMore(); }, { passive: true });
+      }
+    }
   }
 
   function initShelf() {
@@ -739,7 +775,7 @@
         const valid = new Set(articles.map((a) => a.slug));
         picked = picked.filter((s) => valid.has(s));
         savePicked();
-        if (userFiltered && applyFilterFn) applyFilterFn(true);
+        if (applyFilterFn) applyFilterFn(userFiltered);
       }
     } catch {}
     initCompare();
