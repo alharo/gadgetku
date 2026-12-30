@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-30T12:17:46.913Z",
+  "lastSyncedAt": "2026-12-30T13:23:26.871Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 56,
+  "totalArticles": 57,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -2810,6 +2810,57 @@
         "Storage": "1TB NVMe PCIe 4.0 SSD (2230)",
         "Display": "13.4-inch 2.5K 180Hz Touch Screen",
         "Operating System": "Windows 11 Home + Office Home 2024"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "iqoo-15r",
+      "title": "Review iQOO 15R: Performa Monster dan Baterai Badak",
+      "productName": "iQOO 15R",
+      "brand": "iQOO",
+      "category": "flagship",
+      "priceIdr": 7300000,
+      "priceLabel": "~Rp 7,3 jt",
+      "score": 8.8,
+      "verdictBadge": "Worth It",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-02-27",
+      "youtubeUrl": "https://www.youtube.com/watch?v=9IT-uLBokHE",
+      "youtubeTitle": "HP harga bagus di tahun 2026 (langka) - iQOO 15R",
+      "image": "iqoo-15r.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: iQOO 15R",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiQOO%252015R%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_iqoo15r",
+      "subId": "webapp_gadgetku_flagship_iqoo15r",
+      "tldr": "iQOO 15R menawarkan performa Snapdragon 8 Gen 5 dan baterai 7600 mAh yang luar biasa awet dengan harga Rp7,3 juta, sangat cocok untuk gamer.",
+      "highlights": [
+        "Ditenagai chipset Snapdragon 8 Gen 5 dengan performa setara kelas atas",
+        "Kapasitas baterai jumbo 7600 mAh dengan pengisian 100W",
+        "Layar AMOLED 1,5K 144Hz yang cerah dan responsif",
+        "Desain bodi belakang kaca matte dengan frame metal yang solid",
+        "Antarmuka Origin OS yang mulus, minim iklan, dan kaya fitur"
+      ],
+      "pros": [
+        "Performa gaming sangat stabil dan mampu meratakan game berat",
+        "Daya tahan baterai sangat awet untuk penggunaan seharian penuh",
+        "Kualitas layar dan refresh rate tinggi yang memanjakan mata"
+      ],
+      "cons": [
+        "Konfigurasi kamera belakang terbatas hanya dua lensa",
+        "Hasil foto terkadang mengalami over-sharpening",
+        "Varian dasar RAM 8GB dirasa agak pas-pasan"
+      ],
+      "buyIf": "Anda mencari HP berperforma tinggi dengan baterai sangat awet untuk kebutuhan gaming dan penggunaan harian.",
+      "skipIf": "Anda mengutamakan kualitas kamera terbaik dan fitur fotografi lengkap di kelas harganya.",
+      "specs": {
+        "Chipset": "Snapdragon 8 Gen 5",
+        "RAM": "8GB / 12GB LPDDR5X",
+        "Storage": "256GB / 512GB UFS 4.1",
+        "Display": "6.59 inch AMOLED, 1.5K, 144Hz",
+        "Battery": "7600 mAh, 100W Fast Charging",
+        "Rear Camera": "50 MP main + 8 MP ultrawide",
+        "OS": "Origin OS"
       },
       "featured": false,
       "status": "publish"
