@@ -4,7 +4,7 @@
   "main": "src/index.js",
   "compatibility_date": "2026-12-30",
   "triggers": {
-    "crons": ["17 * * * *", "23 * * * *"]
+    "crons": ["17 * * * *", "23 * * * *", "29 * * * *"]
   },
   "observability": {
     "enabled": true,

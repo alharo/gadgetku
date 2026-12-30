@@ -9,6 +9,11 @@ const CRON_TARGETS = {
     workflow: 'hourly-jagatreview.yml',
     url: 'https://api.github.com/repos/alharo/JagatReview/actions/workflows/hourly-jagatreview.yml/dispatches',
   },
+  '29 * * * *': {
+    repo: 'alharo/kitabaudio',
+    workflow: 'hourly-fernandagunsan.yml',
+    url: 'https://api.github.com/repos/alharo/kitabaudio/actions/workflows/hourly-fernandagunsan.yml/dispatches',
+  },
 };
 
 export default {
