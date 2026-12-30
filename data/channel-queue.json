@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2026-12-30T20:17:47.166Z",
-  "lastResult": "published:redmi-note-15-pro-plus",
+  "lastRunAt": "2026-12-30T21:18:03.122Z",
+  "lastResult": "published:redmi-note-15-4g",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -69,7 +69,8 @@
     "6rNbXz7_YVU",
     "CJl28cwLBZg",
     "eJ_7n-swXaM",
-    "AK5EBg_l-WQ"
+    "AK5EBg_l-WQ",
+    "PcHA1r-KXgk"
   ],
   "skipped": [
     {
@@ -809,10 +810,11 @@
     {
       "videoId": "PcHA1r-KXgk",
       "title": "Paling murah udah secakep ini - Unboxing Redmi Note 15 4G!",
-      "publishedAt": "2026-02-03",
-      "publishedText": "11 bulan yang lalu",
+      "publishedAt": "2026-01-27",
+      "publishedText": "",
       "durationSec": 1132,
-      "description": ""
+      "description": "Ada pahe.\n\nLink pembelian di Tiktok Shop:\nhttps://vt.tokopedia.com/t/ZS9hN4Ukxs...\n\n00:00 Redmi Note 15 paling murah!\n01:25 Kotak khas Redmi\n04:21 Desain yang lebih mahal\n07:33 Berasa HP yang beda level\n08:31 Spek layar cantik + OS + iklan\n10:11 Batere lebih gede\n10:44 Benchmark + tes gaming\n13:14 Speaker\n14:09 Sampel kamera 108MP\n16:52 Alesan beli Redmi Note 15 4G\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "nrjGNEZoPxI",
@@ -14414,6 +14416,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2026-12-30T21:18:03.122Z",
+      "trigger": "cron",
+      "runId": "52841781091",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "redmi-note-15-4g",
+          "productName": "Redmi Note 15 4G",
+          "videoId": "PcHA1r-KXgk",
+          "videoDate": "2026-01-27",
+          "category": "budget",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2026-12-30T20:17:47.166Z",
       "trigger": "cron",
