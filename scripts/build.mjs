@@ -835,7 +835,7 @@ async function build() {
             <span aria-hidden="true">&middot;</span>
             <span>${config.categories.length} kategori</span>
           </p>
-          <p class="hero-sub">Ringkasan 2 menit smartphone dan gadget terbaru dari referensi video publik GadgetIn: plus-minus jujur, estimasi harga, dan link toko resmi.</p>
+          <p class="hero-sub">Ringkasan smartphone dan gadget terbaru dari referensi video publik GadgetIn: plus-minus jujur, estimasi harga, dan link toko resmi.</p>
         </div>
       </div>
     </div>

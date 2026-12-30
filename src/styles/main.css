@@ -86,7 +86,7 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.25}
 .yt-verified{fill:var(--ink);flex-shrink:0}
 .yt-handle-row{margin-top:.22rem;font-size:.86rem;color:var(--ink-2)}
 .yt-handle{color:var(--ink);font-weight:600}
-.hero-sub{margin-top:.35rem;font-size:.86rem;color:var(--ink-2);max-width:68ch;line-height:1.45}
+.hero-sub{margin-top:.35rem;font-size:.86rem;color:var(--ink-2);line-height:1.45}
 @media(max-width:639px){.yt-channel-head{align-items:flex-start;gap:.85rem;padding-block:.9rem .7rem}.yt-avatar{width:64px;height:64px;font-size:1.75rem}.yt-pill{min-height:34px;padding:0 .85rem;font-size:.8rem}}
 
 .yt-tabs-wrap{border-bottom:1px solid var(--border);background:#fff}
