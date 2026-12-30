@@ -437,6 +437,7 @@ async function checkPages() {
         false,
         `${rel}: tidak boleh menampilkan Kode Pelacakan di halaman artikel`
       );
+      assert.ok(html.includes('class="hero-player"') && html.includes('class="hero-play"'), `${rel}: gambar utama wajib memakai overlay video klik Shopee (.hero-player / .hero-play)`);
       const artLd = ldObjects.find((o) => o['@type'] === 'Article');
       const prodLd = ldObjects.find((o) => o['@type'] === 'Product');
       const faqLd = ldObjects.find((o) => o['@type'] === 'FAQPage');

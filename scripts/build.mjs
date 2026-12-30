@@ -982,8 +982,18 @@ async function build() {
       <div class="container watch-grid">
         <article class="watch-main" data-page-slug="${esc(a.slug)}" data-page-category="${esc(a.category)}">
           <figure class="article-hero">
-            <img src="${esc(imgSrc(a.image, assetVersions))}" alt="${esc(a.imageAlt)}" width="${IMG_W}" height="${IMG_H}" fetchpriority="high">
-            <span class="yt-thumb-score">${a.score.toFixed(1)}/10</span>
+            <a class="hero-player" href="${esc(a.affiliateUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" data-affiliate-link="true" data-slug="${esc(a.slug)}" data-sub-id="${esc(a.subId)}" data-category="${esc(a.category)}" aria-label="Cek ${esc(a.productName)} di Shopee">
+              <img src="${esc(imgSrc(a.image, assetVersions))}" alt="${esc(a.imageAlt)}" width="${IMG_W}" height="${IMG_H}" fetchpriority="high">
+              <span class="yt-thumb-score">${a.score.toFixed(1)}/10</span>
+              <span class="hero-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg></span>
+              <span class="hero-controls" aria-hidden="true">
+                <span class="hero-progress"></span>
+                <span class="hero-bar-row">
+                  <span class="hero-bar-left"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg><span>0:00</span></span>
+                  <span class="hero-bar-right"><span class="hero-hd">HD</span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span>
+                </span>
+              </span>
+            </a>
             ${a.youtubeUrl ? `<figcaption class="article-hero-caption">Thumbnail video referensi: <a href="${esc(a.youtubeUrl)}" target="_blank" rel="noopener noreferrer">YouTube GadgetIn</a></figcaption>` : ''}
           </figure>
 
