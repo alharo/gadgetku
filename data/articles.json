@@ -1,8 +1,8 @@
 {
-  "lastSyncedAt": "2026-12-30T01:26:40.051Z",
+  "lastSyncedAt": "2026-12-30T01:46:48.853Z",
   "source": "csv",
   "autoBatchSize": 1,
-  "totalArticles": 27,
+  "totalArticles": 30,
   "articles": [
     {
       "slug": "iqoo-16",
@@ -1320,6 +1320,154 @@
         "Galaxy Z Fold8 Ultra": "~Rp 35 jt (Varian Ultra Perdana)",
         "Brand": "Samsung",
         "Kategori": "Lipat & Unik"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "tecno-pova-8-5g",
+      "title": "Review Tecno Pova 8 5G: Baterai 8000 mAh dan Layar Unik",
+      "productName": "Tecno Pova 8 5G",
+      "brand": "Tecno",
+      "category": "midrange",
+      "priceIdr": 4000000,
+      "priceLabel": "~Rp 4 jt",
+      "score": 7.5,
+      "verdictBadge": "Jagoan Baterai Unik",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-07-22",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Tnz4V_Yk2dc",
+      "youtubeTitle": "Nasib \"HP murah bagus\" in this economy...",
+      "image": "tecno-pova-8-5g.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Tecno Pova 8 5G",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DTecno%2520Pova%25208%25205G%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_tecnopova85g",
+      "subId": "webapp_gadgetku_midrange_tecnopova85g",
+      "tldr": "Tecno Pova 8 5G worth it di harga Rp4 jutaan bagi pencari baterai 8000 mAh awet dan desain unik, namun kurang pas jika harus menebus varian Rp5 jutaan.",
+      "highlights": [
+        "Baterai jumbo 8000 mAh dengan pengisian daya 45W (penuh sekitar 1,5 jam) dan bobot masih terkendali di 225 gram.",
+        "Dilengkapi layar mini Alive Matrix LED di bodi belakang untuk notifikasi, timer, visualizer musik, dan game kocok angka.",
+        "Ditenagai chipset MediaTek Dimensity 7100 dengan skor AnTuTu sekitar 780 ribu serta opsi RAM 6 GB atau 8 GB.",
+        "Kamera utama tunggal 50 MP bersensor Sony LYT-600 yang mampu menghasilkan foto rapi dan konsisten di siang maupun malam hari.",
+        "Membawa bonus penyimpanan cloud 256 GB berbatas waktu, fitur NFC, gyro, rating tahan hujan IP64, dan layar IPS FHD+ 144 Hz."
+      ],
+      "pros": [
+        "Daya tahan baterai 8000 mAh sangat badak, menyisakan 38 persen setelah pemakaian aktif seharian penuh dengan fast charging 45W.",
+        "Desain futuristik varian Helios Orange tampil berbeda dengan fitur Alive Matrix LED interaktif yang fungsional dan bisa dikustomisasi.",
+        "Kualitas foto kamera 50 MP Sony LYT-600 tajam, warna meyakinkan, dynamic range terjaga, dan noise minim di kondisi minim cahaya."
+      ],
+      "cons": [
+        "Harga varian RAM 8 GB melonjak ke kisaran Rp5 juta hingga Rp5,6 juta sehingga kalah saing dari Tecno Camon 50 Pro 5G maupun Redmi Note 15 Pro 5G.",
+        "Panel layar masih IPS berdagu tebal dengan tingkat kecerahan pas-pasan, speaker masih mono, serta tanpa dukungan slot microSD.",
+        "Performa gaming berat seperti Genshin Impact kurang stabil dengan suhu di atas 45 derajat dan kabel charger bawaan terasa kaku saat dicolok atau dicabut."
+      ],
+      "buyIf": "Anda memiliki anggaran sekitar Rp4 jutaan (varian 6 GB/128 GB) dan memprioritaskan baterai 8000 mAh super awet, desain unik dengan lampu LED belakang, serta hasil foto yang konsisten untuk harian.",
+      "skipIf": "Anda memiliki budget Rp5 jutaan ke atas, menginginkan layar AMOLED terang dengan speaker stereo, ketahanan air lebih tinggi, kamera lebih banyak, atau performa gaming berat yang mulus.",
+      "specs": {
+        "Layar": "IPS LCD FHD+, 144 Hz, Alive Matrix LED belakang",
+        "Chipset": "MediaTek Dimensity 7100",
+        "RAM dan Memori": "6 GB atau 8 GB / 128 GB atau 256 GB (tanpa microSD, bonus cloud 256 GB selama 3 tahun jika aktif sesuai ketentuan promo ritel terkait unit resmi tertentu saja - hapus klausa panjang!)",
+        "Kamera Belakang": "50 MP Sony LYT-600",
+        "Video Depan": "Hingga 2K (stabilizer aktif di 1080p 30 fps) dan 1080p 60 fps",
+        "Baterai dan Pengisian": "8000 mAh, Fast Charging 45W",
+        "Bobot dan Material": "225 gram, bodi polikarbonat",
+        "Ketahanan dan Audio": "IP64, Speaker Mono, dukungan Dolby Atmos & Hi-Res Audio",
+        "Konektivitas dan Fitur": "5G, Dual Nano SIM, NFC, Gyro, USB Type-C",
+        "Sistem Operasi": "HiOS dengan fitur Tecno AI"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "spesies-hp-baru-yang-bakal-diikutin-iphone-samsung",
+      "title": "Spesies HP baru yang bakal diikutin iPhone & Samsung: Ringkasan Review, Harga & Plus-Minus",
+      "productName": "Spesies HP baru yang bakal diikutin iPhone & Samsung",
+      "brand": "Samsung",
+      "category": "midrange",
+      "priceIdr": 3999000,
+      "priceLabel": "~Rp 4 jt",
+      "score": 8.4,
+      "verdictBadge": "Review Terbaru",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-06-28",
+      "youtubeUrl": "https://www.youtube.com/watch?v=29H4Mp_-Z7k",
+      "youtubeTitle": "Unboxing Spesies HP baru yang bakal diikutin iPhone & Samsung.",
+      "image": "spesies-hp-baru-yang-bakal-diikutin-iphone-samsung.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Spesies HP baru yang bakal diikutin iPhone & Samsung",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fshopyz.id&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_spesieshpbar",
+      "subId": "webapp_gadgetku_midrange_spesieshpbar",
+      "tldr": "Mau motor X Max, mau HP, X Max, mahal semua. Thanks to Shopyz ID yang udah minjemin HP ini:",
+      "highlights": [
+        "Pembahasan utama mengacu pada video publik GadgetIn berjudul \"Unboxing Spesies HP baru yang bakal diikutin iPhone & Samsung.\"",
+        "Masuk segmen Midrange dengan estimasi harga ~Rp 4 jt",
+        "Perhatikan promo voucher toko resmi untuk mendapatkan harga terbaik",
+        "Bandingkan varian memori dan garansi resmi sebelum checkout",
+        "Cek ulasan pembeli terbaru di tautan resmi Shopee"
+      ],
+      "pros": [
+        "Menarik di kelas Midrange",
+        "Banyak dibahas dalam video ulasan GadgetIn",
+        "Opsi produk resmi tersedia di Shopee Mall / Star+"
+      ],
+      "cons": [
+        "Harga dan stok dapat berubah cepat mengikuti promo",
+        "Bandingkan varian dan garansi resmi sebelum membeli"
+      ],
+      "buyIf": "Kamu sedang mencari Spesies HP baru yang bakal diikutin iPhone & Samsung atau pembanding sekelas Midrange",
+      "skipIf": "Kamu sudah memakai unit serupa atau menunggu penyesuaian harga promo",
+      "specs": {
+        "Brand": "Samsung",
+        "Kategori": "Midrange",
+        "Estimasi": "~Rp 4 jt",
+        "Sumber": "Ringkasan Video GadgetIn"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "harga-hp-naik-terus-ini-saran-dari-saya",
+      "title": "Harga HP naik terus Ini saran dari saya: Ringkasan Review, Harga & Plus-Minus",
+      "productName": "Harga HP naik terus Ini saran dari saya",
+      "brand": "Gadget",
+      "category": "midrange",
+      "priceIdr": 3999000,
+      "priceLabel": "~Rp 4 jt",
+      "score": 8.4,
+      "verdictBadge": "Review Terbaru",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-06-25",
+      "youtubeUrl": "https://www.youtube.com/watch?v=SW8iUBMeito",
+      "youtubeTitle": "Harga HP naik terus... Ini saran dari saya.",
+      "image": "harga-hp-naik-terus-ini-saran-dari-saya.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Harga HP naik terus Ini saran dari saya",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DHarga%2520HP%2520naik%2520terus%2520Ini%2520saran%2520dari%2520saya%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_hargahpnaikt",
+      "subId": "webapp_gadgetku_midrange_hargahpnaikt",
+      "tldr": "Semoga pendapatan juga makin naik.",
+      "highlights": [
+        "Pembahasan utama mengacu pada video publik GadgetIn berjudul \"Harga HP naik terus... Ini saran dari saya.\"",
+        "Masuk segmen Midrange dengan estimasi harga ~Rp 4 jt",
+        "Perhatikan promo voucher toko resmi untuk mendapatkan harga terbaik",
+        "Bandingkan varian memori dan garansi resmi sebelum checkout",
+        "Cek ulasan pembeli terbaru di tautan resmi Shopee"
+      ],
+      "pros": [
+        "Menarik di kelas Midrange",
+        "Banyak dibahas dalam video ulasan GadgetIn",
+        "Opsi produk resmi tersedia di Shopee Mall / Star+"
+      ],
+      "cons": [
+        "Harga dan stok dapat berubah cepat mengikuti promo",
+        "Bandingkan varian dan garansi resmi sebelum membeli"
+      ],
+      "buyIf": "Kamu sedang mencari Harga HP naik terus Ini saran dari saya atau pembanding sekelas Midrange",
+      "skipIf": "Kamu sudah memakai unit serupa atau menunggu penyesuaian harga promo",
+      "specs": {
+        "Brand": "Gadget",
+        "Kategori": "Midrange",
+        "Estimasi": "~Rp 4 jt",
+        "Sumber": "Ringkasan Video GadgetIn"
       },
       "featured": false,
       "status": "publish"
