@@ -58,10 +58,10 @@ export default {
         Authorization: `Bearer ${env.GITHUB_TOKEN}`,
         Accept: 'application/vnd.github+json',
         'X-GitHub-Api-Version': '2022-11-28',
-        'User-Agent': 'gadgetku-cron-worker/1.1',
+        'User-Agent': 'gadgetku-cron-worker/1.2',
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ ref: 'main' }),
+      body: JSON.stringify({ ref: 'main', inputs: { source: 'cron' } }),
     });
 
     if (!res.ok) {

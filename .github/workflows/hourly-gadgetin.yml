@@ -1,4 +1,5 @@
 name: Hourly GadgetIn Auto-Article & Deploy
+run-name: ${{ github.event_name == 'workflow_dispatch' && (inputs.source == 'cron' && 'Auto Cron (Cloudflare)' || 'Manual Dispatch') || 'Hourly GadgetIn Auto-Article & Deploy' }}
 
 on:
   # Penjadwalan per jam (17 * * * *) sekarang ditangani oleh Cloudflare Worker `gadgetku-cron`
@@ -10,6 +11,14 @@ on:
         required: false
         default: ''
         type: string
+      source:
+        description: 'Sumber pemicu (manual atau cron)'
+        required: false
+        default: 'manual'
+        type: choice
+        options:
+          - manual
+          - cron
   push:
     branches:
       - main
@@ -46,6 +55,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           SHOPEE_AFFILIATE_ID: ${{ secrets.SHOPEE_AFFILIATE_ID }}
           AUTO_PUBLISH_COUNT: ${{ inputs.count }}
+          AUTO_PUBLISH_SOURCE: ${{ inputs.source }}
         run: node scripts/auto-publish-gadgetin.mjs
 
       - name: Sinkronisasi artikel (CSV + Firestore + optional Sheet/OpenAPI)

@@ -18,6 +18,7 @@ import {
   parseEnglishDateToIso,
   parseJsonFromModelOutput,
   parseRelativeDateWib,
+  resolveTriggerMeta,
   selectBestShopeeCandidate,
 } from './auto-publish-gadgetin.mjs';
 import { buildIcoFromPng, buildRobotsTxt, formatReviewTitle } from './build.mjs';
@@ -579,6 +580,20 @@ async function checkPages() {
   console.log(`[verify] OK: sitemap.xml (${locs} URL + image), robots.txt (AI bots), rss.xml, llms.txt, llms-full.txt & scheduler-status.json valid`);
 }
 
+function testTriggerMeta() {
+  const cases = [
+    [{ eventName: 'workflow_dispatch', sourceInput: 'cron' }, { isCron: true, trigger: 'cron', forceRun: false }],
+    [{ eventName: 'workflow_dispatch', sourceInput: 'manual' }, { isCron: false, trigger: 'workflow_dispatch', forceRun: true }],
+    [{ eventName: 'workflow_dispatch', sourceInput: '' }, { isCron: false, trigger: 'workflow_dispatch', forceRun: true }],
+    [{ eventName: 'schedule' }, { isCron: true, trigger: 'cron', forceRun: false }],
+    [{ eventName: '', hasForceFlag: true }, { isCron: false, trigger: 'local', forceRun: true }],
+  ];
+  for (const [input, expected] of cases) {
+    assert.deepEqual(resolveTriggerMeta(input), expected, `resolveTriggerMeta(${JSON.stringify(input)}) tidak sesuai`);
+  }
+  console.log(`[verify] OK: Unit test resolveTriggerMeta (${cases.length} skenario)`);
+}
+
 async function main() {
   testCompliance();
   testAffiliateWrapping();
@@ -587,6 +602,7 @@ async function main() {
   testAiCascadeHelpers();
   testSeoAndLogHelpers();
   testIcoBuilder();
+  testTriggerMeta();
   await checkWeightBudget();
   await checkPages();
 }

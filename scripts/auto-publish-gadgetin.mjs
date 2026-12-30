@@ -1958,13 +1958,27 @@ async function runSyncDates(csvRows, queue) {
   }
 }
 
+export function resolveTriggerMeta({ eventName = '', sourceInput = '', hasForceFlag = false } = {}) {
+  const ev = String(eventName || '').trim();
+  const isCron = ev === 'schedule' || (ev === 'workflow_dispatch' && String(sourceInput || '').trim().toLowerCase() === 'cron');
+  return {
+    isCron,
+    trigger: isCron ? 'cron' : (ev || 'local'),
+    forceRun: Boolean(hasForceFlag || (ev === 'workflow_dispatch' && !isCron)),
+  };
+}
+
 async function main() {
   const rawArgs = process.argv.slice(2);
   const args = new Set(rawArgs);
   const initOnly = args.has('--init-queue');
   const syncDatesOnly = args.has('--sync-dates');
   const dryRun = args.has('--dry-run');
-  const forceRun = args.has('--force') || process.env.GITHUB_EVENT_NAME === 'workflow_dispatch';
+  const { trigger: runTrigger, forceRun } = resolveTriggerMeta({
+    eventName: process.env.GITHUB_EVENT_NAME,
+    sourceInput: process.env.AUTO_PUBLISH_SOURCE,
+    hasForceFlag: args.has('--force'),
+  });
 
   const csvRaw = await fs.readFile(CSV_PATH, 'utf8');
   const csvRows = parseCsv(csvRaw);
@@ -2253,7 +2267,7 @@ async function main() {
 
   const runLogEntry = {
     at: queue.lastRunAt,
-    trigger: process.env.GITHUB_EVENT_NAME || 'local',
+    trigger: runTrigger,
     runId: String(process.env.GITHUB_RUN_ID || ''),
     batchTarget: batchSize,
     status: publishedArticles.length > 0 ? 'published' : deferredByAiLimit ? 'deferred_rate_limit' : 'idle',

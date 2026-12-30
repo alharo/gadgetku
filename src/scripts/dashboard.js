@@ -1206,9 +1206,11 @@ function formatSkipReason(reason) {
   return r || 'Dilewati';
 }
 
-function eventLabel(ev) {
-  if (ev === 'workflow_dispatch') return 'Manual';
-  if (ev === 'schedule') return 'Cron';
+function eventLabel(ev, title = '') {
+  if (ev === 'schedule' || ev === 'cron') return 'Cron';
+  if (ev === 'workflow_dispatch') {
+    return /\bauto\s+cron\b/i.test(String(title || '')) ? 'Cron' : 'Manual';
+  }
   if (ev === 'push') return 'Push';
   if (ev === 'local') return 'Lokal';
   return ev || '-';
@@ -1242,7 +1244,7 @@ function renderCronRuns(runs) {
             ? 'badge-private'
             : 'badge-draft';
       const t = r.created_at ? `${WIB_TIME_FMT.format(new Date(r.created_at))} WIB` : '—';
-      const ev = eventLabel(r.event);
+      const ev = eventLabel(r.event, r.display_title || r.name);
       const dur = r.status === 'completed' ? formatRunDuration(r.run_started_at || r.created_at, r.updated_at) : '';
       const url = typeof r.html_url === 'string' && /^https:\/\/github\.com\//i.test(r.html_url)
         ? r.html_url
