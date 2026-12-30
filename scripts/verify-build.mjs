@@ -229,6 +229,13 @@ async function checkPages() {
       false,
       `Artikel ${art.slug}: specs mengandung catatan prompt yang bocor ("hapus klausa")`
     );
+    for (const specKey of Object.keys(art.specs || {})) {
+      assert.equal(
+        /kode\s*pelacakan|sub[_\s-]*id|tracking/i.test(specKey),
+        false,
+        `Artikel ${art.slug}: specs tidak boleh memuat kode pelacakan (${specKey})`
+      );
+    }
   }
 
   const catPages = config.categories.map((c) => `kategori/${c.slug}/index.html`);
@@ -325,6 +332,11 @@ async function checkPages() {
       const slug = rel.slice('review/'.length, -'/index.html'.length);
       const art = data.articles.find((a) => a.slug === slug);
       assert.ok(html.includes('<time datetime="'), `${rel}: wajib <time datetime="...">`);
+      assert.equal(
+        /kode\s+pelacakan/i.test(html),
+        false,
+        `${rel}: tidak boleh menampilkan Kode Pelacakan di halaman artikel`
+      );
       const artLd = ldObjects.find((o) => o['@type'] === 'Article');
       const prodLd = ldObjects.find((o) => o['@type'] === 'Product');
       const faqLd = ldObjects.find((o) => o['@type'] === 'FAQPage');

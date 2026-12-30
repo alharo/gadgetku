@@ -1414,6 +1414,7 @@ function buildAiPrompt(video, mainDesc) {
     '- WAJIB ekstrak nama merek dan seri produk spesifik dari transkrip/subtitle video, deskripsi/chapter, dan komentar penonton.',
     '- DILARANG memakai nama atau merek generik/placeholder seperti "Tidak Disebutkan", "Edisi Kolaborasi", "Kustom / Butik", "Tablet Audio Unggulan", atau "HP Budget ...".',
     '- JANGAN pernah menyalin link afiliasi siapa pun, JANGAN menyebut tahun secara kaku (evergreen), JANGAN menyebut "video reupload", dan JANGAN mengarang fakta spesifik yang tidak masuk akal.',
+    '- JANGAN menyertakan "Kode Pelacakan", "sub_id", atau kode pelacakan afiliasi apa pun di dalam teks artikel maupun objek specs.',
     'Aturan SEO & AI Search:',
     '- product_name: nama produk bersih yang mudah dicari di Google, TANPA emoji, TANPA tanda baca aneh, dan TANPA huruf kapital berlebihan (ALL CAPS clickbait).',
     '- title: 50-65 karakter, natural dan informatif, memuat nama produk serta nilai jual utama (tanpa clickbait berlebihan).',
@@ -1473,7 +1474,7 @@ async function finalizeAiArticleData({
     for (const [k, v] of Object.entries(data.specs)) {
       const ck = cleanAiText(k);
       const cv = cleanAiText(v);
-      if (ck && cv) cleanSpecs[ck] = cv;
+      if (ck && cv && !/kode\s*pelacakan|sub[_\s-]*id|tracking/i.test(ck)) cleanSpecs[ck] = cv;
     }
   }
   if (Object.keys(cleanSpecs).length === 0) {

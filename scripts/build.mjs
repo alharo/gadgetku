@@ -858,6 +858,7 @@ async function build() {
     ];
 
     const specRows = Object.entries(a.specs || {})
+      .filter(([k]) => !/kode\s*pelacakan|sub[_\s-]*id|tracking/i.test(String(k || '')))
       .map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`)
       .join('\n            ');
 
@@ -946,7 +947,6 @@ async function build() {
               <tbody>
                 ${specRows}
                 <tr><th scope="row">Estimasi Harga</th><td>${rupiah(a.priceIdr)}</td></tr>
-                <tr><th scope="row">Kode Pelacakan</th><td>${esc(a.subId)}</td></tr>
               </tbody>
             </table>
           </section>
