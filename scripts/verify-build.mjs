@@ -506,6 +506,15 @@ async function checkPages() {
 
   const rss = await fs.readFile(path.join(DIST_DIR, 'rss.xml'), 'utf8');
   assert.ok(rss.includes('<rss version="2.0"') && rss.includes('<channel>') && rss.includes('<item>'), 'rss.xml tidak valid');
+  assert.ok(rss.includes('rel="hub"'), 'rss.xml wajib memuat WebSub rel="hub"');
+
+  const indexNowKey = String(config.indexNowKey || '').trim();
+  if (indexNowKey) {
+    const keyPath = path.join(DIST_DIR, `${indexNowKey}.txt`);
+    assert.equal(await exists(keyPath), true, `Hilang di dist/: ${indexNowKey}.txt`);
+    const keyBody = (await fs.readFile(keyPath, 'utf8')).trim();
+    assert.equal(keyBody, indexNowKey, `Isi ${indexNowKey}.txt tidak cocok dengan indexNowKey`);
+  }
 
   const llms = await fs.readFile(path.join(DIST_DIR, 'llms.txt'), 'utf8');
   const llmsFull = await fs.readFile(path.join(DIST_DIR, 'llms-full.txt'), 'utf8');

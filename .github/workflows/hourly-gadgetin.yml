@@ -84,3 +84,13 @@ jobs:
             exit 0
           fi
           npx -y firebase-tools@latest deploy --only hosting --project gadgetku-id --non-interactive
+
+      - name: Submit URL terbaru ke IndexNow & WebSub
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+        run: |
+          if [ -z "${FIREBASE_TOKEN}" ]; then
+            echo "Melewati submit IndexNow/WebSub karena deploy Firebase Hosting dilewati."
+            exit 0
+          fi
+          node scripts/submit-search-engines.mjs --wait-key=20 --soft

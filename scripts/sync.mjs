@@ -20,6 +20,8 @@ export const DEFAULT_SEO_SETTINGS = {
   titleTemplate: '{product}: Review Ringkas, Harga & Plus-Minus — {site}',
   googleSiteVerification: '',
   bingSiteVerification: '',
+  yandexSiteVerification: '',
+  naverSiteVerification: '',
   defaultOgImage: '',
   twitterHandle: '',
   robotsIndex: true,
@@ -49,7 +51,15 @@ export function normalizeSeoSettings(raw = {}, config = {}) {
   const googleSiteVerification =
     str(src.googleSiteVerification, 120).replace(/[^A-Za-z0-9._-]/g, '') ||
     str(config.googleSiteVerification, 120).replace(/[^A-Za-z0-9._-]/g, '');
-  const bingSiteVerification = str(src.bingSiteVerification, 120).replace(/[^A-Za-z0-9._-]/g, '');
+  const bingSiteVerification =
+    str(src.bingSiteVerification, 120).replace(/[^A-Za-z0-9._-]/g, '') ||
+    str(config.bingSiteVerification, 120).replace(/[^A-Za-z0-9._-]/g, '');
+  const yandexSiteVerification =
+    str(src.yandexSiteVerification, 120).replace(/[^A-Za-z0-9._-]/g, '') ||
+    str(config.yandexSiteVerification, 120).replace(/[^A-Za-z0-9._-]/g, '');
+  const naverSiteVerification =
+    str(src.naverSiteVerification, 120).replace(/[^A-Za-z0-9._-]/g, '') ||
+    str(config.naverSiteVerification, 120).replace(/[^A-Za-z0-9._-]/g, '');
   const rawOg = str(src.defaultOgImage, 400);
   const defaultOgImage =
     !rawOg || isValidHttpsUrl(rawOg) || /^[a-zA-Z0-9_][a-zA-Z0-9._-]*$/.test(rawOg)
@@ -96,6 +106,8 @@ export function normalizeSeoSettings(raw = {}, config = {}) {
     titleTemplate,
     googleSiteVerification,
     bingSiteVerification,
+    yandexSiteVerification,
+    naverSiteVerification,
     defaultOgImage,
     twitterHandle,
     robotsIndex,

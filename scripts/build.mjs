@@ -216,7 +216,9 @@ function renderLayout({
   const ogImgMime = inferImageMime(ogImgUrl);
   const resolvedImgAlt = ogImageAlt || title;
   const gscToken = String(seo?.googleSiteVerification || process.env.GOOGLE_SITE_VERIFICATION || config.googleSiteVerification || '').trim();
-  const bingToken = String(seo?.bingSiteVerification || process.env.BING_SITE_VERIFICATION || '').trim();
+  const bingToken = String(seo?.bingSiteVerification || process.env.BING_SITE_VERIFICATION || config.bingSiteVerification || '').trim();
+  const yandexToken = String(seo?.yandexSiteVerification || process.env.YANDEX_SITE_VERIFICATION || config.yandexSiteVerification || '').trim();
+  const naverToken = String(seo?.naverSiteVerification || process.env.NAVER_SITE_VERIFICATION || config.naverSiteVerification || '').trim();
   const twitterHandleRaw = String(seo?.twitterHandle || '').trim();
   const twitterHandle = twitterHandleRaw
     ? twitterHandleRaw.startsWith('@')
@@ -271,6 +273,8 @@ function renderLayout({
   <meta name="robots" content="${esc(robotsContent)}">
   ${gscToken ? `<meta name="google-site-verification" content="${esc(gscToken)}">` : ''}
   ${bingToken ? `<meta name="msvalidate.01" content="${esc(bingToken)}">` : ''}
+  ${yandexToken ? `<meta name="yandex-verification" content="${esc(yandexToken)}">` : ''}
+  ${naverToken ? `<meta name="naver-site-verification" content="${esc(naverToken)}">` : ''}
   <meta property="og:type" content="${esc(ogType)}">
   <meta property="og:locale" content="${esc(config.locale)}">
   <meta property="og:site_name" content="${esc(config.siteName)}">
@@ -2333,11 +2337,19 @@ ${sitemapUrls
     <language>id</language>
     <lastBuildDate>${esc(toRfc822Date(syncDate))}</lastBuildDate>
     <atom:link href="${esc(config.siteUrl)}/rss.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
 ${rssItems.join('\n')}
   </channel>
 </rss>
 `;
   await fs.writeFile(path.join(DIST_DIR, 'rss.xml'), rssXml, 'utf8');
+
+  const indexNowKey = String(process.env.INDEXNOW_KEY || config.indexNowKey || '')
+    .trim()
+    .replace(/[^a-zA-Z0-9-]/g, '');
+  if (indexNowKey.length >= 8 && indexNowKey.length <= 128) {
+    await fs.writeFile(path.join(DIST_DIR, `${indexNowKey}.txt`), indexNowKey, 'utf8');
+  }
 
   if (!seo.llmsEnabled) {
     const optOut = `# ${config.siteName}\n\nDirektori llms.txt sedang dinonaktifkan oleh administrator situs.\n`;
