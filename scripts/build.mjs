@@ -707,8 +707,14 @@ async function copyAssets() {
     /<svg\b([^>]*)>/i,
     (_m, attrs) => `<svg${/\bwidth=/i.test(attrs) ? '' : ' width="26"'}${/\bheight=/i.test(attrs) ? '' : ' height="26"'}${/\bfocusable=/i.test(attrs) ? '' : ' focusable="false"'}${attrs}>`
   );
+  const avatarSvg = svgClean
+    .replace(/<rect\b[^>]*\bx="2"[^>]*\by="2"[^>]*\bwidth="60"[^>]*\bheight="60"[^>]*\/?>\s*/i, '')
+    .replace(
+      /<svg\b([^>]*)>/i,
+      (_m, attrs) => `<svg${/\bfocusable=/i.test(attrs) ? '' : ' focusable="false"'}${attrs}>`
+    );
 
-  return { versions, brandSvg };
+  return { versions, brandSvg, avatarSvg };
 }
 
 async function build() {
@@ -727,7 +733,7 @@ async function build() {
   config.footerText = typeof data.footerText === 'string' && data.footerText.trim() ? data.footerText.trim() : config.tagline || '';
 
   await fs.rm(DIST_DIR, { recursive: true, force: true });
-  const { versions: assetVersions, brandSvg } = await copyAssets();
+  const { versions: assetVersions, brandSvg, avatarSvg } = await copyAssets();
 
   // Public JSON for client-side comparator modal
   await fs.writeFile(
@@ -885,7 +891,7 @@ async function build() {
 
     <div class="container">
       <div class="yt-channel-head">
-        <div class="yt-avatar" aria-hidden="true">G</div>
+        <div class="yt-avatar" aria-hidden="true">${avatarSvg}</div>
         <div class="yt-channel-info">
           <div class="yt-title-row">
             <h1 id="hero-title">${esc(heroTitle)}</h1>
@@ -1075,7 +1081,7 @@ async function build() {
 
           <div class="watch-channel-bar">
             <div class="watch-channel-id">
-              <span class="yt-avatar yt-avatar-sm" aria-hidden="true">G</span>
+              <span class="yt-avatar yt-avatar-sm" aria-hidden="true">${avatarSvg}</span>
               <div>
                 <a class="watch-channel-name" href="/">GadgetKu</a>
                 <span class="watch-channel-sub">

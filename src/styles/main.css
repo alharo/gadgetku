@@ -79,8 +79,9 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.25}
 @media(max-width:520px){.yt-banner{border-radius:12px}.yt-banner-art{width:92px;opacity:.75}}
 
 .yt-channel-head{display:flex;align-items:center;gap:1.4rem;padding-block:1.1rem .8rem}
-.yt-avatar{display:grid;place-items:center;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#2d2d2d,#0f0f0f 72%);color:#fff;font-size:3rem;font-weight:900;flex-shrink:0;box-shadow:var(--shadow)}
-.yt-avatar-sm{width:40px;height:40px;font-size:1.15rem}
+.yt-avatar{display:grid;place-items:center;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#232328,#121215 72%);border:2px solid #2d2d34;flex-shrink:0;box-shadow:var(--shadow)}
+.yt-avatar svg{width:88%;height:88%}
+.yt-avatar-sm{width:40px;height:40px}
 .yt-channel-info{flex:1}
 .yt-title-row,.yt-handle-row,.yt-spot-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .45rem}
 .yt-title-row h1{font-size:clamp(1.35rem,3.2vw,2rem);font-weight:800;letter-spacing:-.03em}
@@ -88,7 +89,7 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.25}
 .yt-handle-row{margin-top:.22rem;font-size:.86rem;color:var(--ink-2)}
 .yt-handle{color:var(--ink);font-weight:600}
 .hero-sub{margin-top:.35rem;font-size:.86rem;color:var(--ink-2);line-height:1.45}
-@media(max-width:639px){.yt-channel-head{align-items:flex-start;gap:.85rem;padding-block:.9rem .7rem}.yt-avatar{width:64px;height:64px;font-size:1.75rem}.yt-pill{min-height:34px;padding:0 .85rem;font-size:.8rem}}
+@media(max-width:639px){.yt-channel-head{align-items:flex-start;gap:.85rem;padding-block:.9rem .7rem}.yt-avatar{width:64px;height:64px}.yt-pill{min-height:34px;padding:0 .85rem;font-size:.8rem}}
 
 .yt-tabs-wrap{border-bottom:1px solid var(--border);background:#fff}
 .yt-tabs{display:flex;align-items:center;gap:1.35rem;overflow-x:auto;scrollbar-width:none;scroll-snap-type:inline proximity}

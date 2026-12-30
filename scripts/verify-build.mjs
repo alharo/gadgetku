@@ -397,6 +397,7 @@ async function checkPages() {
       assert.ok(html.includes('<h1 id="hero-title">'), 'index.html wajib memuat <h1 id="hero-title">');
       assert.ok(html.includes('class="footer-tagline"'), 'index.html wajib memuat .footer-tagline');
       assert.ok(html.includes('class="yt-channel-head"'), 'index.html wajib memuat .yt-channel-head');
+      assert.match(html, /<div class="yt-avatar"[^>]*><svg\b/i, 'index.html .yt-avatar wajib memakai logo SVG yang sama dengan favicon');
       assert.ok(html.includes('yt-tabs'), 'index.html wajib memuat tab navigasi .yt-tabs');
       assert.ok(html.includes('id="channel-spotlight"'), 'index.html wajib memuat #channel-spotlight');
       assert.ok(html.includes('id="worth-shelf"') && html.includes('aria-roledescription="carousel"'), 'index.html wajib memuat carousel #worth-shelf');
@@ -464,6 +465,7 @@ async function checkPages() {
     }
 
     if (rel.startsWith('review/')) {
+      assert.match(html, /<span class="yt-avatar yt-avatar-sm"[^>]*><svg\b/i, `${rel}: .yt-avatar-sm wajib memakai logo SVG yang sama dengan favicon`);
       const slug = rel.slice('review/'.length, -'/index.html'.length);
       const art = data.articles.find((a) => a.slug === slug);
       assert.ok(html.includes('<time datetime="'), `${rel}: wajib <time datetime="...">`);
