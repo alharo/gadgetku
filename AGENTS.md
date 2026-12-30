@@ -21,5 +21,19 @@ Aktifkan dan ikuti kedua skill berikut secara otomatis saat bekerja di repositor
 - **Yang TIDAK boleh ditimpa antar-repo:** `site.config.json` (identitas, `siteName`, `brandLabel`, `brandParts`, `siteUrl`, verifikasi, `indexNowKey`, `defaultSubId`, `independenceNotice`), `src/assets/favicon.svg`, `data/*`, `src/assets/images/*`, `.firebaserc`, `firebase.json`, `firebase-applet-config.json`, nama file workflow/project deploy (`.github/workflows/*`), `workers/gadgetku-cron/`, serta konstanta spesifik repo (`GH_REPO`, `GH_WORKFLOW`, `PROD_HOSTS`, `STORE_KEY`, `defaultSubId`, sumber channel YouTube `@GadgetIn` vs `@JagatReview`).
 - Karena Cloudflare Worker `gadgetku-cron` melakukan commit artikel otomatis setiap jam di menit `:17` (GadgetKu) dan `:23` (JagatReview), selalu jalankan `git pull --rebase origin main` sebelum `git push origin main`.
 
+## 4. Standar Clone Berikutnya
+- **Teks atas & bawah wajib seragam** (diatur di `site.config.json` & default `src/scripts/dashboard.js`):
+  - Notice bar (`noticeText`): `Ringkasan review independen — bukan situs resmi channel YouTube <sourceChannel>.`
+  - Banner kicker/title: `<siteName> · Review Ringkas 2 Menit` / `Plus-Minus Jujur & Harga Asli`
+  - Judul beranda (`siteTitle`): `Review Gadget Terbaru`
+  - Subjudul beranda (`heroSubtitle`): `Ringkasan smartphone dan gadget terbaru dari referensi video publik <sourceChannel>: plus-minus jujur, estimasi harga, dan link toko resmi.`
+  - Tagline footer (`tagline` / `footerText`): `Ringkasan Review Gadget Terbaru — Padat, Jujur, Informatif`
+  - Catatan bawah footer (`.footer-note`): **hanya** teks `disclosure` afiliasi Shopee (pernyataan `independenceNotice` tetap tampil di `/tentang` dan `llms*.txt`).
+- **Yang dibedakan per clone:**
+  - Identitas di `site.config.json` (`siteName`, `brandLabel`, `brandParts`, `handle`, `sourceChannel`, `siteUrl`, `githubRepo`, `githubWorkflow`, `defaultSubId`, `indexNowKey`, dan token verifikasi).
+  - `src/assets/favicon.svg` (sumber tunggal untuk favicon, `.brand-mark`, `.yt-avatar`, dan `.yt-avatar-sm`).
+  - Kategori publik mengikuti artikel yang sudah dipublish secara otomatis melalui `resolveActiveCategories` di `scripts/build.mjs` (jangan tampilkan kategori kosong `0` artikel).
+- Jaga `scripts/build.mjs` dan `src/styles/main.css` tetap 100% config-driven dan **identik byte-for-byte** antar-clone.
+
 ## Sinergi
 - Gunakan `ui-ux-pro-max` untuk memastikan kualitas UX, kontras, responsivitas, dan aksesibilitas; gunakan `ponytail` agar implementasinya tetap ringkas, minim diff, dan bebas over-engineering.

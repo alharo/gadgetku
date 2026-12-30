@@ -48,9 +48,9 @@ const NUM_FMT = new Intl.NumberFormat('id-ID');
 const LEGACY_LABEL = 'Belum tercatat (data lama)';
 
 const DEFAULT_SITE_SETTINGS = {
-  siteTitle: 'Review Gadget Terbaru — Padat & Langsung ke Intinya',
-  tagline: 'Ringkasan 2 menit smartphone dan gadget terbaru dari referensi video publik GadgetIn: plus-minus jujur, estimasi harga, dan link toko resmi.',
-  footerText: 'Ringkasan Review Gadget Terbaru — Padat, Jujur, Ringan di HP',
+  siteTitle: 'Review Gadget Terbaru',
+  tagline: 'Ringkasan smartphone dan gadget terbaru dari referensi video publik GadgetIn: plus-minus jujur, estimasi harga, dan link toko resmi.',
+  footerText: 'Ringkasan Review Gadget Terbaru — Padat, Jujur, Informatif',
   noticeText: 'Ringkasan review independen — bukan situs resmi channel YouTube GadgetIn.',
   disclosureText: 'Tautan tombol Shopee di situs ini menggunakan tautan afiliasi yang membantu operasional situs tanpa biaya tambahan bagi pembeli. Harga dan stok dapat berubah sewaktu-waktu sesuai toko resmi Shopee.',
   bannerEnabled: false,

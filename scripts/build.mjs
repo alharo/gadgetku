@@ -86,7 +86,7 @@ function inferImageMime(url) {
 export function formatReviewTitle(template, article, catName, config) {
   const product = String(article?.productName || article?.title || '').trim();
   const brand = String(article?.brand || '').trim();
-  const site = String(config?.siteName || 'GadgetKu').trim();
+  const site = String(config?.siteName || 'Review').trim();
   const fallback = `${product}: Review Ringkas, Harga & Plus-Minus — ${site}`;
   const rawTpl = String(template || '').trim();
   if (!rawTpl) return fallback;
@@ -233,6 +233,56 @@ function renderBrandLink(config, brandSvg = '') {
       </a>`;
 }
 
+export function resolveActiveCategories(config, articles = []) {
+  const configured = Array.isArray(config?.categories) ? config.categories : [];
+  const list = Array.isArray(articles) ? articles : [];
+  if (!list.length) return configured;
+  const used = new Set(list.map((a) => String(a?.category || '').trim()).filter(Boolean));
+  if (!used.size) return configured;
+  const active = configured.filter((c) => used.has(c.slug));
+  const seen = new Set(active.map((c) => c.slug));
+  for (const slug of used) {
+    if (seen.has(slug)) continue;
+    const name = slug
+      .split(/[-_]+/)
+      .filter(Boolean)
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(' ') || slug;
+    active.push({
+      slug,
+      name,
+      description: `Ringkasan review gadget kategori ${name}: kelebihan, kekurangan jujur, spesifikasi inti, dan link toko resmi Shopee.`,
+    });
+    seen.add(slug);
+  }
+  return active;
+}
+
+function resolveSiteMeta(config) {
+  const siteName = String(config?.siteName || 'Review').trim();
+  const slugName = siteName.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'site';
+  const handle = String(config?.handle || `@${slugName}`).trim();
+  const sourceChannel = String(config?.sourceChannel || siteName).trim();
+  return {
+    siteName,
+    slugName,
+    handle,
+    handleSlug: handle.replace(/^@+/, '') || slugName,
+    sourceChannel,
+    noticeText: String(
+      config?.noticeText ||
+        `Ringkasan review independen — bukan situs resmi channel YouTube ${sourceChannel}.`
+    ).trim(),
+    heroSubtitle: String(
+      config?.heroSubtitle ||
+        `Ringkasan smartphone dan gadget terbaru dari referensi video publik ${sourceChannel}: plus-minus jujur, estimasi harga, dan link toko resmi.`
+    ).trim(),
+    githubRepo: String(config?.githubRepo || `alharo/${siteName}`).trim(),
+    githubWorkflow: String(config?.githubWorkflow || `hourly-${slugName}.yml`).trim(),
+    defaultSubId: String(config?.defaultSubId || `webapp_${slugName}`).trim(),
+  };
+}
+
 function renderLayout({
   config,
   seo = null,
@@ -253,6 +303,8 @@ function renderLayout({
   telemetryMeta = null,
   headExtra = '',
 }) {
+  const meta = resolveSiteMeta(config);
+  const navCats = config.activeCategories || config.categories || [];
   const canonicalUrl = `${config.siteUrl}${canonicalPath}`;
   const resolvedOgImage = ogImage || seo?.defaultOgImage || 'iqoo-16.webp';
   const ogImgUrl = canonicalImgUrl(config, resolvedOgImage);
@@ -338,7 +390,7 @@ function renderLayout({
   ${jsonLdHtml}
 </head>
 <body class="yt-shell">
-  <div class="notice-bar">Ringkasan review independen — bukan situs resmi channel YouTube GadgetIn.</div>
+  <div class="notice-bar">${esc(meta.noticeText)}</div>
 
   <header class="site-header">
     <div class="header-inner masthead-inner">
@@ -356,7 +408,7 @@ function renderLayout({
     <aside class="yt-rail" aria-label="Navigasi cepat">
       ${RAIL_ITEMS.map(
         (item) =>
-          `<a class="yt-rail-link" href="${item.href}"${currentNav === item.key ? ' aria-current="page"' : ''}>${item.icon}<span>${esc(item.label)}</span></a>`
+          `<a class="yt-rail-link" href="${item.key === 'kategori' ? `/kategori/${esc(navCats[0]?.slug || 'flagship')}` : item.href}"${currentNav === item.key ? ' aria-current="page"' : ''}>${item.icon}<span>${esc(item.label)}</span></a>`
       ).join('\n      ')}
     </aside>
 
@@ -384,9 +436,9 @@ function renderLayout({
           </div>
           <nav class="footer-cats" aria-label="Kategori review">
             <span>Kategori:</span>
-            ${(config.categories || []).map((c) => `<a href="/kategori/${esc(c.slug)}">${esc(c.name)}</a>`).join('\n            ')}
+            ${navCats.map((c) => `<a href="/kategori/${esc(c.slug)}">${esc(c.name)}</a>`).join('\n            ')}
           </nav>
-          <p class="footer-note">${esc(config.independenceNotice)} ${esc(config.disclosure)}</p>
+          <p class="footer-note">${esc(config.disclosure)}</p>
         </div>
       </footer>
     </div>
@@ -475,7 +527,7 @@ function renderArticleCard(a, { priority = false, headingTag = 'h2', assetVersio
   </article>`;
 }
 
-function renderChannelSpotlight(a, assetVersions) {
+function renderChannelSpotlight(a, assetVersions, handle = '') {
   if (!a) return '';
   const topHighlights = (a.highlights || []).slice(0, 2);
   return `<section id="channel-spotlight" class="yt-spotlight" aria-label="Review terbaru unggulan">
@@ -489,7 +541,7 @@ function renderChannelSpotlight(a, assetVersions) {
           ${a.verdictBadge ? `<span class="badge badge-verdict">${esc(a.verdictBadge)}</span>` : ''}
         </div>
         <h2><a href="/review/${esc(a.slug)}">${esc(a.title)}</a></h2>
-        <p class="yt-spot-meta">@gadgetku &middot; <span class="price-tag">${esc(a.priceLabel)}</span> &middot; <time datetime="${esc(a.videoDate)}">${esc(formatDateShort(a.videoDate))}</time></p>
+        <p class="yt-spot-meta">${esc(handle)} &middot; <span class="price-tag">${esc(a.priceLabel)}</span> &middot; <time datetime="${esc(a.videoDate)}">${esc(formatDateShort(a.videoDate))}</time></p>
         <p class="yt-spot-tldr">${esc(a.tldr)}</p>
         ${topHighlights.length ? `<ul class="yt-spot-list">${topHighlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
         <div class="yt-spot-actions">
@@ -543,11 +595,11 @@ function renderWorthItShelf(articles, assetVersions) {
     </section>`;
 }
 
-function renderCategoryExplorer(config, articles, assetVersions) {
+function renderCategoryExplorer(categories, articles, assetVersions) {
   return `<section class="cat-explore" aria-labelledby="cat-explore-heading" hidden>
       <h2 id="cat-explore-heading">Kategori</h2>
       <div class="cat-explore-grid">
-        ${config.categories
+        ${(categories || [])
           .map((c) => {
             const catItems = articles.filter((a) => a.category === c.slug);
             const cover = catItems[0]?.image || articles[0]?.image || 'iqoo-16.webp';
@@ -719,6 +771,7 @@ async function copyAssets() {
 
 async function build() {
   const config = JSON.parse(await fs.readFile(path.join(ROOT_DIR, 'site.config.json'), 'utf8'));
+  const meta = resolveSiteMeta(config);
   const fbCfg = JSON.parse(await fs.readFile(path.join(ROOT_DIR, 'firebase-applet-config.json'), 'utf8'));
   const telemetryMeta = JSON.stringify({
     projectId: fbCfg.projectId,
@@ -727,6 +780,16 @@ async function build() {
   });
   const data = JSON.parse(await fs.readFile(path.join(DATA_DIR, 'articles.json'), 'utf8'));
   const articles = data.articles;
+  const activeCategories = resolveActiveCategories(config, articles);
+  config.activeCategories = activeCategories;
+  const dashboardCategories = [
+    ...(config.categories || []),
+    ...activeCategories.filter((c) => !(config.categories || []).some((x) => x.slug === c.slug)),
+  ];
+  const findCatName = (slug) =>
+    activeCategories.find((c) => c.slug === slug)?.name ||
+    config.categories?.find((c) => c.slug === slug)?.name ||
+    slug;
   const seo = normalizeSeoSettings(data.seoSettings || {}, config);
   const effectiveDesc = seo.metaDescription || config.description;
   const defaultOgImg = seo.defaultOgImage || articles[0]?.image || 'iqoo-16.webp';
@@ -859,10 +922,11 @@ async function build() {
   };
 
   // 1. Homepage (dist/index.html)
-  const defaultSiteTitle = config.siteTitle || 'Review Gadget Terbaru — Padat & Langsung ke Intinya';
+  const defaultSiteTitle = config.siteTitle || 'Review Gadget Terbaru';
   const heroTitle = typeof data.siteTitle === 'string' && data.siteTitle.trim() ? data.siteTitle.trim() : defaultSiteTitle;
+  const siteNameRe = new RegExp(meta.siteName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
   const homeDocTitle = !/\b10\s+(?:review|gadget|hp)\b|\b2026\b/i.test(heroTitle)
-    ? /gadgetku/i.test(heroTitle)
+    ? siteNameRe.test(heroTitle)
       ? heroTitle
       : `${heroTitle} | ${config.siteName}`
     : `${config.siteName} — Review Gadget Terbaru Ringkas & Ringan`;
@@ -873,7 +937,7 @@ async function build() {
     <div class="container yt-banner-wrap">
       <div class="yt-banner" aria-hidden="true">
         <div class="yt-banner-copy">
-          <span class="yt-banner-kicker">GadgetKu &middot; Review Ringkas 2 Menit</span>
+          <span class="yt-banner-kicker">${esc(meta.siteName)} &middot; Review Ringkas 2 Menit</span>
           <span class="yt-banner-title">Plus-Minus Jujur &amp; Harga Asli</span>
         </div>
         <svg class="yt-banner-art" viewBox="0 0 280 120" fill="none" aria-hidden="true">
@@ -898,13 +962,13 @@ async function build() {
             ${ICON_VERIFIED}
           </div>
           <p class="yt-handle-row">
-            <span class="yt-handle">@gadgetku</span>
+            <span class="yt-handle">${esc(meta.handle)}</span>
             <span aria-hidden="true">&middot;</span>
             <span>${articles.length} review</span>
             <span aria-hidden="true">&middot;</span>
-            <span>${config.categories.length} kategori</span>
+            <span>${activeCategories.length} kategori</span>
           </p>
-          <p class="hero-sub">Ringkasan smartphone dan gadget terbaru dari referensi video publik GadgetIn: plus-minus jujur, estimasi harga, dan link toko resmi.</p>
+          <p class="hero-sub">${esc(meta.heroSubtitle)}</p>
         </div>
       </div>
     </div>
@@ -921,7 +985,7 @@ async function build() {
     </div>
 
     <div class="container">
-      ${renderChannelSpotlight(articles[0], assetVersions)}
+      ${renderChannelSpotlight(articles[0], assetVersions, meta.handle)}
       ${renderWorthItShelf(articles, assetVersions)}
 
       <section id="channel-videos" class="yt-videos-section" aria-labelledby="videos-heading">
@@ -939,7 +1003,7 @@ async function build() {
         <div class="controls" role="region" aria-label="Filter review gadget">
           <div class="chip-strip" role="group" aria-label="Kategori gadget">
             <button type="button" class="chip" data-cat-chip="all" aria-pressed="true">Semua (${articles.length})</button>
-            ${config.categories
+            ${activeCategories
               .map((c) => {
                 const cnt = articles.filter((a) => a.category === c.slug).length;
                 return `<button type="button" class="chip" data-cat-chip="${c.slug}" aria-pressed="false">${esc(c.name)} (${cnt})</button>`;
@@ -964,7 +1028,7 @@ async function build() {
         <div id="feed-sentinel" class="feed-sentinel" aria-live="polite"${remainingCount === 0 ? ' hidden' : ''}>Memuat review lainnya...</div>
       </section>
 
-      ${renderCategoryExplorer(config, articles, assetVersions)}
+      ${renderCategoryExplorer(activeCategories, articles, assetVersions)}
     </div>
   `;
 
@@ -1023,7 +1087,7 @@ async function build() {
 
   // 2. Review Article Pages (dist/review/<slug>/index.html)
   for (const a of articles) {
-    const cat = config.categories.find((c) => c.slug === a.category);
+    const cat = activeCategories.find((c) => c.slug === a.category) || config.categories.find((c) => c.slug === a.category);
     const catName = cat?.name || a.category;
     const pubDate = isIsoDate(a.videoDate) ? a.videoDate : syncDate;
     const modDate = pubDate;
@@ -1074,7 +1138,7 @@ async function build() {
                 : `<img src="${esc(imgSrc(a.image, assetVersions))}" alt="${esc(a.imageAlt)}" width="${IMG_W}" height="${IMG_H}" fetchpriority="high">
             <span class="yt-thumb-score">${a.score.toFixed(1)}/10</span>`
             }
-            ${a.youtubeUrl ? `<figcaption class="article-hero-caption">Video referensi: <a href="${esc(a.youtubeUrl)}" target="_blank" rel="noopener noreferrer">YouTube GadgetIn</a></figcaption>` : ''}
+            ${a.youtubeUrl ? `<figcaption class="article-hero-caption">Video referensi: <a href="${esc(a.youtubeUrl)}" target="_blank" rel="noopener noreferrer">YouTube ${esc(meta.sourceChannel)}</a></figcaption>` : ''}
           </figure>
 
           <h1>${esc(a.title)}</h1>
@@ -1083,7 +1147,7 @@ async function build() {
             <div class="watch-channel-id">
               <span class="yt-avatar yt-avatar-sm" aria-hidden="true">${avatarSvg}</span>
               <div>
-                <a class="watch-channel-name" href="/">GadgetKu</a>
+                <a class="watch-channel-name" href="/">${esc(meta.siteName)}</a>
                 <span class="watch-channel-sub">
                   <a class="badge" href="/kategori/${esc(a.category)}">${esc(catName)}</a>
                   ${a.verdictBadge ? `<span class="badge badge-verdict">${esc(a.verdictBadge)}</span>` : ''}
@@ -1178,7 +1242,7 @@ async function build() {
           ${
             a.youtubeUrl
               ? `<aside class="source-box">
-            Dirangkum secara independen dari referensi video publik YouTube GadgetIn: <a href="${esc(a.youtubeUrl)}" target="_blank" rel="noopener noreferrer">&ldquo;${esc(a.youtubeTitle || a.productName)}&rdquo;</a>.
+            Dirangkum secara independen dari referensi video publik YouTube ${esc(meta.sourceChannel)}: <a href="${esc(a.youtubeUrl)}" target="_blank" rel="noopener noreferrer">&ldquo;${esc(a.youtubeTitle || a.productName)}&rdquo;</a>.
           </aside>`
               : ''
           }
@@ -1341,7 +1405,7 @@ async function build() {
   }
 
   // 2b. Static Category Hub Pages (dist/kategori/<slug>/index.html)
-  for (const c of config.categories) {
+  for (const c of activeCategories) {
     const catArticles = articles.filter((a) => a.category === c.slug);
     const catDesc =
       c.description ||
@@ -1363,13 +1427,13 @@ async function build() {
           <div>
             <h1>Review Gadget ${esc(c.name)}</h1>
             <p class="hero-sub">${esc(catDesc)}</p>
-            <p class="playlist-head-meta">Kategori GadgetKu &middot; ${catArticles.length} review &middot; Diperbarui <time datetime="${esc(newestDate)}">${esc(formatDateShort(newestDate))}</time></p>
+            <p class="playlist-head-meta">Kategori ${esc(meta.siteName)} &middot; ${catArticles.length} review &middot; Diperbarui <time datetime="${esc(newestDate)}">${esc(formatDateShort(newestDate))}</time></p>
           </div>
         </section>
 
         <nav class="cat-hub-nav" aria-label="Kategori gadget">
           <a class="cat-hub-link" href="/">Semua (${articles.length})</a>
-          ${config.categories
+          ${activeCategories
             .map((item) => {
               const cnt = articles.filter((a) => a.category === item.slug).length;
               const isCurrent = item.slug === c.slug;
@@ -1523,7 +1587,7 @@ async function build() {
     { name: 'Beranda', path: '/' },
     { name: 'Tentang & Disclaimer', path: '/tentang' },
   ];
-  const aboutDesc = 'Penjelasan independen GadgetKu sebagai situs ringkasan review gadget ringan untuk mobile serta keterbukaan tautan afiliasi Shopee.';
+  const aboutDesc = `Penjelasan independen ${meta.siteName} sebagai situs ringkasan review gadget ringan untuk mobile serta keterbukaan tautan afiliasi Shopee.`;
   const aboutPageLd = {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
@@ -1551,12 +1615,12 @@ async function build() {
         <div class="container" style="padding-bottom:1.5rem;">
           ${renderBreadcrumbs(aboutCrumbs)}
           <section class="hero" style="padding-top:0.5rem;">
-            <h1>Tentang GadgetKu</h1>
+            <h1>Tentang ${esc(meta.siteName)}</h1>
           </section>
           <article class="prose">
             <h2>1. Status Independen (Non-Afiliasi Channel YouTube)</h2>
             <p>${esc(config.independenceNotice)}</p>
-            <p>Kami tidak memiliki hubungan resmi, sponsorship, maupun dukungan langsung dari channel YouTube GadgetIn. Setiap artikel mencantumkan tautan menuju video publik aslinya sebagai kredit referensi.</p>
+            <p>Kami tidak memiliki hubungan resmi, sponsorship, maupun dukungan langsung dari channel YouTube ${esc(meta.sourceChannel)}. Setiap artikel mencantumkan tautan menuju video publik aslinya sebagai kredit referensi.</p>
 
             <h2>2. Format Ringkas &amp; Ringan di HP</h2>
             <ul>
@@ -1581,7 +1645,7 @@ async function build() {
     renderLayout({
       config,
       title: `Halaman Tidak Ditemukan — ${config.siteName}`,
-      description: 'Halaman yang kamu cari tidak ditemukan di GadgetKu. Kembali ke daftar review gadget terbaru.',
+      description: `Halaman yang kamu cari tidak ditemukan di ${meta.siteName}. Kembali ke daftar review gadget terbaru.`,
       canonicalPath: '/404',
       noindex: true,
       assetVersions,
@@ -1638,7 +1702,7 @@ async function build() {
       </button>
       <div id="auth-fallback" class="auth-fallback" hidden>
         <p id="auth-fallback-text"></p>
-        <a id="auth-fallback-link" href="https://gadgetku.web.app/dashboard" target="_blank" rel="noopener noreferrer">Buka di Tab Browser untuk Login</a>
+        <a id="auth-fallback-link" href="${esc(config.siteUrl)}/dashboard" target="_blank" rel="noopener noreferrer">Buka di Tab Browser untuk Login</a>
       </div>
       <a class="auth-back-link" href="/">Back</a>
     </section>
@@ -1752,7 +1816,7 @@ async function build() {
           <label for="art-stats-cat" class="sr-only">Filter kategori</label>
           <select id="art-stats-cat" class="select">
             <option value="all">Semua Kategori</option>
-            ${config.categories.map((c) => `<option value="${esc(c.slug)}">${esc(c.name)}</option>`).join('')}
+            ${dashboardCategories.map((c) => `<option value="${esc(c.slug)}">${esc(c.name)}</option>`).join('')}
           </select>
         </div>
 
@@ -1940,7 +2004,7 @@ async function build() {
             <div class="field">
               <label for="art-category">Kategori</label>
               <select id="art-category" class="select">
-                ${config.categories.map((c) => `<option value="${esc(c.slug)}">${esc(c.name)}</option>`).join('')}
+                ${dashboardCategories.map((c) => `<option value="${esc(c.slug)}">${esc(c.name)}</option>`).join('')}
               </select>
             </div>
             <div class="field">
@@ -1972,7 +2036,7 @@ async function build() {
             </div>
             <div class="field">
               <label for="art-subid">Sub ID Pelacakan</label>
-              <input type="text" id="art-subid" class="input mono" maxlength="80" pattern="[a-zA-Z0-9_-]*" placeholder="webapp_gadgetku_...">
+              <input type="text" id="art-subid" class="input mono" maxlength="80" pattern="[a-zA-Z0-9_-]*" placeholder="${esc(meta.defaultSubId)}_...">
             </div>
             <div class="field">
               <label for="art-video-date">Tanggal Video / Posting</label>
@@ -2040,7 +2104,7 @@ async function build() {
 
       <div role="tabpanel" aria-labelledby="mtab-auto" data-manage-panel hidden="until-found">
         <div class="manage-card">
-          <h2>Auto-Publisher YouTube GadgetIn (Tiap 1 Jam)</h2>
+          <h2>Auto-Publisher YouTube ${esc(meta.sourceChannel)} (Tiap 1 Jam)</h2>
           <div class="auto-grid">
             <div class="kpi-card"><span class="kpi-label">Total Video</span><span id="auto-total" class="kpi-val">—</span></div>
             <div class="kpi-card"><span class="kpi-label">Diposting</span><span id="auto-done" class="kpi-val kpi-verdict">—</span></div>
@@ -2070,12 +2134,12 @@ async function build() {
           <div class="cron-actions">
             <button type="button" id="manual-cron-btn" class="btn btn-primary btn-sm">Jalankan Sekarang (10 Artikel)</button>
             <button type="button" id="check-runs-btn" class="btn btn-secondary btn-sm">Cek Status</button>
-            <a class="btn btn-secondary btn-sm" href="https://github.com/alharo/gadgetku/actions/workflows/hourly-gadgetin.yml" target="_blank" rel="noopener noreferrer">Buka GitHub Actions →</a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/${esc(meta.githubRepo)}/actions/workflows/${esc(meta.githubWorkflow)}" target="_blank" rel="noopener noreferrer">Buka GitHub Actions →</a>
           </div>
           <div id="manual-cron-status" class="auto-next" hidden></div>
           <details id="gh-token-details" class="token-details">
             <summary>Token GitHub untuk Eksekusi 1-Klik <span id="gh-token-badge" class="badge badge-default">Belum diatur</span></summary>
-            <p class="hint" style="margin:0.45rem 0;">Disimpan lokal di browser ini saja (tidak dikirim ke Firestore). Gunakan <strong>Fine-Grained Token</strong>: pilih <strong>Only select repositories → <code>alharo/gadgetku</code></strong> dengan izin <strong>Actions: Read and write</strong>, atau Classic Token dengan scope <code>workflow</code> + <code>public_repo</code>. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:700;">Buat Token →</a></p>
+            <p class="hint" style="margin:0.45rem 0;">Disimpan lokal di browser ini saja (tidak dikirim ke Firestore). Gunakan <strong>Fine-Grained Token</strong>: pilih <strong>Only select repositories → <code>${esc(meta.githubRepo)}</code></strong> dengan izin <strong>Actions: Read and write</strong>, atau Classic Token dengan scope <code>workflow</code> + <code>public_repo</code>. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:700;">Buat Token →</a></p>
             <div class="token-row">
               <input type="password" id="gh-pat-input" class="input mono" autocomplete="off" spellcheck="false" placeholder="github_pat_... atau ghp_...">
               <button type="button" id="gh-pat-save-btn" class="btn btn-secondary btn-sm">Simpan Token</button>
@@ -2141,8 +2205,8 @@ async function build() {
               </div>
               <div class="field">
                 <label for="seo-twitter-handle">Handle X / Twitter (Opsional)</label>
-                <input type="text" id="seo-twitter-handle" class="input mono" maxlength="40" pattern="@?[A-Za-z0-9_]{1,30}" placeholder="@gadgetku_id" data-error="err-seo-tw">
-                <span id="err-seo-tw" class="error-msg">Contoh format: @gadgetku_id (maks. 30 karakter).</span>
+                <input type="text" id="seo-twitter-handle" class="input mono" maxlength="40" pattern="@?[A-Za-z0-9_]{1,30}" placeholder="@${esc(meta.handleSlug)}_id" data-error="err-seo-tw">
+                <span id="err-seo-tw" class="error-msg">Contoh format: @${esc(meta.handleSlug)}_id (maks. 30 karakter).</span>
               </div>
               <div class="field">
                 <label for="seo-max-image-preview">Ukuran Pratinjau Gambar (Google Discover)</label>
@@ -2160,7 +2224,7 @@ async function build() {
               </div>
               <div class="field full">
                 <label for="seo-org-sameas">Profil Resmi Organisasi (sameAs JSON-LD)</label>
-                <textarea id="seo-org-sameas" placeholder="https://www.instagram.com/gadgetku&#10;https://www.youtube.com/@gadgetku"></textarea>
+                <textarea id="seo-org-sameas" placeholder="https://www.instagram.com/${esc(meta.handleSlug)}&#10;https://www.youtube.com/${esc(meta.handle)}"></textarea>
                 <span class="hint">1 URL https:// per baris (maks. 8). Membantu Google Knowledge Graph &amp; AI mengenali identitas situs.</span>
               </div>
             </div>
@@ -2201,7 +2265,7 @@ async function build() {
               </div>
               <div class="field full">
                 <label for="seo-llms-guidance">Panduan Sitasi &amp; Jawaban untuk AI</label>
-                <textarea id="seo-llms-guidance" maxlength="600" placeholder="Arahan agar AI mengutip skor, estimasi harga, dan tautan kanonik GadgetKu."></textarea>
+                <textarea id="seo-llms-guidance" maxlength="600" placeholder="Arahan agar AI mengutip skor, estimasi harga, dan tautan kanonik ${esc(meta.siteName)}."></textarea>
               </div>
               <div class="field full">
                 <div class="toggle-row">
@@ -2228,8 +2292,8 @@ async function build() {
         <div class="manage-card">
           <h2>Pratinjau SERP &amp; Endpoint SEO / AI</h2>
           <div id="seo-serp-preview" class="serp-preview">
-            <div class="serp-url">https://gadgetku.web.app &rsaquo; review &rsaquo; iqoo-16</div>
-            <div class="serp-title">iQOO 16: Review Ringkas, Harga &amp; Plus-Minus — GadgetKu</div>
+            <div class="serp-url">${esc(config.siteUrl)} &rsaquo; review &rsaquo; iqoo-16</div>
+            <div class="serp-title">iQOO 16: Review Ringkas, Harga &amp; Plus-Minus — ${esc(meta.siteName)}</div>
             <div class="serp-desc">Ringkasan review gadget dan smartphone terbaru...</div>
           </div>
           <div class="seo-quick-links">
@@ -2259,7 +2323,7 @@ async function build() {
             <div id="shopee-aff-status" class="field full aff-status-box"></div>
             <div class="field full">
               <label for="site-title">Title Web (Judul Utama Beranda) *</label>
-              <input type="text" id="site-title" class="input" required minlength="3" maxlength="160" placeholder="Review Gadget Terbaru — Padat &amp; Langsung ke Intinya" data-error="err-site-title">
+              <input type="text" id="site-title" class="input" required minlength="3" maxlength="160" placeholder="Review Gadget Terbaru" data-error="err-site-title">
               <span id="err-site-title" class="error-msg">Title web wajib diisi (3–160 karakter).</span>
               <span class="hint">Ditampilkan sebagai judul utama beranda dan title tab browser halaman depan.</span>
             </div>
@@ -2273,7 +2337,7 @@ async function build() {
             </div>
             <div class="field full">
               <label for="site-footer-text">Teks Footer (Tagline Bawah)</label>
-              <input type="text" id="site-footer-text" class="input" maxlength="240" placeholder="Ringkasan Review Gadget Terbaru — Padat, Jujur, Ringan di HP">
+              <input type="text" id="site-footer-text" class="input" maxlength="240" placeholder="Ringkasan Review Gadget Terbaru — Padat, Jujur, Informatif">
             </div>
             <div class="field full">
               <label for="site-disclosure">Teks Disclosure Afiliasi (Footer)</label>
@@ -2332,7 +2396,7 @@ async function build() {
     renderLayout({
       config,
       title: `Review Gadget — ${config.siteName}`,
-      description: 'Halaman ringkasan review gadget terbaru dari GadgetKu.',
+      description: `Halaman ringkasan review gadget terbaru dari ${meta.siteName}.`,
       canonicalPath: '/',
       currentNav: 'home',
       noindex: true,
@@ -2384,7 +2448,7 @@ ${sitemapUrls
   const sortedArticles = [...articles].sort((a, b) => String(b.videoDate || '').localeCompare(String(a.videoDate || '')));
   const rssItems = [];
   for (const a of sortedArticles.slice(0, 30)) {
-    const catName = config.categories.find((c) => c.slug === a.category)?.name || a.category;
+    const catName = findCatName(a.category);
     const itemUrl = `${config.siteUrl}/review/${a.slug}`;
     const itemImgUrl = canonicalImgUrl(config, a.image);
     const pubDate = isIsoDate(a.videoDate) ? a.videoDate : syncDate;
@@ -2457,7 +2521,7 @@ ${rssItems.join('\n')}
       '',
       '## Kategori',
       '',
-      ...config.categories.map(
+      ...activeCategories.map(
         (c) => `- [${c.name}](${config.siteUrl}/kategori/${c.slug}): ${c.description || `Review gadget kategori ${c.name}.`}`
       ),
       '',
@@ -2486,7 +2550,7 @@ ${rssItems.join('\n')}
       '',
     ];
     for (const a of sortedArticles.slice(0, llmsFullMax)) {
-      const catName = config.categories.find((c) => c.slug === a.category)?.name || a.category;
+      const catName = findCatName(a.category);
       llmsFullLines.push(`## ${a.productName}`);
       llmsFullLines.push('');
       llmsFullLines.push(`- Judul: ${a.title}`);

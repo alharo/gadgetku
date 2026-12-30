@@ -21,7 +21,7 @@ import {
   resolveTriggerMeta,
   selectBestShopeeCandidate,
 } from './auto-publish-gadgetin.mjs';
-import { buildIcoFromPng, buildRobotsTxt, formatReviewTitle } from './build.mjs';
+import { buildIcoFromPng, buildRobotsTxt, formatReviewTitle, resolveActiveCategories } from './build.mjs';
 
 const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
@@ -275,6 +275,25 @@ function testIcoBuilder() {
   console.log('[verify] OK: Unit test buildIcoFromPng (header, dimensi & payload)');
 }
 
+function testActiveCategories() {
+  const cfg = {
+    categories: [
+      { slug: 'flagship', name: 'Flagship' },
+      { slug: 'lipat-unik', name: 'Lipat & Unik' },
+      { slug: 'midrange', name: 'Midrange' },
+    ],
+  };
+  const active = resolveActiveCategories(cfg, [{ category: 'midrange' }, { category: 'flagship' }, { category: 'laptop-gaming' }]);
+  assert.deepEqual(
+    active.map((c) => c.slug),
+    ['flagship', 'midrange', 'laptop-gaming'],
+    'resolveActiveCategories harus saring kategori kosong, jaga urutan config, dan tambah slug baru'
+  );
+  assert.equal(active[2].name, 'Laptop Gaming', 'Slug baru harus diformat Title Case');
+  assert.deepEqual(resolveActiveCategories(cfg, []), cfg.categories, 'Harus fallback ke config.categories saat artikel kosong');
+  console.log('[verify] OK: Unit test resolveActiveCategories (3 skenario)');
+}
+
 async function checkWeightBudget() {
   const cssSize = (await fs.stat(path.join(DIST_DIR, 'assets', 'css', 'main.css'))).size;
   const jsSize = (await fs.stat(path.join(DIST_DIR, 'assets', 'js', 'app.js'))).size;
@@ -328,7 +347,8 @@ async function checkPages() {
     }
   }
 
-  const catPages = config.categories.map((c) => `kategori/${c.slug}/index.html`);
+  const activeCategories = resolveActiveCategories(config, data.articles);
+  const catPages = activeCategories.map((c) => `kategori/${c.slug}/index.html`);
   const pageSize = 12;
   const pages = [
     'index.html',
@@ -395,11 +415,17 @@ async function checkPages() {
     canonSet.add(c);
 
     assert.equal((html.match(/<h1\b[^>]*>/gi) ?? []).length, 1, `${rel}: wajib tepat 1 <h1>`);
+    if (rel !== 'dashboard/index.html') {
+      const footerNote = html.match(/<p class="footer-note">([\s\S]*?)<\/p>/i)?.[1] || '';
+      assert.ok(footerNote.includes(config.disclosure), `${rel}: .footer-note wajib memuat disclosure`);
+      assert.equal(footerNote.includes(config.independenceNotice), false, `${rel}: .footer-note tidak boleh menggandakan independenceNotice`);
+    }
     if (rel === 'index.html') {
       assert.ok(html.includes('<h1 id="hero-title">'), 'index.html wajib memuat <h1 id="hero-title">');
       assert.ok(html.includes('class="footer-tagline"'), 'index.html wajib memuat .footer-tagline');
       assert.ok(html.includes('class="yt-channel-head"'), 'index.html wajib memuat .yt-channel-head');
       assert.match(html, /<div class="yt-avatar"[^>]*><svg\b/i, 'index.html .yt-avatar wajib memakai logo SVG yang sama dengan favicon');
+      assert.equal(/data-cat-chip="[^"]+"[^>]*>[^<]*\(0\)</.test(html), false, 'index.html tidak boleh menampilkan chip kategori kosong (0)');
       assert.ok(html.includes('yt-tabs'), 'index.html wajib memuat tab navigasi .yt-tabs');
       assert.ok(html.includes('id="channel-spotlight"'), 'index.html wajib memuat #channel-spotlight');
       assert.ok(html.includes('id="worth-shelf"') && html.includes('aria-roledescription="carousel"'), 'index.html wajib memuat carousel #worth-shelf');
@@ -552,8 +578,14 @@ async function checkPages() {
   assert.equal(sitemap.includes('/404'), false, '404 tidak boleh masuk sitemap.xml');
   assert.equal(sitemap.includes('/dashboard'), false, '/dashboard tidak boleh masuk sitemap.xml');
   assert.equal(sitemap.includes('/review-view'), false, '/review-view tidak boleh masuk sitemap.xml');
-  for (const c of config.categories) {
+  const activeSlugs = new Set(activeCategories.map((c) => c.slug));
+  for (const c of activeCategories) {
     assert.ok(sitemap.includes(`${config.siteUrl}/kategori/${c.slug}`), `sitemap.xml wajib memuat /kategori/${c.slug}`);
+  }
+  for (const c of config.categories) {
+    if (!activeSlugs.has(c.slug)) {
+      assert.equal(sitemap.includes(`${config.siteUrl}/kategori/${c.slug}`), false, `sitemap.xml tidak boleh memuat kategori kosong /kategori/${c.slug}`);
+    }
   }
   const locs = (sitemap.match(/<loc>/g) ?? []).length;
   assert.equal(locs, pages.length - 2, `Jumlah URL sitemap (${locs}) != halaman publik (${pages.length - 2})`);
@@ -641,6 +673,7 @@ async function main() {
   testSeoAndLogHelpers();
   testIcoBuilder();
   testTriggerMeta();
+  testActiveCategories();
   await checkHostingHeaders();
   await checkWeightBudget();
   await checkPages();
