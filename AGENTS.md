@@ -15,5 +15,10 @@ Aktifkan dan ikuti kedua skill berikut secara otomatis saat bekerja di repositor
   - Pertahankan system font stack, CSS custom properties di `src/styles/main.css` & `src/styles/dashboard.css`, serta anggaran bobot mobile dan SEO yang diverifikasi oleh `npm run build && npm run verify`.
   - Jalankan pencarian lokal via `python3 ~/.gemini/skills/ui-ux-pro-max/scripts/search.py "<query>" --domain <domain>` (hindari mengasumsikan stack framework yang tidak dipakai repo ini).
 
+## 3. Sinkronisasi ke Repo `alharo/JagatReview`
+- Setiap perubahan kode, UI/UX, build, pipeline, rules, atau workflow di `alharo/gadgetku` **wajib ikut diterapkan dan di-push ke `alharo/JagatReview`** (kecuali user secara eksplisit meminta hanya untuk GadgetKu).
+- **Yang TIDAK boleh ditimpa** (pertahankan konfigurasi spesifik masing-masing repo): nama/brand/handle situs, sumber channel YouTube (`@GadgetIn` vs `@JagatReview`), nama file/target script publisher (`auto-publish-gadgetin.mjs` vs `auto-publish-jagatreview.mjs`), project & domain Firebase (`gadgetku-id` / `gadgetku.web.app` vs `jagatreview` / `jagatreview.web.app`), `.firebaserc`, `firebase-applet-config.json`, `site.config.json` (identitas/verifikasi/analytics), `data/`, `src/assets/images/`, dan jadwal cron (`:17` vs `:23`).
+- Jalankan `npm run build && npm run verify` di kedua repo saat menyinkronkan perubahan aplikasi/UI.
+
 ## Sinergi
 - Gunakan `ui-ux-pro-max` untuk memastikan kualitas UX, kontras, responsivitas, dan aksesibilitas; gunakan `ponytail` agar implementasinya tetap ringkas, minim diff, dan bebas over-engineering.
