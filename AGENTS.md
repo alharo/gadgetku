@@ -32,7 +32,7 @@ Aktifkan dan ikuti kedua skill berikut secara otomatis saat bekerja di repositor
 - **Yang dibedakan per clone:**
   - Identitas di `site.config.json` (`siteName`, `brandLabel`, `brandParts`, `handle`, `sourceChannel`, `siteUrl`, `githubRepo`, `githubWorkflow`, `defaultSubId`, `indexNowKey`, dan token verifikasi).
   - `src/assets/favicon.svg` (sumber tunggal untuk favicon, `.brand-mark`, `.yt-avatar`, dan `.yt-avatar-sm`).
-  - Kategori publik mengikuti artikel yang sudah dipublish secara otomatis melalui `resolveActiveCategories` di `scripts/build.mjs` (jangan tampilkan kategori kosong `0` artikel).
+  - Kategori publik dibatasi **maksimal 5 kategori** dan mengikuti artikel yang sudah dipublish secara otomatis melalui `resolveActiveCategories` di `scripts/build.mjs` serta diklasifikasi dinamis oleh `classifyArticleCategory` di `scripts/auto-publish-*.mjs` (jangan tampilkan kategori kosong `0` artikel; sesuaikan daftar kategori di `site.config.json` dengan karakter konten channel masing-masing).
 - Jaga `scripts/build.mjs` dan `src/styles/main.css` tetap 100% config-driven dan **identik byte-for-byte** antar-clone.
 
 ## Sinergi

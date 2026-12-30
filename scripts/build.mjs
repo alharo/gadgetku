@@ -234,14 +234,20 @@ function renderBrandLink(config, brandSvg = '') {
 }
 
 export function resolveActiveCategories(config, articles = []) {
+  const maxCats = Math.max(1, Math.min(5, Number(config?.maxCategories) || 5));
   const configured = Array.isArray(config?.categories) ? config.categories : [];
   const list = Array.isArray(articles) ? articles : [];
-  if (!list.length) return configured;
-  const used = new Set(list.map((a) => String(a?.category || '').trim()).filter(Boolean));
-  if (!used.size) return configured;
-  const active = configured.filter((c) => used.has(c.slug));
+  if (!list.length) return configured.slice(0, maxCats);
+  const counts = new Map();
+  for (const a of list) {
+    const slug = String(a?.category || '').trim();
+    if (!slug) continue;
+    counts.set(slug, (counts.get(slug) || 0) + 1);
+  }
+  if (!counts.size) return configured.slice(0, maxCats);
+  const active = configured.filter((c) => counts.has(c.slug));
   const seen = new Set(active.map((c) => c.slug));
-  for (const slug of used) {
+  for (const slug of counts.keys()) {
     if (seen.has(slug)) continue;
     const name = slug
       .split(/[-_]+/)
@@ -255,7 +261,13 @@ export function resolveActiveCategories(config, articles = []) {
     });
     seen.add(slug);
   }
-  return active;
+  if (active.length <= maxCats) return active;
+  const order = new Map(active.map((c, idx) => [c.slug, idx]));
+  return active
+    .slice()
+    .sort((a, b) => (counts.get(b.slug) || 0) - (counts.get(a.slug) || 0) || order.get(a.slug) - order.get(b.slug))
+    .slice(0, maxCats)
+    .sort((a, b) => order.get(a.slug) - order.get(b.slug));
 }
 
 function resolveSiteMeta(config) {
@@ -1012,7 +1024,7 @@ async function build() {
           </div>
           <div class="meta-row">
             <span id="results-count" aria-live="polite">Menampilkan ${firstPageArticles.length} dari ${articles.length} review</span>
-            <span>Ketuk <strong>Bandingkan</strong> (maks. 3 HP)</span>
+            <span>Ketuk <strong>Bandingkan</strong> (maks. 3 produk)</span>
           </div>
         </div>
 
@@ -1087,7 +1099,8 @@ async function build() {
 
   // 2. Review Article Pages (dist/review/<slug>/index.html)
   for (const a of articles) {
-    const cat = activeCategories.find((c) => c.slug === a.category) || config.categories.find((c) => c.slug === a.category);
+    const activeCat = activeCategories.find((c) => c.slug === a.category);
+    const cat = activeCat || config.categories.find((c) => c.slug === a.category);
     const catName = cat?.name || a.category;
     const pubDate = isIsoDate(a.videoDate) ? a.videoDate : syncDate;
     const modDate = pubDate;
@@ -1099,7 +1112,7 @@ async function build() {
 
     const crumbs = [
       { name: 'Beranda', path: '/' },
-      { name: catName, path: `/kategori/${a.category}` },
+      ...(activeCat ? [{ name: catName, path: `/kategori/${a.category}` }] : []),
       { name: a.productName, path: `/review/${a.slug}` },
     ];
 
@@ -1149,7 +1162,7 @@ async function build() {
               <div>
                 <a class="watch-channel-name" href="/">${esc(meta.siteName)}</a>
                 <span class="watch-channel-sub">
-                  <a class="badge" href="/kategori/${esc(a.category)}">${esc(catName)}</a>
+                  ${activeCat ? `<a class="badge" href="/kategori/${esc(a.category)}">${esc(catName)}</a>` : `<span class="badge">${esc(catName)}</span>`}
                   ${a.verdictBadge ? `<span class="badge badge-verdict">${esc(a.verdictBadge)}</span>` : ''}
                 </span>
               </div>
@@ -1501,12 +1514,14 @@ async function build() {
     { name: 'Beranda', path: '/' },
     { name: 'Bandingkan', path: '/bandingkan' },
   ];
-  const groupDefs = [
-    { id: 'cmp-mid-budget', title: 'Budget & Midrange', cats: ['budget', 'midrange'] },
-    { id: 'cmp-flagship', title: 'Flagship & Performa', cats: ['flagship'] },
-    { id: 'cmp-unik', title: 'Lipat & Konsep Unik', cats: ['lipat-unik'] },
-    { id: 'cmp-aksesoris', title: 'Aksesoris & Lainnya', cats: ['aksesoris'] },
-  ];
+  const groupDefs =
+    Array.isArray(config.compareGroups) && config.compareGroups.length
+      ? config.compareGroups
+      : activeCategories.map((c) => ({
+          id: `cmp-${c.slug}`,
+          title: c.name,
+          cats: [c.slug],
+        }));
   const knownCats = new Set(groupDefs.flatMap((g) => g.cats));
   const otherItems = articles.filter((a) => !knownCats.has(a.category));
   const chunkSize = 4;
@@ -1534,14 +1549,17 @@ async function build() {
       ${renderBreadcrumbs(cmpCrumbs)}
       <section class="hero" style="padding-top:0.5rem;">
         <h1>Perbandingan Cepat Gadget Terbaru</h1>
-        <p class="hero-sub">Dikelompokkan per kelas supaya mudah dibandingkan dari layar HP maupun desktop. Ketuk nama HP untuk membaca ringkasan 2 menitnya.</p>
+        <p class="hero-sub">Dikelompokkan per kelas supaya mudah dibandingkan dari layar HP maupun desktop. Ketuk nama produk untuk membaca ringkasan 2 menitnya.</p>
       </section>
       ${matrixTables.join('\n      ')}
       <p class="disclaimer-inline" style="margin-bottom:1.5rem;">${esc(config.disclosure)}</p>
     </div>
   `;
 
-  const cmpDesc = 'Tabel perbandingan cepat gadget dan smartphone terbaru dari kelas Rp 2 jutaan, midrange, flagship, hingga ponsel lipat dan unik.';
+  const cmpCatNames = activeCategories.map((c) => c.name);
+  const cmpDesc = cmpCatNames.length
+    ? `Tabel perbandingan cepat review gadget terbaru kategori ${cmpCatNames.join(', ')} — lengkap dengan skor, spesifikasi inti, dan estimasi harga Indonesia.`
+    : 'Tabel perbandingan cepat review gadget terbaru lengkap dengan skor, spesifikasi inti, dan estimasi harga Indonesia.';
   const cmpCollectionLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',

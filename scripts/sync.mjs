@@ -432,7 +432,7 @@ function parseNumber(val, fallback = 0) {
 
 function normalizeRow(raw, config) {
   const slug = sanitizeSlug(raw.slug || raw.product_name || raw.title);
-  const category = sanitizeSlug(raw.category || 'flagship');
+  const category = sanitizeSlug(raw.category || config.categories?.[0]?.slug || 'umum');
   const priceIdr = Math.round(parseNumber(raw.price_idr ?? raw.priceIdr, 0));
   const score = Number(parseNumber(raw.score, 8.0).toFixed(1));
   const defaultSubId = `${config.defaultSubId}_${category}_${slug.replace(/-/g, '').slice(0, 14)}`;

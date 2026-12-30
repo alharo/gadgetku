@@ -174,13 +174,9 @@
         },
         "category": {
           "type": "string",
-          "enum": [
-            "flagship",
-            "lipat-unik",
-            "midrange",
-            "budget",
-            "aksesoris"
-          ]
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
         },
         "priceIdr": {
           "type": "integer",

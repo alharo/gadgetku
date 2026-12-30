@@ -40,7 +40,7 @@ rules_version = '2';
 //   - title: string (required, len 3..200) - article headline
 //   - productName: string (required, len 2..120) - product display name
 //   - brand: string (required, len 1..60) - manufacturer/brand name
-//   - category: string (required, enum: 'flagship' | 'lipat-unik' | 'midrange' | 'budget' | 'aksesoris')
+//   - category: string (required, len 2..40, ^[a-z0-9]+(?:-[a-z0-9]+)*$) - dynamic kebab-case slug (lowercase alphanumeric, single hyphens)
 //   - priceIdr: int (required, 0..500000000) - estimated price in IDR
 //   - priceLabel: string (required, len 1..40) - formatted short price label
 //   - score: number (required, 0..10) - review score (accepts int or float)
@@ -374,7 +374,7 @@ service cloud.firestore {
         && data.title is string && data.title.size() >= 3 && data.title.size() <= 200
         && data.productName is string && data.productName.size() >= 2 && data.productName.size() <= 120
         && data.brand is string && data.brand.size() >= 1 && data.brand.size() <= 60
-        && data.category is string && data.category in ['flagship', 'lipat-unik', 'midrange', 'budget', 'aksesoris']
+        && data.category is string && data.category.size() >= 2 && data.category.size() <= 40 && data.category.matches("^[a-z0-9]+(?:-[a-z0-9]+)*$")
         && data.priceIdr is int && data.priceIdr >= 0 && data.priceIdr <= 500000000
         && data.priceLabel is string && data.priceLabel.size() >= 1 && data.priceLabel.size() <= 40
         && data.score is number && data.score >= 0 && data.score <= 10

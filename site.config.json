@@ -21,6 +21,7 @@
   "defaultSubId": "webapp_gadgetku",
   "independenceNotice": "GadgetKu adalah situs rangkuman ulasan gadget independen (bukan situs resmi channel YouTube GadgetIn). Artikel diringkas ulang secara orisinal dengan menyertakan tautan referensi video publik.",
   "disclosure": "Tautan tombol Shopee di situs ini menggunakan tautan afiliasi yang membantu operasional situs tanpa biaya tambahan bagi pembeli. Harga dan stok dapat berubah sewaktu-waktu sesuai toko resmi Shopee.",
+  "maxCategories": 5,
   "categories": [
     {
       "slug": "flagship",
@@ -47,6 +48,12 @@
       "name": "Aksesoris & Lainnya",
       "description": "Ringkasan review aksesoris gadget, perangkat audio, keyboard, dan teknologi pendukung pilihan lengkap dengan estimasi harga serta tautan resmi Shopee."
     }
+  ],
+  "compareGroups": [
+    { "id": "cmp-mid-budget", "title": "Budget & Midrange", "cats": ["budget", "midrange"] },
+    { "id": "cmp-flagship", "title": "Flagship & Performa", "cats": ["flagship"] },
+    { "id": "cmp-unik", "title": "Lipat & Konsep Unik", "cats": ["lipat-unik"] },
+    { "id": "cmp-aksesoris", "title": "Aksesoris & Lainnya", "cats": ["aksesoris"] }
   ],
   "shopeeOpenApi": {
     "endpoint": "https://open-api.affiliate.shopee.co.id/graphql",

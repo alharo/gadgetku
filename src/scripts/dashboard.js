@@ -1743,7 +1743,7 @@ function renderSeoPreview() {
     slug: 'iqoo-16',
     productName: 'iQOO 16',
     brand: 'iQOO',
-    category: 'flagship',
+    category: $('art-category')?.options?.[0]?.value || '',
     tldr: descVal || DEFAULT_SEO_SETTINGS.metaDescription,
   };
   const renderedTitle = (tplVal || DEFAULT_SEO_SETTINGS.titleTemplate)
@@ -1853,7 +1853,15 @@ function loadIntoEditor(slug) {
   $('art-slug').readOnly = true;
   $('art-title').value = a.title || '';
   $('art-brand').value = a.brand || '';
-  $('art-category').value = a.category || 'midrange';
+  const catSel = $('art-category');
+  const catVal = a.category || catSel?.options?.[0]?.value || '';
+  if (catSel && catVal && !Array.from(catSel.options).some((o) => o.value === catVal)) {
+    const opt = document.createElement('option');
+    opt.value = catVal;
+    opt.textContent = catVal;
+    catSel.appendChild(opt);
+  }
+  if (catSel) catSel.value = catVal;
   $('art-price').value = String(a.priceIdr || 0);
   $('art-score').value = String(a.score ?? 8.5);
   $('art-badge').value = a.verdictBadge || '';

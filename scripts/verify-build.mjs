@@ -10,6 +10,7 @@ import {
 } from './sync.mjs';
 import {
   appendRunLog,
+  classifyArticleCategory,
   extractProductNameFromDescription,
   formatIsoDateWib,
   getGeminiCascade,
@@ -291,7 +292,81 @@ function testActiveCategories() {
   );
   assert.equal(active[2].name, 'Laptop Gaming', 'Slug baru harus diformat Title Case');
   assert.deepEqual(resolveActiveCategories(cfg, []), cfg.categories, 'Harus fallback ke config.categories saat artikel kosong');
-  console.log('[verify] OK: Unit test resolveActiveCategories (3 skenario)');
+
+  const cfg6 = {
+    maxCategories: 5,
+    categories: [
+      { slug: 'c1', name: 'C1' },
+      { slug: 'c2', name: 'C2' },
+      { slug: 'c3', name: 'C3' },
+      { slug: 'c4', name: 'C4' },
+      { slug: 'c5', name: 'C5' },
+      { slug: 'c6', name: 'C6' },
+    ],
+  };
+  const capped = resolveActiveCategories(cfg6, [
+    { category: 'c6' }, { category: 'c6' }, { category: 'c6' },
+    { category: 'c5' }, { category: 'c5' },
+    { category: 'c4' }, { category: 'c4' },
+    { category: 'c3' }, { category: 'c3' },
+    { category: 'c2' },
+    { category: 'c1' },
+  ]);
+  assert.equal(capped.length, 5, 'resolveActiveCategories wajib batasi maksimal 5 kategori');
+  assert.deepEqual(
+    capped.map((c) => c.slug),
+    ['c1', 'c3', 'c4', 'c5', 'c6'],
+    'Saat > 5 kategori aktif, wajib pilih 5 terbanyak (seri ikut urutan config) lalu kembalikan urutan config'
+  );
+  console.log('[verify] OK: Unit test resolveActiveCategories (4 skenario, termasuk batas maks. 5)');
+}
+
+function testCategoryClassification() {
+  const jrCats = [
+    { slug: 'laptop', name: 'Laptop' },
+    { slug: 'smartphone', name: 'Smartphone' },
+    { slug: 'tablet-handheld', name: 'Tablet & Handheld' },
+    { slug: 'pc-layar', name: 'PC, Server & Layar' },
+    { slug: 'aksesoris-wearable', name: 'Wearable & Aksesoris' },
+  ];
+  const jrCases = [
+    ['ASUS Zenbook 14 OLED (UX3480QA)', 18000000, 'laptop'],
+    ['HP OmniBook 3 16', 6999000, 'laptop'],
+    ['Lenovo ThinkPad T14 Gen 7 (AMD)', 25000000, 'laptop'],
+    ['OPPO Reno17 5G', 6999000, 'smartphone'],
+    ['iQOO 16', 12999000, 'smartphone'],
+    ['HUAWEI MatePad Air Z', 8999000, 'tablet-handheld'],
+    ['ASUS ROG XBOX Ally X20 Bundle', 15999000, 'tablet-handheld'],
+    ['Acer Predator Atlas 8', 11999000, 'tablet-handheld'],
+    ['Synology ActiveProtect DP340 Appliance Backup', 35000000, 'pc-layar'],
+    ['Advan Mini PC Ryzen 5', 3999000, 'pc-layar'],
+    ['Samsung M70H Smart TV Mini LED 4K', 4500000, 'pc-layar'],
+    ['Lenovo ThinkStation PGX Server AI', 55000000, 'pc-layar'],
+    ['Huawei Watch 6 Smartwatch', 4999000, 'aksesoris-wearable'],
+    ['Elecom DE-A07 Powerbank Semi Solid 10000mAh', 699000, 'aksesoris-wearable'],
+  ];
+  for (const [text, price, expected] of jrCases) {
+    assert.equal(classifyArticleCategory(text, price, jrCats), expected, `JR classify gagal untuk "${text}"`);
+  }
+
+  const gkCats = [
+    { slug: 'flagship', name: 'Flagship & Performa' },
+    { slug: 'lipat-unik', name: 'Lipat & Unik' },
+    { slug: 'midrange', name: 'Midrange' },
+    { slug: 'budget', name: '2 Jutaan' },
+    { slug: 'aksesoris', name: 'Aksesoris & Lainnya' },
+  ];
+  const gkCases = [
+    ['iQOO 16', 12999000, 'flagship'],
+    ['OPPO Reno17 5G', 5999000, 'midrange'],
+    ['TECNO Spark 50S', 2299000, 'budget'],
+    ['Samsung Galaxy Z Fold 7 Lipat', 26999000, 'lipat-unik'],
+    ['Huawei Watch 6 Smartwatch', 4999000, 'aksesoris'],
+  ];
+  for (const [text, price, expected] of gkCases) {
+    assert.equal(classifyArticleCategory(text, price, gkCats), expected, `GK classify gagal untuk "${text}"`);
+  }
+  console.log(`[verify] OK: Unit test classifyArticleCategory (${jrCases.length + gkCases.length} skenario, mode jenis produk & segmen HP)`);
 }
 
 async function checkWeightBudget() {
@@ -348,6 +423,10 @@ async function checkPages() {
   }
 
   const activeCategories = resolveActiveCategories(config, data.articles);
+  assert.ok(
+    activeCategories.length >= 1 && activeCategories.length <= 5,
+    `Jumlah kategori aktif wajib 1..5 (aktual: ${activeCategories.length})`
+  );
   const catPages = activeCategories.map((c) => `kategori/${c.slug}/index.html`);
   const pageSize = 12;
   const pages = [
@@ -674,6 +753,7 @@ async function main() {
   testIcoBuilder();
   testTriggerMeta();
   testActiveCategories();
+  testCategoryClassification();
   await checkHostingHeaders();
   await checkWeightBudget();
   await checkPages();

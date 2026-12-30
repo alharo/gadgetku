@@ -544,7 +544,7 @@ export function selectBestShopeeCandidate(
   const maxOffset = trimmedMain.length;
 
   const isAccessoryReview =
-    category === 'aksesoris' ||
+    /aksesoris|wearable/i.test(String(category || '')) ||
     SPONSORED_ACCESSORY_RX.test(String(videoTitle || ''));
 
   const prodTokens = String(productName || '')
@@ -1081,16 +1081,152 @@ function formatPriceLabel(priceIdr) {
   return `~Rp ${Math.round(priceIdr / 1000)} rb`;
 }
 
-function guessCategory(title, priceIdr) {
-  if (/\btws|earbud|headphone|speaker|laptop|macbook|notebook|ipad|tablet|smartwatch|watch|charger|power\s*bank|mouse|keyboard|monitor|kamera|drone|console|ps5|switch\b/i.test(title)) {
-    return 'aksesoris';
+let _cachedConfiguredCategories = null;
+
+async function loadConfiguredCategories() {
+  if (_cachedConfiguredCategories) return _cachedConfiguredCategories;
+  try {
+    const raw = await fs.readFile(path.join(ROOT_DIR, 'site.config.json'), 'utf8');
+    const cfg = JSON.parse(raw);
+    const maxCats = Math.max(1, Math.min(5, Number(cfg?.maxCategories) || 5));
+    const list = Array.isArray(cfg?.categories)
+      ? cfg.categories
+          .filter((c) => c && typeof c.slug === 'string' && c.slug.trim())
+          .slice(0, maxCats)
+          .map((c) => ({
+            slug: c.slug.trim(),
+            name: String(c.name || c.slug).trim(),
+            description: String(c.description || '').trim(),
+          }))
+      : [];
+    _cachedConfiguredCategories = list.length
+      ? list
+      : [
+          { slug: 'flagship', name: 'Flagship & Performa', description: '' },
+          { slug: 'lipat-unik', name: 'Lipat & Unik', description: '' },
+          { slug: 'midrange', name: 'Midrange', description: '' },
+          { slug: 'budget', name: '2 Jutaan', description: '' },
+          { slug: 'aksesoris', name: 'Aksesoris & Lainnya', description: '' },
+        ];
+  } catch {
+    _cachedConfiguredCategories = [
+      { slug: 'flagship', name: 'Flagship & Performa', description: '' },
+      { slug: 'lipat-unik', name: 'Lipat & Unik', description: '' },
+      { slug: 'midrange', name: 'Midrange', description: '' },
+      { slug: 'budget', name: '2 Jutaan', description: '' },
+      { slug: 'aksesoris', name: 'Aksesoris & Lainnya', description: '' },
+    ];
   }
-  if (/\bfold|flip|lipat|robot|duo|tri[- ]?fold|unik\b/i.test(title)) {
-    return 'lipat-unik';
+  return _cachedConfiguredCategories;
+}
+
+export function classifyArticleCategory(text, priceIdr = 0, categories = []) {
+  const hay = String(text || '');
+  const list = Array.isArray(categories)
+    ? categories
+        .map((c) =>
+          typeof c === 'string'
+            ? { slug: c.trim(), name: c.trim(), description: '' }
+            : { slug: String(c?.slug || '').trim(), name: String(c?.name || '').trim(), description: String(c?.description || '').trim() }
+        )
+        .filter((c) => c.slug)
+    : [];
+  const slugs = list.map((c) => c.slug);
+  const slugSet = new Set(slugs);
+  const has = (s) => slugSet.has(s);
+  const pick = (preferred, fallback = slugs[0] || 'umum') => (has(preferred) ? preferred : fallback);
+
+  // Branch A: product-type categories (JagatReview / broad-tech clones)
+  if (
+    has('laptop') ||
+    has('smartphone') ||
+    has('tablet-handheld') ||
+    has('pc-layar') ||
+    has('aksesoris-wearable')
+  ) {
+    if (
+      has('tablet-handheld') &&
+      /\b(tablet|ipad|matepad|xpad|yoga\s+tab|galaxy\s+tab|xiaomi\s+pad|redmi\s+pad|poco\s+pad|oppo\s+pad|honor\s+pad|lenovo\s+tab|handheld|rog\s+(?:xbox\s+)?ally|legion\s+go|steam\s+deck|msi\s+claw|predator\s+atlas|nintendo\s+switch|switch\s*2)\b/i.test(
+        hay
+      )
+    ) {
+      return 'tablet-handheld';
+    }
+    if (
+      has('aksesoris-wearable') &&
+      /\b(smartwatch|watch\s*(?:gt|fit|ultra|pro|series|d\d|\d+)|smartband|mi\s*band|huawei\s+band|wearable|tws|earbud|earphone|headphone|headset|speaker|soundbar|power\s*bank|charger|adapter|gan\s*\d+w|kabel|cable|ups\b|power\s*station|router|mesh\s*wifi|ssd\s+eksternal|flashdisk|casing|case|keyboard|mouse|webcam|mic(?:rophone)?|gimbal|action\s*cam|drone|dashcam|kamera\s+mirrorless)\b/i.test(
+        hay
+      )
+    ) {
+      return 'aksesoris-wearable';
+    }
+    if (
+      has('laptop') &&
+      /\b(laptop|notebook|ultrabook|macbook|chromebook|zenbook|vivobook|expertbook|asus\s+expert|rog\s+(?:strix|zephyrus|flow|scar)|tuf\s+gaming|asus\s+gaming\s+v\d+|thinkpad|ideapad|legion\s+(?:pro|slim|\d)|loq\s+\d+|yoga\s+(?:slim|pro|book|\d)|omnibook|pavilion|envy|spectre|victus|omen\s+\d+|elitebook|probook|nitro\s+v?\s*\d+|swift\s+(?:go|edge|x|\d)|aspire\s+\d+|predator\s+(?:helios|triton)|msi\s+(?:katana|cyborg|thin|stealth|raider|vector|prestige|modern|summit)|matebook|axioo\s+pongo|advan\s+(?:workplus|workpro|pixelwar|soulmate))\b/i.test(
+        hay
+      )
+    ) {
+      return 'laptop';
+    }
+    if (
+      has('pc-layar') &&
+      /\b(mini\s*pc|desktop\s*pc|pc\s*desktop|all[- ]in[- ]one|workstation|thinkstation|server|synology|\bnas\b|appliance\s+backup|monitor|smart\s*tv|oled\s*tv|qled|mini\s*led\s*(?:4k|tv)|proyektor|projector|rakit\s*pc|motherboard|kartu\s+grafis|vga\b|prosesor\s+desktop|casing\s+pc|aio\s+cooler|water\s+cooler)\b/i.test(
+        hay
+      )
+    ) {
+      return 'pc-layar';
+    }
+    if (
+      has('smartphone') &&
+      /\b(smartphone|ponsel|\bhp\b|iphone|galaxy\s+[sazmf]\d+|redmi|poco|xiaomi\s+\d+|oppo|reno\s*\d+|find\s+x\d+|vivo|iqoo|realme|infinix|tecno|itel|nubia|redmagic|oneplus|pixel\s+\d+|nothing\s+phone|motorola|moto\s+g|sharp\s+aquos|sony\s+xperia|huawei\s+(?:pura|nova|mate\s*\d+)|honor\s+(?:magic|\d+)|fold|flip)\b/i.test(
+        hay
+      )
+    ) {
+      return 'smartphone';
+    }
+    return pick('smartphone');
   }
-  if (priceIdr > 0 && priceIdr <= 2_900_000) return 'budget';
-  if (priceIdr >= 8_000_000) return 'flagship';
-  return 'midrange';
+
+  // Branch B: smartphone price-tier categories (GadgetKu / phone-centric clones)
+  if (has('flagship') || has('midrange') || has('budget') || !slugs.length) {
+    if (/\btws|earbud|headphone|speaker|laptop|macbook|notebook|ipad|tablet|smartwatch|watch|charger|power\s*bank|mouse|keyboard|monitor|kamera|drone|console|ps5|switch\b/i.test(hay)) {
+      return !slugs.length ? 'aksesoris' : pick('aksesoris');
+    }
+    if (/\bfold|flip|lipat|robot|duo|tri[- ]?fold|unik\b/i.test(hay)) {
+      return !slugs.length ? 'lipat-unik' : pick('lipat-unik');
+    }
+    if (priceIdr > 0 && priceIdr <= 2_900_000) return !slugs.length ? 'budget' : pick('budget');
+    if (priceIdr >= 8_000_000) return !slugs.length ? 'flagship' : pick('flagship');
+    return !slugs.length ? 'midrange' : pick('midrange');
+  }
+
+  // Branch C: custom clone categories — keyword overlap scoring
+  const tokens = new Set(
+    hay
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, ' ')
+      .split(/\s+/)
+      .filter((t) => t.length >= 3)
+  );
+  const stopWords = new Set(['ringkasan', 'review', 'gadget', 'terbaru', 'lengkap', 'dengan', 'untuk', 'yang', 'dan', 'atau', 'dari', 'harga', 'toko', 'resmi', 'shopee', 'tautan', 'link', 'plus', 'minus', 'jujur', 'inti', 'spesifikasi', 'estimasi', 'indonesia', 'pilihan', 'harian']);
+  let bestSlug = slugs[0] || 'umum';
+  let bestScore = 0;
+  for (const cat of list) {
+    const words = `${cat.slug} ${cat.name} ${cat.description}`
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, ' ')
+      .split(/\s+/)
+      .filter((w) => w.length >= 3 && !stopWords.has(w));
+    let score = 0;
+    for (const w of new Set(words)) {
+      if (tokens.has(w)) score += 1;
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      bestSlug = cat.slug;
+    }
+  }
+  return bestSlug;
 }
 
 function cleanProductName(title) {
@@ -1232,7 +1368,8 @@ async function buildDeterministicArticle(video, existingSlugs, existingProductNa
   const productName = sanitizeUniqueProductName(extractedName, video.videoId, video.publishedAt, existingProductNames);
   const brand = guessBrand(`${productName} ${ytTitle} ${mainDesc}`);
   const priceIdr = guessPriceIdr(`${ytTitle} ${mainDesc}`);
-  const category = guessCategory(`${productName} ${ytTitle}`, priceIdr);
+  const categories = await loadConfiguredCategories();
+  const category = classifyArticleCategory(`${productName} ${ytTitle}`, priceIdr, categories);
   const slug = ensureUniqueSlug(productName, video.videoId, existingSlugs);
 
   const shortDesc = mainDesc
@@ -1256,16 +1393,7 @@ async function buildDeterministicArticle(video, existingSlugs, existingProductNa
     slug,
   });
 
-  const catLabel =
-    category === 'flagship'
-      ? 'Flagship & Performa'
-      : category === 'lipat-unik'
-        ? 'Lipat & Unik'
-        : category === 'budget'
-          ? '2 Jutaan'
-          : category === 'aksesoris'
-            ? 'Aksesoris & Lainnya'
-            : 'Midrange';
+  const catLabel = categories.find((c) => c.slug === category)?.name || category;
 
   return {
     slug,
@@ -1413,9 +1541,12 @@ function cleanAiText(value) {
     .trim();
 }
 
-function buildAiPrompt(video, mainDesc) {
+function buildAiPrompt(video, mainDesc, categories = []) {
   const commentLines = Array.isArray(video.topComments) && video.topComments.length
     ? `\nKomentar penonton teratas (bantu identifikasi produk jika deskripsi kosong):\n- ${video.topComments.slice(0, 12).join('\n- ')}`
+    : '';
+  const catRule = Array.isArray(categories) && categories.length
+    ? `- category: WAJIB pilih tepat satu slug paling sesuai dengan jenis produk: ${categories.map((c) => `"${c.slug}" (${c.name})`).join(', ')}.`
     : '';
 
   return [
@@ -1423,6 +1554,7 @@ function buildAiPrompt(video, mainDesc) {
     'Aturan ketat:',
     '- WAJIB ekstrak nama merek dan seri produk spesifik dari transkrip/subtitle video, deskripsi/chapter, dan komentar penonton.',
     '- DILARANG memakai nama atau merek generik/placeholder seperti "Tidak Disebutkan", "Edisi Kolaborasi", "Kustom / Butik", "Tablet Audio Unggulan", atau "HP Budget ...".',
+    catRule,
     '- JANGAN pernah menyalin link afiliasi siapa pun, JANGAN menyebut tahun secara kaku (evergreen), JANGAN menyebut "video reupload", dan JANGAN mengarang fakta spesifik yang tidak masuk akal.',
     '- JANGAN menyertakan "Kode Pelacakan", "sub_id", atau kode pelacakan afiliasi apa pun di dalam teks artikel maupun objek specs.',
     'Aturan SEO & AI Search:',
@@ -1433,7 +1565,7 @@ function buildAiPrompt(video, mainDesc) {
     `Tanggal: ${video.publishedAt}`,
     `Deskripsi & chapter video:\n${mainDesc || '(deskripsi kosong)'}${commentLines}`,
     'Format: highlights (5 poin), pros (3 poin), cons (2-3 poin), score (7.0-9.5), price_idr (estimasi realistis Rupiah bulat), verdict_badge (maks 3 kata tanpa tahun).',
-  ].join('\n');
+  ].filter(Boolean).join('\n');
 }
 
 async function finalizeAiArticleData({
@@ -1447,7 +1579,10 @@ async function finalizeAiArticleData({
   shopeeAffiliateId,
   aiModel,
   aiMode,
+  categories,
 }) {
+  const cats = Array.isArray(categories) && categories.length ? categories : await loadConfiguredCategories();
+  const allowedSlugs = cats.map((c) => c.slug);
   const extractedFallback = extractProductNameFromDescription(video.title, mainDesc);
   const rawProdName =
     data.product_name && !/tidak disebutkan|edisi kolaborasi|kustom\s*\/\s*butik|unggulan/i.test(data.product_name)
@@ -1456,9 +1591,9 @@ async function finalizeAiArticleData({
   const productName = sanitizeUniqueProductName(rawProdName, video.videoId, video.publishedAt, existingProductNames);
   const slug = ensureUniqueSlug(productName, video.videoId, existingSlugs);
   const priceIdr = Math.max(50000, Math.min(200000000, Math.round(Number(data.price_idr) || guessPriceIdr(`${video.title} ${mainDesc}`))));
-  const category = ['flagship', 'lipat-unik', 'midrange', 'budget', 'aksesoris'].includes(data.category)
+  const category = allowedSlugs.includes(data.category)
     ? data.category
-    : guessCategory(`${productName} ${video.title}`, priceIdr);
+    : classifyArticleCategory(`${productName} ${video.title}`, priceIdr, cats);
   const score = Math.min(9.8, Math.max(6.0, Number(data.score) || 8.4)).toFixed(1);
   const subId = `${defaultSubId}_${category.replace(/-/g, '')}_${slug.replace(/-/g, '').slice(0, 12)}`;
   const shopeeRes = await resolveArticleShopeeUrl({
@@ -1536,6 +1671,8 @@ async function generateArticleWithGemini(
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return null;
 
+  const categories = await loadConfiguredCategories();
+  const allowedSlugs = categories.map((c) => c.slug);
   const ai = new GoogleGenAI({ apiKey });
   const schema = {
     type: 'object',
@@ -1543,7 +1680,7 @@ async function generateArticleWithGemini(
       title: { type: 'string' },
       product_name: { type: 'string' },
       brand: { type: 'string' },
-      category: { type: 'string', enum: ['flagship', 'lipat-unik', 'midrange', 'budget', 'aksesoris'] },
+      category: { type: 'string', enum: allowedSlugs },
       price_idr: { type: 'integer' },
       score: { type: 'number' },
       verdict_badge: { type: 'string' },
@@ -1577,7 +1714,7 @@ async function generateArticleWithGemini(
   };
 
   const mainDesc = String(video.mainDescription || video.description || '').slice(0, 3500);
-  const prompt = buildAiPrompt(video, mainDesc);
+  const prompt = buildAiPrompt(video, mainDesc, categories);
   const youtubeUrl = `https://www.youtube.com/watch?v=${video.videoId}`;
   const responseFormat = {
     type: 'text',
@@ -1585,7 +1722,7 @@ async function generateArticleWithGemini(
     schema,
   };
 
-  const jsonFallbackPrompt = `${prompt}\n\nKembalikan HANYA objek JSON valid tanpa teks tambahan atau markdown fence, dengan kunci: title, product_name, brand, category (flagship|lipat-unik|midrange|budget|aksesoris), price_idr (integer), score (number), verdict_badge, tldr, highlights (array 5 string), pros (array 3 string), cons (array 2-3 string), buy_if, skip_if, specs (object key-value string).`;
+  const jsonFallbackPrompt = `${prompt}\n\nKembalikan HANYA objek JSON valid tanpa teks tambahan atau markdown fence, dengan kunci: title, product_name, brand, category (${allowedSlugs.join('|')}), price_idr (integer), score (number), verdict_badge, tldr, highlights (array 5 string), pros (array 3 string), cons (array 2-3 string), buy_if, skip_if, specs (object key-value string).`;
 
   let parsedData = null;
   let usedModel = '';
@@ -1711,6 +1848,7 @@ async function generateArticleWithGemini(
     shopeeAffiliateId,
     aiModel: usedModel,
     aiMode: usedMode,
+    categories,
   });
 }
 
@@ -1746,9 +1884,11 @@ async function generateArticleWithExternalLlm(
   }
   if (providers.length === 0) return null;
 
+  const categories = await loadConfiguredCategories();
+  const allowedSlugs = categories.map((c) => c.slug);
   const mainDesc = String(video.mainDescription || video.description || '').slice(0, 3500);
   const youtubeUrl = `https://www.youtube.com/watch?v=${video.videoId}`;
-  const prompt = `${buildAiPrompt(video, mainDesc)}\n\nKembalikan HANYA objek JSON valid tanpa markdown dengan kunci wajib: title, product_name, brand, category (flagship|lipat-unik|midrange|budget|aksesoris), price_idr (integer), score (number), verdict_badge, tldr, highlights (array 5 string), pros (array 3 string), cons (array 2-3 string), buy_if, skip_if, specs (object key-value string).`;
+  const prompt = `${buildAiPrompt(video, mainDesc, categories)}\n\nKembalikan HANYA objek JSON valid tanpa markdown dengan kunci wajib: title, product_name, brand, category (${allowedSlugs.join('|')}), price_idr (integer), score (number), verdict_badge, tldr, highlights (array 5 string), pros (array 3 string), cons (array 2-3 string), buy_if, skip_if, specs (object key-value string).`;
 
   let lastErr = null;
   let sawQuotaError = false;
@@ -1797,6 +1937,7 @@ async function generateArticleWithExternalLlm(
           shopeeAffiliateId,
           aiModel: `${cfg.provider}/${model}`,
           aiMode: 'text_only',
+          categories,
         });
       } catch (err) {
         lastErr = err;
