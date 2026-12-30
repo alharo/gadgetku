@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-30T18:18:14.965Z",
+  "lastSyncedAt": "2026-12-30T19:18:17.059Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 62,
+  "totalArticles": 63,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -2761,6 +2761,53 @@
         "Pengisian Daya": "100W HyperCharge, 50W Wireless Charging",
         "Sistem Operasi": "Xiaomi HyperOS",
         "Fitur Lain": "IP68, NFC, Dual Nano SIM, Speaker Stereo"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "moondrop-space-travel",
+      "title": "Review Moondrop Space Travel: TWS Audio Berkualitas Tinggi",
+      "productName": "Moondrop Space Travel",
+      "brand": "Moondrop",
+      "category": "aksesoris",
+      "priceIdr": 349000,
+      "priceLabel": "~Rp 349 rb",
+      "score": 9.2,
+      "verdictBadge": "Pilihan Utama Audio",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-03-05",
+      "youtubeUrl": "https://www.youtube.com/watch?v=eJ_7n-swXaM",
+      "youtubeTitle": "[EDISI 2026] Saya beli 30 TWS murah dan pilih yang paling RECOMMENDED!",
+      "image": "moondrop-space-travel.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Moondrop Space Travel",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DMoondrop%2520Space%2520Travel%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_aksesoris_moondropspac",
+      "subId": "webapp_gadgetku_aksesoris_moondropspac",
+      "tldr": "Moondrop Space Travel adalah TWS terbaik di kelas harga terjangkau dengan kualitas suara yang sangat jernih dan fokus audio mendalam.",
+      "highlights": [
+        "Desain transparan yang unik dan futuristik.",
+        "Kualitas audio sangat jernih dan seimbang untuk kelasnya.",
+        "Mendukung mode transparan yang fungsional.",
+        "Performa vokal dan instrumen yang matang.",
+        "Reputasi brand kuat di dunia audio."
+      ],
+      "pros": [
+        "Suara sangat detail dan memanjakan telinga.",
+        "Harga sangat kompetitif di bawah Rp500.000.",
+        "Desain casing transparan yang menarik."
+      ],
+      "cons": [
+        "Fitur peredam bising (ANC) tergolong standar.",
+        "Karakter suara bisa terasa kurang bertenaga bagi pecinta bass berlebih."
+      ],
+      "buyIf": "Anda mencari TWS dengan kualitas suara paling jernih, detail, dan seimbang untuk menikmati musik secara maksimal.",
+      "skipIf": "Anda sangat mengandalkan peredam bising (ANC) aktif yang kuat atau menyukai bass yang sangat menggelegar.",
+      "specs": {
+        "Konektivitas": "Bluetooth terbaru dengan latensi rendah",
+        "Desain": "Transparan dengan casing unik",
+        "Fitur Unggulan": "Transparency mode, tuning audio kelas audiophile",
+        "Kategori": "TWS Nirkabel"
       },
       "featured": false,
       "status": "publish"

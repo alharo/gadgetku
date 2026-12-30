@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2026-12-30T18:18:12.867Z",
-  "lastResult": "published:xiaomi-17-ultra-by-leica",
+  "lastRunAt": "2026-12-30T19:18:14.933Z",
+  "lastResult": "published:moondrop-space-travel",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -67,7 +67,8 @@
     "RHWP2BRy2pc",
     "yj6fDtTBzEk",
     "6rNbXz7_YVU",
-    "CJl28cwLBZg"
+    "CJl28cwLBZg",
+    "eJ_7n-swXaM"
   ],
   "skipped": [
     {
@@ -14411,6 +14412,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2026-12-30T19:18:14.933Z",
+      "trigger": "cron",
+      "runId": "52821670283",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "moondrop-space-travel",
+          "productName": "Moondrop Space Travel",
+          "videoId": "eJ_7n-swXaM",
+          "videoDate": "2026-03-05",
+          "category": "aksesoris",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2026-12-30T18:18:12.867Z",
       "trigger": "cron",
