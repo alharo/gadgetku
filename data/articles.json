@@ -1,10 +1,10 @@
 {
-  "lastSyncedAt": "2026-12-30T03:39:49.947Z",
+  "lastSyncedAt": "2026-12-30T06:12:54.505Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
   "footerText": "Ringkasan Review Gadget Terbaru — Padat, Jujur, Informatif",
-  "totalArticles": 40,
+  "totalArticles": 45,
   "articles": [
     {
       "slug": "iqoo-16",
@@ -1977,6 +1977,251 @@
         "Baterai": "99Wh",
         "Bobot & Material": "Full Ceramic Aluminium",
         "Port": "2x Thunderbolt 4, 1x USB Type-A 3.2 Gen 2, 1x HDMI 2.1, Audio Jack"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "huawei-watch-fit-5-pro",
+      "title": "Review Huawei Watch Fit 5 Pro: Smartwatch 3 Jutaan Terbaik",
+      "productName": "Huawei Watch Fit 5 Pro",
+      "brand": "Huawei",
+      "category": "flagship",
+      "priceIdr": 3699000,
+      "priceLabel": "~Rp 3,7 jt",
+      "score": 9,
+      "verdictBadge": "Sangat Direkomendasikan",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-05-20",
+      "youtubeUrl": "https://www.youtube.com/watch?v=jhF3J7DqG-M",
+      "youtubeTitle": "Cari smartwatch 3 jutaan? Ini bakal cocok buat banyak orang 🤌🏻",
+      "image": "huawei-watch-fit-5-pro.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Huawei Watch Fit 5 Pro",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DHuawei%2520Watch%2520Fit%25205%2520Pro%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_huaweiwatchf",
+      "subId": "webapp_gadgetku_flagship_huaweiwatchf",
+      "tldr": "Huawei Watch Fit 5 Pro seharga 3,6 jutaan ini sangat worth it berkat desain titanium mewah, layar AMOLED super terang, fitur kesehatan lengkap, dan baterai awet hingga 8 hari.",
+      "highlights": [
+        "Layar AMOLED 1,92 inci dengan bezel tipis simetris dan tingkat kecerahan hingga 3000 nits.",
+        "Material bodi titanium alloy dan kaca safir yang tahan benturan serta elegan.",
+        "Memori internal besar 64 GB untuk menyimpan aplikasi, musik, dan peta offline.",
+        "Fitur pemantauan kesehatan komprehensif termasuk EKG, detak jantung, kualitas tidur, dan risiko diabetes.",
+        "Daya tahan baterai yang impresif hingga 8 hari penggunaan normal."
+      ],
+      "pros": [
+        "Desain premium dengan build quality berkelas dan varian warna menarik.",
+        "Kompatibel dengan semua sistem operasi HP (Android dan iOS).",
+        "GPS akurat dan mendukung lebih dari 100 mode olahraga termasuk free diving dan golf."
+      ],
+      "cons": [
+        "Harga naik sekitar 5 persen dibanding generasi sebelumnya.",
+        "Fitur kesehatan di smartwatch tetap tidak bisa menggantikan diagnosis alat medis profesional."
+      ],
+      "buyIf": "Anda mencari smartwatch premium dengan fitur olahraga melimpah, desain mewah, dan daya tahan baterai lama.",
+      "skipIf": "Anda memiliki budget terbatas atau tidak memerlukan fitur kesehatan dan olahraga tingkat lanjut.",
+      "specs": {
+        "Display": "AMOLED 1.92 inci, 480 x 408 piksel",
+        "Brightness": "Hingga 3000 nits",
+        "Material": "Titanium alloy, Sapphire glass, Ceramic coating",
+        "Storage": "64 GB",
+        "Battery Life": "Hingga 8 hingga 10 hari",
+        "Compatibility": "Android dan iOS via Huawei Health",
+        "Connectivity": "NFC, Bluetooth, GPS"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "nokia-n-gage",
+      "title": "Review Nokia N-Gage: HP Gaming Legendaris Masa Kecil",
+      "productName": "Nokia N-Gage",
+      "brand": "Nokia",
+      "category": "flagship",
+      "priceIdr": 1000000,
+      "priceLabel": "~Rp 1 jt",
+      "score": 8.5,
+      "verdictBadge": "Legendaris Penuh Kenangan",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-05-01",
+      "youtubeUrl": "https://www.youtube.com/watch?v=ZJLJBl6yMas",
+      "youtubeTitle": "Kebahagiaan main di HP GAMING LEGENDARIS Nokia N-Gage 🥲",
+      "image": "nokia-n-gage.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Nokia N-Gage",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DNokia%2520N-Gage%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_nokiangage",
+      "subId": "webapp_gadgetku_flagship_nokiangage",
+      "tldr": "Nokia N-Gage layak diburu kolektor dan pencinta nostalgia seharga sekitar satu jutaan untuk merasakan pengalaman konsol game genggam jadul.",
+      "highlights": [
+        "Desain unik ala konsol game portabel dan stik PlayStation",
+        "Paket penjualan lengkap dengan kotak besar dan kartu garansi jadul",
+        "Mendukung berbagai game klasik seperti Asphalt dan The Sims",
+        "Fitur pemutar musik dan radio FM stereo yang asyik",
+        "Sangat populer di Indonesia karena kemudahan isi game di konter"
+      ],
+      "pros": [
+        "Desain ergonomis khusus untuk bermain game",
+        "Nilai historis dan nostalgia yang sangat tinggi",
+        "Kelengkapan kotak penjualan original yang niat dan maksimal"
+      ],
+      "cons": [
+        "Layar TFT jadul yang sudah termakan umur dan agak redup",
+        "Posisi menelepon yang terkesan konyol karena harus menyamping",
+        "Baterai bawaan original umumnya sudah menggembung"
+      ],
+      "buyIf": "Anda adalah kolektor gadget atau anak era 90-an yang ingin bernostalgia dengan impian masa kecil.",
+      "skipIf": "Anda mencari HP fungsional modern untuk kebutuhan komunikasi dan gaming harian saat ini.",
+      "specs": {
+        "Layar": "TFT 2.1 inci, 176 x 208 piksel",
+        "Sistem Operasi": "Symbian OS 6.1, Series 60 v1.0",
+        "Memori": "Slot MMC untuk kaset game dan ekspansi",
+        "Konektivitas": "Bluetooth, USB, Radio FM",
+        "Baterai": "Li-Ion 850 mAh"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "iphone-15",
+      "title": "Rekomendasi iPhone Turun Harga Terbaik dan Worth It",
+      "productName": "iPhone 15",
+      "brand": "Apple",
+      "category": "flagship",
+      "priceIdr": 11500000,
+      "priceLabel": "~Rp 11,5 jt",
+      "score": 8.8,
+      "verdictBadge": "Best Value iPhone",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-04-27",
+      "youtubeUrl": "https://www.youtube.com/watch?v=J7tekVDdUhg",
+      "youtubeTitle": "Rekomendasi iPhone TURUN HARGA dan masih bagus 👌",
+      "image": "iphone-15.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: iPhone 15",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiPhone%252015%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_iphone15",
+      "subId": "webapp_gadgetku_flagship_iphone15",
+      "tldr": "iPhone 15 dan iPhone 14 menjadi pilihan terbaik saat ini karena harganya sudah turun signifikan dengan performa yang masih sangat andal.",
+      "highlights": [
+        "iPhone 15 hadir dengan port USB-C yang modern dan universal",
+        "Dilengkapi layar Dynamic Island yang membuat tampilannya lebih segar",
+        "iPhone 14 menjadi opsi lebih terjangkau dengan RAM 6GB yang tangguh",
+        "Performa chipset Apple Bionic tetap kencang untuk berbagai kebutuhan",
+        "Mendukung ekosistem Apple dan pembaruan software jangka panjang"
+      ],
+      "pros": [
+        "Harga sudah turun lumayan jauh dibanding saat pertama rilis",
+        "Desain dan fitur sudah mengadopsi standar modern",
+        "Kombinasi hardware dan software membuat HP jarang ngelag"
+      ],
+      "cons": [
+        "Harga baru masih tergolong cukup mahal di kisaran belasan juta",
+        "Kamera ultrawide mulai tertinggal dibanding flagship terbaru"
+      ],
+      "buyIf": "Anda ingin merasakan pengalaman ekosistem iPhone dengan harga diskon dan fitur yang sudah modern.",
+      "skipIf": "Anda memiliki budget pas-pasan atau mencari HP Android dengan spesifikasi hardware maksimal di kelasnya.",
+      "specs": {
+        "Layar": "Super Retina XDR OLED",
+        "Chipset": "Apple A16 Bionic",
+        "Kamera Utama": "48 MP",
+        "Konektivitas": "USB-C",
+        "OS": "iOS"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "infinix-note-60-ultra",
+      "title": "Review Infinix Note 60 Ultra: HP 12 Juta Desain Mewah Pininfarina",
+      "productName": "Infinix Note 60 Ultra",
+      "brand": "Infinix",
+      "category": "flagship",
+      "priceIdr": 12000000,
+      "priceLabel": "~Rp 12 jt",
+      "score": 8.2,
+      "verdictBadge": "Sultan Edition",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-04-21",
+      "youtubeUrl": "https://www.youtube.com/watch?v=G1TRm2B-h1M",
+      "youtubeTitle": "99% orang bakal anggep HP ini absurd (termasuk saya)",
+      "image": "infinix-note-60-ultra.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Infinix Note 60 Ultra",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DInfinix%2520Note%252060%2520Ultra%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_infinixnote6",
+      "subId": "webapp_gadgetku_flagship_infinixnote6",
+      "tldr": "Infinix Note 60 Ultra hadir mengejutkan di harga 12 juta rupiah dengan desain mewah hasil kolaborasi Pininfarina dan fitur kelas atas untuk pengguna enthusiast.",
+      "highlights": [
+        "Desain bodi mewah hasil rancangan studio desain Italia Pininfarina",
+        "Paket penjualan spesial dengan bonus kuota XL eSIM hingga 600GB setahun",
+        "Kamera utama beresolusi tinggi 200MP untuk perekaman video dan foto tajam",
+        "Kapasitas baterai besar 7000mAh dengan bodi yang tetap ergonomis",
+        "Dukungan fitur kelas flagship dengan performa mesin kelas berat"
+      ],
+      "pros": [
+        "Desain eksklusif dan mewah yang sangat berbeda dari lini Note biasa",
+        "Kapasitas RAM dan storage jumbo khas kelas atas",
+        "Kualitas layar tajam serta sektor audio yang asik didengar"
+      ],
+      "cons": [
+        "Harga melompat jauh dibanding seri Note reguler yang biasanya terjangkau",
+        "Beberapa elemen spesifikasi terasa mirip dengan ponsel di kelas harga lebih rendah"
+      ],
+      "buyIf": "Anda fans berat Infinix yang ingin merasakan pengalaman HP flagship dengan desain kolaborasi eksklusif dan anggaran berlebih.",
+      "skipIf": "Anda mencari nilai value for money terbaik karena lini Note biasanya menawarkan harga yang jauh lebih ramah di kantong.",
+      "specs": {
+        "chipset": "Flagship Performance",
+        "camera": "200MP Main Camera",
+        "battery": "7000mAh",
+        "connectivity": "XL eSIM Support",
+        "design": "Design by Pininfarina"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "macbook-neo",
+      "title": "Review MacBook Neo: Laptop Termurah Apple Harga 10 Juta",
+      "productName": "MacBook Neo",
+      "brand": "Apple",
+      "category": "midrange",
+      "priceIdr": 10000000,
+      "priceLabel": "~Rp 10 jt",
+      "score": 8.5,
+      "verdictBadge": "Windows Killer",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-04-16",
+      "youtubeUrl": "https://www.youtube.com/watch?v=MBRtCiE7-v8",
+      "youtubeTitle": "Laptop murah bagus justru dari Apple - Macbook Neo",
+      "image": "macbook-neo.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: MacBook Neo",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DMacBook%2520Neo%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_macbookneo",
+      "subId": "webapp_gadgetku_midrange_macbookneo",
+      "tldr": "MacBook Neo adalah laptop termurah Apple seharga sekitar 10 juta rupiah yang menawarkan build quality kokoh dan performa handal untuk pelajar.",
+      "highlights": [
+        "Ditenagai oleh prosesor Apple A18 Pro yang efisien",
+        "Menggunakan bodi aluminium dengan build quality mewah",
+        "Dilengkapi layar retina berukuran 13 inci dengan kecerahan 500 nits",
+        "Sistem speaker berkualitas tinggi yang terbaik di kelasnya",
+        "Mendukung ekosistem Apple dengan harga lebih terjangkau"
+      ],
+      "pros": [
+        "Kualitas build premium berbahan aluminium yang kokoh",
+        "Keyboard dan touchpad sangat nyaman digunakan",
+        "Kualitas audio speaker sangat memukau dan jernih"
+      ],
+      "cons": [
+        "Keyboard tidak memiliki lampu latar (backlit)",
+        "Pilihan port sangat terbatas dan lambat",
+        "Varian dasar hanya dibekali RAM 8GB dan penyimpanan terbatas"
+      ],
+      "buyIf": "Anda mencari laptop Apple berharga terjangkau untuk kebutuhan kerja harian, mengetik, dan kuliah.",
+      "skipIf": "Anda membutuhkan performa kelas berat untuk gaming atau editing video profesional, serta port konektivitas yang lengkap.",
+      "specs": {
+        "display": "13 inci Retina Display 60Hz",
+        "processor": "Apple A18 Pro",
+        "ram": "8GB",
+        "storage": "256GB / 512GB SSD",
+        "battery": "36 Wh",
+        "ports": "2x USB-C, 3.5mm Headphone Jack"
       },
       "featured": false,
       "status": "publish"
