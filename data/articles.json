@@ -1,7 +1,7 @@
 {
-  "lastSyncedAt": "2026-12-30T08:29:50.092Z",
+  "lastSyncedAt": "2026-12-30T08:58:08.800Z",
   "source": "csv",
-  "autoBatchSize": 3,
+  "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
   "footerText": "Ringkasan Review Gadget Terbaru — Padat, Jujur, Informatif",
   "seoSettings": {
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 50,
+  "totalArticles": 55,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -2506,6 +2506,261 @@
         "Main Camera": "50 MP dengan OIS + 8 MP ultrawide",
         "Front Camera": "20 MP",
         "OS": "HyperOS"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "samsung-galaxy-s26-ultra",
+      "title": "Review Samsung Galaxy S26 Ultra: Layar Privasi dan Performa",
+      "productName": "Samsung Galaxy S26 Ultra",
+      "brand": "Samsung",
+      "category": "flagship",
+      "priceIdr": 23400000,
+      "priceLabel": "~Rp 23,4 jt",
+      "score": 8.8,
+      "verdictBadge": "Sangat Direkomendasikan",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-03-31",
+      "youtubeUrl": "https://www.youtube.com/watch?v=q7Ura_0SwA0",
+      "youtubeTitle": "Saya pake HP TERBAIK Samsung selama 30 hari - Review Galaxy S26 Ultra!",
+      "image": "samsung-galaxy-s26-ultra.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Samsung Galaxy S26 Ultra",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520S26%2520Ultra%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_samsunggalax",
+      "subId": "webapp_gadgetku_flagship_samsunggalax",
+      "tldr": "Samsung Galaxy S26 Ultra menawarkan inovasi Privacy Display yang unik dan performa flagship kencang, meski harga pasarannya turun jauh dari rilis.",
+      "highlights": [
+        "Fitur Privacy Display canggih yang menggelapkan layar dari sudut pandang samping secara manual atau otomatis.",
+        "Didukung S Pen ikonik langsung di dalam bodinya untuk produktivitas dan mencatat.",
+        "Ditenagai chipset Snapdragon terbaru yang sangat kencang untuk gaming dan multitasking.",
+        "Peningkatan kecepatan pengisian daya hingga 60 Watt meski kepala charger dijual terpisah.",
+        "Kamera andal dengan bukaan lensa lebih besar untuk performa minim cahaya yang lebih bersih."
+      ],
+      "pros": [
+        "Inovasi layar privasi bawaan yang sangat fungsional untuk menjaga kerahasiaan konten.",
+        "Performa mesin kelas atas yang konsisten dengan suhu stabil dan fitur OneUI yang kaya.",
+        "Ketersediaan ekosistem aksesoris dan casing pihak ketiga yang sangat melimpah."
+      ],
+      "cons": [
+        "Harga resmi saat rilis tergolong mengecoh karena harga pasaran online turun lebih murah.",
+        "Daya tahan baterai tergolong aman standar tanpa lonjakan kapasitas masif dibanding kompetitor.",
+        "Hilangnya fungsi Bluetooth pada S Pen seperti generasi sebelumnya."
+      ],
+      "buyIf": "Anda mencari ponsel flagship dengan fitur privasi layar terbaik, S Pen bawaan, dan performa tinggi tanpa kompromi.",
+      "skipIf": "Anda mengharapkan inovasi kamera revolusioner instan atau kapasitas baterai super besar ala ponsel Tiongkok.",
+      "specs": {
+        "Layar": "Privacy Display dengan sudut pandang sempit opsional",
+        "Chipset": "Snapdragon 8 Elite Gen 54 Galaxy",
+        "RAM": "12 GB / 16 GB",
+        "Penyimpanan": "256 GB / 512 GB / 1 TB",
+        "Pengisian Daya": "60 Watt fast charging",
+        "Fitur Utama": "S Pen bawaan, OneUI terbaru, anti-reflective coating"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "samsung-galaxy-a07",
+      "title": "Rekomendasi HP Terbaik Lebaran: Pilih Seri 2025 atau 2026?",
+      "productName": "Samsung Galaxy A07",
+      "brand": "Samsung",
+      "category": "budget",
+      "priceIdr": 1500000,
+      "priceLabel": "~Rp 1,5 jt",
+      "score": 8.5,
+      "verdictBadge": "Sangat Worth It",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-03-12",
+      "youtubeUrl": "https://www.youtube.com/watch?v=inxAsh4Gaa8",
+      "youtubeTitle": "Rekomendasi HP TERBAIK buat LEBARAN 2026!",
+      "image": "samsung-galaxy-a07.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Samsung Galaxy A07",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520A07%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_samsunggalax",
+      "subId": "webapp_gadgetku_budget_samsunggalax",
+      "tldr": "Mending beli HP keluaran tahun lalu karena harga lebih stabil dan wajar, kecuali Anda menemukan HP 2026 dengan harga promo yang menarik.",
+      "highlights": [
+        "Menyarankan pembelian HP keluaran tahun sebelumnya karena harga lebih stabil di tengah kenaikan harga global.",
+        "Kenaikan harga HP keluaran terbaru dipicu oleh faktor dolar, inflasi, dan pasokan RAM yang menipis.",
+        "Samsung Galaxy A07 menjadi juara di kelas harga di bawah Rp1,5 juta dengan prosesor Helio G99.",
+        "HP keluaran terbaru hanya disarankan jika tidak masalah dengan kenaikan harga atau berhasil mendapatkan harga promo.",
+        "Beberapa HP baru seperti iQOO 15R tetap menawarkan value yang sangat baik di kisaran harga 7 jutaan."
+      ],
+      "pros": [
+        "Stok HP keluaran tahun lalu masih stabil dan menawarkan value for money lebih baik",
+        "Performa prosesor handal di kelas harganya seperti pada Samsung Galaxy A07",
+        "Beberapa pilihan HP baru tetap memiliki kenaikan harga yang wajar dan sepadan dengan upgrade"
+      ],
+      "cons": [
+        "Sebagian besar HP keluaran terbaru mengalami lonjakan harga yang cukup drastis",
+        "Kenaikan harga dipengaruhi faktor eksternal seperti nilai tukar dolar dan inflasi",
+        "Ketersediaan stok HP keluaran tahun lalu semakin menipis seiring berjalannya waktu"
+      ],
+      "buyIf": "Anda ingin mendapatkan HP dengan spesifikasi maksimal dan harga paling rasional di pasaran.",
+      "skipIf": "Anda mengincar model terbaru tanpa peduli lonjakan harga atau ketersediaan stok tahun lalu.",
+      "specs": {
+        "Processor": "MediaTek Helio G99",
+        "RAM": "Sesuai Varian",
+        "Storage": "Sesuai Varian",
+        "Kategori": "Budget Smartphone"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "realme-16-pro-plus",
+      "title": "Review realme 16 Pro Plus: Unik, Kamera Apik, Baterai Badak",
+      "productName": "realme 16 Pro Plus",
+      "brand": "realme",
+      "category": "midrange",
+      "priceIdr": 8990000,
+      "priceLabel": "~Rp 9 jt",
+      "score": 8.5,
+      "verdictBadge": "Layak Dipertimbangkan",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-03-10",
+      "youtubeUrl": "https://www.youtube.com/watch?v=vgq19DxhTVk",
+      "youtubeTitle": "Sering sering bikin HP unik begini, realme! - realme 16 Pro+",
+      "image": "realme-16-pro-plus.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: realme 16 Pro Plus",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3Drealme%252016%2520Pro%2520Plus%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_realme16prop",
+      "subId": "webapp_gadgetku_midrange_realme16prop",
+      "tldr": "realme 16 Pro Plus dibanderol Rp8.990.000 dengan desain unik dan baterai badak 7000 mAh. Cocok untuk pencari kamera fleksibel dan memori besar.",
+      "highlights": [
+        "Desain bodi unik kolaborasi desainer Jepang dengan material silikon organik ramah lingkungan",
+        "Konfigurasi kamera lengkap dengan sensor utama 200MP OIS dan telefoto 50MP OIS",
+        "Kapasitas baterai monster 7100 mAh didukung pengisian cepat 80W",
+        "Kombinasi RAM besar 12GB dan memori internal 512GB UFS 3.1",
+        "Antarmuka realme UI 7 berbasis Android 16 dengan berbagai fitur AI menarik"
+      ],
+      "pros": [
+        "Desain bodi anti-mainstream dengan build quality yang nyaman digenggam",
+        "Kemampuan kamera utama dan telefoto sangat bisa diandalkan untuk berbagai skenario",
+        "Daya tahan baterai luar biasa awet untuk penggunaan seharian penuh"
+      ],
+      "cons": [
+        "Performa chipset Snapdragon 7 Gen 4 terasa biasa saja di kelas harganya",
+        "Belum mendukung fitur eSIM dan tidak ada wireless charging",
+        "Kualitas motor haptic getar terasa murah dan kurang bertenaga"
+      ],
+      "buyIf": "Anda mencari smartphone dengan desain unik, baterai super besar, kamera handal, serta memori internal yang sangat luas.",
+      "skipIf": "Anda membutuhkan performa gaming kelas berat teratas, fitur lengkap seperti eSIM, atau motor haptic berkualitas tinggi.",
+      "specs": {
+        "Layar": "6.8 inci AMOLED, 1.5K, 144Hz, Corning Gorilla Glass 7i",
+        "Chipset": "Qualcomm Snapdragon 7 Gen 4",
+        "RAM": "12GB LPDDR5X",
+        "Storage": "512GB UFS 3.1",
+        "Kamera Belakang": "200MP utama (OIS) + 50MP telefoto (OIS) + 8MP ultrawide",
+        "Kamera Depan": "50MP",
+        "Baterai": "7100 mAh dengan 80W charging",
+        "Sistem Operasi": "realme UI 7 berbasis Android 16"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "vivo-v70",
+      "title": "Review vivo V70 Indonesia: Upgrade Mewah Performa Tangguh",
+      "productName": "vivo V70",
+      "brand": "vivo",
+      "category": "flagship",
+      "priceIdr": 7500000,
+      "priceLabel": "~Rp 7,5 jt",
+      "score": 8.7,
+      "verdictBadge": "Sangat Worth It",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-03-09",
+      "youtubeUrl": "https://www.youtube.com/watch?v=adRd31JyU_s",
+      "youtubeTitle": "V Series tapi rasa flagship 😵‍💫 - Review vivo V70 Indonesia!",
+      "image": "vivo-v70.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: vivo V70",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3Dvivo%2520V70%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_vivov70",
+      "subId": "webapp_gadgetku_flagship_vivov70",
+      "tldr": "vivo V70 hadir sebagai penyempurna V60 dengan desain ala flagship, material metal, eSIM, dan storage UFS 4.1. Sangat layak dibeli untuk pengguna yang mencari estetika premium.",
+      "highlights": [
+        "Desain bodi baru menggunakan rangka metal keras dengan ukuran lebih ringkas dan layar flat beresolusi 1,5K.",
+        "Peningkatan signifikan pada sektor memori menggunakan tipe penyimpanan UFS 4.1 yang jauh lebih cepat.",
+        "Sudah mendapatkan dukungan fitur eSIM yang sangat membantu untuk kebutuhan traveling maupun nomor digital.",
+        "Kamera utama dan telefoto ZEISS 50 megapiksel dengan kemampuan zoom dan stabilisasi video 4K 60fps.",
+        "Kapasitas baterai besar 6500 mAh yang didukung pengisian daya cepat 90 watt."
+      ],
+      "pros": [
+        "Build quality terasa sangat mewah berkat frame metal dan varian warna menarik seperti sandalwood brown.",
+        "Performa penyimpanan data sangat ngebut berkat UFS 4.1 dan sudah mendukung eSIM.",
+        "Daya tahan baterai sangat awet seharian penuh dengan pengisian daya yang cepat."
+      ],
+      "cons": [
+        "Kualitas lensa ultrawide masih tertinggal di 8 megapiksel dengan detail yang menurun saat dizoom.",
+        "Kualitas speaker masih terasa cempreng dengan treble yang terlalu tinggi.",
+        "Motor haptic atau getaran masih terasa kurang mantap di kelasnya."
+      ],
+      "buyIf": "Anda mencari ponsel kelas menengah atas dengan desain mewah ala flagship, material metal, dukungan eSIM, serta baterai badak.",
+      "skipIf": "Anda sudah menggunakan vivo V60 dan hanya mengincar performa chipset murni karena dapur pacunya masih identik.",
+      "specs": {
+        "Layar": "Flat 6.59 inci, Resolusi 1.5K",
+        "Chipset": "Qualcomm Snapdragon 74",
+        "RAM": "12 GB LPDDR5X",
+        "Storage": "256 GB UFS 4.1",
+        "Kamera Belakang": "50 MP Utama (OIS) + 50 MP Telefoto (OIS) + 8 MP Ultrawide",
+        "Kamera Depan": "50 MP",
+        "Baterai": "6500 mAh, 90W Fast Charging",
+        "Fitur": "eSIM, Metal Frame, Origin OS"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "xiaomi-17",
+      "title": "Review Xiaomi 17 Indonesia: HP Compact Flagship Leica",
+      "productName": "Xiaomi 17",
+      "brand": "Xiaomi",
+      "category": "flagship",
+      "priceIdr": 14999000,
+      "priceLabel": "~Rp 15 jt",
+      "score": 8.5,
+      "verdictBadge": "Compact Flagship Berkelas",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-03-06",
+      "youtubeUrl": "https://www.youtube.com/watch?v=TY25tT_9Xxo",
+      "youtubeTitle": "Rp14.999 JUTA 🥶!!! Unboxing Xiaomi 17 Indonesia!",
+      "image": "xiaomi-17.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Xiaomi 17",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DXiaomi%252017%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_xiaomi17",
+      "subId": "webapp_gadgetku_flagship_xiaomi17",
+      "tldr": "Xiaomi 17 hadir sebagai HP compact flagship berharga mulai Rp14.999.000 dengan kamera Leica dan performa kencang, cocok untuk investasi jangka panjang.",
+      "highlights": [
+        "Ditenagai chipset Snapdragon 8 Elite Gen 5 yang bertenaga untuk kelas ukurannya.",
+        "Kamera utama, tele, dan ultrawide beresolusi 50 megapiksel dengan racikan Leica.",
+        "Bodi ringkas dengan layar LTPO OLED 6,3 inci beresolusi 1,5K dan refresh rate adaptif.",
+        "Kapasitas baterai meningkat signifikan menjadi 6330 mAh dengan pengisian 100W.",
+        "Antarmuka bersih dari iklan aplikasi bawaan dengan jaminan update software panjang."
+      ],
+      "pros": [
+        "Desain bodi compact dan ergonomis dengan sertifikasi IP68 tahan air.",
+        "Kualitas foto dan video khas Leica yang sinematik serta detail tinggi.",
+        "Daya tahan baterai lebih awet dibanding pendahulunya serta dukungan fast charging ngebut."
+      ],
+      "cons": [
+        "Kenaikan harga sekitar 3 juta rupiah dibanding generasi sebelumnya terasa cukup signifikan.",
+        "Performa gaming mengalami penurunan sedikit akibat suhu bodi yang cepat hangat di ukuran kecil."
+      ],
+      "buyIf": "Anda mencari HP flagship berukuran kecil dengan kamera Leica berkualitas tinggi untuk penggunaan jangka panjang.",
+      "skipIf": "Anda sering mengganti HP setiap tahun atau keberatan dengan kenaikan harga yang cukup tinggi.",
+      "specs": {
+        "Layar": "LTPO OLED 6,3 inci, 1,5K, 120Hz",
+        "Chipset": "Snapdragon 8 Elite Gen 5",
+        "RAM": "12 GB",
+        "Memori Internal": "256 GB / 512 GB",
+        "Kamera Belakang": "Triple 50 MP (Utama, Telephoto, Ultrawide) dengan Leica",
+        "Kamera Depan": "Resolusi tinggi dengan dukungan perekaman 4K 60fps",
+        "Baterai": "6330 mAh",
+        "Pengisian Daya": "100W HyperCharge, 50W Wireless Charging",
+        "Sistem Operasi": "Xiaomi HyperOS",
+        "Fitur Lain": "IP68, NFC, Dual Nano SIM, Speaker Stereo"
       },
       "featured": false,
       "status": "publish"
