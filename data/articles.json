@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-30T21:18:05.370Z",
+  "lastSyncedAt": "2026-12-30T22:17:53.519Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 65,
+  "totalArticles": 66,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -3259,6 +3259,55 @@
         "battery": "6000 mAh",
         "charging": "33 watt",
         "os": "Xiaomi HyperOS"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "infinix-note-edge",
+      "title": "Review Infinix Note Edge: HP 3 Jutaan Rasa iPhone Tipis",
+      "productName": "Infinix Note Edge",
+      "brand": "Infinix",
+      "category": "midrange",
+      "priceIdr": 3500000,
+      "priceLabel": "~Rp 3,5 jt",
+      "score": 8,
+      "verdictBadge": "Layak Dipertimbangkan",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-01-24",
+      "youtubeUrl": "https://www.youtube.com/watch?v=nrjGNEZoPxI",
+      "youtubeTitle": "Rp3 Jutaan rasa iPhone - Unboxing Infinix Note Edge!",
+      "image": "infinix-note-edge.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Infinix Note Edge",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DInfinix%2520Note%2520Edge%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_infinixnotee",
+      "subId": "webapp_gadgetku_midrange_infinixnotee",
+      "tldr": "Infinix Note Edge hadir dengan harga sekitar Rp3,5 juta, menawarkan bodi super tipis, baterai jumbo 6500 mAh, dan UI mirip iPhone.",
+      "highlights": [
+        "HP baterai 6500 mAh tertipis dengan ketebalan hanya 7,2 mm",
+        "Ditenagai chipset MediaTek Dimensity 7100 5G pertama di dunia",
+        "Antarmuka XOS 16 yang sangat terinspirasi dari estetika iOS",
+        "Layar AMOLED lengkung (curve) beresolusi 1,5K dengan refresh rate 120 Hz",
+        "Mendapatkan jaminan update software hingga 3 tahun dan security patch 5 tahun"
+      ],
+      "pros": [
+        "Desain bodi sangat tipis dan ringan untuk ukuran baterai 6500 mAh",
+        "Kelengkapan dalam kotak penjualan mewah termasuk casing berkualitas tinggi",
+        "Kualitas audio speaker stereo racikan JBL yang kencang dan jernih"
+      ],
+      "cons": [
+        "Fitur transfer file antar perangkat (instant transfer) belum stabil",
+        "Hasil foto dalam kondisi cahaya terang terkadang kurang seimbang dynamic range-nya"
+      ],
+      "buyIf": "Anda mencari HP kelas menengah dengan baterai jumbo, bodi tipis, dan menyukai tampilan UI ala iOS.",
+      "skipIf": "Anda mengutamakan performa gaming kelas berat yang stabil atau membutuhkan ketahanan bodi tinggi dengan sertifikasi IP rating maksimal.",
+      "specs": {
+        "Layar": "AMOLED 6,78 inci, 1,5K, 120 Hz, Curved",
+        "Chipset": "MediaTek Dimensity 7100 5G",
+        "RAM / Storage": "8 GB / 256 GB",
+        "Kamera Utama": "50 Megapixel",
+        "Baterai": "6500 mAh, Fast Charging 45W",
+        "OS": "XOS 16 berbasis Android"
       },
       "featured": false,
       "status": "publish"
