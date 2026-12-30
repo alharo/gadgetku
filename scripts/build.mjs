@@ -10,6 +10,7 @@ const DATA_DIR = path.join(ROOT_DIR, 'data');
 
 const IMG_W = 800;
 const IMG_H = 450;
+const HOME_PAGE_SIZE = 12;
 const RUPIAH_FMT = new Intl.NumberFormat('id-ID');
 
 function esc(value) {
@@ -147,6 +148,7 @@ function renderLayout({
   afterFooter = '',
   assetVersions,
   telemetryMeta = null,
+  headExtra = '',
 }) {
   const canonicalUrl = `${config.siteUrl}${canonicalPath}`;
   const ogImgUrl = canonicalImgUrl(config, ogImage);
@@ -187,7 +189,7 @@ function renderLayout({
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
-  <link rel="canonical" href="${esc(canonicalUrl)}">${alternateLinks}
+  <link rel="canonical" href="${esc(canonicalUrl)}">${alternateLinks}${headExtra}
   <link rel="icon" type="image/svg+xml" href="${favicon}">
   ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">'}
   ${gscToken ? `<meta name="google-site-verification" content="${esc(gscToken)}">` : ''}
@@ -350,6 +352,85 @@ function renderArticleCard(a, { priority = false, headingTag = 'h2', assetVersio
   </article>`;
 }
 
+function renderWorthItShelf(articles, assetVersions) {
+  const topPicks = [...articles]
+    .sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || String(b.videoDate || '').localeCompare(String(a.videoDate || '')))
+    .slice(0, 6);
+  if (topPicks.length === 0) return '';
+
+  return `<section id="worth-shelf" class="worth-shelf" aria-roledescription="carousel" aria-label="Pilihan Gadget Paling Worth It">
+      <div class="shelf-head">
+        <div>
+          <span class="shelf-kicker">Skor Tertinggi</span>
+          <h2>Pilihan Worth It</h2>
+        </div>
+        <div class="shelf-controls">
+          <button type="button" class="shelf-btn" data-shelf-dir="prev" aria-label="Pilihan sebelumnya" disabled>&lsaquo;</button>
+          <button type="button" class="shelf-btn" data-shelf-dir="next" aria-label="Pilihan berikutnya">&rsaquo;</button>
+        </div>
+      </div>
+      <div class="shelf-track" tabindex="0" role="group" aria-label="Daftar pilihan worth it">
+        ${topPicks
+          .map((a, idx) => {
+            const imgPriority = idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"';
+            return `<article class="card shelf-card" role="group" aria-roledescription="slide" aria-label="${idx + 1} dari ${topPicks.length}">
+          <img src="${esc(imgSrc(a.image, assetVersions))}" alt="${esc(a.imageAlt)}" width="${IMG_W}" height="${IMG_H}" ${imgPriority}>
+          <header>
+            <div class="badges">
+              <span class="badge badge-score">${a.score.toFixed(1)}/10</span>
+              ${a.verdictBadge ? `<span class="badge badge-verdict">${esc(a.verdictBadge)}</span>` : ''}
+            </div>
+            <h3><a class="card-link" href="/review/${esc(a.slug)}">${esc(a.productName)}</a></h3>
+          </header>
+          <footer>
+            <span class="price-tag">${esc(a.priceLabel)}</span>
+            <a class="btn btn-primary btn-sm" href="${esc(a.affiliateUrl)}" target="_blank" rel="sponsored nofollow noopener noreferrer" data-affiliate-link="true" data-slug="${esc(a.slug)}" data-sub-id="${esc(a.subId)}" data-category="${esc(a.category)}">Cek Shopee</a>
+          </footer>
+        </article>`;
+          })
+          .join('\n        ')}
+      </div>
+      <p id="shelf-status" class="sr-only" role="status" aria-live="polite"></p>
+    </section>`;
+}
+
+function renderPagerNav(currentPage, totalPages) {
+  if (totalPages <= 1) return '';
+  const pageHref = (p) => (p <= 1 ? '/' : `/halaman/${p}`);
+  const links = [];
+  if (currentPage > 1) {
+    links.push(`<a class="pager-link" href="${pageHref(currentPage - 1)}" rel="prev">&lsaquo; Sebelumnya</a>`);
+  }
+  for (let p = 1; p <= totalPages; p += 1) {
+    const active = p === currentPage ? ' aria-current="page"' : '';
+    links.push(`<a class="pager-link" href="${pageHref(p)}"${active}>${p}</a>`);
+  }
+  if (currentPage < totalPages) {
+    links.push(`<a class="pager-link" href="${pageHref(currentPage + 1)}" rel="next">Berikutnya &rsaquo;</a>`);
+  }
+  return `<nav id="pager-nav" class="pager-nav" aria-label="Halaman arsip review">
+        ${links.join('\n        ')}
+      </nav>`;
+}
+
+function renderCategoryExplorer(config, articles) {
+  return `<section class="cat-explore" aria-labelledby="cat-explore-heading">
+      <h2 id="cat-explore-heading">Jelajah Berdasarkan Kategori</h2>
+      <div class="cat-explore-grid">
+        ${config.categories
+          .map((c) => {
+            const cnt = articles.filter((a) => a.category === c.slug).length;
+            const desc = c.description || `Ringkasan review gadget kategori ${c.name}.`;
+            return `<a class="cat-explore-card" href="/kategori/${esc(c.slug)}">
+          <div class="cat-explore-top"><span>${esc(c.name)}</span><span class="cat-explore-count">${cnt}</span></div>
+          <p class="cat-explore-desc">${esc(desc)}</p>
+        </a>`;
+          })
+          .join('\n        ')}
+      </div>
+    </section>`;
+}
+
 function renderMatrixTable(items, captionId, captionText) {
   const minPrice = Math.min(...items.map((a) => a.priceIdr));
   const maxScore = Math.max(...items.map((a) => a.score));
@@ -415,7 +496,15 @@ async function copyAssets() {
   await fs.mkdir(path.join(DIST_DIR, 'assets', 'images'), { recursive: true });
   await fs.mkdir(path.join(DIST_DIR, 'data'), { recursive: true });
 
-  await copyWithHash(path.join(SRC_DIR, 'styles', 'main.css'), path.join(DIST_DIR, 'assets', 'css', 'main.css'), '/assets/css/main.css', versions);
+  const cssOut = path.join(DIST_DIR, 'assets', 'css', 'main.css');
+  await esbuild({
+    entryPoints: [path.join(SRC_DIR, 'styles', 'main.css')],
+    bundle: false,
+    minify: true,
+    outfile: cssOut,
+  });
+  const cssBuf = await fs.readFile(cssOut);
+  versions.set('/assets/css/main.css', crypto.createHash('sha256').update(cssBuf).digest('hex').slice(0, 8));
   await copyWithHash(path.join(SRC_DIR, 'styles', 'dashboard.css'), path.join(DIST_DIR, 'assets', 'css', 'dashboard.css'), '/assets/css/dashboard.css', versions);
 
   const appOut = path.join(DIST_DIR, 'assets', 'js', 'app.js');
@@ -428,6 +517,17 @@ async function copyAssets() {
   });
   const appBuf = await fs.readFile(appOut);
   versions.set('/assets/js/app.js', crypto.createHash('sha256').update(appBuf).digest('hex').slice(0, 8));
+
+  const rvOut = path.join(DIST_DIR, 'assets', 'js', 'review-view.js');
+  await esbuild({
+    entryPoints: [path.join(SRC_DIR, 'scripts', 'review-view.js')],
+    bundle: false,
+    minify: true,
+    target: 'es2020',
+    outfile: rvOut,
+  });
+  const rvBuf = await fs.readFile(rvOut);
+  versions.set('/assets/js/review-view.js', crypto.createHash('sha256').update(rvBuf).digest('hex').slice(0, 8));
 
   const dashOut = path.join(DIST_DIR, 'assets', 'js', 'dashboard.js');
   await esbuild({
@@ -496,11 +596,10 @@ async function build() {
           buyIf: a.buyIf,
           skipIf: a.skipIf,
           specs: a.specs,
+          featured: Boolean(a.featured),
           status: a.status,
         })),
-      },
-      null,
-      2
+      }
     )}\n`,
     'utf8'
   );
@@ -566,6 +665,10 @@ async function build() {
       ? heroTitle
       : `${heroTitle} | ${config.siteName}`
     : `${config.siteName} — Review Gadget Terbaru Ringkas & Ringan`;
+  const totalPages = Math.max(1, Math.ceil(articles.length / HOME_PAGE_SIZE));
+  const firstPageArticles = articles.slice(0, HOME_PAGE_SIZE);
+  const remainingCount = Math.max(0, articles.length - firstPageArticles.length);
+
   const homeBody = `
     <section class="hero">
       <div class="container">
@@ -575,6 +678,8 @@ async function build() {
     </section>
 
     <section class="container">
+      ${renderWorthItShelf(articles, assetVersions)}
+
       <div class="controls" role="region" aria-label="Filter review gadget">
         <div class="search-row">
           <label for="filter-search" class="sr-only">Cari review gadget</label>
@@ -597,19 +702,26 @@ async function build() {
             .join('\n          ')}
         </div>
         <div class="meta-row">
-          <span id="results-count" aria-live="polite">${articles.length} dari ${articles.length} review</span>
+          <span id="results-count" aria-live="polite">Menampilkan ${firstPageArticles.length} dari ${articles.length} review</span>
           <span>Ketuk <strong>Bandingkan</strong> (maks. 3 HP)</span>
         </div>
       </div>
 
-      <div id="feed-grid" class="feed-grid">
-        ${articles.map((a, idx) => renderArticleCard(a, { priority: idx === 0, headingTag: 'h2', assetVersions })).join('\n        ')}
+      <div id="feed-grid" class="feed-grid" data-paged="1" data-page-size="${HOME_PAGE_SIZE}" data-total="${articles.length}">
+        ${firstPageArticles.map((a) => renderArticleCard(a, { priority: false, headingTag: 'h2', assetVersions })).join('\n        ')}
       </div>
 
       <div id="empty-state" class="empty-state" hidden>
         <p style="margin-bottom:0.65rem;">Tidak ada review yang cocok dengan pencarianmu.</p>
         <button type="button" id="filter-reset" class="btn btn-secondary btn-sm">Tampilkan Semua</button>
       </div>
+
+      <div id="feed-more-bar" class="feed-more-bar"${remainingCount === 0 && totalPages <= 1 ? ' hidden' : ''}>
+        <button type="button" id="load-more-btn" class="btn btn-secondary"${remainingCount === 0 ? ' hidden' : ''}>Muat ${Math.min(HOME_PAGE_SIZE, remainingCount)} Review Berikutnya (${remainingCount} tersisa)</button>
+        ${renderPagerNav(1, totalPages)}
+      </div>
+
+      ${renderCategoryExplorer(config, articles)}
     </section>
   `;
 
@@ -645,6 +757,7 @@ async function build() {
       ogImageAlt: articles[0]?.imageAlt || config.siteName,
       assetVersions,
       telemetryMeta,
+      headExtra: totalPages > 1 ? `\n  <link rel="next" href="${esc(config.siteUrl)}/halaman/2">` : '',
       jsonLd: [
         organizationLd(config),
         {
@@ -1006,6 +1119,81 @@ async function build() {
       })
     );
     addUrl(`/kategori/${c.slug}`, '0.8', 'daily', { lastmod: newestDate });
+  }
+
+  // 2c. Static Archive Pagination Pages (dist/halaman/<p>/index.html for p >= 2)
+  for (let p = 2; p <= totalPages; p += 1) {
+    const startZero = (p - 1) * HOME_PAGE_SIZE;
+    const pageItems = articles.slice(startZero, startZero + HOME_PAGE_SIZE);
+    const startIdx = startZero + 1;
+    const endIdx = startZero + pageItems.length;
+    const pageCrumbs = [
+      { name: 'Beranda', path: '/' },
+      { name: `Halaman ${p}`, path: `/halaman/${p}` },
+    ];
+    const newestPageDate = pageItems.map((a) => a.videoDate).filter(isIsoDate).sort().reverse()[0] || syncDate;
+    const prevHref = p === 2 ? `${config.siteUrl}/` : `${config.siteUrl}/halaman/${p - 1}`;
+    const nextHref = p < totalPages ? `${config.siteUrl}/halaman/${p + 1}` : '';
+    const headExtra = `\n  <link rel="prev" href="${esc(prevHref)}">${nextHref ? `\n  <link rel="next" href="${esc(nextHref)}">` : ''}`;
+
+    const pageBody = `
+      <div class="container">
+        ${renderBreadcrumbs(pageCrumbs)}
+        <section class="hero" style="padding-top:0.5rem;">
+          <h1>Arsip Review Gadget — Halaman ${p}</h1>
+          <p class="hero-sub">Menampilkan review ke-${startIdx} sampai ${endIdx} dari total ${articles.length} review.</p>
+        </section>
+
+        <div id="feed-grid" class="feed-grid">
+          ${pageItems.map((a, idx) => renderArticleCard(a, { priority: idx === 0, headingTag: 'h2', assetVersions })).join('\n          ')}
+        </div>
+
+        <div class="feed-more-bar">
+          ${renderPagerNav(p, totalPages)}
+        </div>
+
+        ${renderCategoryExplorer(config, articles)}
+      </div>
+    `;
+
+    const pageCollectionLd = {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: `Arsip Review Gadget Halaman ${p} — ${config.siteName}`,
+      description: `Daftar ringkasan review gadget terbaru halaman ${p} dari ${totalPages} di ${config.siteName}: skor ringkas, plus-minus jujur, estimasi harga, dan link toko resmi.`,
+      url: `${config.siteUrl}/halaman/${p}`,
+      inLanguage: 'id-ID',
+      isPartOf: { '@id': `${config.siteUrl}/#website` },
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: pageItems.length,
+        itemListElement: pageItems.map((a, idx) => ({
+          '@type': 'ListItem',
+          position: startIdx + idx,
+          name: a.productName,
+          url: `${config.siteUrl}/review/${a.slug}`,
+        })),
+      },
+    };
+
+    await writePage(
+      `halaman/${p}/index.html`,
+      renderLayout({
+        config,
+        title: `Arsip Review Gadget Halaman ${p} | ${config.siteName}`,
+        description: `Daftar ringkasan review gadget terbaru halaman ${p} dari ${totalPages} di ${config.siteName}: skor ringkas, plus-minus jujur, estimasi harga, dan link toko resmi.`,
+        canonicalPath: `/halaman/${p}`,
+        currentNav: 'home',
+        ogImage: pageItems[0]?.image || articles[0]?.image || 'iqoo-16.webp',
+        ogImageAlt: pageItems[0]?.imageAlt || `Arsip Review Gadget Halaman ${p}`,
+        assetVersions,
+        telemetryMeta,
+        headExtra,
+        jsonLd: [organizationLd(config), pageCollectionLd, breadcrumbJsonLd(config, pageCrumbs)],
+        body: pageBody,
+      })
+    );
+    addUrl(`/halaman/${p}`, '0.6', 'daily', { lastmod: newestPageDate });
   }
 
   // 3. Comparison Hub (dist/bandingkan/index.html)
@@ -1755,6 +1943,7 @@ async function build() {
       noindex: true,
       assetVersions,
       telemetryMeta,
+      headExtra: `\n  <script src="${esc(assetUrl('/assets/js/review-view.js', assetVersions))}" defer></script>`,
       body: `
         <div class="container">
           <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Beranda</a><span aria-hidden="true">/</span><span>Review</span></nav>

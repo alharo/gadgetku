@@ -10,6 +10,11 @@
   let applyFilterFn = null;
   let activeShopeeAffId = '';
   let activeDefaultSubId = 'webapp_gadgetku';
+  let hiddenSet = new Set();
+  let userFiltered = false;
+  const $ = (id) => document.getElementById(id);
+  const qs = (s, r = document) => r.querySelector(s);
+  const qsa = (s, r = document) => r.querySelectorAll(s);
 
   function loadPicked() {
     try {
@@ -126,7 +131,7 @@
   }
 
   function toast(msg) {
-    const el = document.getElementById('app-toast');
+    const el = $('app-toast');
     if (!el) return;
     el.textContent = msg;
     el.hidden = false;
@@ -135,68 +140,154 @@
   }
 
   function initFilters() {
-    const grid = document.getElementById('feed-grid');
+    const grid = $('feed-grid');
     if (!grid) return;
 
-    const search = document.getElementById('filter-search');
-    const sort = document.getElementById('filter-sort');
-    const chips = Array.from(document.querySelectorAll('[data-cat-chip]'));
-    const countEl = document.getElementById('results-count');
-    const emptyEl = document.getElementById('empty-state');
+    const search = $('filter-search');
+    const sort = $('filter-sort');
+    const chips = Array.from(qsa('[data-cat-chip]'));
+    const countEl = $('results-count');
+    const emptyEl = $('empty-state');
+    const moreBtn = $('load-more-btn');
+    const moreBar = $('feed-more-bar');
+    const pager = $('pager-nav');
+    const shelf = $('worth-shelf');
+    const isPaged = grid.dataset.paged === '1';
+    const pageSize = Number(grid.dataset.pageSize) || 12;
+    let visibleLimit = pageSize;
 
-    function apply() {
-      const cards = Array.from(grid.querySelectorAll('[data-article-card]'));
+    const sortList = (list, s, getScore, getPrice, getDate, tie) => {
+      if (s === 'score-desc') list.sort((a, b) => getScore(b) - getScore(a));
+      else if (s === 'price-asc') list.sort((a, b) => getPrice(a) - getPrice(b));
+      else if (s === 'price-desc') list.sort((a, b) => getPrice(b) - getPrice(a));
+      else list.sort((a, b) => String(getDate(b) || '').localeCompare(String(getDate(a) || '')) || tie(a, b));
+    };
+
+    function apply(force = false) {
       const q = (search?.value ?? '').trim().toLowerCase();
       const s = sort?.value ?? 'latest';
+      const filtering = Boolean(q) || activeCat !== 'all';
+
+      if (shelf) shelf.hidden = filtering;
+      if (pager) pager.hidden = filtering;
+
+      if (isPaged && articles.length) {
+        const live = articles.filter((a) => !hiddenSet.has(a.slug));
+        const shown = live.filter((a) => (activeCat === 'all' || a.category === activeCat) && (!q || `${a.productName} ${a.brand} ${a.title} ${a.tldr}`.toLowerCase().includes(q)));
+        sortList(shown, s, (x) => Number(x.score) || 0, (x) => Number(x.priceIdr) || 0, (x) => x.videoDate, () => 0);
+        const visible = shown.slice(0, visibleLimit);
+
+        if (force || filtering || s !== 'latest' || visibleLimit > pageSize) {
+          grid.innerHTML = visible.map(buildCardHtml).join('');
+          updateCompareUI();
+        }
+
+        const rem = shown.length - visible.length;
+        if (moreBtn) {
+          moreBtn.hidden = rem <= 0;
+          if (rem > 0) moreBtn.textContent = `Muat ${Math.min(pageSize, rem)} Review Berikutnya (${rem} tersisa)`;
+        }
+        if (moreBar) moreBar.hidden = (!moreBtn || moreBtn.hidden) && (!pager || pager.hidden);
+        if (countEl) countEl.textContent = `Menampilkan ${visible.length} dari ${shown.length} review${filtering ? ` (total ${live.length})` : ''}`;
+        if (emptyEl) emptyEl.hidden = shown.length > 0;
+        return;
+      }
+
+      const cards = Array.from(qsa('[data-article-card]', grid));
       const indexed = cards.map((card, i) => ({ card, i }));
-      const liveCards = indexed.filter(({ card }) => card.dataset.hiddenByAdmin !== '1');
-
-      const shown = liveCards.filter(({ card }) => {
-        if (activeCat !== 'all' && card.dataset.category !== activeCat) return false;
-        if (!q) return true;
-        const hay = `${card.dataset.name} ${card.dataset.brand} ${card.dataset.title} ${card.dataset.tldr}`.toLowerCase();
-        return hay.includes(q);
-      });
-
-      if (s === 'score-desc') shown.sort((a, b) => Number(b.card.dataset.score) - Number(a.card.dataset.score));
-      else if (s === 'price-asc') shown.sort((a, b) => Number(a.card.dataset.price) - Number(b.card.dataset.price));
-      else if (s === 'price-desc') shown.sort((a, b) => Number(b.card.dataset.price) - Number(a.card.dataset.price));
-      else shown.sort((a, b) => String(b.card.dataset.date || '').localeCompare(String(a.card.dataset.date || '')) || a.i - b.i);
+      const liveCards = indexed.filter(({ card }) => card.dataset.hiddenByAdmin !== '1' && !hiddenSet.has(card.dataset.slug));
+      const shown = liveCards.filter(({ card }) => (activeCat === 'all' || card.dataset.category === activeCat) && (!q || `${card.dataset.name} ${card.dataset.brand} ${card.dataset.title} ${card.dataset.tldr}`.toLowerCase().includes(q)));
+      sortList(shown, s, (x) => Number(x.card.dataset.score), (x) => Number(x.card.dataset.price), (x) => x.card.dataset.date, (a, b) => a.i - b.i);
 
       const visibleSet = new Set(shown.map((x) => x.card));
-      for (const { card } of indexed) card.hidden = !visibleSet.has(card);
+      indexed.forEach(({ card }) => { card.hidden = !visibleSet.has(card); });
       const frag = document.createDocumentFragment();
-      for (const { card } of shown) frag.appendChild(card);
+      shown.forEach(({ card }) => frag.appendChild(card));
       grid.appendChild(frag);
-
       if (countEl) countEl.textContent = `${shown.length} dari ${liveCards.length} review`;
       if (emptyEl) emptyEl.hidden = shown.length > 0;
     }
 
     applyFilterFn = apply;
-    chips.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeCat = btn.dataset.catChip || 'all';
-        chips.forEach((c) => c.setAttribute('aria-pressed', String(c === btn)));
-        apply();
-      });
-    });
+    const onChange = () => { userFiltered = true; visibleLimit = pageSize; apply(true); };
+    chips.forEach((btn) => btn.addEventListener('click', () => {
+      activeCat = btn.dataset.catChip || 'all';
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === btn)));
+      onChange();
+    }));
     let stT;
     search?.addEventListener('input', () => {
-      apply();
+      onChange();
       clearTimeout(stT);
-      if ((search.value || '').trim().length >= 2) {
-        stT = setTimeout(() => sendTelemetry('search', { category: activeCat === 'all' ? '' : activeCat }), 900);
-      }
+      if ((search.value || '').trim().length >= 2) stT = setTimeout(() => sendTelemetry('search', { category: activeCat === 'all' ? '' : activeCat }), 900);
     });
-    sort?.addEventListener('change', apply);
-    document.getElementById('filter-reset')?.addEventListener('click', () => {
+    sort?.addEventListener('change', onChange);
+    moreBtn?.addEventListener('click', () => { userFiltered = true; visibleLimit += pageSize; apply(true); });
+    $('filter-reset')?.addEventListener('click', () => {
       activeCat = 'all';
       chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.catChip === 'all')));
       if (search) search.value = '';
       if (sort) sort.value = 'latest';
-      apply();
+      onChange();
     });
+  }
+
+  function initShelf() {
+    const shelf = $('worth-shelf');
+    if (!shelf) return;
+    const track = qs('.shelf-track', shelf);
+    const prev = qs('[data-shelf-dir="prev"]', shelf);
+    const next = qs('[data-shelf-dir="next"]', shelf);
+    const status = $('shelf-status');
+    const slides = track ? Array.from(qsa('.shelf-card', track)) : [];
+    if (!track || !slides.length) return;
+
+    const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let settled = 0;
+    let interacted = false;
+
+    const nearest = () => {
+      let best = 0;
+      let min = Infinity;
+      slides.forEach((el, i) => {
+        const d = Math.abs(el.offsetLeft - track.scrollLeft);
+        if (d < min) { min = d; best = i; }
+      });
+      return best;
+    };
+
+    const sync = (announce) => {
+      const idx = nearest();
+      const atStart = track.scrollLeft <= 4;
+      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      if (prev) {
+        prev.disabled = atStart;
+        if (atStart && document.activeElement === prev && next && !atEnd) next.focus();
+      }
+      if (next) {
+        next.disabled = atEnd;
+        if (atEnd && document.activeElement === next && prev && !atStart) prev.focus();
+      }
+      if (announce && idx !== settled && status) status.textContent = `Pilihan ${idx + 1} dari ${slides.length}`;
+      settled = idx;
+    };
+
+    const go = (dir) => {
+      interacted = true;
+      const target = Math.max(0, Math.min(slides.length - 1, nearest() + dir));
+      track.scrollBy({ left: slides[target].offsetLeft - track.scrollLeft, behavior: rm ? 'auto' : 'smooth' });
+    };
+    prev?.addEventListener('click', () => go(-1));
+    next?.addEventListener('click', () => go(1));
+    if ('onscrollend' in window) {
+      track.addEventListener('scrollend', () => sync(interacted), { passive: true });
+    } else {
+      let t;
+      track.addEventListener('scroll', () => { interacted = true; clearTimeout(t); t = setTimeout(() => sync(true), 140); }, { passive: true });
+    }
+    track.addEventListener('pointerdown', () => { interacted = true; }, { passive: true });
+    window.addEventListener('resize', () => sync(false), { passive: true });
+    sync(false);
   }
 
   function updateCompareUI() {
@@ -473,52 +564,37 @@
 
   function buildCardHtml(a) {
     const aff = resolveAffUrl(a.affiliateUrl, a.subId, a.category, a.slug);
-    return `<article class="card" data-article-card data-slug="${esc(a.slug)}" data-category="${esc(a.category)}" data-name="${esc(a.productName)}" data-brand="${esc(a.brand || '')}" data-title="${esc(a.title)}" data-tldr="${esc(a.tldr || '')}" data-date="${esc(a.videoDate || '')}" data-price="${Number(a.priceIdr) || 0}" data-score="${Number(a.score) || 0}"><img src="${esc(imgPath(a.image))}" alt="${esc(a.imageAlt || a.productName)}" width="800" height="450" loading="lazy"><header><div class="badges"><span class="badge badge-score">${Number(a.score || 0).toFixed(1)}/10</span>${a.verdictBadge ? `<span class="badge badge-verdict">${esc(a.verdictBadge)}</span>` : ''}</div><h2><a class="card-link" href="/review/${esc(a.slug)}">${esc(a.title)}</a></h2></header><div class="card-content"><p class="card-tldr">${esc(a.tldr || '')}</p><div class="card-price-row"><span class="price-tag">${esc(a.priceLabel || rupiah(a.priceIdr))}</span><span>${esc(a.readTime || '2 mnt baca')} &middot; ${esc(formatDateId(a.videoDate))}</span></div></div><footer><a class="btn btn-primary btn-sm" href="${esc(aff)}" ${affAttrs(a)}>Cek Shopee</a><button type="button" class="btn btn-compare" data-compare-toggle="${esc(a.slug)}" aria-pressed="false" aria-label="Bandingkan ${esc(a.productName)}">Bandingkan</button></footer></article>`;
-  }
-
-  function renderDynamicArticle(a, target) {
-    const aff = resolveAffUrl(a.affiliateUrl, a.subId, a.category, a.slug);
-    const yt = safeUrl(a.youtubeUrl);
-    const attrs = affAttrs(a);
-    document.title = `${a.productName}: Review Ringkas, Harga & Plus-Minus — GadgetKu`;
-    target.dataset.pageSlug = a.slug;
-    target.dataset.pageCategory = a.category || '';
-    target.innerHTML = `<header class="article-head"><div class="badges"><span class="badge">${esc(a.category)}</span><span class="badge badge-score">${Number(a.score || 0).toFixed(1)}/10</span>${a.verdictBadge ? `<span class="badge badge-verdict">${esc(a.verdictBadge)}</span>` : ''}</div><h1>${esc(a.title)}</h1><p class="article-meta">${esc(a.readTime || '2 mnt baca')} &middot; ${esc(formatDateId(a.videoDate))} &middot; Estimasi ${esc(a.priceLabel || rupiah(a.priceIdr))}</p></header><figure class="article-hero"><img src="${esc(imgPath(a.image))}" alt="${esc(a.imageAlt || a.productName)}" width="800" height="450" fetchpriority="high">${yt ? `<figcaption class="article-hero-caption">Thumbnail video referensi: <a href="${esc(yt)}" target="_blank" rel="noopener noreferrer">YouTube GadgetIn</a></figcaption>` : ''}</figure><section class="verdict-card"><div class="verdict-top"><span class="verdict-title">Ringkasnya: Worth It Nggak?</span><span class="price-tag">${rupiah(a.priceIdr)}</span></div><p class="verdict-tldr">${esc(a.tldr)}</p><div class="verdict-cta"><a class="btn btn-primary" href="${esc(aff)}" ${attrs}>Cek Harga di Shopee &rarr;</a><a class="btn btn-secondary btn-sm" href="/">Semua Review</a></div><p class="disclaimer-inline">Harga &amp; stok dapat berubah sewaktu-waktu di ${esc(a.sellerTier || 'Shopee Mall')}. Tautan mengandung afiliasi tanpa biaya tambahan.</p></section>${(a.highlights || []).length ? `<section class="block"><h2>Poin Inti Review</h2><ol class="highlight-list">${a.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ol></section>` : ''}<div class="two-col"><section class="panel panel-pros"><h2>Kelebihan</h2><ul>${(a.pros || []).map((p) => `<li>${esc(p)}</li>`).join('')}</ul></section><section class="panel panel-cons"><h2>Kekurangan</h2><ul>${(a.cons || []).map((c) => `<li>${esc(c)}</li>`).join('')}</ul></section></div><div class="two-col"><section class="panel panel-buy"><h3>Cocok Buat Kamu Jika</h3><p>${esc(a.buyIf || '—')}</p></section><section class="panel panel-skip"><h3>Mending Skip Jika</h3><p>${esc(a.skipIf || '—')}</p></section></div><section class="closing-cta"><div><strong>Tertarik dengan ${esc(a.productName)}?</strong><p style="font-size:0.84rem; color:var(--ink-2);">Cek ketersediaan garansi resmi dan promo voucher aktif hari ini.</p></div><a class="btn btn-primary" href="${esc(aff)}" ${attrs}>Buka di Shopee &rarr;</a></section>${yt ? `<aside class="source-box">Dirangkum dari referensi video publik: <a href="${esc(yt)}" target="_blank" rel="noopener noreferrer">&ldquo;${esc(a.youtubeTitle || a.productName)}&rdquo;</a>.</aside>` : ''}`;
-    const bar = document.createElement('div');
-    bar.className = 'mobile-buy-bar';
-    bar.innerHTML = `<div class="mobile-buy-info"><span class="mobile-buy-name">${esc(a.productName)}</span><span class="mobile-buy-price">${esc(a.priceLabel || rupiah(a.priceIdr))}</span></div><a class="btn btn-primary btn-sm" href="${esc(aff)}" ${attrs}>Cek Shopee &rarr;</a>`;
-    document.body.appendChild(bar);
-    resolveGeo().then((geo) => sendTelemetry('page_view', { slug: a.slug, category: a.category || '', geo }));
+    return `<article class="card" data-article-card data-slug="${esc(a.slug)}" data-category="${esc(a.category)}"><img src="${esc(imgPath(a.image))}" alt="${esc(a.imageAlt || a.productName)}" width="800" height="450" loading="lazy"><header><div class="badges"><span class="badge badge-score">${Number(a.score || 0).toFixed(1)}/10</span>${a.verdictBadge ? `<span class="badge badge-verdict">${esc(a.verdictBadge)}</span>` : ''}</div><h2><a class="card-link" href="/review/${esc(a.slug)}">${esc(a.title)}</a></h2></header><div class="card-content"><p class="card-tldr">${esc(a.tldr || '')}</p><div class="card-price-row"><span class="price-tag">${esc(a.priceLabel || rupiah(a.priceIdr))}</span><span>${esc(a.readTime || '2 mnt baca')} &middot; ${esc(formatDateId(a.videoDate))}</span></div></div><footer><a class="btn btn-primary btn-sm" href="${esc(aff)}" ${affAttrs(a)}>Cek Shopee</a><button type="button" class="btn btn-compare" data-compare-toggle="${esc(a.slug)}" aria-pressed="false" aria-label="Bandingkan ${esc(a.productName)}">Bandingkan</button></footer></article>`;
   }
 
   function applySiteSettings(st) {
     if (!st) return;
     if (typeof st.shopeeAffiliateId === 'string') activeShopeeAffId = st.shopeeAffiliateId.trim();
     if (typeof st.defaultSubId === 'string' && st.defaultSubId.trim()) activeDefaultSubId = st.defaultSubId.trim();
-    const noticeEl = document.querySelector('.notice-bar');
+    const noticeEl = qs('.notice-bar');
     if (noticeEl && st.noticeText) noticeEl.textContent = st.noticeText;
     const isHome = location.pathname === '/' || location.pathname === '/index.html';
     if (isHome && typeof st.siteTitle === 'string' && st.siteTitle.trim()) {
       const t = st.siteTitle.trim();
-      const heroTitle = document.getElementById('hero-title') || document.querySelector('.hero h1');
+      const heroTitle = $('hero-title') || qs('.hero h1');
       if (heroTitle) heroTitle.textContent = t;
       document.title = /gadgetku/i.test(t) ? t : `${t} | GadgetKu`;
     }
-    const heroSub = document.querySelector('.hero-sub');
+    const heroSub = qs('.hero-sub');
     if (heroSub && isHome && st.tagline) heroSub.textContent = st.tagline;
-    const footerTag = document.querySelector('.footer-tagline');
+    const footerTag = qs('.footer-tagline');
     if (footerTag && typeof st.footerText === 'string') {
       footerTag.textContent = st.footerText;
       footerTag.hidden = !st.footerText;
     }
-    const footerNote = document.querySelector('.footer-note');
+    const footerNote = qs('.footer-note');
     if (footerNote && st.disclosureText) footerNote.textContent = st.disclosureText;
-    const bannerEl = document.getElementById('site-banner');
+    const bannerEl = $('site-banner');
     if (bannerEl && st.bannerEnabled && st.bannerText) {
       const bUrl = safeUrl(st.bannerUrl);
-      const wrappedBanner = bUrl ? resolveAffUrl(bUrl, `${activeDefaultSubId}-banner`, '', '') : '';
-      bannerEl.innerHTML = wrappedBanner && wrappedBanner !== '#'
-        ? `<a href="${esc(wrappedBanner)}" target="_blank" rel="sponsored nofollow noopener noreferrer">${esc(st.bannerText)}</a>`
+      const wrapped = bUrl ? resolveAffUrl(bUrl, `${activeDefaultSubId}-banner`, '', '') : '';
+      bannerEl.innerHTML = wrapped && wrapped !== '#'
+        ? `<a href="${esc(wrapped)}" target="_blank" rel="sponsored nofollow noopener noreferrer">${esc(st.bannerText)}</a>`
         : esc(st.bannerText);
       bannerEl.hidden = false;
     }
@@ -527,17 +603,15 @@
   async function hydrateFromFirestore() {
     const cfg = getFsConfig();
     if (!cfg) return;
-    const dbId = encodeURIComponent(cfg.databaseId);
-    const base = `https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/${dbId}/documents`;
+    const base = `https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/${encodeURIComponent(cfg.databaseId)}/documents`;
     const keyQ = `?key=${encodeURIComponent(cfg.apiKey)}`;
-    const dynEl = document.getElementById('dynamic-article');
+    const dynEl = $('dynamic-article');
 
     const loadSettings = fetch(`${base}/site_settings/general${keyQ}`)
       .then((sr) => (sr.ok ? sr.json() : null))
       .then((sd) => (sd ? decodeFsDoc(sd) : null))
       .catch(() => null);
 
-    // 1. Dynamic article fallback page (/review-view.html): load settings + article together
     if (dynEl) {
       const m = location.pathname.match(/^\/review\/([a-z0-9-]+)\/?$/i);
       if (!m) {
@@ -545,38 +619,34 @@
         return;
       }
       try {
-        const [st, res] = await Promise.all([
-          loadSettings,
-          fetch(`${base}/articles/${encodeURIComponent(m[1].toLowerCase())}${keyQ}`),
-        ]);
+        const [st, res] = await Promise.all([loadSettings, fetch(`${base}/articles/${encodeURIComponent(m[1].toLowerCase())}${keyQ}`)]);
         applySiteSettings(st);
-        if (!res.ok) throw new Error('not found');
+        if (!res.ok) throw 0;
         const docData = decodeFsDoc(await res.json());
-        if (docData.status !== 'publish') throw new Error('draft');
-        renderDynamicArticle(docData, dynEl);
+        if (docData.status !== 'publish') throw 0;
+        window.__gkRenderDyn?.(docData, dynEl, { esc, rupiah, imgPath, safeUrl, formatDateId, resolveAffUrl, affAttrs, resolveGeo, sendTelemetry });
       } catch {
         dynEl.innerHTML = '<div class="prose" style="margin-inline:auto; text-align:center;"><h1>Artikel Tidak Ditemukan</h1><p>Artikel ini belum dipublikasikan atau telah dihapus.</p><a class="btn btn-primary" href="/">Kembali ke Review</a></div>';
       }
       return;
     }
 
-    // 2. Site settings (notice, tagline, disclosure, banner, shopeeAffiliateId, hiddenSlugs)
-    let hiddenSet = new Set();
     const st = await loadSettings;
     if (st) {
       applySiteSettings(st);
-      if (Array.isArray(st.hiddenSlugs)) hiddenSet = new Set(st.hiddenSlugs);
+      hiddenSet = new Set(Array.isArray(st.hiddenSlugs) ? st.hiddenSlugs : []);
       applyAffiliateLinks();
     }
 
-    const grid = document.getElementById('feed-grid');
-    if (grid && hiddenSet.size) {
-      grid.querySelectorAll('[data-article-card]').forEach((card) => {
+    const grid = $('feed-grid');
+    const isPaged = grid?.dataset.paged === '1';
+    if (grid && !isPaged && hiddenSet.size) {
+      qsa('[data-article-card]', grid).forEach((card) => {
         if (hiddenSet.has(card.dataset.slug)) card.dataset.hiddenByAdmin = '1';
       });
     }
 
-    // 3. Published Firestore articles overlay (live updates & manual posts before rebuild)
+    let changed = false;
     try {
       const ar = await fetch(`${base}:runQuery${keyQ}`, {
         method: 'POST',
@@ -584,13 +654,7 @@
         body: JSON.stringify({
           structuredQuery: {
             from: [{ collectionId: 'articles' }],
-            where: {
-              fieldFilter: {
-                field: { fieldPath: 'status' },
-                op: 'EQUAL',
-                value: { stringValue: 'publish' },
-              },
-            },
+            where: { fieldFilter: { field: { fieldPath: 'status' }, op: 'EQUAL', value: { stringValue: 'publish' } } },
             limit: 300,
           },
         }),
@@ -598,24 +662,16 @@
       if (ar.ok) {
         const rows = await ar.json();
         const bySlug = new Map(articles.map((x) => [x.slug, x]));
+        const pageSlug = qs('[data-page-slug]')?.getAttribute('data-page-slug');
         for (const row of rows) {
           if (!row?.document?.fields) continue;
           const item = decodeFsDoc(row.document);
           if (!item.slug || hiddenSet.has(item.slug)) continue;
           bySlug.set(item.slug, { ...(bySlug.get(item.slug) || {}), ...item });
-          if (grid) {
-            const existing = grid.querySelector(`[data-article-card][data-slug="${CSS.escape(item.slug)}"]`);
-            const tmp = document.createElement('div');
-            tmp.innerHTML = buildCardHtml(item);
-            const cardEl = tmp.firstElementChild;
-            if (existing) existing.replaceWith(cardEl);
-            else grid.prepend(cardEl);
-          }
-          // Live update affiliate URL on static review page if edited in Dashboard
-          const pageSlug = document.querySelector('[data-page-slug]')?.getAttribute('data-page-slug');
+          changed = true;
           if (pageSlug === item.slug && safeUrl(item.affiliateUrl)) {
             const nextAff = resolveAffUrl(item.affiliateUrl, item.subId, item.category, item.slug);
-            document.querySelectorAll(`[data-affiliate-link="true"][data-slug="${CSS.escape(item.slug)}"]`).forEach((a) => {
+            qsa(`[data-affiliate-link="true"][data-slug="${CSS.escape(item.slug)}"]`).forEach((a) => {
               a.href = nextAff;
               if (item.subId) a.setAttribute('data-sub-id', item.subId);
             });
@@ -626,12 +682,13 @@
       }
     } catch {}
 
-    if (applyFilterFn) applyFilterFn();
+    if (applyFilterFn) applyFilterFn(isPaged && (changed || hiddenSet.size > 0));
   }
 
   async function init() {
     initTelemetry();
     initFilters();
+    initShelf();
     try {
       const res = await fetch('/data/articles.json');
       if (res.ok) {
@@ -640,6 +697,7 @@
         const valid = new Set(articles.map((a) => a.slug));
         picked = picked.filter((s) => valid.has(s));
         savePicked();
+        if (userFiltered && applyFilterFn) applyFilterFn(true);
       }
     } catch {}
     initCompare();
