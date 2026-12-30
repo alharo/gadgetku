@@ -372,6 +372,7 @@ async function checkPages() {
     assert.ok(html.includes('<link rel="apple-touch-icon" href="/apple-touch-icon.png'), `${rel}: link apple-touch-icon.png hilang`);
     assert.equal(html.includes('data:image/svg+xml'), false, `${rel}: masih memakai data-URI favicon lama`);
     assert.ok(html.includes(expectedBrand), `${rel}: header brand tidak sesuai config.brandParts (${expectedBrand})`);
+    assert.ok(html.includes('<span class="brand-mark" aria-hidden="true"><svg'), `${rel}: .brand-mark wajib memakai ikon SVG`);
     if (config.siteName === 'JagatReview') {
       assert.equal(html.includes('Gadget<span class="brand-accent">Ku</span>'), false, `${rel}: tidak boleh lagi menampilkan brand GadgetKu`);
     }
@@ -531,6 +532,15 @@ async function checkPages() {
     }
   }
 
+  const reviewViewHtml = await fs.readFile(path.join(DIST_DIR, 'review-view.html'), 'utf8');
+  assert.ok(reviewViewHtml.includes('<link rel="icon" href="/favicon.svg'), 'review-view.html: link favicon.svg hilang');
+  assert.ok(reviewViewHtml.includes('<span class="brand-mark" aria-hidden="true"><svg'), 'review-view.html: .brand-mark wajib memakai ikon SVG');
+  assert.ok(reviewViewHtml.includes(expectedBrand), `review-view.html: header brand tidak sesuai config.brandParts (${expectedBrand})`);
+  assert.equal(reviewViewHtml.includes('data:image/svg+xml'), false, 'review-view.html: masih memakai data-URI favicon lama');
+  if (config.siteName === 'JagatReview') {
+    assert.equal(reviewViewHtml.includes('Gadget<span class="brand-accent">Ku</span>'), false, 'review-view.html: tidak boleh lagi menampilkan brand GadgetKu');
+  }
+
   const robots = await fs.readFile(path.join(DIST_DIR, 'robots.txt'), 'utf8');
   for (const token of ['Disallow: /dashboard', 'Disallow: /review-view', 'OAI-SearchBot', 'PerplexityBot', 'Claude-SearchBot', 'Google-Extended', `Sitemap: ${config.siteUrl}/sitemap.xml`]) {
     assert.ok(robots.includes(token), `robots.txt wajib memuat "${token}"`);
@@ -594,6 +604,34 @@ function testTriggerMeta() {
   console.log(`[verify] OK: Unit test resolveTriggerMeta (${cases.length} skenario)`);
 }
 
+async function checkHostingHeaders() {
+  const fb = JSON.parse(await fs.readFile(path.join(ROOT_DIR, 'firebase.json'), 'utf8'));
+  const rules = Array.isArray(fb?.hosting?.headers) ? fb.hosting.headers : [];
+  const getHeader = (rule, key) =>
+    rule?.headers?.find((h) => String(h?.key || '').toLowerCase() === key.toLowerCase())?.value || '';
+
+  const allIdx = rules.findIndex((r) => r?.source === '**');
+  assert.ok(allIdx >= 0, 'firebase.json wajib memuat rule headers source "**"');
+  const allCc = getHeader(rules[allIdx], 'Cache-Control');
+  assert.ok(allCc.includes('must-revalidate') && !allCc.includes('max-age=3600'), `Cache-Control "**" tidak valid: ${allCc}`);
+  for (const secHeader of ['X-Content-Type-Options', 'Referrer-Policy', 'X-Frame-Options']) {
+    assert.ok(getHeader(rules[allIdx], secHeader), `Header keamanan ${secHeader} hilang di rule "**"`);
+  }
+
+  const assetsIdx = rules.findIndex((r) => r?.source === '/assets/**');
+  assert.ok(assetsIdx > allIdx, 'Rule "/assets/**" wajib berada setelah "**" agar override Cache-Control');
+  assert.ok(getHeader(rules[assetsIdx], 'Cache-Control'), 'Rule "/assets/**" wajib menetapkan Cache-Control');
+
+  for (const dashSrc of ['/dashboard', '/dashboard/**']) {
+    const idx = rules.findIndex((r) => r?.source === dashSrc);
+    assert.ok(idx > allIdx, `Rule "${dashSrc}" wajib berada setelah "**" agar override Cache-Control`);
+    const cc = getHeader(rules[idx], 'Cache-Control');
+    assert.ok(cc.includes('no-cache') && cc.includes('must-revalidate'), `Cache-Control "${dashSrc}" wajib no-cache & must-revalidate (${cc})`);
+  }
+
+  console.log('[verify] OK: firebase.json Cache-Control headers valid untuk cleanUrls & /dashboard');
+}
+
 async function main() {
   testCompliance();
   testAffiliateWrapping();
@@ -603,6 +641,7 @@ async function main() {
   testSeoAndLogHelpers();
   testIcoBuilder();
   testTriggerMeta();
+  await checkHostingHeaders();
   await checkWeightBudget();
   await checkPages();
 }
