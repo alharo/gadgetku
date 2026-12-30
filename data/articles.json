@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-30T13:23:26.871Z",
+  "lastSyncedAt": "2026-12-30T14:17:51.730Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 57,
+  "totalArticles": 58,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -2861,6 +2861,54 @@
         "Battery": "7600 mAh, 100W Fast Charging",
         "Rear Camera": "50 MP main + 8 MP ultrawide",
         "OS": "Origin OS"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "samsung-galaxy-s26-ultra-2026-02",
+      "title": "Review Samsung Galaxy S26 Ultra: Layar Anti-Intip Baru",
+      "productName": "Samsung Galaxy S26 Ultra (2026-02)",
+      "brand": "Samsung",
+      "category": "flagship",
+      "priceIdr": 22500000,
+      "priceLabel": "~Rp 22,5 jt",
+      "score": 8.8,
+      "verdictBadge": "Inovatif dan Premium",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-02-26",
+      "youtubeUrl": "https://www.youtube.com/watch?v=f1wtwvrgLr8",
+      "youtubeTitle": "Ini baru inovasi 😎 - Kesan pertama Samsung Galaxy S26 Series!",
+      "image": "samsung-galaxy-s26-ultra-2026-02.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Samsung Galaxy S26 Ultra (2026-02)",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520S26%2520Ultra%2520(2026-02)%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_samsunggalax",
+      "subId": "webapp_gadgetku_flagship_samsunggalax",
+      "tldr": "Samsung Galaxy S26 Ultra hadir dengan fitur privacy display unik, kamera ber-aperture lebih besar, dan performa tinggi, layak dibeli oleh para sultan.",
+      "highlights": [
+        "Desain sudut bodi lebih melengkung dan simetris seperti model regular",
+        "Fitur killer privacy display bawaan layar untuk cegah orang lain mengintip",
+        "Peningkatan bukaan lensa kamera utama F1.4 dan telefoto untuk cahaya lebih banyak",
+        "Ditenagai chipset Snapdragon 8 Elite Gen 5 for Galaxy yang lebih bertenaga",
+        "Mendukung kecepatan pengisian daya hingga 60 watt, tertinggi di sejarah Samsung"
+      ],
+      "pros": [
+        "Layar privasi bawaan hardware yang sangat fungsional di tempat umum",
+        "Material bodi titanium dan Armor Aluminium yang sangat premium dan kokoh",
+        "Kamera andal dengan bukaan lensa lebih besar untuk minim noise di tempat gelap"
+      ],
+      "cons": [
+        "Harga mengalami kenaikan sekitar sepuluh persen dibanding pendahulunya",
+        "Kapasitas baterai masih bertahan di 5000 mAh tanpa adopsi silikon karbon"
+      ],
+      "buyIf": "Anda mencari flagship terbaik dengan privasi layar tinggi dan kualitas kamera papan atas.",
+      "skipIf": "Anda sudah menggunakan S25 Ultra dan merasa kenaikan harga serta fitur barunya belum sepadan.",
+      "specs": {
+        "Layar": "Dynamic AMOLED 2X 6.9 inci 2K 120Hz LTPO",
+        "Chipset": "Snapdragon 8 Elite Gen 5 for Galaxy",
+        "Kamera Belakang": "200 MP utama, 50 MP ultrawide, 10 MP telefoto, 50 MP telefoto",
+        "Baterai": "5000 mAh dengan fast charging 60W",
+        "Material": "Armor Aluminium dan Gorilla Armor 2"
       },
       "featured": false,
       "status": "publish"
