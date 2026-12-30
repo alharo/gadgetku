@@ -968,9 +968,18 @@ async function fetchPublishedFirestoreVideoIds() {
   return ids;
 }
 
+export function appendRunLog(queue, entry, maxLogs = 50) {
+  const existing = Array.isArray(queue.runLogs) ? queue.runLogs : [];
+  const next = [entry, ...existing].slice(0, maxLogs);
+  queue.runLogs = next;
+  return next;
+}
+
 async function loadQueue() {
   try {
-    return JSON.parse(await fs.readFile(QUEUE_PATH, 'utf8'));
+    const parsed = JSON.parse(await fs.readFile(QUEUE_PATH, 'utf8'));
+    if (!Array.isArray(parsed.runLogs)) parsed.runLogs = [];
+    return parsed;
   } catch {
     return {
       channelId: CHANNEL_ID,
@@ -981,6 +990,7 @@ async function loadQueue() {
       lastResult: 'initialized',
       processedIds: [],
       skipped: [],
+      runLogs: [],
       videos: [],
     };
   }
@@ -2043,6 +2053,7 @@ async function main() {
 
   // 3. Process up to batchSize eligible videos
   const publishedArticles = [];
+  const runSkipped = [];
   let newlySkipped = 0;
   let geminiCalls = 0;
   const exhaustedModels = new Set();
@@ -2064,6 +2075,7 @@ async function main() {
         reason: verdict.reason,
         at: new Date().toISOString(),
       });
+      if (runSkipped.length < 15) runSkipped.push({ videoId: video.videoId, title: video.title, reason: verdict.reason });
       newlySkipped += 1;
       console.log(`[auto] SKIP ${video.videoId} (${verdict.reason}): ${video.title}`);
       continue;
@@ -2174,12 +2186,14 @@ async function main() {
     });
     if (!check.valid) {
       console.warn(`[auto] Artikel gagal kepatuhan Shopee (${check.reasons.join('; ')}) -> tandai skip.`);
+      const compReason = `compliance:${check.reasons.join(',')}`;
       skippedMap.set(video.videoId, {
         videoId: video.videoId,
         title: video.title,
-        reason: `compliance:${check.reasons.join(',')}`,
+        reason: compReason,
         at: new Date().toISOString(),
       });
+      if (runSkipped.length < 15) runSkipped.push({ videoId: video.videoId, title: video.title, reason: compReason });
       newlySkipped += 1;
       continue;
     }
@@ -2191,12 +2205,14 @@ async function main() {
         console.log(`[auto] Thumbnail tersimpan: ${thumb.filename} (${(thumb.bytes / 1024).toFixed(1)} KB)`);
       } catch (err) {
         console.warn(`[auto] Gagal thumbnail ${video.videoId} (${err.message}) -> tandai skip.`);
+        const thumbReason = `thumbnail_failed:${err.message}`;
         skippedMap.set(video.videoId, {
           videoId: video.videoId,
           title: video.title,
-          reason: `thumbnail_failed:${err.message}`,
+          reason: thumbReason,
           at: new Date().toISOString(),
         });
+        if (runSkipped.length < 15) runSkipped.push({ videoId: video.videoId, title: video.title, reason: thumbReason });
         newlySkipped += 1;
         continue;
       }
@@ -2234,6 +2250,35 @@ async function main() {
     }, null, 2));
     return;
   }
+
+  const runLogEntry = {
+    at: queue.lastRunAt,
+    trigger: process.env.GITHUB_EVENT_NAME || 'local',
+    runId: String(process.env.GITHUB_RUN_ID || ''),
+    batchTarget: batchSize,
+    status: publishedArticles.length > 0 ? 'published' : deferredByAiLimit ? 'deferred_rate_limit' : 'idle',
+    publishedCount: publishedArticles.length,
+    skippedCount: newlySkipped,
+    articles: publishedArticles.map((a) => ({
+      slug: a.slug,
+      productName: a.product_name,
+      videoId: extractYouTubeId(a.youtube_url),
+      videoDate: a.video_date,
+      category: a.category,
+      aiModel: a.ai_model || 'gemini',
+      affiliateSource: a.affiliate_url_source || 'shopee_search',
+    })),
+    skipped: runSkipped.slice(0, 10),
+    message:
+      publishedArticles.length > 0
+        ? `${publishedArticles.length} artikel diposting${newlySkipped > 0 ? `, ${newlySkipped} dilewati` : ''}`
+        : deferredByAiLimit
+          ? 'Ditunda: batas kuota AI (429)'
+          : newlySkipped > 0
+            ? `0 diposting, ${newlySkipped} video dilewati`
+            : 'Tidak ada video baru yang memenuhi syarat',
+  };
+  appendRunLog(queue, runLogEntry, 50);
 
   if (publishedArticles.length > 0) {
     const updatedRows = sortRowsByVideoDateDesc([...publishedArticles, ...csvRows]);

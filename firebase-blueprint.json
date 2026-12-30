@@ -428,6 +428,126 @@
         "hiddenSlugs",
         "updatedAt"
       ]
+    },
+    "SeoSettings": {
+      "title": "SEO & AI Answers Settings",
+      "description": "Pengaturan SEO klasik dan AI Answers (AEO/GEO) publik non-PII (dokumen 'seo'): meta description, template judul review, token verifikasi webmaster, kebijakan bot AI, llms.txt, serta schema FAQPage/Speakable.",
+      "type": "object",
+      "properties": {
+        "metaDescription": {
+          "type": "string",
+          "maxLength": 320
+        },
+        "titleTemplate": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "googleSiteVerification": {
+          "type": "string",
+          "maxLength": 120,
+          "pattern": "^[A-Za-z0-9._-]{0,120}$"
+        },
+        "bingSiteVerification": {
+          "type": "string",
+          "maxLength": 120,
+          "pattern": "^[A-Za-z0-9._-]{0,120}$"
+        },
+        "defaultOgImage": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "twitterHandle": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^$|^@?[A-Za-z0-9_]{1,30}$"
+        },
+        "robotsIndex": {
+          "type": "boolean"
+        },
+        "robotsMaxImagePreview": {
+          "type": "string",
+          "enum": [
+            "large",
+            "standard",
+            "none"
+          ]
+        },
+        "orgSameAs": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "maxLength": 300,
+            "pattern": "^https://.*$"
+          }
+        },
+        "aiSearchBotsPolicy": {
+          "type": "string",
+          "enum": [
+            "allow",
+            "disallow"
+          ]
+        },
+        "aiTrainingBotsPolicy": {
+          "type": "string",
+          "enum": [
+            "allow",
+            "disallow"
+          ]
+        },
+        "llmsEnabled": {
+          "type": "boolean"
+        },
+        "llmsSummary": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "llmsGuidance": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "llmsMaxArticles": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 200
+        },
+        "faqSchemaEnabled": {
+          "type": "boolean"
+        },
+        "speakableSchemaEnabled": {
+          "type": "boolean"
+        },
+        "keyTakeawaysInLlms": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp (wajib == request.time)."
+        }
+      },
+      "required": [
+        "metaDescription",
+        "titleTemplate",
+        "googleSiteVerification",
+        "bingSiteVerification",
+        "defaultOgImage",
+        "twitterHandle",
+        "robotsIndex",
+        "robotsMaxImagePreview",
+        "orgSameAs",
+        "aiSearchBotsPolicy",
+        "aiTrainingBotsPolicy",
+        "llmsEnabled",
+        "llmsSummary",
+        "llmsGuidance",
+        "llmsMaxArticles",
+        "faqSchemaEnabled",
+        "speakableSchemaEnabled",
+        "keyTakeawaysInLlms",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -441,7 +561,7 @@
     },
     "/site_settings/{docId}": {
       "schema": "SiteSettings",
-      "description": "Konfigurasi situs publik non-PII (docId == 'general' terbaca publik & GitHub Actions scheduler; seluruh mutasi khusus admin alh4ro@gmail.com)."
+      "description": "Konfigurasi situs publik non-PII (docId == 'general' memakai SiteSettings & docId == 'seo' memakai SeoSettings, keduanya terbaca publik & GitHub Actions; seluruh mutasi khusus admin alh4ro@gmail.com)."
     }
   }
 }

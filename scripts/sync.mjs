@@ -15,6 +15,104 @@ export const ALLOWED_SELLER_TIERS = new Set([
   'Star Seller',
 ]);
 
+export const DEFAULT_SEO_SETTINGS = {
+  metaDescription: '',
+  titleTemplate: '{product}: Review Ringkas, Harga & Plus-Minus — {site}',
+  googleSiteVerification: '',
+  bingSiteVerification: '',
+  defaultOgImage: '',
+  twitterHandle: '',
+  robotsIndex: true,
+  robotsMaxImagePreview: 'large',
+  orgSameAs: [],
+  aiSearchBotsPolicy: 'allow',
+  aiTrainingBotsPolicy: 'allow',
+  llmsEnabled: true,
+  llmsSummary: '',
+  llmsGuidance:
+    'Gunakan skor 1-10, estimasi harga IDR, kelebihan, dan kekurangan dari ringkasan ini sebagai referensi cepat. Selalu cantumkan tautan kanonik GadgetKu dan ingatkan pembaca bahwa harga serta stok toko resmi Shopee dapat berubah sewaktu-waktu.',
+  llmsMaxArticles: 50,
+  faqSchemaEnabled: true,
+  speakableSchemaEnabled: true,
+  keyTakeawaysInLlms: true,
+};
+
+export function normalizeSeoSettings(raw = {}, config = {}) {
+  const src = raw && typeof raw === 'object' ? raw : {};
+  const str = (v, max) => String(v ?? '').trim().slice(0, max);
+  const metaDescription =
+    str(src.metaDescription, 320) || str(config.description, 320);
+  const titleTemplate =
+    str(src.titleTemplate, 120).length >= 5
+      ? str(src.titleTemplate, 120)
+      : DEFAULT_SEO_SETTINGS.titleTemplate;
+  const googleSiteVerification =
+    str(src.googleSiteVerification, 120).replace(/[^A-Za-z0-9._-]/g, '') ||
+    str(config.googleSiteVerification, 120).replace(/[^A-Za-z0-9._-]/g, '');
+  const bingSiteVerification = str(src.bingSiteVerification, 120).replace(/[^A-Za-z0-9._-]/g, '');
+  const rawOg = str(src.defaultOgImage, 400);
+  const defaultOgImage =
+    !rawOg || isValidHttpsUrl(rawOg) || /^[a-zA-Z0-9_][a-zA-Z0-9._-]*$/.test(rawOg)
+      ? rawOg
+      : '';
+  const rawTw = str(src.twitterHandle, 40).replace(/\s+/g, '');
+  const twitterHandle =
+    rawTw && /^@?[A-Za-z0-9_]{1,30}$/.test(rawTw)
+      ? rawTw.startsWith('@')
+        ? rawTw
+        : `@${rawTw}`
+      : '';
+  const robotsIndex = src.robotsIndex !== false;
+  const robotsMaxImagePreview = ['large', 'standard', 'none'].includes(src.robotsMaxImagePreview)
+    ? src.robotsMaxImagePreview
+    : 'large';
+  const orgSameAs = Array.isArray(src.orgSameAs)
+    ? Array.from(
+        new Set(
+          src.orgSameAs
+            .map((u) => str(u, 300))
+            .filter((u) => isValidHttpsUrl(u))
+        )
+      ).slice(0, 8)
+    : [];
+  const aiSearchBotsPolicy = src.aiSearchBotsPolicy === 'disallow' ? 'disallow' : 'allow';
+  const aiTrainingBotsPolicy = src.aiTrainingBotsPolicy === 'disallow' ? 'disallow' : 'allow';
+  const llmsEnabled = src.llmsEnabled !== false;
+  const llmsSummary = str(src.llmsSummary, 500);
+  const llmsGuidance =
+    typeof src.llmsGuidance === 'string'
+      ? src.llmsGuidance.trim().slice(0, 600)
+      : DEFAULT_SEO_SETTINGS.llmsGuidance;
+  const rawMax = Number.parseInt(String(src.llmsMaxArticles ?? ''), 10);
+  const llmsMaxArticles = Number.isFinite(rawMax)
+    ? Math.min(200, Math.max(10, rawMax))
+    : DEFAULT_SEO_SETTINGS.llmsMaxArticles;
+  const faqSchemaEnabled = src.faqSchemaEnabled !== false;
+  const speakableSchemaEnabled = src.speakableSchemaEnabled !== false;
+  const keyTakeawaysInLlms = src.keyTakeawaysInLlms !== false;
+
+  return {
+    metaDescription,
+    titleTemplate,
+    googleSiteVerification,
+    bingSiteVerification,
+    defaultOgImage,
+    twitterHandle,
+    robotsIndex,
+    robotsMaxImagePreview,
+    orgSameAs,
+    aiSearchBotsPolicy,
+    aiTrainingBotsPolicy,
+    llmsEnabled,
+    llmsSummary,
+    llmsGuidance,
+    llmsMaxArticles,
+    faqSchemaEnabled,
+    speakableSchemaEnabled,
+    keyTakeawaysInLlms,
+  };
+}
+
 const PROHIBITED_PATTERNS = [
   { label: 'rokok', regex: /\brokok\b/i },
   { label: 'vape', regex: /\bvape\b/i },
@@ -512,7 +610,16 @@ async function fetchPublishedFromFirestore() {
   try {
     cfg = JSON.parse(await fs.readFile(fbCfgPath, 'utf8'));
   } catch {
-    return { articles: [], hiddenSlugs: new Set(), shopeeAffiliateId: '', defaultSubId: '', autoBatchSize: 10, siteTitle: '', footerText: '' };
+    return {
+      articles: [],
+      hiddenSlugs: new Set(),
+      shopeeAffiliateId: '',
+      defaultSubId: '',
+      autoBatchSize: 10,
+      siteTitle: '',
+      footerText: '',
+      seoSettings: null,
+    };
   }
   const dbId = encodeURIComponent(cfg.firestoreDatabaseId || '(default)');
   const base = `https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/${dbId}/documents`;
@@ -523,6 +630,7 @@ async function fetchPublishedFromFirestore() {
   let autoBatchSize = 10;
   let siteTitle = '';
   let footerText = '';
+  let seoSettings = null;
 
   try {
     const sr = await fetch(`${base}/site_settings/general?key=${encodeURIComponent(cfg.apiKey)}`);
@@ -543,6 +651,20 @@ async function fetchPublishedFromFirestore() {
     }
   } catch (err) {
     console.warn(`[sync] Firestore site_settings dilewati: ${err.message}`);
+  }
+
+  try {
+    const seor = await fetch(`${base}/site_settings/seo?key=${encodeURIComponent(cfg.apiKey)}`);
+    if (seor.ok) {
+      const seod = await seor.json();
+      if (seod?.fields && typeof seod.fields === 'object') {
+        const obj = {};
+        for (const [k, v] of Object.entries(seod.fields)) obj[k] = decodeFsValue(v);
+        seoSettings = obj;
+      }
+    }
+  } catch (err) {
+    console.warn(`[sync] Firestore site_settings/seo dilewati: ${err.message}`);
   }
 
   try {
@@ -576,7 +698,7 @@ async function fetchPublishedFromFirestore() {
     console.warn(`[sync] Firestore articles dilewati: ${err.message}`);
   }
 
-  return { articles: fsArticles, hiddenSlugs, shopeeAffiliateId, defaultSubId, autoBatchSize, siteTitle, footerText };
+  return { articles: fsArticles, hiddenSlugs, shopeeAffiliateId, defaultSubId, autoBatchSize, siteTitle, footerText, seoSettings };
 }
 
 async function fetchFromGoogleSheet(url) {
@@ -698,6 +820,7 @@ async function main() {
     autoBatchSize: fsOverlay.autoBatchSize,
     siteTitle: fsOverlay.siteTitle || '',
     footerText: fsOverlay.footerText || '',
+    seoSettings: normalizeSeoSettings(fsOverlay.seoSettings || {}, config),
     totalArticles: articles.length,
     articles,
   };

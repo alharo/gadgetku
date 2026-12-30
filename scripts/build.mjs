@@ -1,7 +1,9 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { build as esbuild } from 'esbuild';
+import { normalizeSeoSettings } from './sync.mjs';
 
 const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
@@ -80,14 +82,61 @@ function inferImageMime(url) {
   return '';
 }
 
-function organizationLd(config) {
+export function formatReviewTitle(template, article, catName, config) {
+  const product = String(article?.productName || article?.title || '').trim();
+  const brand = String(article?.brand || '').trim();
+  const site = String(config?.siteName || 'GadgetKu').trim();
+  const fallback = `${product}: Review Ringkas, Harga & Plus-Minus — ${site}`;
+  const rawTpl = String(template || '').trim();
+  if (!rawTpl) return fallback;
+  const rendered = rawTpl
+    .replace(/\{product\}/g, product)
+    .replace(/\{brand\}/g, brand)
+    .replace(/\{category\}/g, String(catName || article?.category || '').trim())
+    .replace(/\{site\}/g, site)
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!rendered || (product && !rendered.toLowerCase().includes(product.toLowerCase()))) {
+    return fallback;
+  }
+  return rendered;
+}
+
+export function buildRobotsTxt(siteUrl, seoInput = {}) {
+  const seo = {
+    robotsIndex: seoInput.robotsIndex !== false,
+    aiSearchBotsPolicy: seoInput.aiSearchBotsPolicy === 'disallow' ? 'disallow' : 'allow',
+    aiTrainingBotsPolicy: seoInput.aiTrainingBotsPolicy === 'disallow' ? 'disallow' : 'allow',
+  };
+  const block = (agents, allowed) =>
+    agents.map((ua) =>
+      allowed
+        ? `User-agent: ${ua}\nAllow: /\nDisallow: /dashboard\nDisallow: /review-view`
+        : `User-agent: ${ua}\nDisallow: /`
+    );
+  const standardBots = ['*', 'Googlebot', 'Bingbot'];
+  const aiSearchBots = ['OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Claude-SearchBot'];
+  const aiTrainingBots = ['GPTBot', 'Google-Extended', 'ClaudeBot', 'Applebot-Extended'];
+
+  return [
+    ...block(standardBots, seo.robotsIndex),
+    ...block(aiSearchBots, seo.robotsIndex && seo.aiSearchBotsPolicy === 'allow'),
+    ...block(aiTrainingBots, seo.robotsIndex && seo.aiTrainingBotsPolicy === 'allow'),
+    `Sitemap: ${siteUrl}/sitemap.xml`,
+  ].join('\n\n') + '\n';
+}
+
+function organizationLd(config, seo = null) {
+  const desc = (seo && seo.metaDescription) || config.description;
+  const sameAs = Array.isArray(seo?.orgSameAs) ? seo.orgSameAs : [];
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     '@id': `${config.siteUrl}/#organization`,
     name: config.siteName,
     url: config.siteUrl,
-    description: config.description,
+    description: desc,
+    ...(sameAs.length ? { sameAs } : {}),
   };
 }
 
@@ -144,6 +193,7 @@ const RAIL_ITEMS = [
 
 function renderLayout({
   config,
+  seo = null,
   title,
   description,
   canonicalPath,
@@ -161,10 +211,23 @@ function renderLayout({
   headExtra = '',
 }) {
   const canonicalUrl = `${config.siteUrl}${canonicalPath}`;
-  const ogImgUrl = canonicalImgUrl(config, ogImage);
+  const resolvedOgImage = ogImage || seo?.defaultOgImage || 'iqoo-16.webp';
+  const ogImgUrl = canonicalImgUrl(config, resolvedOgImage);
   const ogImgMime = inferImageMime(ogImgUrl);
   const resolvedImgAlt = ogImageAlt || title;
-  const gscToken = String(process.env.GOOGLE_SITE_VERIFICATION || config.googleSiteVerification || '').trim();
+  const gscToken = String(seo?.googleSiteVerification || process.env.GOOGLE_SITE_VERIFICATION || config.googleSiteVerification || '').trim();
+  const bingToken = String(seo?.bingSiteVerification || process.env.BING_SITE_VERIFICATION || '').trim();
+  const twitterHandleRaw = String(seo?.twitterHandle || '').trim();
+  const twitterHandle = twitterHandleRaw
+    ? twitterHandleRaw.startsWith('@')
+      ? twitterHandleRaw
+      : `@${twitterHandleRaw}`
+    : '';
+  const shouldNoindex = noindex || seo?.robotsIndex === false;
+  const maxImgPreview = ['large', 'standard', 'none'].includes(seo?.robotsMaxImagePreview)
+    ? seo.robotsMaxImagePreview
+    : 'large';
+  const llmsEnabled = seo?.llmsEnabled !== false;
   const favicon =
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161614'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='18' fill='%23FFFFFF'%3EG%3C/text%3E%3C/svg%3E";
 
@@ -177,7 +240,17 @@ function renderLayout({
     : `
   <link rel="alternate" hreflang="id" href="${esc(canonicalUrl)}">
   <link rel="alternate" hreflang="x-default" href="${esc(canonicalUrl)}">
-  <link rel="alternate" type="application/rss+xml" title="${esc(config.siteName)} — Review Gadget Terbaru" href="${esc(config.siteUrl)}/rss.xml">`;
+  <link rel="alternate" type="application/rss+xml" title="${esc(config.siteName)} — Review Gadget Terbaru" href="${esc(config.siteUrl)}/rss.xml">${
+    llmsEnabled
+      ? `\n  <link rel="alternate" type="text/plain" title="${esc(config.siteName)} — Panduan AI (llms.txt)" href="${esc(config.siteUrl)}/llms.txt">`
+      : ''
+  }`;
+
+  const robotsContent = shouldNoindex
+    ? noindex
+      ? 'noindex, follow'
+      : 'noindex, nofollow'
+    : `index, follow, max-image-preview:${maxImgPreview}, max-snippet:-1, max-video-preview:-1`;
 
   const articleMetaTags = articleMeta
     ? `
@@ -195,8 +268,9 @@ function renderLayout({
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${esc(canonicalUrl)}">${alternateLinks}${headExtra}
   <link rel="icon" type="image/svg+xml" href="${favicon}">
-  ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">'}
+  <meta name="robots" content="${esc(robotsContent)}">
   ${gscToken ? `<meta name="google-site-verification" content="${esc(gscToken)}">` : ''}
+  ${bingToken ? `<meta name="msvalidate.01" content="${esc(bingToken)}">` : ''}
   <meta property="og:type" content="${esc(ogType)}">
   <meta property="og:locale" content="${esc(config.locale)}">
   <meta property="og:site_name" content="${esc(config.siteName)}">
@@ -208,7 +282,7 @@ function renderLayout({
   <meta property="og:image:height" content="${IMG_H}">
   ${ogImgMime ? `<meta property="og:image:type" content="${esc(ogImgMime)}">` : ''}
   <meta property="og:image:alt" content="${esc(resolvedImgAlt)}">${articleMetaTags}
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary_large_image">${twitterHandle ? `\n  <meta name="twitter:site" content="${esc(twitterHandle)}">` : ''}
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${esc(ogImgUrl)}">
@@ -580,6 +654,9 @@ async function build() {
   });
   const data = JSON.parse(await fs.readFile(path.join(DATA_DIR, 'articles.json'), 'utf8'));
   const articles = data.articles;
+  const seo = normalizeSeoSettings(data.seoSettings || {}, config);
+  const effectiveDesc = seo.metaDescription || config.description;
+  const defaultOgImg = seo.defaultOgImage || articles[0]?.image || 'iqoo-16.webp';
   config.footerText = typeof data.footerText === 'string' && data.footerText.trim() ? data.footerText.trim() : config.tagline || '';
 
   await fs.rm(DIST_DIR, { recursive: true, force: true });
@@ -629,6 +706,19 @@ async function build() {
   const configuredBatchSize = Number.isFinite(Number(data.autoBatchSize)) && Number(data.autoBatchSize) >= 1
     ? Math.min(25, Math.round(Number(data.autoBatchSize)))
     : 10;
+  const recentPublished = [...articles]
+    .sort((a, b) => String(b.videoDate || '').localeCompare(String(a.videoDate || '')))
+    .slice(0, 25)
+    .map((a) => ({
+      slug: a.slug,
+      productName: a.productName,
+      title: a.title,
+      category: a.category,
+      videoDate: a.videoDate,
+      score: a.score,
+      priceLabel: a.priceLabel,
+      youtubeUrl: a.youtubeUrl || '',
+    }));
   let schedulerSummary = {
     batchSize: configuredBatchSize,
     totalDiscovered: 0,
@@ -639,12 +729,26 @@ async function build() {
     lastRunAt: '',
     lastResult: 'not_initialized',
     nextVideo: null,
+    runLogs: [],
+    recentSkipped: [],
+    recentPublished,
   };
   try {
     const qRaw = JSON.parse(await fs.readFile(path.join(DATA_DIR, 'channel-queue.json'), 'utf8'));
     const processedSet = new Set(qRaw.processedIds || []);
-    const skippedSet = new Set((qRaw.skipped || []).map((x) => x.videoId));
+    const skippedArr = Array.isArray(qRaw.skipped) ? qRaw.skipped : [];
+    const skippedSet = new Set(skippedArr.map((x) => x.videoId));
     const unprocessed = (qRaw.videos || []).filter((v) => !processedSet.has(v.videoId) && !skippedSet.has(v.videoId));
+    const recentSkipped = [...skippedArr]
+      .sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')))
+      .slice(0, 20)
+      .map((s) => ({
+        videoId: s.videoId || '',
+        title: s.title || '',
+        reason: s.reason || '',
+        at: s.at || '',
+      }));
+    const runLogs = Array.isArray(qRaw.runLogs) ? qRaw.runLogs.slice(0, 50) : [];
     schedulerSummary = {
       batchSize: configuredBatchSize,
       totalDiscovered: (qRaw.videos || []).length,
@@ -655,6 +759,9 @@ async function build() {
       lastRunAt: qRaw.lastRunAt || '',
       lastResult: qRaw.lastResult || '',
       nextVideo: unprocessed[0] ? { videoId: unprocessed[0].videoId, title: unprocessed[0].title, publishedAt: unprocessed[0].publishedAt } : null,
+      runLogs,
+      recentSkipped,
+      recentPublished,
     };
   } catch {}
   await fs.writeFile(
@@ -792,7 +899,7 @@ async function build() {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: `${config.siteName} — Review Gadget Terbaru`,
-    description: config.description,
+    description: effectiveDesc,
     url: `${config.siteUrl}/`,
     inLanguage: 'id-ID',
     isPartOf: { '@id': `${config.siteUrl}/#website` },
@@ -812,23 +919,24 @@ async function build() {
     'index.html',
     renderLayout({
       config,
+      seo,
       title: homeDocTitle,
-      description: config.description,
+      description: effectiveDesc,
       canonicalPath: '/',
       currentNav: 'home',
-      ogImage: articles[0]?.image || 'iqoo-16.webp',
+      ogImage: defaultOgImg,
       ogImageAlt: articles[0]?.imageAlt || config.siteName,
       assetVersions,
       telemetryMeta,
       jsonLd: [
-        organizationLd(config),
+        organizationLd(config, seo),
         {
           '@context': 'https://schema.org',
           '@type': 'WebSite',
           '@id': `${config.siteUrl}/#website`,
           name: config.siteName,
           url: config.siteUrl,
-          description: config.description,
+          description: effectiveDesc,
           inLanguage: 'id-ID',
           publisher: orgRef(config),
         },
@@ -951,7 +1059,9 @@ async function build() {
             </table>
           </section>
 
-          <section class="block faq-block" aria-labelledby="faq-heading">
+          ${
+            seo.faqSchemaEnabled
+              ? `<section class="block faq-block" aria-labelledby="faq-heading">
             <h2 id="faq-heading">Pertanyaan Cepat</h2>
             <dl class="faq-list">
               ${faqs
@@ -963,7 +1073,9 @@ async function build() {
                 )
                 .join('\n              ')}
             </dl>
-          </section>
+          </section>`
+              : ''
+          }
 
           <section class="closing-cta">
             <div>
@@ -1029,6 +1141,16 @@ async function build() {
       datePublished: pubDate,
       dateModified: modDate,
       ...(a.youtubeUrl ? { citation: a.youtubeUrl } : {}),
+      ...(seo.speakableSchemaEnabled
+        ? {
+            speakable: {
+              '@type': 'SpeakableSpecification',
+              cssSelector: seo.faqSchemaEnabled
+                ? ['.verdict-tldr', '.highlight-list', '.faq-list']
+                : ['.verdict-tldr', '.highlight-list'],
+            },
+          }
+        : {}),
       author: orgRef(config),
       publisher: orgRef(config),
     };
@@ -1096,7 +1218,8 @@ async function build() {
       `review/${a.slug}/index.html`,
       renderLayout({
         config,
-        title: `${a.productName}: Review Ringkas, Harga & Plus-Minus — ${config.siteName}`,
+        seo,
+        title: formatReviewTitle(seo.titleTemplate, a, catName, config),
         description: `${a.tldr} Estimasi ${a.priceLabel}, skor ${a.score.toFixed(1)}/10.`,
         canonicalPath: `/review/${a.slug}`,
         currentNav: 'home',
@@ -1108,7 +1231,12 @@ async function build() {
           modifiedTime: modDate,
           section: catName,
         },
-        jsonLd: [articleLd, productLd, faqLd, breadcrumbJsonLd(config, crumbs)],
+        jsonLd: [
+          articleLd,
+          productLd,
+          ...(seo.faqSchemaEnabled ? [faqLd] : []),
+          breadcrumbJsonLd(config, crumbs),
+        ],
         body,
         afterFooter: mobileBuyBar,
         assetVersions,
@@ -1196,6 +1324,7 @@ async function build() {
       `kategori/${c.slug}/index.html`,
       renderLayout({
         config,
+        seo,
         title: `Review Gadget ${c.name} Terbaru — ${config.siteName}`,
         description: catDesc,
         canonicalPath: `/kategori/${c.slug}`,
@@ -1204,7 +1333,7 @@ async function build() {
         ogImageAlt: catCoverAlt,
         assetVersions,
         telemetryMeta,
-        jsonLd: [organizationLd(config), catCollectionLd, breadcrumbJsonLd(config, catCrumbs)],
+        jsonLd: [organizationLd(config, seo), catCollectionLd, breadcrumbJsonLd(config, catCrumbs)],
         body: catBody,
       })
     );
@@ -1281,11 +1410,12 @@ async function build() {
     'bandingkan/index.html',
     renderLayout({
       config,
+      seo,
       title: `Perbandingan Gadget Terbaru — ${config.siteName}`,
       description: cmpDesc,
       canonicalPath: '/bandingkan',
       currentNav: 'bandingkan',
-      ogImage: articles[0]?.image || 'iqoo-16.webp',
+      ogImage: defaultOgImg,
       ogImageAlt: articles[0]?.imageAlt || config.siteName,
       assetVersions,
       telemetryMeta,
@@ -1314,13 +1444,15 @@ async function build() {
     'tentang/index.html',
     renderLayout({
       config,
+      seo,
       title: `Tentang, Metodologi & Disclaimer — ${config.siteName}`,
       description: aboutDesc,
       canonicalPath: '/tentang',
       currentNav: 'tentang',
+      ogImage: defaultOgImg,
       assetVersions,
       telemetryMeta,
-      jsonLd: [aboutPageLd, organizationLd(config), breadcrumbJsonLd(config, aboutCrumbs)],
+      jsonLd: [aboutPageLd, organizationLd(config, seo), breadcrumbJsonLd(config, aboutCrumbs)],
       body: `
         <div class="container" style="padding-bottom:1.5rem;">
           ${renderBreadcrumbs(aboutCrumbs)}
@@ -1683,6 +1815,7 @@ async function build() {
         <button type="button" role="tab" id="mtab-write" data-manage-tab class="manage-tab" aria-selected="true" tabindex="0">Tulis</button>
         <button type="button" role="tab" id="mtab-articles" data-manage-tab class="manage-tab" aria-selected="false" tabindex="-1">Artikel</button>
         <button type="button" role="tab" id="mtab-auto" data-manage-tab class="manage-tab" aria-selected="false" tabindex="-1">Auto</button>
+        <button type="button" role="tab" id="mtab-seo" data-manage-tab class="manage-tab" aria-selected="false" tabindex="-1">SEO</button>
         <button type="button" role="tab" id="mtab-site" data-manage-tab class="manage-tab" aria-selected="false" tabindex="-1">Situs</button>
       </div>
 
@@ -1853,13 +1986,170 @@ async function build() {
           <ul id="manual-cron-runs" class="mini-list cron-runs-list"></ul>
           <details id="gh-token-details" class="token-details">
             <summary>Token GitHub untuk Eksekusi 1-Klik <span id="gh-token-badge" class="badge badge-default">Belum diatur</span></summary>
-            <p class="hint" style="margin:0.45rem 0;">Disimpan lokal di browser ini saja (tidak dikirim ke Firestore). Buat Fine-Grained Token khusus repo <code>alharo/gadgetku</code> dengan izin <strong>Actions: Read and write</strong>. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:700;">Buat Token →</a></p>
+            <p class="hint" style="margin:0.45rem 0;">Disimpan lokal di browser ini saja (tidak dikirim ke Firestore). Gunakan <strong>Fine-Grained Token</strong> untuk repo <code>alharo/gadgetku</code> dengan izin <strong>Actions: Read and write</strong>, atau Classic Token dengan scope <code>workflow</code>. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:700;">Buat Token →</a></p>
             <div class="token-row">
-              <input type="password" id="gh-pat-input" class="input mono" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
+              <input type="password" id="gh-pat-input" class="input mono" autocomplete="off" spellcheck="false" placeholder="github_pat_... atau ghp_...">
               <button type="button" id="gh-pat-save-btn" class="btn btn-secondary btn-sm">Simpan Token</button>
               <button type="button" id="gh-pat-clear-btn" class="btn btn-danger btn-sm" hidden>Hapus</button>
             </div>
+            <p id="gh-token-verify-msg" class="hint" style="margin-top:0.35rem;" hidden></p>
           </details>
+        </div>
+
+        <div id="auto-logs-card" class="manage-card">
+          <div class="dash-card-head">
+            <h2>Log Posting Otomatis</h2>
+            <div class="batch-controls">
+              <span id="auto-logs-summary" style="font-size:0.78rem; color:var(--ink-3);">0 log</span>
+              <button type="button" id="auto-logs-refresh-btn" class="btn btn-secondary btn-sm">Muat Ulang</button>
+            </div>
+          </div>
+          <div class="log-filter-bar" role="group" aria-label="Filter log posting otomatis">
+            <button type="button" class="log-filter-btn" data-auto-log-tab="runs" aria-pressed="true">Riwayat Run</button>
+            <button type="button" class="log-filter-btn" data-auto-log-tab="published" aria-pressed="false">Artikel Terposting</button>
+            <button type="button" class="log-filter-btn" data-auto-log-tab="skipped" aria-pressed="false">Video Dilewati</button>
+          </div>
+          <div id="auto-logs-list" class="auto-log-list">
+            <p class="log-empty">Memuat log posting otomatis...</p>
+          </div>
+        </div>
+      </div>
+
+      <div role="tabpanel" aria-labelledby="mtab-seo" data-manage-panel hidden="until-found">
+        <form id="seo-settings-form" novalidate>
+          <div class="manage-card">
+            <h2>SEO &amp; Verifikasi Mesin Pencari</h2>
+            <div class="cms-form">
+              <div class="field full">
+                <label for="seo-meta-desc">Meta Description Utama (Beranda &amp; Default)</label>
+                <textarea id="seo-meta-desc" maxlength="320" placeholder="Ringkasan review gadget dan smartphone terbaru..."></textarea>
+                <div class="seo-field-foot">
+                  <span class="hint">Ideal 120–160 karakter agar tampil utuh di Google &amp; ringkasan AI.</span>
+                  <span id="seo-desc-counter" class="seo-char-counter">0 / 160</span>
+                </div>
+              </div>
+              <div class="field full">
+                <label for="seo-title-template">Template Judul Halaman Review *</label>
+                <input type="text" id="seo-title-template" class="input" required minlength="5" maxlength="120" placeholder="{product}: Review Ringkas, Harga &amp; Plus-Minus — {site}" data-error="err-seo-title-tpl">
+                <span id="err-seo-title-tpl" class="error-msg">Template judul wajib 5–120 karakter.</span>
+                <span class="hint">Placeholder tersedia: <code>{product}</code>, <code>{brand}</code>, <code>{category}</code>, <code>{site}</code>.</span>
+              </div>
+              <div class="field">
+                <label for="seo-gsc-token">Google Search Console Verification</label>
+                <input type="text" id="seo-gsc-token" class="input mono" maxlength="120" pattern="[A-Za-z0-9._-]{0,120}" placeholder="Token meta google-site-verification" data-error="err-seo-gsc">
+                <span id="err-seo-gsc" class="error-msg">Hanya huruf, angka, titik, underscore, atau tanda hubung.</span>
+              </div>
+              <div class="field">
+                <label for="seo-bing-token">Bing Webmaster Verification (msvalidate.01)</label>
+                <input type="text" id="seo-bing-token" class="input mono" maxlength="120" pattern="[A-Za-z0-9._-]{0,120}" placeholder="Token meta msvalidate.01" data-error="err-seo-bing">
+                <span id="err-seo-bing" class="error-msg">Hanya huruf, angka, titik, underscore, atau tanda hubung.</span>
+              </div>
+              <div class="field">
+                <label for="seo-og-image">Default Open Graph Image</label>
+                <input type="text" id="seo-og-image" class="input mono" maxlength="400" placeholder="iqoo-16.webp atau https://...">
+                <span class="hint">Dipakai saat halaman utama / bandingkan / tentang dibagikan.</span>
+              </div>
+              <div class="field">
+                <label for="seo-twitter-handle">Handle X / Twitter (Opsional)</label>
+                <input type="text" id="seo-twitter-handle" class="input mono" maxlength="40" pattern="@?[A-Za-z0-9_]{1,30}" placeholder="@gadgetku_id" data-error="err-seo-tw">
+                <span id="err-seo-tw" class="error-msg">Contoh format: @gadgetku_id (maks. 30 karakter).</span>
+              </div>
+              <div class="field">
+                <label for="seo-max-image-preview">Ukuran Pratinjau Gambar (Google Discover)</label>
+                <select id="seo-max-image-preview" class="select">
+                  <option value="large">Large (Direkomendasikan)</option>
+                  <option value="standard">Standard</option>
+                  <option value="none">None</option>
+                </select>
+              </div>
+              <div class="field" style="justify-content:center;">
+                <div class="toggle-row" style="border:0; padding:0;">
+                  <label for="seo-robots-index">Izinkan Indeks Mesin Pencari</label>
+                  <input type="checkbox" id="seo-robots-index" checked>
+                </div>
+              </div>
+              <div class="field full">
+                <label for="seo-org-sameas">Profil Resmi Organisasi (sameAs JSON-LD)</label>
+                <textarea id="seo-org-sameas" placeholder="https://www.instagram.com/gadgetku.id&#10;https://www.youtube.com/@gadgetku"></textarea>
+                <span class="hint">1 URL https:// per baris (maks. 8). Membantu Google Knowledge Graph &amp; AI mengenali identitas situs.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="manage-card">
+            <h2>AI Answers (AEO / GEO — ChatGPT, Perplexity, Gemini, Claude)</h2>
+            <div class="cms-form">
+              <div class="field">
+                <label for="seo-ai-search-bots">Bot Pencarian &amp; Sitasi AI</label>
+                <select id="seo-ai-search-bots" class="select">
+                  <option value="allow">Izinkan (Agar dikutip di AI Answers)</option>
+                  <option value="disallow">Blokir Bot Pencarian AI</option>
+                </select>
+                <span class="hint">Mengatur <code>OAI-SearchBot</code>, <code>ChatGPT-User</code>, <code>PerplexityBot</code>, <code>Claude-SearchBot</code>.</span>
+              </div>
+              <div class="field">
+                <label for="seo-ai-training-bots">Bot Training AI</label>
+                <select id="seo-ai-training-bots" class="select">
+                  <option value="allow">Izinkan</option>
+                  <option value="disallow">Blokir Training AI</option>
+                </select>
+                <span class="hint">Mengatur <code>GPTBot</code>, <code>Google-Extended</code>, <code>ClaudeBot</code>, <code>Applebot-Extended</code>.</span>
+              </div>
+              <div class="field">
+                <label for="seo-llms-max">Maks. Artikel di /llms.txt (10–200)</label>
+                <input type="number" id="seo-llms-max" class="input mono" min="10" max="200" step="5" value="50">
+              </div>
+              <div class="field" style="justify-content:center;">
+                <div class="toggle-row" style="border:0; padding:0;">
+                  <label for="seo-llms-enabled">Publikasikan /llms.txt &amp; /llms-full.txt</label>
+                  <input type="checkbox" id="seo-llms-enabled" checked>
+                </div>
+              </div>
+              <div class="field full">
+                <label for="seo-llms-summary">Ringkasan Entitas Situs untuk AI (llms.txt)</label>
+                <textarea id="seo-llms-summary" maxlength="500" placeholder="Opsional — kosongkan untuk memakai Meta Description utama."></textarea>
+              </div>
+              <div class="field full">
+                <label for="seo-llms-guidance">Panduan Sitasi &amp; Jawaban untuk AI</label>
+                <textarea id="seo-llms-guidance" maxlength="600" placeholder="Arahan agar AI mengutip skor, estimasi harga, dan tautan kanonik GadgetKu."></textarea>
+              </div>
+              <div class="field full">
+                <div class="toggle-row">
+                  <label for="seo-faq-schema">Aktifkan Pertanyaan Cepat &amp; Schema FAQPage di Artikel Review</label>
+                  <input type="checkbox" id="seo-faq-schema" checked>
+                </div>
+                <div class="toggle-row">
+                  <label for="seo-speakable-schema">Aktifkan Schema Speakable untuk AI &amp; Voice Answers</label>
+                  <input type="checkbox" id="seo-speakable-schema" checked>
+                </div>
+                <div class="toggle-row">
+                  <label for="seo-llms-qa">Sertakan Q&amp;A &amp; Spesifikasi Kunci di /llms-full.txt</label>
+                  <input type="checkbox" id="seo-llms-qa" checked>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-sm">Simpan Pengaturan SEO &amp; AI</button>
+                <button type="button" id="seo-reset-btn" class="btn btn-secondary btn-sm">Muat Default</button>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <div class="manage-card">
+          <h2>Pratinjau SERP &amp; Endpoint SEO / AI</h2>
+          <div id="seo-serp-preview" class="serp-preview">
+            <div class="serp-url">https://gadgetku.web.app &rsaquo; review &rsaquo; iqoo-16</div>
+            <div class="serp-title">iQOO 16: Review Ringkas, Harga &amp; Plus-Minus — GadgetKu</div>
+            <div class="serp-desc">Ringkasan review gadget dan smartphone terbaru...</div>
+          </div>
+          <div class="seo-quick-links">
+            <a class="btn btn-secondary btn-sm" href="/robots.txt" target="_blank" rel="noopener noreferrer">robots.txt</a>
+            <a class="btn btn-secondary btn-sm" href="/sitemap.xml" target="_blank" rel="noopener noreferrer">sitemap.xml</a>
+            <a class="btn btn-secondary btn-sm" href="/llms.txt" target="_blank" rel="noopener noreferrer">llms.txt</a>
+            <a class="btn btn-secondary btn-sm" href="/llms-full.txt" target="_blank" rel="noopener noreferrer">llms-full.txt</a>
+            <a class="btn btn-secondary btn-sm" href="/rss.xml" target="_blank" rel="noopener noreferrer">rss.xml</a>
+          </div>
+          <p class="hint" style="margin-top:0.65rem;">Perubahan diterapkan ke HTML statis, <code>robots.txt</code>, <code>llms.txt</code>, dan JSON-LD pada build &amp; deploy berikutnya (per jam otomatis, atau <button type="button" id="seo-goto-auto-btn" class="inline-link-btn">picu sekarang di tab Auto</button>).</p>
         </div>
       </div>
 
@@ -1996,23 +2286,7 @@ ${sitemapUrls
 `;
   await fs.writeFile(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
 
-  const crawlerAgents = [
-    '*',
-    'Googlebot',
-    'Google-Extended',
-    'Bingbot',
-    'OAI-SearchBot',
-    'GPTBot',
-    'ChatGPT-User',
-    'PerplexityBot',
-    'Claude-SearchBot',
-    'ClaudeBot',
-    'Applebot-Extended',
-  ];
-  const robotsTxt = [
-    ...crawlerAgents.map((ua) => `User-agent: ${ua}\nAllow: /\nDisallow: /dashboard\nDisallow: /review-view`),
-    `Sitemap: ${config.siteUrl}/sitemap.xml`,
-  ].join('\n\n') + '\n';
+  const robotsTxt = buildRobotsTxt(config.siteUrl, seo);
   await fs.writeFile(path.join(DIST_DIR, 'robots.txt'), robotsTxt, 'utf8');
 
   // RSS 2.0 Feed (latest 30 reviews)
@@ -2045,7 +2319,7 @@ ${sitemapUrls
   <channel>
     <title>${esc(config.siteName)} — Review Gadget Terbaru</title>
     <link>${esc(config.siteUrl)}/</link>
-    <description>${esc(config.description)}</description>
+    <description>${esc(effectiveDesc)}</description>
     <language>id</language>
     <lastBuildDate>${esc(toRfc822Date(syncDate))}</lastBuildDate>
     <atom:link href="${esc(config.siteUrl)}/rss.xml" rel="self" type="application/rss+xml"/>
@@ -2055,87 +2329,108 @@ ${rssItems.join('\n')}
 `;
   await fs.writeFile(path.join(DIST_DIR, 'rss.xml'), rssXml, 'utf8');
 
-  // llms.txt (concise directory, latest 50 reviews)
-  const llmsLines = [
-    `# ${config.siteName}`,
-    '',
-    `> ${config.description}`,
-    '',
-    `${config.independenceNotice}`,
-    '',
-    '## Halaman Utama',
-    '',
-    `- [Beranda — Review Gadget Terbaru](${config.siteUrl}/): Daftar ringkasan review gadget terbaru dengan filter dan pencarian.`,
-    `- [Bandingkan Gadget](${config.siteUrl}/bandingkan): Tabel perbandingan cepat gadget berdasarkan kelas harga dan performa.`,
-    `- [Tentang & Disclaimer](${config.siteUrl}/tentang): Penjelasan independensi, metodologi ringkasan, dan keterbukaan afiliasi.`,
-    `- [Feed RSS](${config.siteUrl}/rss.xml): Feed RSS 2.0 untuk artikel review terbaru.`,
-    `- [Ringkasan Lengkap (llms-full.txt)](${config.siteUrl}/llms-full.txt): Digest lengkap ulasan, kelebihan, kekurangan, dan spesifikasi kunci.`,
-    '',
-    '## Kategori',
-    '',
-    ...config.categories.map(
-      (c) => `- [${c.name}](${config.siteUrl}/kategori/${c.slug}): ${c.description || `Review gadget kategori ${c.name}.`}`
-    ),
-    '',
-    '## Review Terbaru',
-    '',
-    ...sortedArticles.slice(0, 50).map(
-      (a) =>
-        `- [${a.productName}](${config.siteUrl}/review/${a.slug}): ${a.tldr} (Skor ${Number(a.score || 0).toFixed(1)}/10, estimasi ${a.priceLabel}).`
-    ),
-    '',
-  ];
-  await fs.writeFile(path.join(DIST_DIR, 'llms.txt'), llmsLines.join('\n'), 'utf8');
+  if (!seo.llmsEnabled) {
+    const optOut = `# ${config.siteName}\n\nDirektori llms.txt sedang dinonaktifkan oleh administrator situs.\n`;
+    await fs.writeFile(path.join(DIST_DIR, 'llms.txt'), optOut, 'utf8');
+    await fs.writeFile(path.join(DIST_DIR, 'llms-full.txt'), optOut, 'utf8');
+  } else {
+    const llmsIntro = seo.llmsSummary || effectiveDesc;
+    const llmsFullMax = Math.min(200, Math.max(seo.llmsMaxArticles * 2, 100));
 
-  // llms-full.txt (structured knowledge digest, latest 100 reviews)
-  const llmsFullLines = [
-    `# ${config.siteName} — Full Review Digest`,
-    '',
-    `> ${config.description}`,
-    '',
-    `Situs: ${config.siteUrl}`,
-    `Pembaruan data: ${syncDate}`,
-    `${config.independenceNotice}`,
-    '',
-    '---',
-    '',
-  ];
-  for (const a of sortedArticles.slice(0, 100)) {
-    const catName = config.categories.find((c) => c.slug === a.category)?.name || a.category;
-    llmsFullLines.push(`## ${a.productName}`);
-    llmsFullLines.push('');
-    llmsFullLines.push(`- Judul: ${a.title}`);
-    llmsFullLines.push(`- URL: ${config.siteUrl}/review/${a.slug}`);
-    llmsFullLines.push(`- Kategori: ${catName}`);
-    llmsFullLines.push(`- Brand: ${a.brand}`);
-    llmsFullLines.push(`- Skor Ringkas: ${Number(a.score || 0).toFixed(1)}/10`);
-    llmsFullLines.push(`- Estimasi Harga: ${a.priceIdr > 0 ? `${rupiah(a.priceIdr)} (${a.priceLabel})` : a.priceLabel}`);
-    llmsFullLines.push(`- Tanggal Video Referensi: ${isIsoDate(a.videoDate) ? a.videoDate : syncDate}`);
-    if (a.youtubeUrl) llmsFullLines.push(`- Referensi Video: ${a.youtubeUrl}`);
-    llmsFullLines.push(`- Ringkasan: ${a.tldr}`);
-    if ((a.highlights || []).length) {
-      llmsFullLines.push(`- Poin Inti: ${a.highlights.join(' | ')}`);
+    // llms.txt (concise directory)
+    const llmsLines = [
+      `# ${config.siteName}`,
+      '',
+      `> ${llmsIntro}`,
+      '',
+      `${config.independenceNotice}`,
+      '',
+      ...(seo.llmsGuidance
+        ? ['## Panduan Sitasi untuk AI', '', seo.llmsGuidance, '']
+        : []),
+      '## Halaman Utama',
+      '',
+      `- [Beranda — Review Gadget Terbaru](${config.siteUrl}/): Daftar ringkasan review gadget terbaru dengan filter dan pencarian.`,
+      `- [Bandingkan Gadget](${config.siteUrl}/bandingkan): Tabel perbandingan cepat gadget berdasarkan kelas harga dan performa.`,
+      `- [Tentang & Disclaimer](${config.siteUrl}/tentang): Penjelasan independensi, metodologi ringkasan, dan keterbukaan afiliasi.`,
+      `- [Feed RSS](${config.siteUrl}/rss.xml): Feed RSS 2.0 untuk artikel review terbaru.`,
+      `- [Ringkasan Lengkap (llms-full.txt)](${config.siteUrl}/llms-full.txt): Digest lengkap ulasan, kelebihan, kekurangan, dan spesifikasi kunci.`,
+      '',
+      '## Kategori',
+      '',
+      ...config.categories.map(
+        (c) => `- [${c.name}](${config.siteUrl}/kategori/${c.slug}): ${c.description || `Review gadget kategori ${c.name}.`}`
+      ),
+      '',
+      '## Review Terbaru',
+      '',
+      ...sortedArticles.slice(0, seo.llmsMaxArticles).map(
+        (a) =>
+          `- [${a.productName}](${config.siteUrl}/review/${a.slug}): ${a.tldr} (Skor ${Number(a.score || 0).toFixed(1)}/10, estimasi ${a.priceLabel}).`
+      ),
+      '',
+    ];
+    await fs.writeFile(path.join(DIST_DIR, 'llms.txt'), llmsLines.join('\n'), 'utf8');
+
+    // llms-full.txt (structured knowledge digest)
+    const llmsFullLines = [
+      `# ${config.siteName} — Full Review Digest`,
+      '',
+      `> ${llmsIntro}`,
+      '',
+      `Situs: ${config.siteUrl}`,
+      `Pembaruan data: ${syncDate}`,
+      `${config.independenceNotice}`,
+      ...(seo.llmsGuidance ? ['', '## Panduan Sitasi untuk AI', '', seo.llmsGuidance] : []),
+      '',
+      '---',
+      '',
+    ];
+    for (const a of sortedArticles.slice(0, llmsFullMax)) {
+      const catName = config.categories.find((c) => c.slug === a.category)?.name || a.category;
+      llmsFullLines.push(`## ${a.productName}`);
+      llmsFullLines.push('');
+      llmsFullLines.push(`- Judul: ${a.title}`);
+      llmsFullLines.push(`- URL: ${config.siteUrl}/review/${a.slug}`);
+      llmsFullLines.push(`- Kategori: ${catName}`);
+      llmsFullLines.push(`- Brand: ${a.brand}`);
+      llmsFullLines.push(`- Skor Ringkas: ${Number(a.score || 0).toFixed(1)}/10`);
+      llmsFullLines.push(`- Estimasi Harga: ${a.priceIdr > 0 ? `${rupiah(a.priceIdr)} (${a.priceLabel})` : a.priceLabel}`);
+      llmsFullLines.push(`- Tanggal Video Referensi: ${isIsoDate(a.videoDate) ? a.videoDate : syncDate}`);
+      if (a.youtubeUrl) llmsFullLines.push(`- Referensi Video: ${a.youtubeUrl}`);
+      llmsFullLines.push(`- Ringkasan: ${a.tldr}`);
+      if ((a.highlights || []).length) {
+        llmsFullLines.push(`- Poin Inti: ${a.highlights.join(' | ')}`);
+      }
+      if ((a.pros || []).length) {
+        llmsFullLines.push(`- Kelebihan: ${a.pros.join('; ')}`);
+      }
+      if ((a.cons || []).length) {
+        llmsFullLines.push(`- Kekurangan: ${a.cons.join('; ')}`);
+      }
+      if (a.buyIf) llmsFullLines.push(`- Cocok Buat: ${a.buyIf}`);
+      if (a.skipIf) llmsFullLines.push(`- Skip Jika: ${a.skipIf}`);
+      const specEntries = Object.entries(a.specs || {});
+      if (specEntries.length) {
+        llmsFullLines.push(`- Spesifikasi Kunci: ${specEntries.map(([k, v]) => `${k}: ${v}`).join('; ')}`);
+      }
+      if (seo.keyTakeawaysInLlms) {
+        const qa = buildReviewFaqs(a, catName);
+        for (const item of qa) {
+          llmsFullLines.push(`- Q: ${item.q} A: ${item.a}`);
+        }
+      }
+      llmsFullLines.push('');
     }
-    if ((a.pros || []).length) {
-      llmsFullLines.push(`- Kelebihan: ${a.pros.join('; ')}`);
-    }
-    if ((a.cons || []).length) {
-      llmsFullLines.push(`- Kekurangan: ${a.cons.join('; ')}`);
-    }
-    if (a.buyIf) llmsFullLines.push(`- Cocok Buat: ${a.buyIf}`);
-    if (a.skipIf) llmsFullLines.push(`- Skip Jika: ${a.skipIf}`);
-    const specEntries = Object.entries(a.specs || {});
-    if (specEntries.length) {
-      llmsFullLines.push(`- Spesifikasi Kunci: ${specEntries.map(([k, v]) => `${k}: ${v}`).join('; ')}`);
-    }
-    llmsFullLines.push('');
+    await fs.writeFile(path.join(DIST_DIR, 'llms-full.txt'), llmsFullLines.join('\n'), 'utf8');
   }
-  await fs.writeFile(path.join(DIST_DIR, 'llms-full.txt'), llmsFullLines.join('\n'), 'utf8');
 
   console.log(`[build] Selesai! ${sitemapUrls.length} URL masuk sitemap.xml (total ${articles.length} artikel review, ${rssItems.length} RSS item).`);
 }
 
-build().catch((err) => {
-  console.error(`[build] ERROR: ${err.message}`);
-  process.exit(1);
-});
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  build().catch((err) => {
+    console.error(`[build] ERROR: ${err.message}`);
+    process.exit(1);
+  });
+}

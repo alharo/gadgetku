@@ -1,8 +1,15 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { cleanShopeeOriginUrl, formatShopeeSubId, validateProductCompliance, wrapShopeeAffiliateUrl } from './sync.mjs';
 import {
+  cleanShopeeOriginUrl,
+  formatShopeeSubId,
+  normalizeSeoSettings,
+  validateProductCompliance,
+  wrapShopeeAffiliateUrl,
+} from './sync.mjs';
+import {
+  appendRunLog,
   extractProductNameFromDescription,
   formatIsoDateWib,
   getGeminiCascade,
@@ -13,6 +20,7 @@ import {
   parseRelativeDateWib,
   selectBestShopeeCandidate,
 } from './auto-publish-gadgetin.mjs';
+import { buildRobotsTxt, formatReviewTitle } from './build.mjs';
 
 const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
@@ -186,6 +194,73 @@ function testAiCascadeHelpers() {
   console.log('[verify] OK: Unit test cascade AI, deteksi limit 429 & parser JSON (8 skenario)');
 }
 
+function testSeoAndLogHelpers() {
+  const cfg = {
+    siteName: 'GadgetKu',
+    description: 'Deskripsi default GadgetKu.',
+    googleSiteVerification: 'cfg-token',
+  };
+  const def = normalizeSeoSettings({}, cfg);
+  assert.equal(def.metaDescription, 'Deskripsi default GadgetKu.');
+  assert.equal(def.googleSiteVerification, 'cfg-token');
+  assert.equal(def.aiSearchBotsPolicy, 'allow');
+  assert.equal(def.aiTrainingBotsPolicy, 'allow');
+  assert.equal(def.llmsEnabled, true);
+  assert.equal(def.faqSchemaEnabled, true);
+  assert.equal(def.speakableSchemaEnabled, true);
+
+  const custom = normalizeSeoSettings(
+    {
+      llmsMaxArticles: 999,
+      orgSameAs: ['https://instagram.com/gadgetku', 'http://insecure.example', 'https://instagram.com/gadgetku'],
+      twitterHandle: 'gadgetku_id',
+      robotsMaxImagePreview: 'invalid',
+      aiTrainingBotsPolicy: 'disallow',
+    },
+    cfg
+  );
+  assert.equal(custom.llmsMaxArticles, 200, 'llmsMaxArticles harus di-clamp ke 200');
+  assert.deepEqual(custom.orgSameAs, ['https://instagram.com/gadgetku'], 'orgSameAs wajib filter http & duplikat');
+  assert.equal(custom.twitterHandle, '@gadgetku_id', 'twitterHandle wajib dinormalisasi dengan @');
+  assert.equal(custom.robotsMaxImagePreview, 'large', 'enum invalid harus fallback ke large');
+  assert.equal(custom.aiTrainingBotsPolicy, 'disallow');
+
+  const art = { productName: 'iQOO 16', brand: 'iQOO', category: 'flagship' };
+  assert.equal(
+    formatReviewTitle('{product} ({brand}) — {site}', art, 'Flagship', cfg),
+    'iQOO 16 (iQOO) — GadgetKu'
+  );
+  assert.equal(
+    formatReviewTitle('Judul Statis Tanpa Produk', art, 'Flagship', cfg),
+    'iQOO 16: Review Ringkas, Harga & Plus-Minus — GadgetKu',
+    'Template tanpa {product} wajib fallback agar judul tetap unik'
+  );
+
+  const robotsAllow = buildRobotsTxt('https://gadgetku.web.app', { robotsIndex: true, aiSearchBotsPolicy: 'allow', aiTrainingBotsPolicy: 'allow' });
+  assert.ok(robotsAllow.includes('User-agent: OAI-SearchBot\nAllow: /'));
+  assert.ok(robotsAllow.includes('User-agent: GPTBot\nAllow: /'));
+
+  const robotsNoTrain = buildRobotsTxt('https://gadgetku.web.app', { robotsIndex: true, aiSearchBotsPolicy: 'allow', aiTrainingBotsPolicy: 'disallow' });
+  assert.ok(robotsNoTrain.includes('User-agent: OAI-SearchBot\nAllow: /'));
+  assert.ok(robotsNoTrain.includes('User-agent: PerplexityBot\nAllow: /'));
+  assert.ok(robotsNoTrain.includes('User-agent: GPTBot\nDisallow: /'));
+  assert.ok(robotsNoTrain.includes('User-agent: Google-Extended\nDisallow: /'));
+
+  const robotsNoIndex = buildRobotsTxt('https://gadgetku.web.app', { robotsIndex: false, aiSearchBotsPolicy: 'allow', aiTrainingBotsPolicy: 'allow' });
+  assert.ok(robotsNoIndex.includes('User-agent: *\nDisallow: /'));
+  assert.ok(robotsNoIndex.includes('User-agent: OAI-SearchBot\nDisallow: /'));
+
+  const q = { runLogs: [] };
+  for (let i = 1; i <= 55; i += 1) {
+    appendRunLog(q, { id: i }, 50);
+  }
+  assert.equal(q.runLogs.length, 50, 'runLogs wajib dibatasi maks 50 entri');
+  assert.equal(q.runLogs[0].id, 55, 'runLogs wajib newest-first');
+  assert.equal(q.runLogs[49].id, 6);
+
+  console.log('[verify] OK: Unit test SEO, AI Answers robots.txt & runLogs (14 skenario)');
+}
+
 async function checkWeightBudget() {
   const cssSize = (await fs.stat(path.join(DIST_DIR, 'assets', 'css', 'main.css'))).size;
   const jsSize = (await fs.stat(path.join(DIST_DIR, 'assets', 'js', 'app.js'))).size;
@@ -207,6 +282,7 @@ async function checkWeightBudget() {
 async function checkPages() {
   const config = JSON.parse(await fs.readFile(path.join(ROOT_DIR, 'site.config.json'), 'utf8'));
   const data = JSON.parse(await fs.readFile(path.join(DATA_DIR, 'articles.json'), 'utf8'));
+  const seo = normalizeSeoSettings(data.seoSettings || {}, config);
   assert.ok(data.articles.length >= 1, 'Wajib minimal 1 artikel review');
   const forbiddenBrands = new Set(['Tidak Disebutkan', 'Edisi Kolaborasi', 'Kustom / Butik']);
   for (const art of data.articles) {
@@ -304,12 +380,36 @@ async function checkPages() {
     if (rel === 'dashboard/index.html') {
       assert.match(html, /noindex,\s*nofollow/i, 'dashboard wajib noindex, nofollow');
       assert.equal(html.includes('gk-telemetry'), false, 'dashboard tidak boleh melacak dirinya sendiri');
-      for (const reqId of ['open-articles-stats-btn', 'open-devices-stats-btn', 'stats-articles-detail', 'articles-stats-table', 'stats-devices-detail', 'site-title', 'site-footer-text']) {
+      for (const reqId of [
+        'open-articles-stats-btn',
+        'open-devices-stats-btn',
+        'stats-articles-detail',
+        'articles-stats-table',
+        'stats-devices-detail',
+        'site-title',
+        'site-footer-text',
+        'mtab-seo',
+        'seo-settings-form',
+        'seo-meta-desc',
+        'seo-ai-search-bots',
+        'seo-ai-training-bots',
+        'seo-llms-enabled',
+        'seo-serp-preview',
+        'auto-logs-card',
+        'auto-logs-list',
+      ]) {
         assert.ok(html.includes(`id="${reqId}"`), `dashboard/index.html wajib memuat #${reqId}`);
       }
     } else if (rel !== '404.html') {
       assert.equal(html.includes('dashboard.js'), false, `${rel}: tidak boleh memuat dashboard.js`);
-      assert.match(html, /max-image-preview:large/i, `${rel}: robots meta wajib max-image-preview:large`);
+      if (seo.robotsIndex) {
+        assert.ok(
+          html.includes(`max-image-preview:${seo.robotsMaxImagePreview}`),
+          `${rel}: robots meta wajib memuat max-image-preview:${seo.robotsMaxImagePreview}`
+        );
+      } else {
+        assert.match(html, /noindex,\s*nofollow/i, `${rel}: robots meta wajib noindex saat robotsIndex=false`);
+      }
       assert.match(html, /hreflang="id"/i, `${rel}: wajib hreflang="id"`);
       assert.match(html, /application\/rss\+xml/i, `${rel}: wajib link alternate RSS`);
       assert.match(html, /property="og:image:width"\s+content="\d+"/i, `${rel}: wajib og:image:width`);
@@ -351,7 +451,9 @@ async function checkPages() {
         if (prosCount > 0) assert.ok(prodLd.review.positiveNotes?.itemListElement?.length >= 1, `${rel}: positiveNotes hilang`);
         if (consCount > 0) assert.ok(prodLd.review.negativeNotes?.itemListElement?.length >= 1, `${rel}: negativeNotes hilang`);
       }
-      assert.ok(faqLd && faqLd.mainEntity?.length === 3, `${rel}: FAQPage wajib 3 pertanyaan`);
+      if (seo.faqSchemaEnabled) {
+        assert.ok(faqLd && faqLd.mainEntity?.length === 3, `${rel}: FAQPage wajib 3 pertanyaan`);
+      }
       assert.ok(bcLd && bcLd.itemListElement?.length === 3, `${rel}: BreadcrumbList review wajib 3 level`);
     }
 
@@ -406,12 +508,22 @@ async function checkPages() {
 
   const llms = await fs.readFile(path.join(DIST_DIR, 'llms.txt'), 'utf8');
   const llmsFull = await fs.readFile(path.join(DIST_DIR, 'llms-full.txt'), 'utf8');
-  assert.ok(llms.length > 100 && llms.includes(`${config.siteUrl}/review/`), 'llms.txt tidak valid');
-  assert.ok(llmsFull.length > 200 && llmsFull.includes(`${config.siteUrl}/review/`), 'llms-full.txt tidak valid');
+  if (seo.llmsEnabled) {
+    assert.ok(llms.length > 100 && llms.includes(`${config.siteUrl}/review/`), 'llms.txt tidak valid');
+    assert.ok(llmsFull.length > 200 && llmsFull.includes(`${config.siteUrl}/review/`), 'llms-full.txt tidak valid');
+  } else {
+    assert.ok(llms.includes(config.siteName), 'llms.txt opt-out tidak valid');
+    assert.ok(llmsFull.includes(config.siteName), 'llms-full.txt opt-out tidak valid');
+  }
+
+  const sched = JSON.parse(await fs.readFile(path.join(DIST_DIR, 'data', 'scheduler-status.json'), 'utf8'));
+  assert.ok(Array.isArray(sched.runLogs), 'scheduler-status.json wajib memuat array runLogs');
+  assert.ok(Array.isArray(sched.recentPublished), 'scheduler-status.json wajib memuat array recentPublished');
+  assert.ok(Array.isArray(sched.recentSkipped), 'scheduler-status.json wajib memuat array recentSkipped');
 
   console.log(`[verify] OK: ${pages.length} halaman HTML valid (${ldBlockCount} blok JSON-LD, 1 <h1>, 0 external font)`);
   console.log(`[verify] OK: ${affCount} tautan afiliasi valid & ${assetCount} aset lokal terverifikasi`);
-  console.log(`[verify] OK: sitemap.xml (${locs} URL + image), robots.txt (AI bots), rss.xml, llms.txt & llms-full.txt valid`);
+  console.log(`[verify] OK: sitemap.xml (${locs} URL + image), robots.txt (AI bots), rss.xml, llms.txt, llms-full.txt & scheduler-status.json valid`);
 }
 
 async function main() {
@@ -420,6 +532,7 @@ async function main() {
   testVideoDateParsing();
   testShopeeCleaningAndExtraction();
   testAiCascadeHelpers();
+  testSeoAndLogHelpers();
   await checkWeightBudget();
   await checkPages();
 }

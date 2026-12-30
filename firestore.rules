@@ -65,8 +65,9 @@ rules_version = '2';
 //   - updatedAt: timestamp (required, must equal request.time) - authoritative server timestamp
 //
 // Collection: /site_settings/{docId}
-// Document ID: strictly 'general' (explicitly requested non-PII public site config)
-// Fields (13 required + 2 optional, strict allowlist):
+// Document ID: strictly 'general' or 'seo' (explicitly requested non-PII public site config)
+//
+// docId == 'general' — Fields (13 required + 2 optional, strict allowlist):
 //   - siteTitle: string (optional, len 3..160) - homepage title / H1 headline (backward-compatible)
 //   - tagline: string (required, len 0..240) - homepage hero subtitle
 //   - footerText: string (optional, len 0..240) - footer tagline text (backward-compatible)
@@ -81,6 +82,27 @@ rules_version = '2';
 //   - autoBatchSize: int (required, 1..25) - max auto-published articles per hourly run
 //   - autoSkipNonReview: bool (required) - skip non-review/prohibited videos toggle
 //   - hiddenSlugs: list (required, max 50 items, each string matching ^[a-z0-9-]{2,80}$) - slugs hidden from public feed
+//   - updatedAt: timestamp (required, must equal request.time) - authoritative server timestamp
+//
+// docId == 'seo' — Fields (all 19 required, exact schema; non-PII public SEO & AI Answers config):
+//   - metaDescription: string (required, len 0..320) - default site meta description
+//   - titleTemplate: string (required, len 5..120) - title tag template
+//   - googleSiteVerification: string (required, len 0..120, ^[A-Za-z0-9._-]{0,120}$) - Google Search Console verification token
+//   - bingSiteVerification: string (required, len 0..120, ^[A-Za-z0-9._-]{0,120}$) - Bing Webmaster verification token
+//   - defaultOgImage: string (required, len 0..400, '', valid https:// URL with domain hostname, or local filename ^[a-zA-Z0-9_][a-zA-Z0-9._-]*$) - default Open Graph image
+//   - twitterHandle: string (required, len 0..40, ^$|^@?[A-Za-z0-9_]{1,30}$) - Twitter/X handle or empty string
+//   - robotsIndex: bool (required) - allow search engine indexing
+//   - robotsMaxImagePreview: string (required, enum: 'large' | 'standard' | 'none') - robots max-image-preview directive
+//   - orgSameAs: list (required, max 8 items, each valid https:// URL len 10..300) - Organization JSON-LD sameAs URLs
+//   - aiSearchBotsPolicy: string (required, enum: 'allow' | 'disallow') - robots.txt policy for AI search bots
+//   - aiTrainingBotsPolicy: string (required, enum: 'allow' | 'disallow') - robots.txt policy for AI training bots
+//   - llmsEnabled: bool (required) - enable llms.txt / AI Answers output
+//   - llmsSummary: string (required, len 0..500) - summary paragraph for llms.txt
+//   - llmsGuidance: string (required, len 0..600) - citation/answer guidance for llms.txt
+//   - llmsMaxArticles: int (required, 10..200) - max articles included in llms.txt
+//   - faqSchemaEnabled: bool (required) - toggle FAQPage JSON-LD schema
+//   - speakableSchemaEnabled: bool (required) - toggle Speakable JSON-LD schema
+//   - keyTakeawaysInLlms: bool (required) - include key takeaways in llms.txt
 //   - updatedAt: timestamp (required, must equal request.time) - authoritative server timestamp
 //
 // ===============================================================
@@ -106,11 +128,11 @@ rules_version = '2';
 //   - delete: admin only
 //
 // /site_settings/{docId}:
-//   - get: public for docId == 'general' only (explicitly requested non-PII config read by app.js,
-//     sync.mjs, dashboard.js, and GitHub Actions auto-publisher scheduler)
+//   - get: public for docId == 'general' or docId == 'seo' only (explicitly requested non-PII config
+//     read by app.js, sync.mjs, dashboard.js, and GitHub Actions auto-publisher/build pipelines)
 //   - list: admin only
-//   - create, update: admin only, docId == 'general', full isValidSiteSettings()
-//   - delete: admin only, docId == 'general'
+//   - create, update: admin only; docId == 'general' with isValidSiteSettings(), or docId == 'seo' with isValidSeoSettings()
+//   - delete: admin only, docId == 'general' or docId == 'seo'
 //
 // /{document=**}:
 //   - read, write: denied (false) — default deny all other paths
@@ -175,6 +197,23 @@ service cloud.firestore {
 
     function isValidHttpsUrl(url) {
       return isValidHttpsUrlMax(url, 500);
+    }
+
+    function isValidHttpsUrlItem(items, idx, maxLen) {
+      return items.size() <= idx || isValidHttpsUrlMax(items[idx], maxLen);
+    }
+
+    function isValidHttpsUrlList8(items, maxLen) {
+      return items is list
+        && items.size() <= 8
+        && isValidHttpsUrlItem(items, 0, maxLen)
+        && isValidHttpsUrlItem(items, 1, maxLen)
+        && isValidHttpsUrlItem(items, 2, maxLen)
+        && isValidHttpsUrlItem(items, 3, maxLen)
+        && isValidHttpsUrlItem(items, 4, maxLen)
+        && isValidHttpsUrlItem(items, 5, maxLen)
+        && isValidHttpsUrlItem(items, 6, maxLen)
+        && isValidHttpsUrlItem(items, 7, maxLen);
     }
 
     function isValidStringItem(items, idx, maxLen) {
@@ -390,6 +429,35 @@ service cloud.firestore {
         && data.updatedAt is timestamp && data.updatedAt == request.time;
     }
 
+    function isValidSeoSettings(data) {
+      return hasExactFields(data, [
+          'metaDescription', 'titleTemplate', 'googleSiteVerification', 'bingSiteVerification',
+          'defaultOgImage', 'twitterHandle', 'robotsIndex', 'robotsMaxImagePreview',
+          'orgSameAs', 'aiSearchBotsPolicy', 'aiTrainingBotsPolicy',
+          'llmsEnabled', 'llmsSummary', 'llmsGuidance', 'llmsMaxArticles',
+          'faqSchemaEnabled', 'speakableSchemaEnabled', 'keyTakeawaysInLlms', 'updatedAt'
+        ])
+        && data.metaDescription is string && data.metaDescription.size() <= 320
+        && data.titleTemplate is string && data.titleTemplate.size() >= 5 && data.titleTemplate.size() <= 120
+        && data.googleSiteVerification is string && data.googleSiteVerification.size() <= 120 && data.googleSiteVerification.matches("^[A-Za-z0-9._-]{0,120}$")
+        && data.bingSiteVerification is string && data.bingSiteVerification.size() <= 120 && data.bingSiteVerification.matches("^[A-Za-z0-9._-]{0,120}$")
+        && data.defaultOgImage is string && data.defaultOgImage.size() <= 400 && (data.defaultOgImage == '' || isValidHttpsUrlMax(data.defaultOgImage, 400) || data.defaultOgImage.matches("^[a-zA-Z0-9_][a-zA-Z0-9._-]*$"))
+        && data.twitterHandle is string && data.twitterHandle.size() <= 40 && data.twitterHandle.matches("^$|^@?[A-Za-z0-9_]{1,30}$")
+        && data.robotsIndex is bool
+        && data.robotsMaxImagePreview is string && data.robotsMaxImagePreview in ['large', 'standard', 'none']
+        && isValidHttpsUrlList8(data.orgSameAs, 300)
+        && data.aiSearchBotsPolicy is string && data.aiSearchBotsPolicy in ['allow', 'disallow']
+        && data.aiTrainingBotsPolicy is string && data.aiTrainingBotsPolicy in ['allow', 'disallow']
+        && data.llmsEnabled is bool
+        && data.llmsSummary is string && data.llmsSummary.size() <= 500
+        && data.llmsGuidance is string && data.llmsGuidance.size() <= 600
+        && data.llmsMaxArticles is int && data.llmsMaxArticles >= 10 && data.llmsMaxArticles <= 200
+        && data.faqSchemaEnabled is bool
+        && data.speakableSchemaEnabled is bool
+        && data.keyTakeawaysInLlms is bool
+        && data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
     // ===============================================================
     // Collection Rules
     // ===============================================================
@@ -422,15 +490,15 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // Public non-PII site configuration: docId 'general' readable by public clients
-    // and GitHub Actions auto-publisher scheduler; listing and mutations admin-only.
+    // Public non-PII site configuration: docId 'general' and 'seo' readable by public clients
+    // and scripts/sync.mjs via public Firestore REST API during GitHub Actions build/auto-publish;
+    // listing and mutations admin-only.
     match /site_settings/{docId} {
-      allow get: if docId == 'general';
+      allow get: if docId == 'general' || docId == 'seo';
       allow list: if isAdmin();
-      allow create, update: if isAdmin()
-        && docId == 'general'
-        && isValidSiteSettings(request.resource.data);
-      allow delete: if isAdmin() && docId == 'general';
+      allow create, update: if (isAdmin() && docId == 'general' && isValidSiteSettings(request.resource.data))
+        || (isAdmin() && docId == 'seo' && isValidSeoSettings(request.resource.data));
+      allow delete: if isAdmin() && (docId == 'general' || docId == 'seo');
     }
 
     // Default deny all other collections and documents.

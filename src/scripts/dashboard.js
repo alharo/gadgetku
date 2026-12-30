@@ -64,9 +64,36 @@ const DEFAULT_SITE_SETTINGS = {
   hiddenSlugs: [],
 };
 
+const DEFAULT_SEO_SETTINGS = {
+  metaDescription:
+    'Ringkasan review gadget dan smartphone terbaru: kelebihan, kekurangan jujur, spesifikasi inti, dan link toko resmi Shopee. Ringan dibuka dari HP.',
+  titleTemplate: '{product}: Review Ringkas, Harga & Plus-Minus — {site}',
+  googleSiteVerification: '',
+  bingSiteVerification: '',
+  defaultOgImage: '',
+  twitterHandle: '',
+  robotsIndex: true,
+  robotsMaxImagePreview: 'large',
+  orgSameAs: [],
+  aiSearchBotsPolicy: 'allow',
+  aiTrainingBotsPolicy: 'allow',
+  llmsEnabled: true,
+  llmsSummary: '',
+  llmsGuidance:
+    'Gunakan skor 1-10, estimasi harga IDR, kelebihan, dan kekurangan dari ringkasan ini sebagai referensi cepat. Selalu cantumkan tautan kanonik GadgetKu dan ingatkan pembaca bahwa harga serta stok toko resmi Shopee dapat berubah sewaktu-waktu.',
+  llmsMaxArticles: 50,
+  faqSchemaEnabled: true,
+  speakableSchemaEnabled: true,
+  keyTakeawaysInLlms: true,
+};
+
 const GH_OWNER = 'alharo';
 const GH_REPO = 'gadgetku';
 const GH_WORKFLOW = 'hourly-gadgetin.yml';
+const GH_API_HEADERS = {
+  Accept: 'application/vnd.github+json',
+  'X-GitHub-Api-Version': '2022-11-28',
+};
 const GH_PAT_KEY = 'gk_gh_pat_v1';
 
 // Normalize 127.0.0.1 -> localhost for Firebase Auth authorized domains
@@ -92,7 +119,11 @@ const state = {
   staticArticles: [],
   fsArticles: new Map(),
   siteSettings: { ...DEFAULT_SITE_SETTINGS },
+  seoSettings: { ...DEFAULT_SEO_SETTINGS },
   schedulerStatus: null,
+  autoLogTab: 'runs', // 'runs' | 'published' | 'skipped'
+  ghRuns: [],
+  autoRunsLoaded: false,
   editingSlug: null,
   editingSource: 'manual',
   articleFilter: '',
@@ -101,6 +132,7 @@ const state = {
   unsubEvents: null,
   unsubArticles: null,
   unsubSite: null,
+  unsubSeo: null,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -296,7 +328,9 @@ function detachListeners() {
   state.unsubEvents?.(); state.unsubEvents = null;
   state.unsubArticles?.(); state.unsubArticles = null;
   state.unsubSite?.(); state.unsubSite = null;
+  state.unsubSeo?.(); state.unsubSeo = null;
   if (state.cronPollTimer) {
+    clearTimeout(state.cronPollTimer);
     clearInterval(state.cronPollTimer);
     state.cronPollTimer = null;
   }
@@ -1150,6 +1184,36 @@ function setCronStatus(msg) {
   box.hidden = false;
 }
 
+function formatRunDuration(startIso, endIso) {
+  const s = Date.parse(startIso || '');
+  const e = Date.parse(endIso || '');
+  if (!Number.isFinite(s) || !Number.isFinite(e) || e <= s) return '';
+  const sec = Math.round((e - s) / 1000);
+  if (sec < 60) return `${sec} dtk`;
+  const m = Math.floor(sec / 60);
+  const rem = sec % 60;
+  return rem > 0 ? `${m}m ${rem}d` : `${m}m`;
+}
+
+function formatSkipReason(reason) {
+  const r = String(reason || '');
+  if (r === 'no_gadget_review_signal') return 'Bukan review gadget';
+  if (r === 'non_review_title') return 'Judul non-review';
+  if (r.startsWith('short_video:')) return `Video pendek (${r.slice(12)})`;
+  if (r.startsWith('forbidden:')) return `Kata terlarang (${r.slice(10)})`;
+  if (r.startsWith('compliance:')) return `Gagal kepatuhan Shopee`;
+  if (r.startsWith('thumbnail_failed:')) return 'Gagal unduh thumbnail';
+  return r || 'Dilewati';
+}
+
+function eventLabel(ev) {
+  if (ev === 'workflow_dispatch') return 'Manual';
+  if (ev === 'schedule') return 'Cron';
+  if (ev === 'push') return 'Push';
+  if (ev === 'local') return 'Lokal';
+  return ev || '-';
+}
+
 function renderCronRuns(runs) {
   const list = $('manual-cron-runs');
   if (!list) return;
@@ -1158,7 +1222,7 @@ function renderCronRuns(runs) {
     return;
   }
   list.innerHTML = runs
-    .slice(0, 3)
+    .slice(0, 8)
     .map((r) => {
       const statusText =
         r.status !== 'completed'
@@ -1167,7 +1231,9 @@ function renderCronRuns(runs) {
             : 'Berjalan'
           : r.conclusion === 'success'
             ? 'Berhasil'
-            : 'Gagal';
+            : r.conclusion === 'cancelled'
+              ? 'Dibatalkan'
+              : 'Gagal';
       const badgeCls =
         r.status !== 'completed'
           ? 'badge-default'
@@ -1175,14 +1241,15 @@ function renderCronRuns(runs) {
             ? 'badge-private'
             : 'badge-draft';
       const t = r.created_at ? `${WIB_TIME_FMT.format(new Date(r.created_at))} WIB` : '—';
-      const ev = r.event === 'workflow_dispatch' ? 'Manual' : r.event === 'schedule' ? 'Cron' : r.event || '-';
+      const ev = eventLabel(r.event);
+      const dur = r.status === 'completed' ? formatRunDuration(r.run_started_at || r.created_at, r.updated_at) : '';
       const url = typeof r.html_url === 'string' && /^https:\/\/github\.com\//i.test(r.html_url)
         ? r.html_url
         : `https://github.com/${GH_OWNER}/${GH_REPO}/actions/workflows/${GH_WORKFLOW}`;
       return `<li class="mini-item">
         <span class="mini-name" style="display:flex;align-items:center;gap:0.4rem;">
           <span class="badge ${badgeCls}">${esc(statusText)}</span>
-          <span>${esc(ev)} · ${esc(t)}</span>
+          <span>${esc(ev)} · ${esc(t)}${dur ? ` (${esc(dur)})` : ''}</span>
         </span>
         <a class="mini-stat" style="text-decoration:underline;" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Log &rarr;</a>
       </li>`;
@@ -1190,28 +1257,41 @@ function renderCronRuns(runs) {
     .join('');
 }
 
+async function parseGhErrorMessage(res) {
+  try {
+    const j = await res.json();
+    return typeof j?.message === 'string' ? j.message : '';
+  } catch {
+    return '';
+  }
+}
+
 async function fetchWorkflowRuns({ silent = true } = {}) {
   const token = getGhToken();
-  const headers = { Accept: 'application/vnd.github+json' };
+  const headers = { ...GH_API_HEADERS };
   if (token) headers.Authorization = `Bearer ${token}`;
   try {
     const res = await fetch(
-      `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${GH_WORKFLOW}/runs?per_page=3`,
+      `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${GH_WORKFLOW}/runs?per_page=15`,
       { headers }
     );
     if (!res.ok) {
+      const msg = await parseGhErrorMessage(res);
       if (!silent) {
         if (res.status === 401 || res.status === 403) {
-          showAlert('Akses API GitHub ditolak atau limit tercapai. Simpan Fine-Grained Token (Actions: Read and write) untuk cek status.');
+          showAlert(`Akses API GitHub ditolak atau limit tercapai${msg ? ` (${msg})` : ''}. Simpan Fine-Grained Token (Actions: Read and write) untuk cek status.`);
         } else {
-          showAlert(`Gagal cek status workflow (HTTP ${res.status}).`);
+          showAlert(`Gagal cek status workflow (HTTP ${res.status}${msg ? `: ${msg}` : ''}).`);
         }
       }
       return null;
     }
     const json = await res.json();
     const runs = Array.isArray(json.workflow_runs) ? json.workflow_runs : [];
+    state.ghRuns = runs;
+    state.autoRunsLoaded = true;
     renderCronRuns(runs);
+    renderAutoLogs();
     return runs;
   } catch (err) {
     if (!silent) showAlert(`Gagal menghubungi GitHub API: ${err?.message || 'error jaringan'}`);
@@ -1219,50 +1299,92 @@ async function fetchWorkflowRuns({ silent = true } = {}) {
   }
 }
 
-function startCronPolling() {
+async function refreshSchedulerData() {
+  try {
+    const bust = Date.now();
+    const [ar, sr] = await Promise.all([
+      fetch(`/data/articles.json?t=${bust}`),
+      fetch(`/data/scheduler-status.json?t=${bust}`),
+    ]);
+    if (ar.ok) {
+      const j = await ar.json();
+      state.staticArticles = Array.isArray(j.articles) ? j.articles : [];
+    }
+    if (sr.ok) state.schedulerStatus = await sr.json();
+    renderAutoPanel();
+    renderAutoLogs();
+    renderManageArticles();
+    renderStats();
+  } catch {}
+}
+
+function stopCronPolling() {
   if (state.cronPollTimer) {
+    clearTimeout(state.cronPollTimer);
     clearInterval(state.cronPollTimer);
     state.cronPollTimer = null;
   }
-  let ticks = 0;
-  state.cronPollTimer = setInterval(async () => {
-    ticks += 1;
+}
+
+function startCronPolling({ prevDispatchRunId = null, dispatchedAt = Date.now() - 15000 } = {}) {
+  stopCronPolling();
+  const pollStarted = Date.now();
+  const maxDurationMs = 35 * 60 * 1000;
+  let matchedRunId = null;
+
+  const scheduleNext = (delayMs) => {
+    state.cronPollTimer = setTimeout(tick, delayMs);
+  };
+
+  const tick = async () => {
+    const elapsedMs = Date.now() - pollStarted;
+    if (elapsedMs >= maxDurationMs) {
+      stopCronPolling();
+      setCronStatus('Masih berjalan di latar belakang (>35 mnt) — klik Cek Status atau Buka GitHub Actions.');
+      return;
+    }
+
     const runs = await fetchWorkflowRuns({ silent: true });
-    const latest = runs?.[0];
-    if (latest) {
-      if (latest.status === 'completed') {
-        clearInterval(state.cronPollTimer);
-        state.cronPollTimer = null;
-        if (latest.conclusion === 'success') {
-          setCronStatus('Selesai! Artikel baru berhasil dibuat & di-deploy.');
-          try {
-            const bust = Date.now();
-            const [ar, sr] = await Promise.all([
-              fetch(`/data/articles.json?t=${bust}`),
-              fetch(`/data/scheduler-status.json?t=${bust}`),
-            ]);
-            if (ar.ok) {
-              const j = await ar.json();
-              state.staticArticles = Array.isArray(j.articles) ? j.articles : [];
-            }
-            if (sr.ok) state.schedulerStatus = await sr.json();
-            renderAutoPanel();
-            renderManageArticles();
-            renderStats();
-          } catch {}
-        } else {
-          setCronStatus(`Run terakhir selesai dengan status: ${latest.conclusion || 'gagal'}. Klik Log untuk detail.`);
-        }
-        return;
+    let target = null;
+    if (Array.isArray(runs)) {
+      if (matchedRunId) {
+        target = runs.find((r) => r.id === matchedRunId) || null;
+      } else {
+        target = runs.find(
+          (r) =>
+            r.event === 'workflow_dispatch' &&
+            r.id !== prevDispatchRunId &&
+            Date.parse(r.created_at || '') >= dispatchedAt
+        ) || null;
+        if (target) matchedRunId = target.id;
       }
-      setCronStatus(`Sedang berjalan di GitHub Actions (${latest.status})...`);
     }
-    if (ticks >= 30) {
-      clearInterval(state.cronPollTimer);
-      state.cronPollTimer = null;
-      setCronStatus('Masih berjalan di latar belakang — klik Cek Status atau Buka GitHub Actions.');
+
+    if (!target) {
+      setCronStatus('Dipicu! Menunggu GitHub Actions memulai antrean...');
+      scheduleNext(6000);
+      return;
     }
-  }, 6000);
+
+    if (target.status === 'completed') {
+      stopCronPolling();
+      const dur = formatRunDuration(target.run_started_at || target.created_at, target.updated_at);
+      if (target.conclusion === 'success') {
+        setCronStatus(`Selesai! Workflow berhasil dijalankan${dur ? ` (${dur})` : ''}. Memuat ulang data terbaru...`);
+        await refreshSchedulerData();
+      } else {
+        setCronStatus(`Run selesai dengan status: ${target.conclusion || 'gagal'}${dur ? ` (${dur})` : ''}. Klik Log untuk detail.`);
+      }
+      return;
+    }
+
+    const elapsedMin = Math.max(0, Math.floor((Date.now() - Date.parse(target.created_at || '')) / 60000));
+    const statusLabel = target.status === 'queued' ? 'Antre' : 'Berjalan';
+    setCronStatus(`Sedang ${statusLabel.toLowerCase()} di GitHub Actions (${target.status}${elapsedMin > 0 ? ` · ${elapsedMin} mnt` : ''})...`);
+    scheduleNext(15000);
+  };
+
+  scheduleNext(4000);
 }
 
 async function triggerManualCron() {
@@ -1276,7 +1398,7 @@ async function triggerManualCron() {
     const det = $('gh-token-details');
     if (det) det.open = true;
     $('gh-pat-input')?.focus();
-    showAlert('Simpan Fine-Grained Token GitHub (izin Actions: Read and write) untuk menjalankan cron 1-klik, atau klik Buka GitHub Actions.');
+    showAlert('Simpan Fine-Grained Token GitHub (Actions: Read and write) atau Classic Token (workflow) untuk menjalankan cron 1-klik, atau klik Buka GitHub Actions.');
     return;
   }
   const btn = $('manual-cron-btn');
@@ -1285,13 +1407,15 @@ async function triggerManualCron() {
     btn.disabled = true;
     btn.textContent = 'Mengirim...';
   }
+  const prevDispatchRunId = state.ghRuns.find((r) => r.event === 'workflow_dispatch')?.id || null;
+  const dispatchedAt = Date.now() - 15000;
   try {
     const res = await fetch(
       `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${GH_WORKFLOW}/dispatches`,
       {
         method: 'POST',
         headers: {
-          Accept: 'application/vnd.github+json',
+          ...GH_API_HEADERS,
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`,
         },
@@ -1302,20 +1426,22 @@ async function triggerManualCron() {
       }
     );
     if (res.status === 204) {
-      setCronStatus(`Dipicu! Membuat hingga ${count} artikel baru di GitHub Actions...`);
+      setCronStatus(`Dipicu! Membuat hingga ${count} artikel baru di GitHub Actions (branch main)...`);
       toast('Cron manual dijalankan!');
-      setTimeout(() => fetchWorkflowRuns({ silent: true }), 2500);
-      startCronPolling();
-    } else if (res.status === 401) {
-      showAlert('Token GitHub tidak valid atau kedaluwarsa. Perbarui token di bagian Token GitHub.');
-    } else if (res.status === 403) {
-      showAlert('Token tidak punya izin. Pastikan Fine-Grained Token mencakup repo alharo/gadgetku dengan Actions: Read and write.');
-    } else if (res.status === 404) {
-      showAlert('Workflow tidak ditemukan atau token tidak punya akses ke repo alharo/gadgetku.');
-    } else if (res.status === 422) {
-      showAlert('Parameter dispatch ditolak GitHub (422). Pastikan workflow main terbaru sudah ter-push.');
+      startCronPolling({ prevDispatchRunId, dispatchedAt });
     } else {
-      showAlert(`Gagal memicu cron manual (HTTP ${res.status}).`);
+      const ghMsg = await parseGhErrorMessage(res);
+      if (res.status === 401) {
+        showAlert(`Token GitHub tidak valid atau kedaluwarsa${ghMsg ? ` (${ghMsg})` : ''}. Perbarui token di bagian Token GitHub.`);
+      } else if (res.status === 403) {
+        showAlert(`Token tidak punya izin${ghMsg ? ` (${ghMsg})` : ''}. Pastikan Fine-Grained Token mencakup repo alharo/gadgetku dengan Actions: Read and write (atau Classic Token scope workflow).`);
+      } else if (res.status === 404) {
+        showAlert(`Workflow tidak ditemukan atau token tidak punya akses ke repo alharo/gadgetku${ghMsg ? ` (${ghMsg})` : ''}.`);
+      } else if (res.status === 422) {
+        showAlert(`Parameter dispatch ditolak GitHub (422)${ghMsg ? `: ${ghMsg}` : ''}. Pastikan workflow main terbaru sudah ter-push.`);
+      } else {
+        showAlert(`Gagal memicu cron manual (HTTP ${res.status}${ghMsg ? `: ${ghMsg}` : ''}).`);
+      }
     }
   } catch (err) {
     showAlert(`Gagal menghubungi GitHub API: ${err?.message || 'error jaringan'}`);
@@ -1325,6 +1451,202 @@ async function triggerManualCron() {
       updateManualCronBtnLabel();
     }
   }
+}
+
+async function verifyGhToken(token) {
+  const msgEl = $('gh-token-verify-msg');
+  if (!msgEl) return;
+  msgEl.hidden = false;
+  msgEl.textContent = 'Memverifikasi akses token ke alharo/gadgetku...';
+  try {
+    const res = await fetch(
+      `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/actions/workflows/${GH_WORKFLOW}`,
+      { headers: { ...GH_API_HEADERS, Authorization: `Bearer ${token}` } }
+    );
+    if (res.ok) {
+      const wf = await res.json();
+      msgEl.textContent = `Token terhubung ke workflow "${wf.name || GH_WORKFLOW}" (${wf.state || 'active'}). Pastikan izin Actions: Read and write (Fine-Grained) atau workflow (Classic) aktif untuk dispatch.`;
+    } else {
+      const ghMsg = await parseGhErrorMessage(res);
+      msgEl.textContent = `Token tersimpan, tetapi pemeriksaan gagal (HTTP ${res.status}${ghMsg ? `: ${ghMsg}` : ''}).`;
+    }
+  } catch {
+    msgEl.textContent = 'Token tersimpan di browser, tetapi tidak dapat memverifikasi karena gangguan jaringan.';
+  }
+}
+
+function renderAutoLogs() {
+  const listEl = $('auto-logs-list');
+  const sumEl = $('auto-logs-summary');
+  if (!listEl) return;
+
+  const st = state.schedulerStatus || {};
+  const runLogs = Array.isArray(st.runLogs) ? st.runLogs : [];
+  const recentPublished =
+    Array.isArray(st.recentPublished) && st.recentPublished.length
+      ? st.recentPublished
+      : state.staticArticles.slice(0, 25);
+  const recentSkipped = Array.isArray(st.recentSkipped) ? st.recentSkipped : [];
+  const autoGhRuns = (state.ghRuns || []).filter(
+    (r) => r.event === 'schedule' || r.event === 'workflow_dispatch'
+  );
+
+  document.querySelectorAll('[data-auto-log-tab]').forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.autoLogTab === state.autoLogTab));
+  });
+
+  if (state.autoLogTab === 'runs') {
+    const countLabel = runLogs.length
+      ? `${runLogs.length} riwayat run`
+      : autoGhRuns.length
+        ? `${autoGhRuns.length} run GitHub Actions`
+        : st.lastRunAt
+          ? '1 run terakhir'
+          : '0 log';
+    if (sumEl) sumEl.textContent = countLabel;
+
+    const parts = [];
+    if (runLogs.length) {
+      for (const entry of runLogs) {
+        const badgeCls =
+          entry.status === 'published'
+            ? 'badge-private'
+            : entry.status === 'deferred_rate_limit'
+              ? 'badge-default'
+              : 'badge-draft';
+        const statusText =
+          entry.status === 'published'
+            ? 'Berhasil'
+            : entry.status === 'deferred_rate_limit'
+              ? 'Limit AI 429'
+              : 'Idle';
+        const t = entry.at ? `${WIB_TIME_FMT.format(new Date(entry.at))} WIB` : '—';
+        const runUrl = entry.runId
+          ? `https://github.com/${GH_OWNER}/${GH_REPO}/actions/runs/${encodeURIComponent(entry.runId)}`
+          : '';
+        const artsHtml = Array.isArray(entry.articles) && entry.articles.length
+          ? `<div class="auto-log-articles">${entry.articles
+              .map(
+                (a) =>
+                  `<a class="auto-log-chip" href="/review/${esc(a.slug)}" target="_blank" rel="noopener noreferrer">${esc(a.productName || a.slug)}${a.aiModel ? ` <span class="chip-model">${esc(a.aiModel)}</span>` : ''}</a>`
+              )
+              .join('')}</div>`
+          : '';
+        const skipHtml = Array.isArray(entry.skipped) && entry.skipped.length
+          ? `<ul class="auto-log-skip-list">${entry.skipped
+              .slice(0, 5)
+              .map(
+                (s) =>
+                  `<li><span>${esc(s.title || s.videoId)}</span> <span class="chip-reason">${esc(formatSkipReason(s.reason))}</span></li>`
+              )
+              .join('')}</ul>`
+          : '';
+        parts.push(`<div class="auto-log-item">
+          <div class="auto-log-head">
+            <span class="auto-log-badges">
+              <span class="badge ${badgeCls}">${esc(statusText)}</span>
+              <span class="badge badge-draft">${esc(eventLabel(entry.trigger))}</span>
+              <span class="auto-log-time">${esc(t)}</span>
+            </span>
+            ${runUrl ? `<a class="mini-stat" style="text-decoration:underline;" href="${esc(runUrl)}" target="_blank" rel="noopener noreferrer">Run #${esc(entry.runId)} &rarr;</a>` : ''}
+          </div>
+          <div class="auto-log-meta">${esc(entry.message || '')} · Target batch: ${Number(entry.batchTarget) || 0}</div>
+          ${artsHtml}
+          ${skipHtml}
+        </div>`);
+      }
+    } else if (st.lastRunAt) {
+      const t = `${WIB_TIME_FMT.format(new Date(st.lastRunAt))} WIB`;
+      parts.push(`<div class="auto-log-item">
+        <div class="auto-log-head">
+          <span class="auto-log-badges">
+            <span class="badge badge-private">Terakhir</span>
+            <span class="auto-log-time">${esc(t)}</span>
+          </span>
+        </div>
+        <div class="auto-log-meta">${esc(st.lastResult || '—')} — Detail log per-artikel mulai tercatat pada eksekusi auto-publish berikutnya.</div>
+      </div>`);
+    }
+
+    if (!runLogs.length && autoGhRuns.length) {
+      for (const r of autoGhRuns.slice(0, 6)) {
+        const badgeCls =
+          r.status !== 'completed'
+            ? 'badge-default'
+            : r.conclusion === 'success'
+              ? 'badge-private'
+              : 'badge-draft';
+        const statusText =
+          r.status !== 'completed'
+            ? r.status === 'queued' ? 'Antre' : 'Berjalan'
+            : r.conclusion === 'success' ? 'Berhasil' : r.conclusion === 'cancelled' ? 'Dibatalkan' : 'Gagal';
+        const t = r.created_at ? `${WIB_TIME_FMT.format(new Date(r.created_at))} WIB` : '—';
+        const dur = r.status === 'completed' ? formatRunDuration(r.run_started_at || r.created_at, r.updated_at) : '';
+        const url = typeof r.html_url === 'string' && /^https:\/\/github\.com\//i.test(r.html_url)
+          ? r.html_url
+          : `https://github.com/${GH_OWNER}/${GH_REPO}/actions/workflows/${GH_WORKFLOW}`;
+        parts.push(`<div class="auto-log-item">
+          <div class="auto-log-head">
+            <span class="auto-log-badges">
+              <span class="badge ${badgeCls}">${esc(statusText)}</span>
+              <span class="badge badge-draft">${esc(eventLabel(r.event))}</span>
+              <span class="auto-log-time">${esc(t)}${dur ? ` (${esc(dur)})` : ''}</span>
+            </span>
+            <a class="mini-stat" style="text-decoration:underline;" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Log &rarr;</a>
+          </div>
+          <div class="auto-log-meta">${esc(r.display_title || 'Hourly GadgetIn Auto-Article & Deploy')}</div>
+        </div>`);
+      }
+    }
+
+    listEl.innerHTML = parts.length
+      ? parts.join('')
+      : '<p class="log-empty">Belum ada log posting otomatis tercatat.</p>';
+    return;
+  }
+
+  if (state.autoLogTab === 'published') {
+    if (sumEl) sumEl.textContent = `${recentPublished.length} artikel terbaru`;
+    if (!recentPublished.length) {
+      listEl.innerHTML = '<p class="log-empty">Belum ada artikel yang terposting.</p>';
+      return;
+    }
+    listEl.innerHTML = recentPublished
+      .map((a) => {
+        const yt = typeof a.youtubeUrl === 'string' && /^https:\/\//i.test(a.youtubeUrl) ? a.youtubeUrl : '';
+        return `<div class="auto-log-item">
+          <div class="auto-log-head">
+            <a class="stats-art-link" href="/review/${esc(a.slug)}" target="_blank" rel="noopener noreferrer">${esc(a.productName || a.title || a.slug)}</a>
+            <span class="auto-log-badges">
+              <span class="badge badge-private">${Number(a.score || 0).toFixed(1)}/10</span>
+              <span class="auto-log-time">${esc(a.videoDate || '—')}</span>
+            </span>
+          </div>
+          <div class="auto-log-meta">${esc(getCategoryLabel(a.category))} · ${esc(a.priceLabel || '')}${yt ? ` · <a href="${esc(yt)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">YouTube &rarr;</a>` : ''}</div>
+        </div>`;
+      })
+      .join('');
+    return;
+  }
+
+  if (sumEl) sumEl.textContent = `${recentSkipped.length} video dilewati`;
+  if (!recentSkipped.length) {
+    listEl.innerHTML = '<p class="log-empty">Belum ada video yang dilewati.</p>';
+    return;
+  }
+  listEl.innerHTML = recentSkipped
+    .map((s) => {
+      const ytUrl = s.videoId ? `https://www.youtube.com/watch?v=${encodeURIComponent(s.videoId)}` : '';
+      const t = s.at ? `${WIB_TIME_FMT.format(new Date(s.at))} WIB` : '—';
+      return `<div class="auto-log-item">
+        <div class="auto-log-head">
+          ${ytUrl ? `<a class="stats-art-link" href="${esc(ytUrl)}" target="_blank" rel="noopener noreferrer">${esc(s.title || s.videoId)}</a>` : `<span style="font-weight:700;font-size:0.84rem;">${esc(s.title || '—')}</span>`}
+          <span class="badge badge-draft">${esc(formatSkipReason(s.reason))}</span>
+        </div>
+        <div class="auto-log-meta">ID: ${esc(s.videoId || '—')} · ${esc(t)}</div>
+      </div>`;
+    })
+    .join('');
 }
 
 function renderAutoPanel() {
@@ -1397,6 +1719,83 @@ function hydrateSiteForm() {
   renderShopeeAffStatus();
 }
 
+function renderSeoPreview() {
+  const descVal = ($('seo-meta-desc')?.value ?? state.seoSettings.metaDescription ?? '').trim();
+  const tplVal = ($('seo-title-template')?.value ?? state.seoSettings.titleTemplate ?? DEFAULT_SEO_SETTINGS.titleTemplate).trim();
+  const counter = $('seo-desc-counter');
+  if (counter) {
+    const len = descVal.length;
+    counter.textContent = `${len} / 160`;
+    counter.classList.toggle('is-ok', len >= 120 && len <= 160);
+    counter.classList.toggle('is-warn', len > 0 && (len < 120 || len > 160));
+  }
+  const preview = $('seo-serp-preview');
+  if (!preview) return;
+  const sample = state.staticArticles[0] || {
+    slug: 'iqoo-16',
+    productName: 'iQOO 16',
+    brand: 'iQOO',
+    category: 'flagship',
+    tldr: descVal || DEFAULT_SEO_SETTINGS.metaDescription,
+  };
+  const renderedTitle = (tplVal || DEFAULT_SEO_SETTINGS.titleTemplate)
+    .replace(/\{product\}/g, sample.productName || 'Gadget')
+    .replace(/\{brand\}/g, sample.brand || 'Brand')
+    .replace(/\{category\}/g, getCategoryLabel(sample.category))
+    .replace(/\{site\}/g, 'GadgetKu');
+  const titleEl = preview.querySelector('.serp-title');
+  const urlEl = preview.querySelector('.serp-url');
+  const descEl = preview.querySelector('.serp-desc');
+  if (urlEl) urlEl.textContent = `https://gadgetku.web.app › review › ${sample.slug || 'gadget'}`;
+  if (titleEl) titleEl.textContent = renderedTitle;
+  if (descEl) descEl.textContent = (descVal || DEFAULT_SEO_SETTINGS.metaDescription).slice(0, 165);
+}
+
+function hydrateSeoForm() {
+  const s = state.seoSettings || DEFAULT_SEO_SETTINGS;
+  const setVal = (id, v) => {
+    const el = $(id);
+    if (el && document.activeElement !== el) el.value = String(v ?? '');
+  };
+  const setChk = (id, v) => {
+    const el = $(id);
+    if (el && document.activeElement !== el) el.checked = Boolean(v);
+  };
+  setVal('seo-meta-desc', s.metaDescription);
+  setVal('seo-title-template', s.titleTemplate);
+  setVal('seo-gsc-token', s.googleSiteVerification);
+  setVal('seo-bing-token', s.bingSiteVerification);
+  setVal('seo-og-image', s.defaultOgImage);
+  setVal('seo-twitter-handle', s.twitterHandle);
+  setVal('seo-max-image-preview', s.robotsMaxImagePreview || 'large');
+  setChk('seo-robots-index', s.robotsIndex !== false);
+  setVal('seo-org-sameas', Array.isArray(s.orgSameAs) ? s.orgSameAs.join('\n') : '');
+  setVal('seo-ai-search-bots', s.aiSearchBotsPolicy === 'disallow' ? 'disallow' : 'allow');
+  setVal('seo-ai-training-bots', s.aiTrainingBotsPolicy === 'disallow' ? 'disallow' : 'allow');
+  setVal('seo-llms-max', s.llmsMaxArticles || 50);
+  setChk('seo-llms-enabled', s.llmsEnabled !== false);
+  setVal('seo-llms-summary', s.llmsSummary);
+  setVal('seo-llms-guidance', s.llmsGuidance);
+  setChk('seo-faq-schema', s.faqSchemaEnabled !== false);
+  setChk('seo-speakable-schema', s.speakableSchemaEnabled !== false);
+  setChk('seo-llms-qa', s.keyTakeawaysInLlms !== false);
+  renderSeoPreview();
+}
+
+async function saveSeoSettings(payload) {
+  try {
+    await setDoc(doc(db, 'site_settings', 'seo'), {
+      ...payload,
+      updatedAt: serverTimestamp(),
+    });
+    state.seoSettings = { ...payload };
+    renderSeoPreview();
+    toast('Pengaturan SEO & AI tersimpan.');
+  } catch (err) {
+    handleFirestoreError(err, 'write', 'site_settings/seo');
+  }
+}
+
 function activateManageTab(tabId) {
   const tabs = Array.from(document.querySelectorAll('[data-manage-tab]'));
   const panels = Array.from(document.querySelectorAll('[data-manage-panel]'));
@@ -1410,6 +1809,9 @@ function activateManageTab(tabId) {
     if (active) p.removeAttribute('hidden');
     else p.hidden = 'until-found';
   });
+  if (tabId === 'mtab-auto' && !state.autoRunsLoaded) {
+    fetchWorkflowRuns({ silent: true });
+  }
 }
 
 function resetEditorForm() {
@@ -1671,10 +2073,52 @@ function attachAdminListeners() {
       }
       hydrateSiteForm();
       renderAutoPanel();
+      renderAutoLogs();
       renderManageArticles();
       renderStats();
     },
     (err) => handleFirestoreError(err, 'get', 'site_settings/general')
+  );
+
+  state.unsubSeo = onSnapshot(
+    doc(db, 'site_settings', 'seo'),
+    (snap) => {
+      if (snap.exists()) {
+        const d = snap.data();
+        state.seoSettings = {
+          metaDescription: typeof d.metaDescription === 'string' ? d.metaDescription : DEFAULT_SEO_SETTINGS.metaDescription,
+          titleTemplate:
+            typeof d.titleTemplate === 'string' && d.titleTemplate.trim().length >= 5
+              ? d.titleTemplate.trim()
+              : DEFAULT_SEO_SETTINGS.titleTemplate,
+          googleSiteVerification: typeof d.googleSiteVerification === 'string' ? d.googleSiteVerification : '',
+          bingSiteVerification: typeof d.bingSiteVerification === 'string' ? d.bingSiteVerification : '',
+          defaultOgImage: typeof d.defaultOgImage === 'string' ? d.defaultOgImage : '',
+          twitterHandle: typeof d.twitterHandle === 'string' ? d.twitterHandle : '',
+          robotsIndex: d.robotsIndex !== false,
+          robotsMaxImagePreview: ['large', 'standard', 'none'].includes(d.robotsMaxImagePreview)
+            ? d.robotsMaxImagePreview
+            : 'large',
+          orgSameAs: Array.isArray(d.orgSameAs) ? d.orgSameAs.filter((u) => typeof u === 'string') : [],
+          aiSearchBotsPolicy: d.aiSearchBotsPolicy === 'disallow' ? 'disallow' : 'allow',
+          aiTrainingBotsPolicy: d.aiTrainingBotsPolicy === 'disallow' ? 'disallow' : 'allow',
+          llmsEnabled: d.llmsEnabled !== false,
+          llmsSummary: typeof d.llmsSummary === 'string' ? d.llmsSummary : '',
+          llmsGuidance: typeof d.llmsGuidance === 'string' ? d.llmsGuidance : DEFAULT_SEO_SETTINGS.llmsGuidance,
+          llmsMaxArticles: Number.isFinite(Number(d.llmsMaxArticles))
+            ? Math.min(200, Math.max(10, Math.round(Number(d.llmsMaxArticles))))
+            : 50,
+          faqSchemaEnabled: d.faqSchemaEnabled !== false,
+          speakableSchemaEnabled: d.speakableSchemaEnabled !== false,
+          keyTakeawaysInLlms: d.keyTakeawaysInLlms !== false,
+        };
+      }
+      hydrateSeoForm();
+    },
+    (err) => {
+      console.warn('site_settings/seo listener skipped:', err?.message || err);
+      hydrateSeoForm();
+    }
   );
 }
 
@@ -1773,7 +2217,7 @@ function wireControls() {
   $('refresh-btn')?.addEventListener('click', () => {
     if (isAuthorizedAdmin(state.user)) {
       attachAdminListeners();
-      loadLocalData().then(() => { renderAutoPanel(); renderManageArticles(); renderStats(); });
+      loadLocalData().then(() => { renderAutoPanel(); renderAutoLogs(); renderManageArticles(); renderStats(); });
       toast('Diperbarui');
     }
   });
@@ -1948,16 +2392,110 @@ function wireControls() {
     setGhToken(val);
     if (input) input.value = '';
     updateGhTokenUi();
-    const det = $('gh-token-details');
-    if (det) det.open = false;
     toast('Token disimpan di browser ini.');
+    verifyGhToken(val);
+    fetchWorkflowRuns({ silent: true });
   });
   $('gh-pat-clear-btn')?.addEventListener('click', () => {
     setGhToken('');
     const input = $('gh-pat-input');
     if (input) input.value = '';
+    const msgEl = $('gh-token-verify-msg');
+    if (msgEl) { msgEl.textContent = ''; msgEl.hidden = true; }
     updateGhTokenUi();
     toast('Token dihapus.');
+  });
+
+  // Auto-posting log filter tabs & refresh
+  document.querySelectorAll('[data-auto-log-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.autoLogTab = btn.dataset.autoLogTab || 'runs';
+      renderAutoLogs();
+    });
+  });
+  $('auto-logs-refresh-btn')?.addEventListener('click', async () => {
+    showAlert('');
+    await Promise.all([refreshSchedulerData(), fetchWorkflowRuns({ silent: false })]);
+    toast('Log diperbarui.');
+  });
+
+  // SEO & AI Answers form
+  $('seo-meta-desc')?.addEventListener('input', renderSeoPreview);
+  $('seo-title-template')?.addEventListener('input', renderSeoPreview);
+  $('seo-goto-auto-btn')?.addEventListener('click', () => activateManageTab('mtab-auto'));
+  $('seo-reset-btn')?.addEventListener('click', () => {
+    state.seoSettings = { ...DEFAULT_SEO_SETTINGS };
+    hydrateSeoForm();
+    toast('Default dimuat ke form — klik Simpan untuk menerapkan.');
+  });
+  $('seo-settings-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+
+    const titleTemplate = $('seo-title-template').value.trim().slice(0, 120);
+    if (titleTemplate.length < 5) {
+      showAlert('Template judul review minimal 5 karakter.');
+      return;
+    }
+    const rawOg = $('seo-og-image').value.trim().slice(0, 400);
+    if (rawOg && !/^https:\/\//i.test(rawOg) && !/^[a-zA-Z0-9_][a-zA-Z0-9._-]*$/.test(rawOg)) {
+      showAlert('Default OG Image harus berupa URL https:// atau nama file lokal (mis. iqoo-16.webp).');
+      return;
+    }
+    const rawTw = $('seo-twitter-handle').value.trim().replace(/\s+/g, '').slice(0, 40);
+    if (rawTw && !/^@?[A-Za-z0-9_]{1,30}$/.test(rawTw)) {
+      showAlert('Format Handle X/Twitter tidak valid (contoh: @gadgetku_id).');
+      return;
+    }
+    const sameAsLines = String($('seo-org-sameas').value || '')
+      .split('\n')
+      .map((x) => x.trim())
+      .filter(Boolean);
+    const badSameAs = sameAsLines.find((u) => !/^https:\/\/[A-Za-z0-9.-]+\.[A-Za-z]{2,}/i.test(u) || u.length > 300);
+    if (badSameAs) {
+      showAlert(`URL sameAs tidak valid (wajib https://, maks. 300 karakter): ${badSameAs}`);
+      return;
+    }
+    if (sameAsLines.length > 8) {
+      showAlert('Maksimal 8 URL profil resmi (sameAs).');
+      return;
+    }
+    const llmsMaxRaw = Number.parseInt(String($('seo-llms-max').value || '50'), 10);
+    if (!Number.isFinite(llmsMaxRaw) || llmsMaxRaw < 10 || llmsMaxRaw > 200) {
+      showAlert('Maks. artikel di /llms.txt harus antara 10 sampai 200.');
+      return;
+    }
+    const gsc = $('seo-gsc-token').value.trim();
+    const bing = $('seo-bing-token').value.trim();
+    if (!/^[A-Za-z0-9._-]{0,120}$/.test(gsc) || !/^[A-Za-z0-9._-]{0,120}$/.test(bing)) {
+      showAlert('Token verifikasi hanya boleh huruf, angka, titik, underscore, atau tanda hubung.');
+      return;
+    }
+
+    showAlert('');
+    await saveSeoSettings({
+      metaDescription: $('seo-meta-desc').value.trim().slice(0, 320),
+      titleTemplate,
+      googleSiteVerification: gsc,
+      bingSiteVerification: bing,
+      defaultOgImage: rawOg,
+      twitterHandle: rawTw ? (rawTw.startsWith('@') ? rawTw : `@${rawTw}`) : '',
+      robotsIndex: Boolean($('seo-robots-index').checked),
+      robotsMaxImagePreview: ['large', 'standard', 'none'].includes($('seo-max-image-preview').value)
+        ? $('seo-max-image-preview').value
+        : 'large',
+      orgSameAs: Array.from(new Set(sameAsLines)).slice(0, 8),
+      aiSearchBotsPolicy: $('seo-ai-search-bots').value === 'disallow' ? 'disallow' : 'allow',
+      aiTrainingBotsPolicy: $('seo-ai-training-bots').value === 'disallow' ? 'disallow' : 'allow',
+      llmsEnabled: Boolean($('seo-llms-enabled').checked),
+      llmsSummary: $('seo-llms-summary').value.trim().slice(0, 500),
+      llmsGuidance: $('seo-llms-guidance').value.trim().slice(0, 600),
+      llmsMaxArticles: llmsMaxRaw,
+      faqSchemaEnabled: Boolean($('seo-faq-schema').checked),
+      speakableSchemaEnabled: Boolean($('seo-speakable-schema').checked),
+      keyTakeawaysInLlms: Boolean($('seo-llms-qa').checked),
+    });
   });
 
   // Live Shopee Affiliate ID preview
@@ -2037,6 +2575,8 @@ async function init() {
   resetEditorForm();
   await loadLocalData();
   renderAutoPanel();
+  renderAutoLogs();
+  hydrateSeoForm();
   renderManageArticles();
 
   onAuthStateChanged(auth, (user) => {
@@ -2059,6 +2599,8 @@ async function init() {
     renderStats();
     renderManageArticles();
     renderAutoPanel();
+    renderAutoLogs();
+    hydrateSeoForm();
     attachAdminListeners();
   });
 }
