@@ -38,12 +38,12 @@ Tambahkan **Repository Secrets** di **Settings &rarr; Secrets and variables &rar
 ## Admin Dashboard (`/dashboard`)
 
 Akses melalui tautan **Login** di footer situs (khusus akun Google admin `alh4ro@gmail.com`):
-- **Statistik (1 layar):** KPI `Views`, `Clicks`, `CTR`, `Sessions`, grafik `Tren`, `Top Artikel`, dan `Perangkat`.
+- **Statistik (1 layar + detail):** KPI `Views`, `Clicks`, `CTR`, `Sessions`, grafik `Tren`, `Top Artikel` (dengan hyperlink & `more...` ke detail statistik artikel yang dapat diurutkan/dicari), serta `Perangkat` (link `Detail` untuk statistik perangkat, negara/wilayah, OS, browser, referrer, kategori, aktivitas per jam WIB, bahasa, zona waktu, dan resolusi layar).
 - **Kelola:**
   - **Tulis:** buat & posting artikel review manual (termasuk *Ambil Info* dari URL YouTube).
   - **Artikel:** cari, edit cepat link `s.shopee.co.id/...`, buka, atau hapus/sembunyikan artikel.
   - **Auto:** pantau antrean channel GadgetIn, atur jumlah artikel otomatis per jam (`1–25`), toggle jeda/aktifkan scheduler & filter non-review, serta jalankan cron manual 1-klik (memakai Fine-Grained GitHub Token lokal di browser dengan izin `Actions: Read and write` khusus repo `alharo/gadgetku`).
-  - **Situs:** atur **Shopee Affiliate ID**, default prefix `sub_id`, subjudul beranda, notice bar, disclosure footer, banner promo, export CSV, dan reset statistik.
+  - **Situs:** atur **Shopee Affiliate ID**, default prefix `sub_id`, **Title web** (judul utama beranda), subjudul beranda, notice bar, disclosure footer, banner promo, export CSV (lengkap dengan data perangkat/geo), dan reset statistik.
 
 ## SEO & Kesiapan AI Search
 

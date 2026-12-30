@@ -228,9 +228,15 @@ async function checkPages() {
     canonSet.add(c);
 
     assert.equal((html.match(/<h1\b[^>]*>/gi) ?? []).length, 1, `${rel}: wajib tepat 1 <h1>`);
+    if (rel === 'index.html') {
+      assert.ok(html.includes('<h1 id="hero-title">'), 'index.html wajib memuat <h1 id="hero-title">');
+    }
     if (rel === 'dashboard/index.html') {
       assert.match(html, /noindex,\s*nofollow/i, 'dashboard wajib noindex, nofollow');
       assert.equal(html.includes('gk-telemetry'), false, 'dashboard tidak boleh melacak dirinya sendiri');
+      for (const reqId of ['open-articles-stats-btn', 'open-devices-stats-btn', 'stats-articles-detail', 'articles-stats-table', 'stats-devices-detail', 'site-title']) {
+        assert.ok(html.includes(`id="${reqId}"`), `dashboard/index.html wajib memuat #${reqId}`);
+      }
     } else if (rel !== '404.html') {
       assert.equal(html.includes('dashboard.js'), false, `${rel}: tidak boleh memuat dashboard.js`);
       assert.match(html, /max-image-preview:large/i, `${rel}: robots meta wajib max-image-preview:large`);

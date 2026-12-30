@@ -558,10 +558,17 @@ async function build() {
   };
 
   // 1. Homepage (dist/index.html)
+  const defaultSiteTitle = config.siteTitle || 'Review Gadget Terbaru — Padat & Langsung ke Intinya';
+  const heroTitle = typeof data.siteTitle === 'string' && data.siteTitle.trim() ? data.siteTitle.trim() : defaultSiteTitle;
+  const homeDocTitle = !/\b10\s+(?:review|gadget|hp)\b|\b2026\b/i.test(heroTitle)
+    ? /gadgetku/i.test(heroTitle)
+      ? heroTitle
+      : `${heroTitle} | ${config.siteName}`
+    : `${config.siteName} — Review Gadget Terbaru Ringkas & Ringan`;
   const homeBody = `
     <section class="hero">
       <div class="container">
-        <h1>Review Gadget Terbaru — Padat &amp; Langsung ke Intinya</h1>
+        <h1 id="hero-title">${esc(heroTitle)}</h1>
         <p class="hero-sub">Ringkasan 2 menit smartphone dan gadget terbaru dari referensi video publik GadgetIn: plus-minus jujur, estimasi harga, dan link toko resmi.</p>
       </div>
     </section>
@@ -629,7 +636,7 @@ async function build() {
     'index.html',
     renderLayout({
       config,
-      title: `${config.siteName} — Review Gadget Terbaru Ringkas & Ringan`,
+      title: homeDocTitle,
       description: config.description,
       canonicalPath: '/',
       currentNav: 'home',
@@ -1232,47 +1239,236 @@ async function build() {
         </div>
       </div>
 
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <span class="kpi-label">Views</span>
-          <span id="kpi-views" class="kpi-val">0</span>
+      <div id="stats-overview">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Views</span>
+            <span id="kpi-views" class="kpi-val">0</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Clicks</span>
+            <span id="kpi-clicks" class="kpi-val kpi-accent">0</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">CTR</span>
+            <span id="kpi-ctr" class="kpi-val kpi-verdict">0.0%</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Sessions</span>
+            <span id="kpi-sessions" class="kpi-val">0</span>
+          </div>
         </div>
-        <div class="kpi-card">
-          <span class="kpi-label">Clicks</span>
-          <span id="kpi-clicks" class="kpi-val kpi-accent">0</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">CTR</span>
-          <span id="kpi-ctr" class="kpi-val kpi-verdict">0.0%</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">Sessions</span>
-          <span id="kpi-sessions" class="kpi-val">0</span>
+
+        <div class="dash-body">
+          <section class="dash-card dash-chart-card">
+            <div class="dash-card-head">
+              <h2>Tren</h2>
+              <div class="dash-legend">
+                <span><span class="legend-dot" style="background:#0D7367;"></span>Views</span>
+                <span><span class="legend-dot" style="background:#D0430C;"></span>Clicks</span>
+              </div>
+            </div>
+            <div id="trend-chart" class="chart-wrap"></div>
+          </section>
+
+          <div class="dash-side">
+            <section class="dash-card">
+              <div class="dash-card-head">
+                <h2>Top Artikel</h2>
+                <a href="#stats/artikel" id="open-articles-stats-btn" class="card-more-link">more...</a>
+              </div>
+              <ul id="top-articles" class="mini-list"></ul>
+            </section>
+
+            <section class="dash-card">
+              <div class="dash-card-head">
+                <h2>Perangkat</h2>
+                <a href="#stats/perangkat" id="open-devices-stats-btn" class="card-more-link">Detail</a>
+              </div>
+              <div id="device-split" class="split-block"></div>
+              <p id="top-referrer" class="ref-line">Sumber: —</p>
+            </section>
+          </div>
         </div>
       </div>
 
-      <div class="dash-body">
-        <section class="dash-card dash-chart-card">
+      <div id="stats-articles-detail" hidden>
+        <div class="detail-head">
+          <a href="#stats" class="back-link" data-stats-back>&larr; Kembali ke Statistik</a>
+          <div class="detail-title-row">
+            <h2>Detail Statistik Artikel</h2>
+            <span id="art-stats-summary" class="stats-meta-note">0 artikel</span>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Artikel</span>
+            <span id="art-kpi-count" class="kpi-val">0</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Total Views</span>
+            <span id="art-kpi-views" class="kpi-val">0</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Total Clicks</span>
+            <span id="art-kpi-clicks" class="kpi-val kpi-accent">0</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Rata CTR</span>
+            <span id="art-kpi-ctr" class="kpi-val kpi-verdict">0.0%</span>
+          </div>
+        </div>
+
+        <div class="detail-controls">
+          <label for="art-stats-search" class="sr-only">Cari artikel</label>
+          <input type="search" id="art-stats-search" class="input" placeholder="Cari artikel, produk, atau slug...">
+          <label for="art-stats-cat" class="sr-only">Filter kategori</label>
+          <select id="art-stats-cat" class="select">
+            <option value="all">Semua Kategori</option>
+            ${config.categories.map((c) => `<option value="${esc(c.slug)}">${esc(c.name)}</option>`).join('')}
+          </select>
+        </div>
+
+        <p id="art-stats-sort-status" role="status" class="visually-hidden"></p>
+
+        <section class="dash-card stats-table-card">
+          <div tabindex="0" role="region" aria-labelledby="art-stats-caption" class="table-wrapper stats-table-wrap">
+            <table id="articles-stats-table" class="stats-table" style="--label-2:&quot;Kategori&quot;;--label-3:&quot;Views&quot;;--label-4:&quot;Clicks&quot;;--label-5:&quot;CTR&quot;;--label-6:&quot;Sessions&quot;;--label-7:&quot;Aktif Terakhir&quot;;">
+              <caption id="art-stats-caption" class="sr-only">Detail statistik performa per artikel</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-type="text"><button type="button" commandfor="articles-stats-table" command="--sort" aria-description="Sortable">Artikel</button></th>
+                  <th scope="col" data-type="text"><button type="button" commandfor="articles-stats-table" command="--sort" aria-description="Sortable">Kategori</button></th>
+                  <th scope="col" data-type="number" class="num-col"><button type="button" commandfor="articles-stats-table" command="--sort" aria-description="Sortable">Views</button></th>
+                  <th scope="col" data-type="number" class="num-col" aria-sort="descending"><button type="button" commandfor="articles-stats-table" command="--sort" aria-description="Sortable">Clicks</button></th>
+                  <th scope="col" data-type="number" class="num-col"><button type="button" commandfor="articles-stats-table" command="--sort" aria-description="Sortable">CTR</button></th>
+                  <th scope="col" data-type="number" class="num-col"><button type="button" commandfor="articles-stats-table" command="--sort" aria-description="Sortable">Sessions</button></th>
+                  <th scope="col" data-type="text"><button type="button" commandfor="articles-stats-table" command="--sort" aria-description="Sortable">Aktif Terakhir</button></th>
+                </tr>
+              </thead>
+              <tbody id="articles-stats-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="dash-card" style="margin-top:0.65rem;">
           <div class="dash-card-head">
-            <h2>Tren</h2>
+            <h2>Halaman Non-Artikel</h2>
+          </div>
+          <ul id="non-article-pages-list" class="mini-list"></ul>
+        </section>
+      </div>
+
+      <div id="stats-devices-detail" hidden>
+        <div class="detail-head">
+          <a href="#stats" class="back-link" data-stats-back>&larr; Kembali ke Statistik</a>
+          <div class="detail-title-row">
+            <h2>Detail Statistik Perangkat &amp; Audiens</h2>
+            <span id="dev-stats-note" class="stats-meta-note"></span>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Mobile</span>
+            <span id="dev-kpi-mobile" class="kpi-val">0%</span>
+            <span id="dev-kpi-mobile-sub" class="kpi-sub">0 event</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Desktop</span>
+            <span id="dev-kpi-desktop" class="kpi-val kpi-verdict">0%</span>
+            <span id="dev-kpi-desktop-sub" class="kpi-sub">0 event</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Negara Teratas</span>
+            <span id="dev-kpi-country" class="kpi-val kpi-sm">—</span>
+            <span id="dev-kpi-country-sub" class="kpi-sub">0 event</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Wilayah Teratas</span>
+            <span id="dev-kpi-region" class="kpi-val kpi-sm kpi-accent">—</span>
+            <span id="dev-kpi-region-sub" class="kpi-sub">0 event</span>
+          </div>
+        </div>
+
+        <section class="dash-card stats-table-card" style="margin-bottom:0.65rem;">
+          <div class="dash-card-head"><h2>Performa per Tipe Perangkat</h2></div>
+          <div tabindex="0" role="region" aria-labelledby="dev-class-caption" class="table-wrapper stats-table-wrap">
+            <table id="device-class-table" class="stats-table" style="--label-2:&quot;Views&quot;;--label-3:&quot;Clicks&quot;;--label-4:&quot;CTR&quot;;--label-5:&quot;Sessions&quot;;--label-6:&quot;Share&quot;;">
+              <caption id="dev-class-caption" class="sr-only">Perbandingan performa berdasarkan tipe perangkat</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Tipe Perangkat</th>
+                  <th scope="col" class="num-col">Views</th>
+                  <th scope="col" class="num-col">Clicks</th>
+                  <th scope="col" class="num-col">CTR</th>
+                  <th scope="col" class="num-col">Sessions</th>
+                  <th scope="col" class="num-col">Share</th>
+                </tr>
+              </thead>
+              <tbody id="device-class-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="stats-grid-2">
+          <section class="dash-card">
+            <div class="dash-card-head"><h2>Negara</h2></div>
+            <div id="geo-countries-list" class="metric-list"></div>
+          </section>
+          <section class="dash-card">
+            <div class="dash-card-head"><h2>Wilayah / Provinsi</h2></div>
+            <div id="geo-regions-list" class="metric-list"></div>
+          </section>
+        </div>
+
+        <div class="stats-grid-2">
+          <section class="dash-card">
+            <div class="dash-card-head"><h2>Sistem Operasi (OS)</h2></div>
+            <div id="device-os-list" class="metric-list"></div>
+          </section>
+          <section class="dash-card">
+            <div class="dash-card-head"><h2>Browser</h2></div>
+            <div id="device-browser-list" class="metric-list"></div>
+          </section>
+        </div>
+
+        <div class="stats-grid-2">
+          <section class="dash-card">
+            <div class="dash-card-head"><h2>Sumber Trafik (Referrer)</h2></div>
+            <div id="device-referrers-list" class="metric-list"></div>
+          </section>
+          <section class="dash-card">
+            <div class="dash-card-head"><h2>Kategori Diminati</h2></div>
+            <div id="device-categories-list" class="metric-list"></div>
+          </section>
+        </div>
+
+        <section class="dash-card" style="margin-bottom:0.65rem;">
+          <div class="dash-card-head">
+            <h2>Aktivitas per Jam (WIB 00–23)</h2>
             <div class="dash-legend">
               <span><span class="legend-dot" style="background:#0D7367;"></span>Views</span>
               <span><span class="legend-dot" style="background:#D0430C;"></span>Clicks</span>
             </div>
           </div>
-          <div id="trend-chart" class="chart-wrap"></div>
+          <div id="hourly-chart" class="chart-wrap"></div>
         </section>
 
-        <div class="dash-side">
+        <div class="stats-grid-3">
           <section class="dash-card">
-            <div class="dash-card-head"><h2>Top Artikel</h2></div>
-            <ul id="top-articles" class="mini-list"></ul>
+            <div class="dash-card-head"><h2>Bahasa Browser</h2></div>
+            <div id="device-langs-list" class="metric-list"></div>
           </section>
-
           <section class="dash-card">
-            <div class="dash-card-head"><h2>Perangkat</h2></div>
-            <div id="device-split" class="split-block"></div>
-            <p id="top-referrer" class="ref-line">Sumber: —</p>
+            <div class="dash-card-head"><h2>Zona Waktu</h2></div>
+            <div id="device-tz-list" class="metric-list"></div>
+          </section>
+          <section class="dash-card">
+            <div class="dash-card-head"><h2>Resolusi Layar &amp; Interaksi</h2></div>
+            <div id="device-screens-list" class="metric-list"></div>
+            <div id="device-events-breakdown" class="metric-sub-section"></div>
           </section>
         </div>
       </div>
@@ -1477,6 +1673,12 @@ async function build() {
               <input type="text" id="site-subid" class="input mono" required pattern="[a-zA-Z0-9_-]{1,40}" maxlength="40">
             </div>
             <div id="shopee-aff-status" class="field full aff-status-box"></div>
+            <div class="field full">
+              <label for="site-title">Title Web (Judul Utama Beranda) *</label>
+              <input type="text" id="site-title" class="input" required minlength="3" maxlength="160" placeholder="Review Gadget Terbaru — Padat &amp; Langsung ke Intinya" data-error="err-site-title">
+              <span id="err-site-title" class="error-msg">Title web wajib diisi (3–160 karakter).</span>
+              <span class="hint">Ditampilkan sebagai judul utama beranda dan title tab browser halaman depan.</span>
+            </div>
             <div class="field full">
               <label for="site-tagline">Subjudul Beranda</label>
               <input type="text" id="site-tagline" class="input" maxlength="240">

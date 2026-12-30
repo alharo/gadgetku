@@ -13,17 +13,24 @@ rules_version = '2';
 //   or bot protection on public creates. Enforce Firebase App Check (reCAPTCHA
 //   Enterprise / Play Integrity) and monitor write quotas + configure periodic
 //   TTL/cleanup in production to mitigate spam/cost-exhaustion attacks.
-// Fields (all 10 required, exact schema, immutable — updates are denied):
+// Fields (10 required + 7 optional, strict allowlist, immutable — updates are denied):
 //   - type: string (required, enum: 'page_view' | 'affiliate_click' | 'compare_open' | 'search') - event type
 //   - path: string (required, len 1..120, ^/([a-zA-Z0-9_-]+(/[a-zA-Z0-9_-]+)*/?)?$) - relative page path (no '//')
 //   - slug: string (required, len 0..80, ^[a-z0-9-]*$) - article slug(s) or empty string
 //   - subId: string (required, len 0..80, ^[a-zA-Z0-9_-]*$) - Shopee affiliate sub_id or empty string
 //   - category: string (required, len 0..40, ^[a-z0-9-]*$) - gadget category slug or empty string
-//   - device: string (required, enum: 'mobile' | 'desktop') - viewport class
+//   - device: string (required, enum: 'mobile' | 'tablet' | 'desktop') - viewport/pointer device class
 //   - referrerHost: string (required, len 1..100, ^[a-zA-Z0-9]([a-zA-Z0-9.-]*[a-zA-Z0-9])?$) - referrer hostname, 'direct', or 'admin-test'
 //   - day: string (required, len 10, YYYY-MM-DD bound to authoritative request.time in WIB UTC+7 +/- 1 day) - logical calendar date validated against server time
 //   - sessionHash: string (required, len 8..16, ^[a-zA-Z0-9]+$) - ephemeral per-tab random ID (not a user identity)
 //   - createdAt: timestamp (required, must equal request.time) - authoritative server timestamp
+//   - os: string (optional, enum: 'Android' | 'iOS' | 'Windows' | 'macOS' | 'Linux' | 'ChromeOS' | 'Other') - coarse OS family
+//   - browser: string (optional, enum: 'Chrome' | 'Safari' | 'Edge' | 'Firefox' | 'Samsung Internet' | 'Opera' | 'In-App' | 'Other') - coarse browser family
+//   - country: string (optional, len 0..2, ^$|^[A-Z]{2}$) - ISO 3166-1 alpha-2 country code or empty string (no IP stored)
+//   - region: string (optional, len 0..60, ^[a-zA-Z0-9 .,'()/_-]{0,60}$) - coarse region/city label or empty string (no IP stored)
+//   - tz: string (optional, len 0..60, ^[A-Za-z0-9_/+.-]{0,60}$) - browser IANA timezone or empty string
+//   - lang: string (optional, len 0..16, ^$|^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})?$) - browser language tag or empty string
+//   - screen: string (optional, len 0..12, ^$|^[0-9]{2,4}x[0-9]{2,4}$) - coarse screen resolution WxH or empty string
 //
 // Collection: /articles/{slug}
 // Document ID: slug (^[a-z0-9][a-z0-9-]{0,78}[a-z0-9]$) matching data.slug (immutable via path binding)
@@ -59,7 +66,8 @@ rules_version = '2';
 //
 // Collection: /site_settings/{docId}
 // Document ID: strictly 'general' (explicitly requested non-PII public site config)
-// Fields (all 13 required, exact schema):
+// Fields (13 required + 1 optional, strict allowlist):
+//   - siteTitle: string (optional, len 3..160) - homepage title / H1 headline (backward-compatible)
 //   - tagline: string (required, len 0..240) - homepage hero subtitle
 //   - noticeText: string (required, len 0..240) - top independence notice bar text
 //   - disclosureText: string (required, len 0..500) - footer affiliate disclosure text
@@ -286,20 +294,32 @@ service cloud.firestore {
     // ===============================================================
 
     function isValidTelemetryEvent(data) {
-      return hasExactFields(data, [
+      return hasRequiredFields(data, [
           'type', 'path', 'slug', 'subId', 'category',
           'device', 'referrerHost', 'day', 'sessionHash', 'createdAt'
+        ])
+        && hasOnlyAllowedFields(data, [
+          'type', 'path', 'slug', 'subId', 'category',
+          'device', 'referrerHost', 'day', 'sessionHash', 'createdAt',
+          'os', 'browser', 'country', 'region', 'tz', 'lang', 'screen'
         ])
         && data.type is string && data.type in ['page_view', 'affiliate_click', 'compare_open', 'search']
         && data.path is string && data.path.size() >= 1 && data.path.size() <= 120 && data.path.matches("^/([a-zA-Z0-9_-]+(/[a-zA-Z0-9_-]+)*/?)?$")
         && data.slug is string && data.slug.size() <= 80 && data.slug.matches("^[a-z0-9-]*$")
         && data.subId is string && data.subId.size() <= 80 && data.subId.matches("^[a-zA-Z0-9_-]*$")
         && data.category is string && data.category.size() <= 40 && data.category.matches("^[a-z0-9-]*$")
-        && data.device is string && data.device in ['mobile', 'desktop']
+        && data.device is string && data.device in ['mobile', 'tablet', 'desktop']
         && data.referrerHost is string && data.referrerHost.size() >= 1 && data.referrerHost.size() <= 100 && data.referrerHost.matches("^[a-zA-Z0-9]([a-zA-Z0-9.-]*[a-zA-Z0-9])?$")
         && data.day is string && isValidRecentWibDay(data.day)
         && data.sessionHash is string && data.sessionHash.size() >= 8 && data.sessionHash.size() <= 16 && data.sessionHash.matches("^[a-zA-Z0-9]+$")
-        && data.createdAt is timestamp && data.createdAt == request.time;
+        && data.createdAt is timestamp && data.createdAt == request.time
+        && (!('os' in data) || (data.os is string && data.os in ['Android', 'iOS', 'Windows', 'macOS', 'Linux', 'ChromeOS', 'Other']))
+        && (!('browser' in data) || (data.browser is string && data.browser in ['Chrome', 'Safari', 'Edge', 'Firefox', 'Samsung Internet', 'Opera', 'In-App', 'Other']))
+        && (!('country' in data) || (data.country is string && data.country.size() <= 2 && data.country.matches("^$|^[A-Z]{2}$")))
+        && (!('region' in data) || (data.region is string && data.region.size() <= 60 && data.region.matches("^[a-zA-Z0-9 .,'()/_-]{0,60}$")))
+        && (!('tz' in data) || (data.tz is string && data.tz.size() <= 60 && data.tz.matches("^[A-Za-z0-9_/+.-]{0,60}$")))
+        && (!('lang' in data) || (data.lang is string && data.lang.size() <= 16 && data.lang.matches("^$|^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})?$")))
+        && (!('screen' in data) || (data.screen is string && data.screen.size() <= 12 && data.screen.matches("^$|^[0-9]{2,4}x[0-9]{2,4}$")));
     }
 
     function isValidArticle(data) {
@@ -340,12 +360,19 @@ service cloud.firestore {
     }
 
     function isValidSiteSettings(data) {
-      return hasExactFields(data, [
+      return hasRequiredFields(data, [
           'tagline', 'noticeText', 'disclosureText', 'bannerEnabled',
           'bannerText', 'bannerUrl', 'defaultSubId', 'shopeeAffiliateId',
           'autoPublishEnabled', 'autoBatchSize', 'autoSkipNonReview',
           'hiddenSlugs', 'updatedAt'
         ])
+        && hasOnlyAllowedFields(data, [
+          'tagline', 'noticeText', 'disclosureText', 'bannerEnabled',
+          'bannerText', 'bannerUrl', 'defaultSubId', 'shopeeAffiliateId',
+          'autoPublishEnabled', 'autoBatchSize', 'autoSkipNonReview',
+          'hiddenSlugs', 'updatedAt', 'siteTitle'
+        ])
+        && (!('siteTitle' in data) || (data.siteTitle is string && data.siteTitle.size() >= 3 && data.siteTitle.size() <= 160))
         && data.tagline is string && data.tagline.size() <= 240
         && data.noticeText is string && data.noticeText.size() <= 240
         && data.disclosureText is string && data.disclosureText.size() <= 500

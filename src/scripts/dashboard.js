@@ -37,9 +37,18 @@ const WIB_TIME_FMT = new Intl.DateTimeFormat('id-ID', {
   hour: '2-digit',
   minute: '2-digit',
 });
+const WIB_HOUR_FMT = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Jakarta',
+  hour: '2-digit',
+  hourCycle: 'h23',
+});
+let REGION_NAMES = null;
+try { REGION_NAMES = new Intl.DisplayNames(['id'], { type: 'region' }); } catch {}
 const NUM_FMT = new Intl.NumberFormat('id-ID');
+const LEGACY_LABEL = 'Belum tercatat (data lama)';
 
 const DEFAULT_SITE_SETTINGS = {
+  siteTitle: 'Review Gadget Terbaru — Padat & Langsung ke Intinya',
   tagline: 'Ringkasan 2 menit smartphone dan gadget terbaru dari referensi video publik GadgetIn: plus-minus jujur, estimasi harga, dan link toko resmi.',
   noticeText: 'Ringkasan review independen — bukan situs resmi channel YouTube GadgetIn.',
   disclosureText: 'Tautan tombol Shopee di situs ini menggunakan tautan afiliasi yang membantu operasional situs tanpa biaya tambahan bagi pembeli. Harga dan stok dapat berubah sewaktu-waktu sesuai toko resmi Shopee.',
@@ -73,6 +82,10 @@ const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 const state = {
   user: null,
   mode: 'stats', // 'stats' | 'manage'
+  statsView: 'overview', // 'overview' | 'articles' | 'devices'
+  artStatsFilter: '',
+  artStatsCategory: 'all',
+  artStatsSort: { col: 3, type: 'number', dir: 'descending' },
   rangeDays: 30,
   events: [],
   staticArticles: [],
@@ -218,11 +231,34 @@ function switchAuthScreen(screen) {
     if (dash) dash.hidden = true;
     if (manage) manage.hidden = true;
   } else {
-    setMode(state.mode);
+    setMode(state.mode, { resetStatsView: false, pushHash: false });
   }
 }
 
-function setMode(mode) {
+function setStatsView(view, { pushHash = true } = {}) {
+  state.statsView = view === 'articles' || view === 'devices' ? view : 'overview';
+  const overview = $('stats-overview');
+  const artDet = $('stats-articles-detail');
+  const devDet = $('stats-devices-detail');
+  if (overview) overview.hidden = state.statsView !== 'overview';
+  if (artDet) artDet.hidden = state.statsView !== 'articles';
+  if (devDet) devDet.hidden = state.statsView !== 'devices';
+  if (pushHash) {
+    const targetHash =
+      state.statsView === 'articles'
+        ? '#stats/artikel'
+        : state.statsView === 'devices'
+          ? '#stats/perangkat'
+          : '#stats';
+    if (location.hash !== targetHash) history.pushState(null, '', targetHash);
+  }
+  if (state.statsView === 'articles' || state.statsView === 'devices') {
+    window.scrollTo(0, 0);
+  }
+  if (isAuthorizedAdmin(state.user)) renderStats();
+}
+
+function setMode(mode, { resetStatsView = true, pushHash = false } = {}) {
   state.mode = mode === 'manage' ? 'manage' : 'stats';
   const dash = $('dashboard-view');
   const manage = $('manage-view');
@@ -231,6 +267,28 @@ function setMode(mode) {
   document.querySelectorAll('[data-mode-btn]').forEach((b) => {
     b.setAttribute('aria-pressed', String(b.dataset.modeBtn === state.mode));
   });
+  if (state.mode === 'stats') {
+    const target = resetStatsView ? 'overview' : state.statsView;
+    setStatsView(target, { pushHash });
+  } else if (pushHash && location.hash !== '#manage') {
+    history.pushState(null, '', '#manage');
+  }
+}
+
+function applyRouteFromHash() {
+  const h = (location.hash || '').toLowerCase();
+  if (h === '#manage') {
+    setMode('manage', { pushHash: false });
+  } else if (h === '#stats/artikel') {
+    state.statsView = 'articles';
+    setMode('stats', { resetStatsView: false, pushHash: false });
+  } else if (h === '#stats/perangkat') {
+    state.statsView = 'devices';
+    setMode('stats', { resetStatsView: false, pushHash: false });
+  } else {
+    state.statsView = 'overview';
+    setMode('stats', { resetStatsView: true, pushHash: false });
+  }
 }
 
 function detachListeners() {
@@ -440,6 +498,118 @@ function renderTrendChart(events) {
   container.innerHTML = `<svg class="chart-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Grafik tren views dan clicks">${gridLines}${bars}</svg>`;
 }
 
+function getCategoryLabel(slug) {
+  if (!slug) return '—';
+  if (slug === 'arsip') return 'Arsip / Lainnya';
+  const opt = $('art-stats-cat')?.querySelector(`option[value="${CSS.escape(slug)}"]`);
+  return opt ? opt.textContent.trim() : slug;
+}
+
+function formatCountry(code) {
+  const cc = String(code || '').toUpperCase();
+  if (!/^[A-Z]{2}$/.test(cc)) return '';
+  let flag = '';
+  try {
+    flag = String.fromCodePoint(...[...cc].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
+  } catch {}
+  let name = cc;
+  try {
+    if (REGION_NAMES) name = REGION_NAMES.of(cc) || cc;
+  } catch {}
+  return flag ? `${flag} ${name} (${cc})` : `${name} (${cc})`;
+}
+
+function safeInternalPath(p) {
+  const clean = String(p || '/').trim();
+  return /^\/([a-zA-Z0-9_-]+(\/[a-zA-Z0-9_-]+)*\/?)?$/.test(clean) ? clean : '/';
+}
+
+const ART_COLLATOR = new Intl.Collator('id-ID', { numeric: true, sensitivity: 'base' });
+let artTableInitialized = false;
+
+function sortArticleRows(rows, colIdx, type, dir) {
+  const factor = dir === 'ascending' ? 1 : -1;
+  const valOf = (row) => {
+    const cell = row.cells[colIdx];
+    return cell?.dataset.value ?? cell?.textContent?.trim() ?? '';
+  };
+  return rows.sort((a, b) => {
+    const va = valOf(a);
+    const vb = valOf(b);
+    if (type === 'number') return factor * ((Number(va) || 0) - (Number(vb) || 0));
+    return factor * ART_COLLATOR.compare(String(va), String(vb));
+  });
+}
+
+function reorderNodes(container, orderedNodes) {
+  const move = Object.hasOwn(Element.prototype, 'moveBefore')
+    ? (node) => container.moveBefore(node, null)
+    : (node) => container.append(node);
+  for (const node of orderedNodes) move(node);
+}
+
+function applyArticleTableSort({ animate = false } = {}) {
+  const table = $('articles-stats-table');
+  const tbody = $('articles-stats-tbody');
+  if (!table || !tbody) return;
+  const { col, type, dir } = state.artStatsSort;
+  const headers = Array.from(table.tHead?.rows[0]?.cells || []);
+  headers.forEach((th, idx) => {
+    if (idx === col) th.setAttribute('aria-sort', dir);
+    else th.removeAttribute('aria-sort');
+  });
+  const rows = Array.from(tbody.rows).filter((r) => r.cells.length > 1);
+  if (!rows.length) return;
+  const ordered = sortArticleRows(rows, col, type, dir);
+  const run = () => reorderNodes(tbody, ordered);
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if (animate && !reduceMotion && ordered.length <= 150) {
+    if (typeof table.startViewTransition === 'function') table.startViewTransition(run);
+    else if (typeof document.startViewTransition === 'function') document.startViewTransition(run);
+    else run();
+  } else {
+    run();
+  }
+}
+
+function setupSortableTable(tableEl, statusEl) {
+  if (!tableEl || artTableInitialized) return;
+  artTableInitialized = true;
+
+  const sortBy = (button) => {
+    const th = button.closest('th');
+    if (!th) return;
+    const isSameCol = th.cellIndex === state.artStatsSort.col;
+    const nextDir = isSameCol
+      ? state.artStatsSort.dir === 'ascending'
+        ? 'descending'
+        : 'ascending'
+      : th.dataset.type === 'number'
+        ? 'descending'
+        : 'ascending';
+    state.artStatsSort = {
+      col: th.cellIndex,
+      type: th.dataset.type || 'text',
+      dir: nextDir,
+    };
+    applyArticleTableSort({ animate: true });
+    const count = tableEl.tBodies[0]?.rows.length || 0;
+    if (statusEl) {
+      statusEl.textContent = `Diurutkan berdasarkan ${button.textContent.trim()}, ${nextDir === 'ascending' ? 'naik' : 'turun'}, ${count} baris`;
+    }
+  };
+
+  tableEl.addEventListener('command', (event) => {
+    if (event.command === '--sort' && event.source) sortBy(event.source);
+  });
+
+  if (!('commandForElement' in HTMLButtonElement.prototype)) {
+    tableEl.tHead?.querySelectorAll('button[command="--sort"]').forEach((btn) => {
+      btn.addEventListener('click', () => sortBy(btn));
+    });
+  }
+}
+
 function renderTopArticles(events) {
   const el = $('top-articles');
   if (!el) return;
@@ -455,6 +625,8 @@ function renderTopArticles(events) {
   const rows = mergedArticlesList()
     .filter((a) => a.status === 'publish')
     .map((a) => ({
+      slug: a.slug,
+      title: a.title || a.productName || a.slug,
       name: a.productName || a.slug,
       views: viewsBySlug.get(a.slug) || 0,
       clicks: clicksBySlug.get(a.slug) || 0,
@@ -470,7 +642,7 @@ function renderTopArticles(events) {
   el.innerHTML = rows
     .map(
       (r) =>
-        `<li class="mini-item"><span class="mini-name">${esc(r.name)}</span><span class="mini-stat">${NUM_FMT.format(r.views)} · ${NUM_FMT.format(r.clicks)}</span></li>`
+        `<li class="mini-item"><a class="mini-name mini-link" href="/review/${esc(r.slug)}" target="_blank" rel="noopener noreferrer" title="${esc(r.title)}">${esc(r.name)}</a><span class="mini-stat">${NUM_FMT.format(r.views)} · ${NUM_FMT.format(r.clicks)}</span></li>`
     )
     .join('');
 }
@@ -479,36 +651,370 @@ function renderDeviceAndReferrer(events) {
   const devEl = $('device-split');
   const refEl = $('top-referrer');
   let mobile = 0;
+  let tablet = 0;
   let desktop = 0;
   const refMap = new Map();
+  const countryMap = new Map();
 
   for (const ev of events) {
     if (ev.device === 'mobile') mobile += 1;
+    else if (ev.device === 'tablet') tablet += 1;
     else if (ev.device === 'desktop') desktop += 1;
     if (ev.type === 'page_view') {
       const rh = ev.referrerHost || 'direct';
       refMap.set(rh, (refMap.get(rh) || 0) + 1);
     }
+    if (typeof ev.country === 'string' && /^[A-Z]{2}$/.test(ev.country)) {
+      countryMap.set(ev.country, (countryMap.get(ev.country) || 0) + 1);
+    }
   }
 
   if (devEl) {
-    const total = mobile + desktop;
+    const total = mobile + tablet + desktop;
     const mPct = total > 0 ? Math.round((mobile / total) * 100) : 0;
-    const dPct = total > 0 ? 100 - mPct : 0;
+    const tPct = total > 0 && tablet > 0 ? Math.max(1, Math.round((tablet / total) * 100)) : 0;
+    const dPct = total > 0 ? Math.max(0, 100 - mPct - tPct) : 0;
     const label = total > 0
-      ? `<span>Mobile ${mPct}%</span><span>Desktop ${dPct}%</span>`
+      ? tablet > 0
+        ? `<span>Mobile ${mPct}%</span><span>Tablet ${tPct}%</span><span>Desktop ${dPct}%</span>`
+        : `<span>Mobile ${mPct}%</span><span>Desktop ${dPct}%</span>`
       : '<span>Mobile —</span><span>Desktop —</span>';
     devEl.innerHTML = `<div class="split-labels">${label}</div>
       <div class="split-bar">
         <div class="split-seg-mobile" style="width:${mPct}%"></div>
+        ${tablet > 0 ? `<div class="split-seg-tablet" style="width:${tPct}%"></div>` : ''}
         <div class="split-seg-desktop" style="width:${dPct}%"></div>
       </div>`;
   }
 
   if (refEl) {
     const topRef = Array.from(refMap.entries()).sort((a, b) => b[1] - a[1])[0];
+    const topCountry = Array.from(countryMap.entries()).sort((a, b) => b[1] - a[1])[0];
     const name = topRef ? (topRef[0] === 'direct' ? 'Direct' : topRef[0]) : '—';
-    refEl.innerHTML = `Sumber: <strong>${esc(name)}</strong>`;
+    const countryPart = topCountry ? ` · Negara: <strong>${esc(formatCountry(topCountry[0]))}</strong>` : '';
+    refEl.innerHTML = `Sumber: <strong>${esc(name)}</strong>${countryPart}`;
+  }
+}
+
+function renderArticlesStatsDetail(events) {
+  const tbody = $('articles-stats-tbody');
+  const sumEl = $('art-stats-summary');
+  const nonArtEl = $('non-article-pages-list');
+  if (!tbody) return;
+
+  const published = mergedArticlesList().filter((a) => a.status === 'publish');
+  const bySlug = new Map();
+  for (const a of published) {
+    bySlug.set(a.slug, {
+      slug: a.slug,
+      name: a.productName || a.title || a.slug,
+      title: a.title || a.productName || a.slug,
+      category: a.category || '',
+      catLabel: getCategoryLabel(a.category),
+      score: Number(a.score) || 0,
+      views: 0,
+      clicks: 0,
+      sessions: new Set(),
+      lastDay: '',
+    });
+  }
+
+  const nonArtMap = new Map();
+  for (const ev of events) {
+    const day = eventWibDay(ev);
+    if (ev.slug) {
+      let row = bySlug.get(ev.slug);
+      if (!row) {
+        row = {
+          slug: ev.slug,
+          name: ev.slug,
+          title: ev.slug,
+          category: 'arsip',
+          catLabel: 'Arsip / Lainnya',
+          score: 0,
+          views: 0,
+          clicks: 0,
+          sessions: new Set(),
+          lastDay: '',
+        };
+        bySlug.set(ev.slug, row);
+      }
+      if (ev.type === 'page_view') row.views += 1;
+      else if (ev.type === 'affiliate_click') row.clicks += 1;
+      if (ev.sessionHash) row.sessions.add(ev.sessionHash);
+      if (day && day > row.lastDay) row.lastDay = day;
+    } else if (ev.type === 'page_view' || ev.type === 'affiliate_click') {
+      const p = safeInternalPath(ev.path || '/');
+      let pr = nonArtMap.get(p);
+      if (!pr) { pr = { path: p, views: 0, clicks: 0 }; nonArtMap.set(p, pr); }
+      if (ev.type === 'page_view') pr.views += 1;
+      else if (ev.type === 'affiliate_click') pr.clicks += 1;
+    }
+  }
+
+  const q = state.artStatsFilter.trim().toLowerCase();
+  const catFilter = state.artStatsCategory;
+  const rows = Array.from(bySlug.values())
+    .map((r) => ({
+      ...r,
+      sessionsCount: r.sessions.size,
+      ctr: r.views > 0 ? (r.clicks / r.views) * 100 : 0,
+    }))
+    .filter((r) => {
+      if (catFilter !== 'all' && r.category !== catFilter) return false;
+      if (!q) return true;
+      return `${r.name} ${r.title} ${r.slug} ${r.catLabel}`.toLowerCase().includes(q);
+    });
+
+  const totViews = rows.reduce((s, r) => s + r.views, 0);
+  const totClicks = rows.reduce((s, r) => s + r.clicks, 0);
+  const avgCtr = totViews > 0 ? (totClicks / totViews) * 100 : 0;
+
+  if ($('art-kpi-count')) $('art-kpi-count').textContent = NUM_FMT.format(rows.length);
+  if ($('art-kpi-views')) $('art-kpi-views').textContent = NUM_FMT.format(totViews);
+  if ($('art-kpi-clicks')) $('art-kpi-clicks').textContent = NUM_FMT.format(totClicks);
+  if ($('art-kpi-ctr')) $('art-kpi-ctr').textContent = `${avgCtr.toFixed(1)}%`;
+  if (sumEl) sumEl.textContent = `${NUM_FMT.format(rows.length)} dari ${NUM_FMT.format(bySlug.size)} artikel`;
+
+  if (!rows.length) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--ink-3);padding:1rem;">Tidak ada artikel yang cocok.</td></tr>';
+  } else {
+    tbody.innerHTML = rows
+      .map(
+        (r) => `<tr>
+          <th scope="row" data-value="${esc(r.name)}">
+            <a class="stats-art-link" href="/review/${esc(r.slug)}" target="_blank" rel="noopener noreferrer" title="${esc(r.title)}">${esc(r.name)}</a>
+            <span class="stats-art-sub">${esc(r.slug)}</span>
+          </th>
+          <td data-value="${esc(r.catLabel)}">${esc(r.catLabel)}</td>
+          <td class="num-col" data-value="${r.views}">${NUM_FMT.format(r.views)}</td>
+          <td class="num-col" data-value="${r.clicks}">${NUM_FMT.format(r.clicks)}</td>
+          <td class="num-col" data-value="${r.ctr.toFixed(4)}">${r.ctr.toFixed(1)}%</td>
+          <td class="num-col" data-value="${r.sessionsCount}">${NUM_FMT.format(r.sessionsCount)}</td>
+          <td data-value="${esc(r.lastDay || '')}">${esc(r.lastDay || '—')}</td>
+        </tr>`
+      )
+      .join('');
+    applyArticleTableSort({ animate: false });
+  }
+
+  if (nonArtEl) {
+    const pages = Array.from(nonArtMap.values()).sort((a, b) => b.views - a.views || b.clicks - a.clicks);
+    if (!pages.length) {
+      nonArtEl.innerHTML = '<li class="mini-item"><span class="mini-name">Belum ada trafik halaman non-artikel</span><span class="mini-stat">0 · 0</span></li>';
+    } else {
+      nonArtEl.innerHTML = pages
+        .map(
+          (p) =>
+            `<li class="mini-item"><a class="mini-name mini-link mono" href="${esc(p.path)}" target="_blank" rel="noopener noreferrer">${esc(p.path)}</a><span class="mini-stat">${NUM_FMT.format(p.views)} views · ${NUM_FMT.format(p.clicks)} clicks</span></li>`
+        )
+        .join('');
+    }
+  }
+}
+
+function aggregateDim(events, keyFn, { legacyLabel = LEGACY_LABEL } = {}) {
+  const map = new Map();
+  for (const ev of events) {
+    const raw = keyFn(ev);
+    const label = raw ? String(raw) : legacyLabel;
+    let rec = map.get(label);
+    if (!rec) { rec = { label, count: 0, views: 0, clicks: 0, sessions: new Set(), isLegacy: !raw }; map.set(label, rec); }
+    rec.count += 1;
+    if (ev.type === 'page_view') rec.views += 1;
+    else if (ev.type === 'affiliate_click') rec.clicks += 1;
+    if (ev.sessionHash) rec.sessions.add(ev.sessionHash);
+  }
+  return Array.from(map.values())
+    .map((r) => ({ ...r, sessionsCount: r.sessions.size }))
+    .sort((a, b) => Number(a.isLegacy) - Number(b.isLegacy) || b.count - a.count || b.clicks - a.clicks);
+}
+
+function renderMetricList(el, items, total, { fillClass = '', emptyText = 'Belum ada data.', maxItems = 10 } = {}) {
+  if (!el) return;
+  if (!items.length || total <= 0) {
+    el.innerHTML = `<p class="metric-empty">${esc(emptyText)}</p>`;
+    return;
+  }
+  el.innerHTML = items
+    .slice(0, maxItems)
+    .map((item) => {
+      const pct = Math.round((item.count / total) * 100);
+      const w = Math.max(item.count > 0 ? 2 : 0, Math.min(100, pct));
+      return `<div class="metric-row">
+        <div class="metric-row-top">
+          <span class="metric-name" title="${esc(item.label)}">${esc(item.label)}</span>
+          <span class="metric-vals">${NUM_FMT.format(item.count)} (${pct}%)${item.clicks ? ` · ${NUM_FMT.format(item.clicks)} klik` : ''}</span>
+        </div>
+        <div class="metric-bar-track"><div class="metric-bar-fill ${fillClass}" style="width:${w}%"></div></div>
+      </div>`;
+    })
+    .join('');
+}
+
+function renderHourlyChart(events) {
+  const container = $('hourly-chart');
+  if (!container) return;
+
+  const hours = Array.from({ length: 24 }, () => ({ views: 0, clicks: 0 }));
+  for (const ev of events) {
+    const ts = ev?.createdAt?.toDate ? ev.createdAt.toDate() : null;
+    if (!ts || Number.isNaN(ts.getTime())) continue;
+    const h = Number.parseInt(WIB_HOUR_FMT.format(ts), 10);
+    if (!Number.isFinite(h) || h < 0 || h > 23) continue;
+    if (ev.type === 'page_view') hours[h].views += 1;
+    else if (ev.type === 'affiliate_click') hours[h].clicks += 1;
+  }
+
+  const maxVal = Math.max(1, ...hours.map((r) => Math.max(r.views, r.clicks)));
+  const ticks = maxVal <= 1 ? [0, 1] : maxVal === 2 ? [0, 1, 2] : [0, Math.round(maxVal / 2), maxVal];
+  const w = 640;
+  const h = 175;
+  const padL = 28;
+  const padR = 12;
+  const padT = 12;
+  const padB = 26;
+  const plotW = w - padL - padR;
+  const plotH = h - padT - padB;
+  const step = plotW / 24;
+  const barW = Math.max(3, Math.min(9, step * 0.36));
+
+  const gridLines = ticks
+    .map((val) => {
+      const y = (padT + plotH * (1 - val / maxVal)).toFixed(1);
+      return `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#E5E1D8" stroke-width="1"/>
+        <text x="${padL - 6}" y="${Number(y) + 4}" text-anchor="end" font-size="10" fill="#6C665D" font-family="ui-monospace,monospace">${val}</text>`;
+    })
+    .join('');
+
+  const bars = hours
+    .map((r, idx) => {
+      const cx = padL + step * idx + step / 2;
+      const vh = (r.views / maxVal) * plotH;
+      const ch = (r.clicks / maxVal) * plotH;
+      const vy = padT + plotH - vh;
+      const cy = padT + plotH - ch;
+      const hh = String(idx).padStart(2, '0');
+      const showLbl = idx % 3 === 0 || idx === 23;
+      return `<g>
+        <title>${hh}:00 WIB — ${r.views} views, ${r.clicks} clicks</title>
+        <rect x="${(cx - barW - 0.5).toFixed(1)}" y="${vy.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(r.views ? 2 : 0, vh).toFixed(1)}" rx="1.5" fill="#0D7367"/>
+        <rect x="${(cx + 0.5).toFixed(1)}" y="${cy.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(r.clicks ? 2 : 0, ch).toFixed(1)}" rx="1.5" fill="#D0430C"/>
+        ${showLbl ? `<text x="${cx.toFixed(1)}" y="${h - 7}" text-anchor="middle" font-size="10" fill="#6C665D" font-family="ui-monospace,monospace">${hh}</text>` : ''}
+      </g>`;
+    })
+    .join('');
+
+  container.innerHTML = `<svg class="chart-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Grafik aktivitas per jam WIB">${gridLines}${bars}</svg>`;
+}
+
+function renderDevicesStatsDetail(events) {
+  const total = events.length;
+  const legacyCount = events.filter((ev) => !ev.os && !ev.country).length;
+  const noteEl = $('dev-stats-note');
+  if (noteEl) {
+    noteEl.textContent = legacyCount > 0
+      ? `${NUM_FMT.format(total)} event · ${NUM_FMT.format(legacyCount)} data lama belum memiliki OS/geo`
+      : `${NUM_FMT.format(total)} event tercatat lengkap`;
+  }
+
+  const classMap = new Map([
+    ['mobile', { label: 'Mobile', count: 0, views: 0, clicks: 0, sessions: new Set() }],
+    ['tablet', { label: 'Tablet', count: 0, views: 0, clicks: 0, sessions: new Set() }],
+    ['desktop', { label: 'Desktop', count: 0, views: 0, clicks: 0, sessions: new Set() }],
+  ]);
+  for (const ev of events) {
+    const key = ev.device === 'mobile' || ev.device === 'tablet' ? ev.device : 'desktop';
+    const rec = classMap.get(key);
+    rec.count += 1;
+    if (ev.type === 'page_view') rec.views += 1;
+    else if (ev.type === 'affiliate_click') rec.clicks += 1;
+    if (ev.sessionHash) rec.sessions.add(ev.sessionHash);
+  }
+
+  const mobileRec = classMap.get('mobile');
+  const desktopRec = classMap.get('desktop');
+  const mPct = total > 0 ? Math.round((mobileRec.count / total) * 100) : 0;
+  const dPct = total > 0 ? Math.round((desktopRec.count / total) * 100) : 0;
+
+  const countries = aggregateDim(events, (ev) => formatCountry(ev.country));
+  const regions = aggregateDim(events, (ev) => {
+    const reg = String(ev.region || '').trim();
+    const cc = String(ev.country || '').toUpperCase();
+    if (!reg) return '';
+    return /^[A-Z]{2}$/.test(cc) ? `${reg} (${cc})` : reg;
+  });
+
+  const topCountry = countries.find((x) => !x.isLegacy);
+  const topRegion = regions.find((x) => !x.isLegacy);
+
+  if ($('dev-kpi-mobile')) $('dev-kpi-mobile').textContent = `${mPct}%`;
+  if ($('dev-kpi-mobile-sub')) $('dev-kpi-mobile-sub').textContent = `${NUM_FMT.format(mobileRec.count)} event · ${NUM_FMT.format(mobileRec.clicks)} klik`;
+  if ($('dev-kpi-desktop')) $('dev-kpi-desktop').textContent = `${dPct}%`;
+  if ($('dev-kpi-desktop-sub')) $('dev-kpi-desktop-sub').textContent = `${NUM_FMT.format(desktopRec.count)} event · ${NUM_FMT.format(desktopRec.clicks)} klik`;
+  if ($('dev-kpi-country')) $('dev-kpi-country').textContent = topCountry ? topCountry.label : '—';
+  if ($('dev-kpi-country-sub')) $('dev-kpi-country-sub').textContent = topCountry ? `${NUM_FMT.format(topCountry.count)} event (${Math.round((topCountry.count / Math.max(1, total)) * 100)}%)` : 'Belum tercatat';
+  if ($('dev-kpi-region')) $('dev-kpi-region').textContent = topRegion ? topRegion.label : '—';
+  if ($('dev-kpi-region-sub')) $('dev-kpi-region-sub').textContent = topRegion ? `${NUM_FMT.format(topRegion.count)} event (${Math.round((topRegion.count / Math.max(1, total)) * 100)}%)` : 'Belum tercatat';
+
+  const tbody = $('device-class-tbody');
+  if (tbody) {
+    tbody.innerHTML = Array.from(classMap.values())
+      .map((r) => {
+        const ctr = r.views > 0 ? (r.clicks / r.views) * 100 : 0;
+        const share = total > 0 ? Math.round((r.count / total) * 100) : 0;
+        return `<tr>
+          <th scope="row">${esc(r.label)}</th>
+          <td class="num-col">${NUM_FMT.format(r.views)}</td>
+          <td class="num-col">${NUM_FMT.format(r.clicks)}</td>
+          <td class="num-col">${ctr.toFixed(1)}%</td>
+          <td class="num-col">${NUM_FMT.format(r.sessions.size)}</td>
+          <td class="num-col">${share}%</td>
+        </tr>`;
+      })
+      .join('');
+  }
+
+  renderMetricList($('geo-countries-list'), countries, total, { fillClass: '' });
+  renderMetricList($('geo-regions-list'), regions, total, { fillClass: 'fill-accent' });
+  renderMetricList($('device-os-list'), aggregateDim(events, (ev) => ev.os || ''), total, { fillClass: 'fill-ink' });
+  renderMetricList($('device-browser-list'), aggregateDim(events, (ev) => ev.browser || ''), total, { fillClass: '' });
+
+  const pvEvents = events.filter((ev) => ev.type === 'page_view');
+  const refSource = pvEvents.length ? pvEvents : events;
+  renderMetricList(
+    $('device-referrers-list'),
+    aggregateDim(refSource, (ev) => (ev.referrerHost === 'direct' || !ev.referrerHost ? 'Direct' : ev.referrerHost)),
+    refSource.length,
+    { fillClass: 'fill-ink' }
+  );
+
+  const catEvents = events.filter((ev) => Boolean(ev.category));
+  renderMetricList(
+    $('device-categories-list'),
+    aggregateDim(catEvents, (ev) => getCategoryLabel(ev.category)),
+    catEvents.length,
+    { fillClass: 'fill-accent', emptyText: 'Belum ada event kategori.' }
+  );
+
+  renderHourlyChart(events);
+
+  renderMetricList($('device-langs-list'), aggregateDim(events, (ev) => ev.lang || ''), total, { fillClass: '', maxItems: 8 });
+  renderMetricList($('device-tz-list'), aggregateDim(events, (ev) => ev.tz || ''), total, { fillClass: 'fill-ink', maxItems: 8 });
+  renderMetricList($('device-screens-list'), aggregateDim(events, (ev) => ev.screen || ''), total, { fillClass: 'fill-accent', maxItems: 6 });
+
+  const evBreak = $('device-events-breakdown');
+  if (evBreak) {
+    const labels = {
+      page_view: 'Page View',
+      affiliate_click: 'Klik Affiliate',
+      compare_open: 'Bandingkan',
+      search: 'Pencarian',
+    };
+    const byType = aggregateDim(events, (ev) => labels[ev.type] || ev.type || 'Lainnya', { legacyLabel: 'Lainnya' });
+    evBreak.innerHTML = `<div class="kpi-label" style="margin-bottom:0.35rem;">Jenis Interaksi</div>${byType
+      .map((item) => `<div class="metric-row-top" style="margin-bottom:0.2rem;"><span class="metric-name">${esc(item.label)}</span><span class="metric-vals">${NUM_FMT.format(item.count)}</span></div>`)
+      .join('') || '<p class="metric-empty">—</p>'}`;
   }
 }
 
@@ -527,6 +1033,9 @@ function renderStats() {
   renderTrendChart(filtered);
   renderTopArticles(filtered);
   renderDeviceAndReferrer(filtered);
+
+  if (state.statsView === 'articles') renderArticlesStatsDetail(filtered);
+  else if (state.statsView === 'devices') renderDevicesStatsDetail(filtered);
 }
 
 function renderManageArticles() {
@@ -874,6 +1383,7 @@ function hydrateSiteForm() {
     if (el && document.activeElement !== el) el.value = String(v ?? '');
   };
   setVal('site-shopee-aff-id', s.shopeeAffiliateId);
+  setVal('site-title', s.siteTitle);
   setVal('site-tagline', s.tagline);
   setVal('site-notice', s.noticeText);
   setVal('site-disclosure', s.disclosureText);
@@ -969,7 +1479,9 @@ async function saveSiteSettingsPatch(patch, successMsg = 'Pengaturan situs tersi
     ...state.siteSettings,
     ...patch,
   };
+  const rawTitle = String(merged.siteTitle ?? DEFAULT_SITE_SETTINGS.siteTitle).trim().slice(0, 160);
   const next = {
+    siteTitle: rawTitle.length >= 3 ? rawTitle : DEFAULT_SITE_SETTINGS.siteTitle,
     tagline: String(merged.tagline ?? ''),
     noticeText: String(merged.noticeText ?? ''),
     disclosureText: String(merged.disclosureText ?? ''),
@@ -1050,9 +1562,9 @@ function exportCsv() {
   const filtered = filterEventsByRange(state.events, state.rangeDays);
   const escCsv = (v) => { const str = String(v ?? ''); const safe = /^[=+\-@]/.test(str) ? `'${str}` : str; return `"${safe.replace(/"/g, '""')}"`; };
   const lines = [
-    ['day', 'type', 'path', 'slug', 'subId', 'category', 'device', 'referrerHost', 'sessionHash'].join(','),
+    ['day', 'type', 'path', 'slug', 'subId', 'category', 'device', 'os', 'browser', 'country', 'region', 'tz', 'lang', 'screen', 'referrerHost', 'sessionHash'].join(','),
     ...filtered.map((ev) =>
-      [eventWibDay(ev), ev.type, ev.path, ev.slug, ev.subId, ev.category, ev.device, ev.referrerHost, ev.sessionHash]
+      [eventWibDay(ev), ev.type, ev.path, ev.slug, ev.subId, ev.category, ev.device, ev.os || '', ev.browser || '', ev.country || '', ev.region || '', ev.tz || '', ev.lang || '', ev.screen || '', ev.referrerHost, ev.sessionHash]
         .map(escCsv)
         .join(',')
     ),
@@ -1134,6 +1646,7 @@ function attachAdminListeners() {
       if (snap.exists()) {
         const d = snap.data();
         state.siteSettings = {
+          siteTitle: typeof d.siteTitle === 'string' && d.siteTitle.trim() ? d.siteTitle.trim() : DEFAULT_SITE_SETTINGS.siteTitle,
           tagline: typeof d.tagline === 'string' ? d.tagline : DEFAULT_SITE_SETTINGS.tagline,
           noticeText: typeof d.noticeText === 'string' ? d.noticeText : DEFAULT_SITE_SETTINGS.noticeText,
           disclosureText: typeof d.disclosureText === 'string' ? d.disclosureText : DEFAULT_SITE_SETTINGS.disclosureText,
@@ -1213,8 +1726,35 @@ function wireControls() {
   $('denied-logout-btn')?.addEventListener('click', doLogout);
 
   document.querySelectorAll('[data-mode-btn]').forEach((btn) =>
-    btn.addEventListener('click', () => setMode(btn.dataset.modeBtn))
+    btn.addEventListener('click', () => setMode(btn.dataset.modeBtn, { resetStatsView: true, pushHash: true }))
   );
+
+  $('open-articles-stats-btn')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    setStatsView('articles', { pushHash: true });
+  });
+  $('open-devices-stats-btn')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    setStatsView('devices', { pushHash: true });
+  });
+  document.querySelectorAll('[data-stats-back]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      setStatsView('overview', { pushHash: true });
+    });
+  });
+  $('art-stats-search')?.addEventListener('input', (e) => {
+    state.artStatsFilter = e.target.value;
+    if (isAuthorizedAdmin(state.user)) renderStats();
+  });
+  $('art-stats-cat')?.addEventListener('change', (e) => {
+    state.artStatsCategory = e.target.value || 'all';
+    if (isAuthorizedAdmin(state.user)) renderStats();
+  });
+  setupSortableTable($('articles-stats-table'), $('art-stats-sort-status'));
+  const onNavHash = () => { if (isAuthorizedAdmin(state.user)) applyRouteFromHash(); };
+  window.addEventListener('hashchange', onNavHash);
+  window.addEventListener('popstate', onNavHash);
 
   document.querySelectorAll('[data-range-days]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -1438,9 +1978,15 @@ function wireControls() {
       showAlert('Shopee Affiliate ID wajib berupa 4–24 digit angka, atau dikosongkan.');
       return;
     }
+    const siteTitle = $('site-title').value.trim().slice(0, 160);
+    if (siteTitle.length < 3) {
+      showAlert('Title web wajib diisi minimal 3 karakter (maks. 160).');
+      return;
+    }
     showAlert('');
     await saveSiteSettingsPatch(
       {
+        siteTitle,
         tagline: $('site-tagline').value.trim().slice(0, 240),
         noticeText: $('site-notice').value.trim().slice(0, 240),
         disclosureText: $('site-disclosure').value.trim().slice(0, 500),
@@ -1503,6 +2049,7 @@ async function init() {
       switchAuthScreen('denied');
       return;
     }
+    applyRouteFromHash();
     switchAuthScreen('app');
     renderStats();
     renderManageArticles();

@@ -42,11 +42,69 @@
         },
         "device": {
           "type": "string",
-          "description": "Tipe perangkat berdasarkan lebar viewport.",
+          "description": "Tipe perangkat berdasarkan lebar viewport dan pointer/UA.",
           "enum": [
             "mobile",
+            "tablet",
             "desktop"
           ]
+        },
+        "os": {
+          "type": "string",
+          "description": "Sistem operasi kasar pengunjung (opsional, tanpa PII).",
+          "enum": [
+            "Android",
+            "iOS",
+            "Windows",
+            "macOS",
+            "Linux",
+            "ChromeOS",
+            "Other"
+          ]
+        },
+        "browser": {
+          "type": "string",
+          "description": "Nama browser pengunjung termasuk In-App browser (opsional, tanpa PII).",
+          "enum": [
+            "Chrome",
+            "Safari",
+            "Edge",
+            "Firefox",
+            "Samsung Internet",
+            "Opera",
+            "In-App",
+            "Other"
+          ]
+        },
+        "country": {
+          "type": "string",
+          "description": "Kode negara ISO 3166-1 alpha-2 hasil GeoIP kasar atau timezone fallback (opsional, tanpa IP).",
+          "maxLength": 2,
+          "pattern": "^$|^[A-Z]{2}$"
+        },
+        "region": {
+          "type": "string",
+          "description": "Nama wilayah/provinsi/kota kasar hasil GeoIP atau timezone fallback (opsional, tanpa IP).",
+          "maxLength": 60,
+          "pattern": "^[a-zA-Z0-9 .,'()/_-]{0,60}$"
+        },
+        "tz": {
+          "type": "string",
+          "description": "Zona waktu IANA browser (opsional).",
+          "maxLength": 60,
+          "pattern": "^[A-Za-z0-9_/+.-]{0,60}$"
+        },
+        "lang": {
+          "type": "string",
+          "description": "Kode bahasa browser (opsional).",
+          "maxLength": 16,
+          "pattern": "^$|^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})?$"
+        },
+        "screen": {
+          "type": "string",
+          "description": "Resolusi layar kasar WxH (opsional).",
+          "maxLength": 12,
+          "pattern": "^$|^[0-9]{2,4}x[0-9]{2,4}$"
         },
         "referrerHost": {
           "type": "string",
@@ -282,6 +340,12 @@
       "description": "Pengaturan situs publik non-PII (dokumen 'general'): teks header/footer, banner promo, default sub_id, kontrol auto-publisher, dan daftar slug tersembunyi.",
       "type": "object",
       "properties": {
+        "siteTitle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Judul utama (Title web / H1 beranda) yang ditampilkan di halaman depan (opsional untuk kompatibilitas mundur)."
+        },
         "tagline": {
           "type": "string",
           "maxLength": 240

@@ -512,7 +512,7 @@ async function fetchPublishedFromFirestore() {
   try {
     cfg = JSON.parse(await fs.readFile(fbCfgPath, 'utf8'));
   } catch {
-    return { articles: [], hiddenSlugs: new Set(), shopeeAffiliateId: '', defaultSubId: '', autoBatchSize: 10 };
+    return { articles: [], hiddenSlugs: new Set(), shopeeAffiliateId: '', defaultSubId: '', autoBatchSize: 10, siteTitle: '' };
   }
   const dbId = encodeURIComponent(cfg.firestoreDatabaseId || '(default)');
   const base = `https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/${dbId}/documents`;
@@ -521,6 +521,7 @@ async function fetchPublishedFromFirestore() {
   let shopeeAffiliateId = '';
   let defaultSubId = '';
   let autoBatchSize = 10;
+  let siteTitle = '';
 
   try {
     const sr = await fetch(`${base}/site_settings/general?key=${encodeURIComponent(cfg.apiKey)}`);
@@ -532,6 +533,8 @@ async function fetchPublishedFromFirestore() {
       if (typeof rawAffId === 'string') shopeeAffiliateId = rawAffId.trim();
       const rawSub = decodeFsValue(sd.fields?.defaultSubId);
       if (typeof rawSub === 'string') defaultSubId = rawSub.trim();
+      const rawTitle = decodeFsValue(sd.fields?.siteTitle);
+      if (typeof rawTitle === 'string') siteTitle = rawTitle.trim().slice(0, 160);
       const rawBatch = Number.parseInt(String(decodeFsValue(sd.fields?.autoBatchSize) ?? ''), 10);
       if (Number.isFinite(rawBatch) && rawBatch >= 1) autoBatchSize = Math.min(25, rawBatch);
     }
@@ -570,7 +573,7 @@ async function fetchPublishedFromFirestore() {
     console.warn(`[sync] Firestore articles dilewati: ${err.message}`);
   }
 
-  return { articles: fsArticles, hiddenSlugs, shopeeAffiliateId, defaultSubId, autoBatchSize };
+  return { articles: fsArticles, hiddenSlugs, shopeeAffiliateId, defaultSubId, autoBatchSize, siteTitle };
 }
 
 async function fetchFromGoogleSheet(url) {
@@ -690,6 +693,7 @@ async function main() {
     lastSyncedAt: new Date().toISOString(),
     source: activeSource,
     autoBatchSize: fsOverlay.autoBatchSize,
+    siteTitle: fsOverlay.siteTitle || '',
     totalArticles: articles.length,
     articles,
   };
