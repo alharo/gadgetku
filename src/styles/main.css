@@ -169,8 +169,9 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.25}
 
 .hero{padding-block:.9rem .85rem}
 .hero h1{font-size:clamp(1.38rem,3.6vw,1.9rem);font-weight:800;margin-bottom:.3rem}
-.hero .hero-sub,.playlist-head .hero-sub{-webkit-line-clamp:unset;line-clamp:unset;max-width:68ch}
+.hero .hero-sub{max-width:68ch}
 .playlist-head{display:flex;align-items:center;gap:1.25rem;padding:1.15rem;margin-bottom:1rem;border-radius:16px;background:linear-gradient(135deg,#161616,#2b2b2b);color:#fff}
+.playlist-head>div{flex:1;min-width:0;width:100%}
 .playlist-head-cover{width:210px;border-radius:10px;flex-shrink:0}
 .playlist-head h1{font-size:clamp(1.3rem,3vw,1.75rem);margin-bottom:.3rem}
 .playlist-head .hero-sub,.playlist-head-meta{color:#d9d9d9;font-size:.86rem}
