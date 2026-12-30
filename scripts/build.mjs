@@ -251,41 +251,45 @@ function renderLayout({
   </header>
   <div id="site-banner" class="site-banner" hidden></div>
 
-  <aside class="yt-rail" aria-label="Navigasi cepat">
-    ${RAIL_ITEMS.map(
-      (item) =>
-        `<a class="yt-rail-link" href="${item.href}"${currentNav === item.key ? ' aria-current="page"' : ''}>${item.icon}<span>${esc(item.label)}</span></a>`
-    ).join('\n    ')}
-  </aside>
+  <div class="yt-body-row">
+    <aside class="yt-rail" aria-label="Navigasi cepat">
+      ${RAIL_ITEMS.map(
+        (item) =>
+          `<a class="yt-rail-link" href="${item.href}"${currentNav === item.key ? ' aria-current="page"' : ''}>${item.icon}<span>${esc(item.label)}</span></a>`
+      ).join('\n      ')}
+    </aside>
 
-  <main id="main-content">
-    ${body}
-  </main>
+    <div class="yt-content">
+      <main id="main-content">
+        ${body}
+      </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-top">
-        <div>
-          <strong>${esc(config.siteName)}</strong> &middot; ${esc(config.brandLabel)}
-          <p class="footer-tagline">${esc(config.footerText || config.tagline)}</p>
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-top">
+            <div>
+              <strong>${esc(config.siteName)}</strong> &middot; ${esc(config.brandLabel)}
+              <p class="footer-tagline">${esc(config.footerText || config.tagline)}</p>
+            </div>
+            <div class="footer-links">
+              <a href="/">Review</a>
+              <a href="/bandingkan">Bandingkan</a>
+              <a href="/tentang">Tentang &amp; Disclaimer</a>
+              <a href="/sitemap.xml">Sitemap</a>
+              <a href="/rss.xml">RSS</a>
+              <a href="/llms.txt">llms.txt</a>
+              <a href="/dashboard">Login</a>
+            </div>
+          </div>
+          <nav class="footer-cats" aria-label="Kategori review">
+            <span>Playlist Kategori:</span>
+            ${(config.categories || []).map((c) => `<a href="/kategori/${esc(c.slug)}">${esc(c.name)}</a>`).join('\n            ')}
+          </nav>
+          <p class="footer-note">${esc(config.independenceNotice)} ${esc(config.disclosure)}</p>
         </div>
-        <div class="footer-links">
-          <a href="/">Review</a>
-          <a href="/bandingkan">Bandingkan</a>
-          <a href="/tentang">Tentang &amp; Disclaimer</a>
-          <a href="/sitemap.xml">Sitemap</a>
-          <a href="/rss.xml">RSS</a>
-          <a href="/llms.txt">llms.txt</a>
-          <a href="/dashboard">Login</a>
-        </div>
-      </div>
-      <nav class="footer-cats" aria-label="Kategori review">
-        <span>Playlist Kategori:</span>
-        ${(config.categories || []).map((c) => `<a href="/kategori/${esc(c.slug)}">${esc(c.name)}</a>`).join('\n        ')}
-      </nav>
-      <p class="footer-note">${esc(config.independenceNotice)} ${esc(config.disclosure)}</p>
+      </footer>
     </div>
-  </footer>
+  </div>
 
   ${afterFooter}
 

@@ -312,8 +312,10 @@
       interacted = true;
       const target = Math.max(0, Math.min(slides.length - 1, nearest() + dir));
       track.scrollBy({ left: pos(slides[target]) - track.scrollLeft, behavior: rm ? 'auto' : 'smooth' });
+      if (status) status.textContent = `Pilihan ${target + 1} dari ${slides.length}`;
+      settled = target;
       clearTimeout(fbT);
-      fbT = setTimeout(() => sync(true), 360);
+      fbT = setTimeout(() => sync(false), 360);
     };
     prev?.addEventListener('click', () => go(-1));
     next?.addEventListener('click', () => go(1));
