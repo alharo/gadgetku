@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2026-12-30T19:18:14.933Z",
-  "lastResult": "published:moondrop-space-travel",
+  "lastRunAt": "2026-12-30T20:17:47.166Z",
+  "lastResult": "published:redmi-note-15-pro-plus",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -68,7 +68,8 @@
     "yj6fDtTBzEk",
     "6rNbXz7_YVU",
     "CJl28cwLBZg",
-    "eJ_7n-swXaM"
+    "eJ_7n-swXaM",
+    "AK5EBg_l-WQ"
   ],
   "skipped": [
     {
@@ -799,10 +800,11 @@
     {
       "videoId": "AK5EBg_l-WQ",
       "title": "Rp5.999 JUTA! Unboxing Redmi Note 15 Pro+ Indonesia!",
-      "publishedAt": "2026-03-05",
-      "publishedText": "10 bulan yang lalu",
+      "publishedAt": "2026-01-31",
+      "publishedText": "",
       "durationSec": 1034,
-      "description": ""
+      "description": "Plus kemewahan.\n\nLink pembelian di Tiktok Shop:\nhttps://vt.tokopedia.com/t/ZS9hN4YQgn...\nhttps://vt.tokopedia.com/t/ZS9hN4kfKN...\n\n00:00 Nambah 1 jutaan = buang2 duit?\n00:42 Isi kotaknya Plus2 juga?\n03:40 Desain senada tapi paling mewah\n06:17 Layar pun kasih kesan beda\n07:49 Spek mirip2 saja\n08:40 Snapdragon vs Mediatek nih\n09:12 Sayangnya buat gaming...\n10:40 Tes speaker\n12:10 Versus kamera!\n14:00 Sampel video\n15:00 Ga worth it kalau...\n16:15 Worth it kalau...\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "PcHA1r-KXgk",
@@ -14412,6 +14414,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2026-12-30T20:17:47.166Z",
+      "trigger": "cron",
+      "runId": "52831863981",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "redmi-note-15-pro-plus",
+          "productName": "Redmi Note 15 Pro Plus",
+          "videoId": "AK5EBg_l-WQ",
+          "videoDate": "2026-01-31",
+          "category": "midrange",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2026-12-30T19:18:14.933Z",
       "trigger": "cron",
