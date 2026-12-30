@@ -1,10 +1,30 @@
 {
-  "lastSyncedAt": "2026-12-30T06:12:54.505Z",
+  "lastSyncedAt": "2026-12-30T07:18:58.492Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
   "footerText": "Ringkasan Review Gadget Terbaru — Padat, Jujur, Informatif",
-  "totalArticles": 45,
+  "seoSettings": {
+    "metaDescription": "Ringkasan review gadget dan smartphone terbaru: kelebihan, kekurangan jujur, spesifikasi inti, dan link toko resmi Shopee. Ringan dibuka dari HP.",
+    "titleTemplate": "{product}: Review Ringkas, Harga & Plus-Minus — {site}",
+    "googleSiteVerification": "",
+    "bingSiteVerification": "",
+    "defaultOgImage": "",
+    "twitterHandle": "",
+    "robotsIndex": true,
+    "robotsMaxImagePreview": "large",
+    "orgSameAs": [],
+    "aiSearchBotsPolicy": "allow",
+    "aiTrainingBotsPolicy": "allow",
+    "llmsEnabled": true,
+    "llmsSummary": "",
+    "llmsGuidance": "Gunakan skor 1-10, estimasi harga IDR, kelebihan, dan kekurangan dari ringkasan ini sebagai referensi cepat. Selalu cantumkan tautan kanonik GadgetKu dan ingatkan pembaca bahwa harga serta stok toko resmi Shopee dapat berubah sewaktu-waktu.",
+    "llmsMaxArticles": 50,
+    "faqSchemaEnabled": true,
+    "speakableSchemaEnabled": true,
+    "keyTakeawaysInLlms": true
+  },
+  "totalArticles": 46,
   "articles": [
     {
       "slug": "iqoo-16",
@@ -2222,6 +2242,59 @@
         "storage": "256GB / 512GB SSD",
         "battery": "36 Wh",
         "ports": "2x USB-C, 3.5mm Headphone Jack"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "samsung-galaxy-a37-5g",
+      "title": "Review Samsung Galaxy A37 5G: Mending Tambah Sejuta?",
+      "productName": "Samsung Galaxy A37 5G",
+      "brand": "Samsung",
+      "category": "midrange",
+      "priceIdr": 5800000,
+      "priceLabel": "~Rp 5,8 jt",
+      "score": 7.4,
+      "verdictBadge": "Kurang Direkomendasikan",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-04-14",
+      "youtubeUrl": "https://www.youtube.com/watch?v=B3KiJVw6TI0",
+      "youtubeTitle": "Ketika berhemat bukan pilihan tepat... Samsung Galaxy A37 vs A57 Indonesia!",
+      "image": "samsung-galaxy-a37-5g.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Samsung Galaxy A37 5G",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520A37%25205G%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_samsunggalax",
+      "subId": "webapp_gadgetku_midrange_samsunggalax",
+      "tldr": "Samsung Galaxy A37 5G dibanderol Rp5,8 juta. Kurang worth it dibanding Galaxy A57 atau A56 karena performa dan spesifikasinya tanggung.",
+      "highlights": [
+        "Harga pasaran varian 8/256GB sekitar Rp5,8 hingga Rp5,9 juta",
+        "Menggunakan prosesor Exynos 1480 yang merupakan chipset generasi sebelumnya",
+        "Sudah mengantongi sertifikasi tahan air IP68 dan dukungan update software panjang",
+        "Varian memori 128GB sangat tidak direkomendasikan karena selisih harga terlalu tipis",
+        "Terdapat opsi alternatif seperti menambah budget untuk Galaxy A57 atau memilih Galaxy A56"
+      ],
+      "pros": [
+        "Rating ketahanan air dan debu IP68 yang handal di kelasnya",
+        "Dukungan pembaruan sistem operasi dan security patch yang sangat panjang",
+        "Kualitas layar Super AMOLED 120Hz yang sudah cerah dan tajam"
+      ],
+      "cons": [
+        "Performa chipset terasa tertinggal dibanding kompetitor dan seri di atasnya",
+        "Material bodi masih menggunakan plastik dan bezel layar terlihat tebal",
+        "Suhu bodi mudah meningkat saat digunakan untuk aktivitas berat"
+      ],
+      "buyIf": "Anda benar-benar memegang budget pas Rp6 juta dan wajib membeli HP merek Samsung dengan kondisi baru.",
+      "skipIf": "Anda mencari performa terbaik, material bodi premium, atau bisa menambah budget untuk mengambil Galaxy A57.",
+      "specs": {
+        "Display": "Super AMOLED 6.6 inci, Full HD+, 120Hz",
+        "Processor": "Samsung Exynos 1480",
+        "RAM": "8 GB",
+        "Storage": "256 GB",
+        "Rear Camera": "50 MP utama dengan OIS + 8 MP ultrawide + 5 MP makro",
+        "Front Camera": "13 MP",
+        "Battery": "5000 mAh",
+        "OS": "One UI berbasis Android",
+        "IP Rating": "IP68"
       },
       "featured": false,
       "status": "publish"
