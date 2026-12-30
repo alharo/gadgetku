@@ -451,7 +451,7 @@ function renderChannelSpotlight(a, assetVersions) {
           ${a.verdictBadge ? `<span class="badge badge-verdict">${esc(a.verdictBadge)}</span>` : ''}
         </div>
         <h2><a href="/review/${esc(a.slug)}">${esc(a.title)}</a></h2>
-        <p class="yt-spot-meta">@gadgetku.id &middot; <span class="price-tag">${esc(a.priceLabel)}</span> &middot; <time datetime="${esc(a.videoDate)}">${esc(formatDateShort(a.videoDate))}</time></p>
+        <p class="yt-spot-meta">@gadgetku &middot; <span class="price-tag">${esc(a.priceLabel)}</span> &middot; <time datetime="${esc(a.videoDate)}">${esc(formatDateShort(a.videoDate))}</time></p>
         <p class="yt-spot-tldr">${esc(a.tldr)}</p>
         ${topHighlights.length ? `<ul class="yt-spot-list">${topHighlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
         <div class="yt-spot-actions">
@@ -829,7 +829,7 @@ async function build() {
             ${ICON_VERIFIED}
           </div>
           <p class="yt-handle-row">
-            <span class="yt-handle">@gadgetku.id</span>
+            <span class="yt-handle">@gadgetku</span>
             <span aria-hidden="true">&middot;</span>
             <span>${articles.length} review</span>
             <span aria-hidden="true">&middot;</span>
@@ -2090,7 +2090,7 @@ async function build() {
               </div>
               <div class="field full">
                 <label for="seo-org-sameas">Profil Resmi Organisasi (sameAs JSON-LD)</label>
-                <textarea id="seo-org-sameas" placeholder="https://www.instagram.com/gadgetku.id&#10;https://www.youtube.com/@gadgetku"></textarea>
+                <textarea id="seo-org-sameas" placeholder="https://www.instagram.com/gadgetku&#10;https://www.youtube.com/@gadgetku"></textarea>
                 <span class="hint">1 URL https:// per baris (maks. 8). Membantu Google Knowledge Graph &amp; AI mengenali identitas situs.</span>
               </div>
             </div>

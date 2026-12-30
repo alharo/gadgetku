@@ -83,7 +83,7 @@ h1,h2,h3{letter-spacing:-.02em;line-height:1.25}
 .yt-channel-info{flex:1}
 .yt-title-row,.yt-handle-row,.yt-spot-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .45rem}
 .yt-title-row h1{font-size:clamp(1.35rem,3.2vw,2rem);font-weight:800;letter-spacing:-.03em}
-.yt-verified{fill:var(--ink-2);flex-shrink:0}
+.yt-verified{fill:var(--ink);flex-shrink:0}
 .yt-handle-row{margin-top:.22rem;font-size:.86rem;color:var(--ink-2)}
 .yt-handle{color:var(--ink);font-weight:600}
 .hero-sub{margin-top:.35rem;font-size:.86rem;color:var(--ink-2);max-width:68ch;line-height:1.45}
