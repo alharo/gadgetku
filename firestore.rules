@@ -66,9 +66,10 @@ rules_version = '2';
 //
 // Collection: /site_settings/{docId}
 // Document ID: strictly 'general' (explicitly requested non-PII public site config)
-// Fields (13 required + 1 optional, strict allowlist):
+// Fields (13 required + 2 optional, strict allowlist):
 //   - siteTitle: string (optional, len 3..160) - homepage title / H1 headline (backward-compatible)
 //   - tagline: string (required, len 0..240) - homepage hero subtitle
+//   - footerText: string (optional, len 0..240) - footer tagline text (backward-compatible)
 //   - noticeText: string (required, len 0..240) - top independence notice bar text
 //   - disclosureText: string (required, len 0..500) - footer affiliate disclosure text
 //   - bannerEnabled: bool (required) - promo banner visibility toggle
@@ -370,10 +371,11 @@ service cloud.firestore {
           'tagline', 'noticeText', 'disclosureText', 'bannerEnabled',
           'bannerText', 'bannerUrl', 'defaultSubId', 'shopeeAffiliateId',
           'autoPublishEnabled', 'autoBatchSize', 'autoSkipNonReview',
-          'hiddenSlugs', 'updatedAt', 'siteTitle'
+          'hiddenSlugs', 'updatedAt', 'siteTitle', 'footerText'
         ])
         && (!('siteTitle' in data) || (data.siteTitle is string && data.siteTitle.size() >= 3 && data.siteTitle.size() <= 160))
         && data.tagline is string && data.tagline.size() <= 240
+        && (!('footerText' in data) || (data.footerText is string && data.footerText.size() <= 240))
         && data.noticeText is string && data.noticeText.size() <= 240
         && data.disclosureText is string && data.disclosureText.size() <= 500
         && data.bannerEnabled is bool

@@ -506,6 +506,11 @@
     }
     const heroSub = document.querySelector('.hero-sub');
     if (heroSub && isHome && st.tagline) heroSub.textContent = st.tagline;
+    const footerTag = document.querySelector('.footer-tagline');
+    if (footerTag && typeof st.footerText === 'string') {
+      footerTag.textContent = st.footerText;
+      footerTag.hidden = !st.footerText;
+    }
     const footerNote = document.querySelector('.footer-note');
     if (footerNote && st.disclosureText) footerNote.textContent = st.disclosureText;
     const bannerEl = document.getElementById('site-banner');

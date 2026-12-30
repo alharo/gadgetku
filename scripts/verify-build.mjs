@@ -276,11 +276,12 @@ async function checkPages() {
     assert.equal((html.match(/<h1\b[^>]*>/gi) ?? []).length, 1, `${rel}: wajib tepat 1 <h1>`);
     if (rel === 'index.html') {
       assert.ok(html.includes('<h1 id="hero-title">'), 'index.html wajib memuat <h1 id="hero-title">');
+      assert.ok(html.includes('class="footer-tagline"'), 'index.html wajib memuat .footer-tagline');
     }
     if (rel === 'dashboard/index.html') {
       assert.match(html, /noindex,\s*nofollow/i, 'dashboard wajib noindex, nofollow');
       assert.equal(html.includes('gk-telemetry'), false, 'dashboard tidak boleh melacak dirinya sendiri');
-      for (const reqId of ['open-articles-stats-btn', 'open-devices-stats-btn', 'stats-articles-detail', 'articles-stats-table', 'stats-devices-detail', 'site-title']) {
+      for (const reqId of ['open-articles-stats-btn', 'open-devices-stats-btn', 'stats-articles-detail', 'articles-stats-table', 'stats-devices-detail', 'site-title', 'site-footer-text']) {
         assert.ok(html.includes(`id="${reqId}"`), `dashboard/index.html wajib memuat #${reqId}`);
       }
     } else if (rel !== '404.html') {

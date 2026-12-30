@@ -242,7 +242,7 @@ function renderLayout({
       <div class="footer-top">
         <div>
           <strong>${esc(config.siteName)}</strong> &middot; ${esc(config.brandLabel)}
-          <p style="font-size:0.8rem; color:#c8c2b6; margin-top:0.2rem;">${esc(config.tagline)}</p>
+          <p class="footer-tagline" style="font-size:0.8rem; color:#c8c2b6; margin-top:0.2rem;">${esc(config.footerText || config.tagline)}</p>
         </div>
         <div class="footer-links">
           <a href="/">Review</a>
@@ -459,6 +459,7 @@ async function build() {
   });
   const data = JSON.parse(await fs.readFile(path.join(DATA_DIR, 'articles.json'), 'utf8'));
   const articles = data.articles;
+  config.footerText = typeof data.footerText === 'string' && data.footerText.trim() ? data.footerText.trim() : config.tagline || '';
 
   await fs.rm(DIST_DIR, { recursive: true, force: true });
   const assetVersions = await copyAssets();
@@ -1686,6 +1687,10 @@ async function build() {
             <div class="field full">
               <label for="site-notice">Teks Notice Bar Atas</label>
               <input type="text" id="site-notice" class="input" maxlength="240">
+            </div>
+            <div class="field full">
+              <label for="site-footer-text">Teks Footer (Tagline Bawah)</label>
+              <input type="text" id="site-footer-text" class="input" maxlength="240" placeholder="Ringkasan Review Gadget Terbaru — Padat, Jujur, Ringan di HP">
             </div>
             <div class="field full">
               <label for="site-disclosure">Teks Disclosure Afiliasi (Footer)</label>

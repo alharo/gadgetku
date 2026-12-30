@@ -50,6 +50,7 @@ const LEGACY_LABEL = 'Belum tercatat (data lama)';
 const DEFAULT_SITE_SETTINGS = {
   siteTitle: 'Review Gadget Terbaru — Padat & Langsung ke Intinya',
   tagline: 'Ringkasan 2 menit smartphone dan gadget terbaru dari referensi video publik GadgetIn: plus-minus jujur, estimasi harga, dan link toko resmi.',
+  footerText: 'Ringkasan Review Gadget Terbaru — Padat, Jujur, Ringan di HP',
   noticeText: 'Ringkasan review independen — bukan situs resmi channel YouTube GadgetIn.',
   disclosureText: 'Tautan tombol Shopee di situs ini menggunakan tautan afiliasi yang membantu operasional situs tanpa biaya tambahan bagi pembeli. Harga dan stok dapat berubah sewaktu-waktu sesuai toko resmi Shopee.',
   bannerEnabled: false,
@@ -1385,6 +1386,7 @@ function hydrateSiteForm() {
   setVal('site-shopee-aff-id', s.shopeeAffiliateId);
   setVal('site-title', s.siteTitle);
   setVal('site-tagline', s.tagline);
+  setVal('site-footer-text', s.footerText);
   setVal('site-notice', s.noticeText);
   setVal('site-disclosure', s.disclosureText);
   setVal('site-subid', s.defaultSubId);
@@ -1483,6 +1485,7 @@ async function saveSiteSettingsPatch(patch, successMsg = 'Pengaturan situs tersi
   const next = {
     siteTitle: rawTitle.length >= 3 ? rawTitle : DEFAULT_SITE_SETTINGS.siteTitle,
     tagline: String(merged.tagline ?? ''),
+    footerText: String(merged.footerText ?? '').trim().slice(0, 240),
     noticeText: String(merged.noticeText ?? ''),
     disclosureText: String(merged.disclosureText ?? ''),
     bannerEnabled: Boolean(merged.bannerEnabled),
@@ -1648,6 +1651,7 @@ function attachAdminListeners() {
         state.siteSettings = {
           siteTitle: typeof d.siteTitle === 'string' && d.siteTitle.trim() ? d.siteTitle.trim() : DEFAULT_SITE_SETTINGS.siteTitle,
           tagline: typeof d.tagline === 'string' ? d.tagline : DEFAULT_SITE_SETTINGS.tagline,
+          footerText: typeof d.footerText === 'string' ? d.footerText : DEFAULT_SITE_SETTINGS.footerText,
           noticeText: typeof d.noticeText === 'string' ? d.noticeText : DEFAULT_SITE_SETTINGS.noticeText,
           disclosureText: typeof d.disclosureText === 'string' ? d.disclosureText : DEFAULT_SITE_SETTINGS.disclosureText,
           bannerEnabled: Boolean(d.bannerEnabled),
@@ -1988,6 +1992,7 @@ function wireControls() {
       {
         siteTitle,
         tagline: $('site-tagline').value.trim().slice(0, 240),
+        footerText: $('site-footer-text').value.trim().slice(0, 240),
         noticeText: $('site-notice').value.trim().slice(0, 240),
         disclosureText: $('site-disclosure').value.trim().slice(0, 500),
         defaultSubId: subId,

@@ -350,6 +350,11 @@
           "type": "string",
           "maxLength": 240
         },
+        "footerText": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Teks tagline di bagian footer situs (opsional untuk kompatibilitas mundur)."
+        },
         "noticeText": {
           "type": "string",
           "maxLength": 240
