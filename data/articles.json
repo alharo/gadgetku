@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-30T07:18:58.492Z",
+  "lastSyncedAt": "2026-12-30T07:41:58.321Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -24,7 +24,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 46,
+  "totalArticles": 47,
   "articles": [
     {
       "slug": "iqoo-16",
@@ -2295,6 +2295,58 @@
         "Battery": "5000 mAh",
         "OS": "One UI berbasis Android",
         "IP Rating": "IP68"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "samsung-galaxy-a57-5g",
+      "title": "Review Samsung Galaxy A57 5G: Desain Tipis Nyaman",
+      "productName": "Samsung Galaxy A57 5G",
+      "brand": "Samsung",
+      "category": "midrange",
+      "priceIdr": 6999000,
+      "priceLabel": "~Rp 7 jt",
+      "score": 8,
+      "verdictBadge": "Desain Baru Nyaman",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-04-09",
+      "youtubeUrl": "https://www.youtube.com/watch?v=ZGbp60qeIUM",
+      "youtubeTitle": "Samsung terlalu nyaman ~ Review Galaxy A57 Indonesia!",
+      "image": "samsung-galaxy-a57-5g.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Samsung Galaxy A57 5G",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520A57%25205G%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_samsunggalax",
+      "subId": "webapp_gadgetku_midrange_samsunggalax",
+      "tldr": "Samsung Galaxy A57 5G menawarkan bodi yang jauh lebih tipis dan ringan dengan material premium, cocok bagi penggemar setia Samsung.",
+      "highlights": [
+        "Bobot jauh lebih ringan dan bodi lebih tipis dibanding pendahulunya",
+        "Material premium dengan kaca Gorilla Glass Victus Plus dan frame aluminium",
+        "Sertifikasi tahan air IP68 yang lebih mendalam",
+        "Bezel layar depan kini jauh lebih tipis dan simetris",
+        "Mendukung pembaruan software jangka panjang khas Samsung"
+      ],
+      "pros": [
+        "Desain fisik sangat nyaman digenggam dan ringan",
+        "Layar dengan bezel tipis yang memanjakan mata",
+        "Dukungan update software yang sangat panjang"
+      ],
+      "cons": [
+        "Peningkatan performa prosesor tergolong minim dan konservatif",
+        "Konfigurasi kamera utama masih serupa dengan generasi sebelumnya",
+        "Kecepatan pengisian daya dan ketahanan baterai terasa standar"
+      ],
+      "buyIf": "Anda mencari HP midrange dari Samsung dengan desain bodi tipis, ringan, dan kenyamanan genggaman maksimal.",
+      "skipIf": "Anda mengutamakan performa gaming maksimal atau peningkatan kamera signifikan dibanding seri sebelumnya.",
+      "specs": {
+        "Layar": "Super AMOLED Bezel Tipis",
+        "Chipset": "Exynos 1680",
+        "RAM": "8 GB",
+        "Memori Internal": "256 GB",
+        "Kamera Belakang": "50 MP Utama + 13 MP Ultrawide + 5 MP Makro",
+        "Baterai": "5000 mAh",
+        "Pengisian Daya": "Fast Charging 45W",
+        "Sertifikasi": "IP68"
       },
       "featured": false,
       "status": "publish"
