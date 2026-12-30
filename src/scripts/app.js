@@ -12,6 +12,8 @@
   let activeDefaultSubId = 'webapp_gadgetku';
   let hiddenSet = new Set();
   let userFiltered = false;
+  let activeChTab = 'home';
+  let applyTabFn = null;
   const $ = (id) => document.getElementById(id);
   const qs = (s, r = document) => r.querySelector(s);
   const qsa = (s, r = document) => r.querySelectorAll(s);
@@ -90,7 +92,7 @@
   }
   function applyAffiliateLinks() {
     if (!/^[0-9]{4,24}$/.test(activeShopeeAffId)) return;
-    document.querySelectorAll('a[data-affiliate-link="true"]').forEach((a) => {
+    qsa('a[data-affiliate-link="true"]').forEach((a) => {
       const next = resolveAffUrl(a.href, a.getAttribute('data-sub-id') || '', a.getAttribute('data-category') || '', a.getAttribute('data-slug') || '');
       if (next && next !== '#') a.href = next;
     });
@@ -108,7 +110,7 @@
     } catch { return String(iso || ''); }
   }
   function getFsConfig() {
-    const meta = document.querySelector('meta[name="gk-telemetry"]');
+    const meta = qs('meta[name="gk-telemetry"]');
     if (!meta) return null;
     try {
       const cfg = JSON.parse(meta.content);
@@ -139,6 +141,31 @@
     toast._t = setTimeout(() => { el.hidden = true; }, 2200);
   }
 
+  function initChannelTabs() {
+    const tabBtns = Array.from(qsa('[data-ch-tab]'));
+    const spot = $('channel-spotlight');
+    const shelf = $('worth-shelf');
+    const videos = $('channel-videos');
+    const playlists = qs('.cat-explore');
+    const setTab = (tab) => {
+      activeChTab = tab;
+      tabBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.chTab === tab)));
+      const q = ($('filter-search')?.value ?? '').trim();
+      const filtering = Boolean(q) || activeCat !== 'all';
+      if (spot) spot.hidden = filtering || tab !== 'home';
+      if (shelf) shelf.hidden = filtering || tab !== 'home';
+      if (videos) videos.hidden = !filtering && tab === 'playlists';
+      if (playlists) playlists.hidden = filtering || tab === 'videos';
+    };
+    applyTabFn = setTab;
+    tabBtns.forEach((b) => b.addEventListener('click', () => setTab(b.dataset.chTab || 'home')));
+    $('ch-search-focus')?.addEventListener('click', () => {
+      const s = $('filter-search');
+      if (s) { s.scrollIntoView({ block: 'center' }); s.focus(); }
+    });
+    qsa('[data-open-about]').forEach((b) => b.addEventListener('click', () => $('channel-about-dialog')?.showModal()));
+  }
+
   function initFilters() {
     const grid = $('feed-grid');
     if (!grid) return;
@@ -151,7 +178,6 @@
     const moreBtn = $('load-more-btn');
     const moreBar = $('feed-more-bar');
     const pager = $('pager-nav');
-    const shelf = $('worth-shelf');
     const isPaged = grid.dataset.paged === '1';
     const pageSize = Number(grid.dataset.pageSize) || 12;
     let visibleLimit = pageSize;
@@ -168,7 +194,8 @@
       const s = sort?.value ?? 'latest';
       const filtering = Boolean(q) || activeCat !== 'all';
 
-      if (shelf) shelf.hidden = filtering;
+      if (isPaged && filtering && activeChTab === 'playlists') activeChTab = 'videos';
+      if (applyTabFn) applyTabFn(activeChTab);
       if (pager) pager.hidden = filtering;
 
       if (isPaged && articles.length) {
@@ -210,6 +237,11 @@
 
     applyFilterFn = apply;
     const onChange = () => { userFiltered = true; visibleLimit = pageSize; apply(true); };
+    qs('.yt-search')?.addEventListener('submit', (e) => {
+      if (isPaged) { e.preventDefault(); onChange(); }
+    });
+    const initQ = isPaged ? (new URLSearchParams(location.search).get('q') || '').trim() : '';
+    if (initQ && search) { search.value = initQ; userFiltered = true; }
     chips.forEach((btn) => btn.addEventListener('click', () => {
       activeCat = btn.dataset.catChip || 'all';
       chips.forEach((c) => c.setAttribute('aria-pressed', String(c === btn)));
@@ -228,6 +260,7 @@
       chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.catChip === 'all')));
       if (search) search.value = '';
       if (sort) sort.value = 'latest';
+      activeChTab = 'home';
       onChange();
     });
   }
@@ -245,18 +278,21 @@
     const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let settled = 0;
     let interacted = false;
+    let fbT;
 
+    const pos = (el) => el.offsetLeft - slides[0].offsetLeft;
     const nearest = () => {
       let best = 0;
       let min = Infinity;
       slides.forEach((el, i) => {
-        const d = Math.abs(el.offsetLeft - track.scrollLeft);
+        const d = Math.abs(pos(el) - track.scrollLeft);
         if (d < min) { min = d; best = i; }
       });
       return best;
     };
 
     const sync = (announce) => {
+      clearTimeout(fbT);
       const idx = nearest();
       const atStart = track.scrollLeft <= 4;
       const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
@@ -275,7 +311,9 @@
     const go = (dir) => {
       interacted = true;
       const target = Math.max(0, Math.min(slides.length - 1, nearest() + dir));
-      track.scrollBy({ left: slides[target].offsetLeft - track.scrollLeft, behavior: rm ? 'auto' : 'smooth' });
+      track.scrollBy({ left: pos(slides[target]) - track.scrollLeft, behavior: rm ? 'auto' : 'smooth' });
+      clearTimeout(fbT);
+      fbT = setTimeout(() => sync(true), 360);
     };
     prev?.addEventListener('click', () => go(-1));
     next?.addEventListener('click', () => go(1));
@@ -291,7 +329,7 @@
   }
 
   function updateCompareUI() {
-    document.querySelectorAll('[data-compare-toggle]').forEach((btn) => {
+    qsa('[data-compare-toggle]').forEach((btn) => {
       const slug = btn.dataset.compareToggle;
       const on = picked.includes(slug);
       btn.setAttribute('aria-pressed', String(on));
@@ -299,9 +337,9 @@
       btn.closest('.card')?.classList.toggle('card-selected', on);
     });
 
-    const tray = document.getElementById('compare-tray');
-    const chips = document.getElementById('compare-chips');
-    const openBtn = document.getElementById('open-compare-btn');
+    const tray = $('compare-tray');
+    const chips = $('compare-chips');
+    const openBtn = $('open-compare-btn');
     if (!tray || !chips || !openBtn) return;
 
     if (picked.length === 0) {
@@ -318,7 +356,7 @@
         return `<span class="compare-chip">${esc(label)} <button type="button" data-rm-cmp="${esc(slug)}" aria-label="Hapus ${esc(label)}">×</button></span>`;
       })
       .join('');
-    chips.querySelectorAll('[data-rm-cmp]').forEach((b) =>
+    qsa('[data-rm-cmp]', chips).forEach((b) =>
       b.addEventListener('click', () => toggle(b.dataset.rmCmp))
     );
     openBtn.textContent = `Bandingkan (${picked.length})`;
@@ -340,7 +378,7 @@
   }
 
   function renderDialog() {
-    const body = document.getElementById('compare-dialog-body');
+    const body = $('compare-dialog-body');
     if (!body) return;
     const items = picked.map((s) => articles.find((a) => a.slug === s)).filter(Boolean);
     if (!items.length) {
@@ -389,12 +427,12 @@
       const btn = e.target?.closest?.('[data-compare-toggle]');
       if (btn) toggle(btn.dataset.compareToggle);
     });
-    document.getElementById('reset-compare-btn')?.addEventListener('click', () => {
+    $('reset-compare-btn')?.addEventListener('click', () => {
       picked = []; savePicked(); updateCompareUI();
     });
 
-    const dialog = document.getElementById('compare-dialog');
-    const openBtn = document.getElementById('open-compare-btn');
+    const dialog = $('compare-dialog');
+    const openBtn = $('open-compare-btn');
     if (dialog && openBtn) {
       openBtn.addEventListener('click', () => {
         renderDialog();
@@ -402,16 +440,17 @@
         sendTelemetry('compare_open', { slug: picked.join(',').slice(0, 80).replace(/[^a-z0-9-]/g, '') });
       });
       dialog.addEventListener('close', () => { dialog.returnValue = ''; });
-
-      if (!('closedBy' in HTMLDialogElement.prototype)) {
-        const outside = (e, el) => {
-          const r = el.getBoundingClientRect();
-          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-        };
+    }
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const outside = (e, el) => {
+        const r = el.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      qsa('dialog[closedby="any"]').forEach((d) => {
         let downOut = false;
-        dialog.addEventListener('pointerdown', (e) => { downOut = outside(e, dialog); });
-        dialog.addEventListener('pointerup', (e) => { if (downOut && outside(e, dialog)) dialog.close(); });
-      }
+        d.addEventListener('pointerdown', (e) => { downOut = outside(e, d); });
+        d.addEventListener('pointerup', (e) => { if (downOut && outside(e, d)) d.close(); });
+      });
     }
     updateCompareUI();
   }
@@ -537,9 +576,9 @@
     fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).catch(() => {});
   }
   function initTelemetry() {
-    const dyn = document.getElementById('dynamic-article');
+    const dyn = $('dynamic-article');
     if (!dyn) {
-      const pvEl = document.querySelector('[data-page-slug]');
+      const pvEl = qs('[data-page-slug]');
       const pKey = `gk_pv_${location.pathname}`;
       let seen = false;
       try { seen = sessionStorage.getItem(pKey) === '1'; if (!seen) sessionStorage.setItem(pKey, '1'); } catch {}
@@ -564,7 +603,7 @@
 
   function buildCardHtml(a) {
     const aff = resolveAffUrl(a.affiliateUrl, a.subId, a.category, a.slug);
-    return `<article class="card" data-article-card data-slug="${esc(a.slug)}" data-category="${esc(a.category)}"><img src="${esc(imgPath(a.image))}" alt="${esc(a.imageAlt || a.productName)}" width="800" height="450" loading="lazy"><header><div class="badges"><span class="badge badge-score">${Number(a.score || 0).toFixed(1)}/10</span>${a.verdictBadge ? `<span class="badge badge-verdict">${esc(a.verdictBadge)}</span>` : ''}</div><h2><a class="card-link" href="/review/${esc(a.slug)}">${esc(a.title)}</a></h2></header><div class="card-content"><p class="card-tldr">${esc(a.tldr || '')}</p><div class="card-price-row"><span class="price-tag">${esc(a.priceLabel || rupiah(a.priceIdr))}</span><span>${esc(a.readTime || '2 mnt baca')} &middot; ${esc(formatDateId(a.videoDate))}</span></div></div><footer><a class="btn btn-primary btn-sm" href="${esc(aff)}" ${affAttrs(a)}>Cek Shopee</a><button type="button" class="btn btn-compare" data-compare-toggle="${esc(a.slug)}" aria-pressed="false" aria-label="Bandingkan ${esc(a.productName)}">Bandingkan</button></footer></article>`;
+    return `<article class="card" data-article-card data-slug="${esc(a.slug)}" data-category="${esc(a.category)}"><div class="card-thumb"><img src="${esc(imgPath(a.image))}" alt="${esc(a.imageAlt || a.productName)}" width="800" height="450" loading="lazy">${a.verdictBadge ? `<span class="yt-thumb-verdict">${esc(a.verdictBadge)}</span>` : ''}<span class="yt-thumb-score">${Number(a.score || 0).toFixed(1)}/10</span></div><div class="card-body"><h3><a class="card-link" href="/review/${esc(a.slug)}">${esc(a.title)}</a></h3><p class="card-meta"><span class="price-tag">${esc(a.priceLabel || rupiah(a.priceIdr))}</span> &middot; ${esc(a.readTime || '2 mnt baca')} &middot; ${esc(formatDateId(a.videoDate))}</p><p class="card-tldr">${esc(a.tldr || '')}</p></div><footer><a class="btn btn-primary btn-sm" href="${esc(aff)}" ${affAttrs(a)}>Cek Shopee</a><button type="button" class="btn btn-compare" data-compare-toggle="${esc(a.slug)}" aria-pressed="false" aria-label="Bandingkan ${esc(a.productName)}">Bandingkan</button></footer></article>`;
   }
 
   function applySiteSettings(st) {
@@ -687,6 +726,7 @@
 
   async function init() {
     initTelemetry();
+    initChannelTabs();
     initFilters();
     initShelf();
     try {

@@ -281,6 +281,10 @@ async function checkPages() {
     if (rel === 'index.html') {
       assert.ok(html.includes('<h1 id="hero-title">'), 'index.html wajib memuat <h1 id="hero-title">');
       assert.ok(html.includes('class="footer-tagline"'), 'index.html wajib memuat .footer-tagline');
+      assert.ok(html.includes('class="yt-channel-head"'), 'index.html wajib memuat .yt-channel-head');
+      assert.ok(html.includes('yt-tabs'), 'index.html wajib memuat tab channel .yt-tabs');
+      assert.ok(html.includes('id="channel-spotlight"'), 'index.html wajib memuat #channel-spotlight');
+      assert.ok(html.includes('id="channel-about-dialog"'), 'index.html wajib memuat #channel-about-dialog');
       assert.ok(html.includes('id="worth-shelf"') && html.includes('aria-roledescription="carousel"'), 'index.html wajib memuat carousel #worth-shelf');
       assert.ok(html.includes('id="load-more-btn"'), 'index.html wajib memuat #load-more-btn');
       assert.ok(html.includes('class="cat-explore"'), 'index.html wajib memuat .cat-explore');
