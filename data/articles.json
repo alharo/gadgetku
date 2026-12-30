@@ -1,9 +1,10 @@
 {
-  "lastSyncedAt": "2026-12-30T01:55:36.689Z",
+  "lastSyncedAt": "2026-12-30T02:25:24.481Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
-  "totalArticles": 30,
+  "footerText": "Ringkasan Review Gadget Terbaru — Padat, Jujur, Informatif",
+  "totalArticles": 31,
   "articles": [
     {
       "slug": "iqoo-16",
@@ -1375,6 +1376,58 @@
         "Ketahanan dan Audio": "IP64, Speaker Mono, dukungan Dolby Atmos & Hi-Res Audio",
         "Konektivitas dan Fitur": "5G, Dual Nano SIM, NFC, Gyro, USB Type-C",
         "Sistem Operasi": "HiOS dengan fitur Tecno AI"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "motorola-signature",
+      "title": "Review Motorola Signature: Flagship Tipis Rasa Premium",
+      "productName": "Motorola Signature",
+      "brand": "Motorola",
+      "category": "flagship",
+      "priceIdr": 11500000,
+      "priceLabel": "~Rp 11,5 jt",
+      "score": 8.8,
+      "verdictBadge": "Flagship Killer Terbaik",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-07-02",
+      "youtubeUrl": "https://www.youtube.com/watch?v=V-306RDA8Fg",
+      "youtubeTitle": "Xiaomi pun sulit ngelawan HP ini - Motorola Signature!",
+      "image": "motorola-signature.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Motorola Signature",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DMotorola%2520Signature%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_motorolasign",
+      "subId": "webapp_gadgetku_flagship_motorolasign",
+      "tldr": "Motorola Signature menawarkan desain tipis dan fitur kelas atas dengan harga sekitar 11 jutaan, cocok bagi pencari alternatif flagship non-mainstream.",
+      "highlights": [
+        "Desain bodi sangat tipis 7 mm dan ringan sekitar 180 gram dengan sertifikasi ketahanan kelas atas.",
+        "Mengusung layar lengkung LTPO OLED berukuran 6.8 inci dengan adaptif refresh rate 120Hz.",
+        "Ditenagai prosesor kencang Snapdragon kelas flagship dan baterai 5200 mAh dengan fast charging 90W.",
+        "Konfigurasi tiga kamera belakang beresolusi 50 megapiksel termasuk lensa periskop telefoto.",
+        "Dilengkapi fitur Smart Connect ala PC desktop mirip Samsung DeX melalui port USB 3.1."
+      ],
+      "pros": [
+        "Desain ergonomis, tipis, dan material kaca depan Gorilla Glass Victus 2.",
+        "Kualitas audio stereo speaker mantap dengan dukungan Dolby Atmos.",
+        "Dukungan pembaruan software panjang hingga 7 tahun."
+      ],
+      "cons": [
+        "Tidak mendukung teknologi eSIM untuk pasar Indonesia.",
+        "Kualitas perekaman video masih terasa kurang stabil dan konsisten di berbagai kondisi.",
+        "Pilihan memori internal mentok di 256 GB tanpa slot ekspansi."
+      ],
+      "buyIf": "Anda mencari HP flagship tipis dengan fitur produktivitas lengkap, layar LTPO berkualitas tinggi, dan performa kencang.",
+      "skipIf": "Anda sangat bergantung pada fitur eSIM, membutuhkan memori internal di atas 256 GB, atau sering merekam video profesional.",
+      "specs": {
+        "Layar": "6.8 inci LTPO curved OLED, 120Hz",
+        "Chipset": "Snapdragon",
+        "RAM": "12 GB",
+        "Internal Storage": "256 GB",
+        "Kamera Belakang": "50 MP Utama + 50 MP Periskop Telefoto + 50 MP Ultrawide",
+        "Kamera Depan": "50 MP",
+        "Baterai": "5200 mAh, 90W Fast Charging",
+        "OS": "Android"
       },
       "featured": false,
       "status": "publish"
