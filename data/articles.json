@@ -1,10 +1,10 @@
 {
-  "lastSyncedAt": "2026-12-30T02:25:24.481Z",
+  "lastSyncedAt": "2026-12-30T03:36:17.715Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
   "footerText": "Ringkasan Review Gadget Terbaru — Padat, Jujur, Informatif",
-  "totalArticles": 31,
+  "totalArticles": 35,
   "articles": [
     {
       "slug": "iqoo-16",
@@ -1525,6 +1525,208 @@
         "Pemicu": "Lonjakan biaya komponen & RAM (dampak AI)",
         "Strategi": "Tahan upgrade bila HP lama masih layak",
         "Tips Belanja": "Incar promo & bandingkan varian resmi"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "tecno-camon-50-pro-5g",
+      "title": "Review Tecno Camon 50 Pro 5G: Kamera Zoom Juara di 5 Jutaan",
+      "productName": "Tecno Camon 50 Pro 5G",
+      "brand": "Tecno",
+      "category": "midrange",
+      "priceIdr": 5000000,
+      "priceLabel": "~Rp 5 jt",
+      "score": 8.6,
+      "verdictBadge": "Raja Kamera Midrange",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-06-20",
+      "youtubeUrl": "https://www.youtube.com/watch?v=6H4xyh7tdNQ",
+      "youtubeTitle": "Awalnya males bahas HP ini, tapi sekarang malah jadi SPESIAL - Camon 50 Pro 5G",
+      "image": "tecno-camon-50-pro-5g.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Tecno Camon 50 Pro 5G",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DTecno%2520Camon%252050%2520Pro%25205G%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_tecnocamon50",
+      "subId": "webapp_gadgetku_midrange_tecnocamon50",
+      "tldr": "Tecno Camon 50 Pro 5G sangat worth it di harga sekitar 5 juta rupiah berkat kemampuan kamera telefoto dan performa andal untuk kelas menengah.",
+      "highlights": [
+        "Dilengkapi kamera utama 50MP Sony LYT-700 dan lensa telefoto 3x zoom yang sangat fungsional.",
+        "Layar AMOLED lengkung berukuran 6.78 inci dengan resolusi 1.5K dan refresh rate 144Hz yang sangat terang.",
+        "Ditenagai chipset MediaTek Dimensity 7400 Ultimate dengan skor AnTuTu sekitar 900 ribuan.",
+        "Kelengkapan dalam kotak penjualan sangat melimpah termasuk charger 45W dan casing unik.",
+        "Mendukung sertifikasi ketahanan IP69K terhadap debu dan semprotan air bertekanan tinggi."
+      ],
+      "pros": [
+        "Kualitas foto dan video kamera utama serta telefoto sangat superior di kelas harganya.",
+        "Desain bodi belakang berkarakter unik dengan finishing dua warna yang estetik.",
+        "Daya tahan baterai besar serta layar yang sangat cerah di bawah terik matahari."
+      ],
+      "cons": [
+        "Kamera ultrawide masih standar di resolusi 8MP dan kualitasnya jomplang dari kamera utamanya.",
+        "Speaker stereo kurang optimal pada volume maksimal karena bodi terasa ikut bergetar."
+      ],
+      "buyIf": "Anda mencari HP kelas menengah yang fokus utamanya adalah kualitas fotografi tele, layar terang, dan performa stabil.",
+      "skipIf": "Anda membutuhkan kamera ultrawide beresolusi tinggi atau kualitas audio speaker eksternal yang sangat jernih.",
+      "specs": {
+        "display": "AMOLED 6.78 inci, 1.5K, 144Hz, Curved",
+        "chipset": "MediaTek Dimensity 7400 Ultimate",
+        "rear_camera": "50MP utama (Sony LYT-700) + 50MP telefoto 3x + 8MP ultrawide",
+        "front_camera": "50MP",
+        "battery": "6500 mAh dengan pengisian daya 45W",
+        "os": "XOS",
+        "ip_rating": "IP69K"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "huawei-matepad-mini",
+      "title": "Huawei MatePad Mini Review: Tablet Mungil Sempurna",
+      "productName": "Huawei MatePad Mini",
+      "brand": "Huawei",
+      "category": "lipat-unik",
+      "priceIdr": 6500000,
+      "priceLabel": "~Rp 6,5 jt",
+      "score": 9.2,
+      "verdictBadge": "Sangat Direkomendasikan",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-06-18",
+      "youtubeUrl": "https://www.youtube.com/watch?v=wOTfOvlRbZQ",
+      "youtubeTitle": "11 menit kagumin tablet kecil manis ini ❤️",
+      "image": "huawei-matepad-mini.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Huawei MatePad Mini",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DHuawei%2520MatePad%2520Mini%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_lipatunik_huaweimatepa",
+      "subId": "webapp_gadgetku_lipatunik_huaweimatepa",
+      "tldr": "Huawei MatePad Mini adalah tablet 8.8 inci yang sangat worth it dengan layar OLED PaperMatte, desain tipis, dan performa tinggi untuk pembaca serta kreator.",
+      "highlights": [
+        "Layar fleksibel OLED PaperMatte berukuran 8.8 inci dengan refresh rate 120Hz dan resolusi tinggi.",
+        "Desain sangat tipis 5.2 mm dan bobot ringan hanya 260 gram.",
+        "Paket penjualan sudah termasuk leather case magnetik dan M-Pencil.",
+        "Kapasitas RAM besar 12 GB dan penyimpanan internal 256 GB.",
+        "Daya tahan baterai handal dengan kapasitas 6400 mAh."
+      ],
+      "pros": [
+        "Layar matate anti-pantulan memberikan sensasi menulis seperti di atas kertas.",
+        "Kualitas build dan desain aksesoris sangat premium menyerupai notebook klasik.",
+        "Performa tangguh untuk multitasking, baca buku, hingga gaming."
+      ],
+      "cons": [
+        "Tidak mendukung layanan Google secara native dan tanpa slot kartu SIM.",
+        "Sistem getar haptic terasa kurang bertenaga."
+      ],
+      "buyIf": "Anda mencari tablet ukuran kecil yang sangat portabel untuk membaca, mencatat, dan menikmati multimedia dengan kualitas layar premium.",
+      "skipIf": "Anda sangat bergantung pada ekosistem layanan Google bawaan pabrik dan membutuhkan konektivitas seluler kartu SIM.",
+      "specs": {
+        "Layar": "OLED PaperMatte 8.8 inci, 120Hz, 1800 nits",
+        "Ketebalan": "5.2 mm",
+        "Bobot": "260 gram",
+        "RAM": "12 GB",
+        "Storage": "256 GB",
+        "Baterai": "6400 mAh",
+        "Kamera Belakang": "50 MP wide + 8 MP ultrawide",
+        "Kamera Depan": "32 MP"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "rog-zephyrus-duo-gx651",
+      "title": "Review ASUS ROG Zephyrus Duo GX651: Laptop Gaming 130 Juta",
+      "productName": "ROG Zephyrus Duo GX651",
+      "brand": "ASUS ROG",
+      "category": "flagship",
+      "priceIdr": 129799000,
+      "priceLabel": "~Rp 129,8 jt",
+      "score": 9.2,
+      "verdictBadge": "Laptop Gaming Sultan",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-06-17",
+      "youtubeUrl": "https://www.youtube.com/watch?v=DSZE5C_I9xE",
+      "youtubeTitle": "Dikirimin laptop gaming Rp129.799.000 dari ROG...",
+      "image": "rog-zephyrus-duo-gx651.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: ROG Zephyrus Duo GX651",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DROG%2520Zephyrus%2520Duo%2520GX651%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_rogzephyrusd",
+      "subId": "webapp_gadgetku_flagship_rogzephyrusd",
+      "tldr": "ROG Zephyrus Duo GX651 seharga Rp129 jutaan menawarkan inovasi dual layar OLED dan performa monster RTX 5090, cocok untuk sultan.",
+      "highlights": [
+        "Dua layar 16 inci OLED beresolusi tinggi dengan dukungan touch screen dan perlindungan Gorilla Glass DXC.",
+        "Ditenagai prosesor Intel Core Ultra 9 386H dan kartu grafis NVIDIA GeForce RTX 5090 dengan VRAM 24GB.",
+        "Dilengkapi RAM 64GB LPDDR5X dan penyimpanan SSD PCIe Gen 5 berkecepatan tinggi hingga 2TB.",
+        "Paket penjualan sultan yang sangat lengkap termasuk headset ROG Fusion, mouse Gladius III, dan tas rolltop eksklusif.",
+        "Sistem pendingin canggih menggunakan liquid metal, vapor chamber, dan stand ergonomis otomatis."
+      ],
+      "pros": [
+        "Performa CPU dan GPU kelas atas yang sangat kencang untuk gaming rata kanan dan video editing berat.",
+        "Fitur dual layar yang fleksibel dan fungsional untuk multitasking profesional maupun kreator konten.",
+        "Kualitas build premium yang kokoh dengan garansi servis premium menyeluruh dari ASUS."
+      ],
+      "cons": [
+        "Harga selangit mencapai 9 digit yang tidak masuk akal untuk pengguna umum.",
+        "Bobot laptop tergolong berat mendekati 3 kg sehingga kurang praktis untuk mobilitas harian.",
+        "Kualitas audio speaker agak mendem dan belum maksimal untuk ukuran laptop flagship."
+      ],
+      "buyIf": "Anda adalah seorang profesional berbudget tanpa batas atau sultan yang menginginkan laptop gaming dual layar paling canggih dan bertenaga di pasaran.",
+      "skipIf": "Anda memiliki anggaran terbatas atau mencari laptop gaming portabel yang ringan untuk kebutuhan harian standar.",
+      "specs": {
+        "Processor": "Intel Core Ultra 9 386H",
+        "GPU": "NVIDIA GeForce RTX 5090 150W (24GB VRAM)",
+        "RAM": "64GB LPDDR5X Onboard",
+        "Storage": "2TB PCIe Gen 5 SSD",
+        "Display": "Dual 16-inch OLED WQXGA+ 120Hz Touch Screen",
+        "Battery": "90 Wh",
+        "Weight": "2.8 - 2.9 kg"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "xiaomi-17t-pro",
+      "title": "Review Xiaomi 17T Pro: Flagship Killer Bergeser?",
+      "productName": "Xiaomi 17T Pro",
+      "brand": "Xiaomi",
+      "category": "flagship",
+      "priceIdr": 12500000,
+      "priceLabel": "~Rp 12,5 jt",
+      "score": 8.1,
+      "verdictBadge": "Flagship Killer",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-06-07",
+      "youtubeUrl": "https://www.youtube.com/watch?v=nK72PEUV-3Y",
+      "youtubeTitle": "Andalan Xiaomi buat mendang mendingin kelas flagship.",
+      "image": "xiaomi-17t-pro.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Xiaomi 17T Pro",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DXiaomi%252017T%2520Pro%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_xiaomi17tpro",
+      "subId": "webapp_gadgetku_flagship_xiaomi17tpro",
+      "tldr": "Xiaomi 17T Pro menawarkan performa tinggi khas flagship dengan harga lebih rasional, cocok bagi pencari nilai terbaik.",
+      "highlights": [
+        "Ditenagai chipset MediaTek Dimensity 9500 yang sangat bertenaga untuk gaming dan multitasking berat",
+        "Dilengkapi sistem kamera co-engineered with Leica dengan sensor utama mumpuni",
+        "Mendukung pengisian daya kabel 100 Watt serta wireless charging 50 Watt yang sangat cepat",
+        "Antarmuka HyperOS yang bersih tanpa iklan mengganggu dengan jaminan update panjang",
+        "Kualitas material bodi menggunakan kaca Corning Gorilla Glass 7i dan frame metal"
+      ],
+      "pros": [
+        "Performa dapur pacu setara flagship kelas atas",
+        "Konektivitas dan ekosistem pengisian daya super cepat",
+        "Antarmuka bebas iklan dengan jaminan pembaruan sistem lama"
+      ],
+      "cons": [
+        "Port USB masih menggunakan standar 2.0 yang lambat untuk transfer data",
+        "Panel layar belum menggunakan teknologi LTPO dinamis sejati",
+        "Resolusi kamera ultrawide masih tertinggal dibanding kompetitor sekelas"
+      ],
+      "buyIf": "Anda mencari performa ala flagship dan kamera Leica tanpa harus membayar harga penuh ponsel super premium.",
+      "skipIf": "Anda menginginkan fitur lengkap kelas atas seperti port USB berkecepatan tinggi dan layar LTPO mutakhir.",
+      "specs": {
+        "Chipset": "MediaTek Dimensity 9500",
+        "Layar": "6.83 inci, 144 Hz",
+        "Kamera Utama": "50 MP Leica dengan OIS",
+        "Baterai": "7000 mAh silikon karbon",
+        "Pengisian Daya": "100 Watt kabel, 50 Watt nirkabel",
+        "Sistem Operasi": "HyperOS"
       },
       "featured": false,
       "status": "publish"
