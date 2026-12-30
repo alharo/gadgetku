@@ -2,7 +2,7 @@ name: Hourly GadgetIn Auto-Article & Deploy
 
 on:
   schedule:
-    - cron: '0 * * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       count:
