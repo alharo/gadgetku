@@ -437,7 +437,13 @@ async function checkPages() {
         false,
         `${rel}: tidak boleh menampilkan Kode Pelacakan di halaman artikel`
       );
-      assert.ok(html.includes('class="hero-player"') && html.includes('class="hero-play"'), `${rel}: gambar utama wajib memakai overlay video klik Shopee (.hero-player / .hero-play)`);
+      assert.equal(/<a\b[^>]*class="hero-player"/i.test(html), false, `${rel}: gambar utama tidak boleh memakai link afiliasi Shopee`);
+      if (art?.youtubeUrl) {
+        assert.ok(
+          html.includes('<button type="button" class="hero-player"') && html.includes('data-yt-id="') && html.includes('class="hero-play"'),
+          `${rel}: gambar utama wajib memakai click-to-play YouTube facade (.hero-player / data-yt-id)`
+        );
+      }
       const artLd = ldObjects.find((o) => o['@type'] === 'Article');
       const prodLd = ldObjects.find((o) => o['@type'] === 'Product');
       const faqLd = ldObjects.find((o) => o['@type'] === 'FAQPage');

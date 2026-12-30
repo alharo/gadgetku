@@ -762,8 +762,26 @@
     if (applyFilterFn) applyFilterFn(isPaged && (changed || hiddenSet.size > 0));
   }
 
+  function initHeroPlayers() {
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('button.hero-player[data-yt-id]');
+      if (!btn) return;
+      const id = btn.getAttribute('data-yt-id') || '';
+      if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      iframe.title = btn.getAttribute('data-yt-title') || 'Video Review YouTube';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      btn.replaceWith(iframe);
+      iframe.focus();
+    });
+  }
+
   async function init() {
     initTelemetry();
+    initHeroPlayers();
     initChannelTabs();
     initFilters();
     initShelf();
