@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-30T08:58:08.800Z",
+  "lastSyncedAt": "2026-12-30T12:17:46.913Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 55,
+  "totalArticles": 56,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -2761,6 +2761,55 @@
         "Pengisian Daya": "100W HyperCharge, 50W Wireless Charging",
         "Sistem Operasi": "Xiaomi HyperOS",
         "Fitur Lain": "IP68, NFC, Dual Nano SIM, Speaker Stereo"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "asus-rog-flow-z13-kjp",
+      "title": "Review ASUS ROG Flow Z13-KJP: Laptop Gaming Edisi Langka",
+      "productName": "ASUS ROG Flow Z13 KJP",
+      "brand": "ASUS ROG",
+      "category": "flagship",
+      "priceIdr": 60999000,
+      "priceLabel": "~Rp 61 jt",
+      "score": 9.2,
+      "verdictBadge": "Sangat Langka & Bertenaga",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-03-03",
+      "youtubeUrl": "https://www.youtube.com/watch?v=wkFACDYhTio",
+      "youtubeTitle": "Laptop spesial yang cuma ada 50 Unit di Indonesia! - RoG Flow Z13 x Kojima Production!",
+      "image": "asus-rog-flow-z13-kjp.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: ASUS ROG Flow Z13 KJP",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DASUS%2520ROG%2520Flow%2520Z13%2520KJP%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_asusrogflowz",
+      "subId": "webapp_gadgetku_flagship_asusrogflowz",
+      "tldr": "ASUS ROG Flow Z13-KJP adalah tablet gaming edisi kolaborasi eksklusif yang sangat langka dengan performa buas berkat AMD Ryzen AI Max Plus.",
+      "highlights": [
+        "Edisi kolaborasi eksklusif dengan Kojima Productions yang hanya tersedia 50 unit di Indonesia",
+        "Ditenagai prosesor bertenaga AMD Ryzen AI Max Plus dan RAM unified masif 128GB",
+        "Desain bodi tablet hybrid unik yang fleksibel digunakan sebagai laptop atau tablet",
+        "Dilengkapi koper eksklusif ikonik ala Death Stranding dan aksesoris bertema KJP",
+        "Layar sentuh 13.4 inci dengan Gorilla Glass DXC dan refresh rate tinggi 180Hz"
+      ],
+      "pros": [
+        "Performa grafis terintegrasi sangat kencang setara GPU diskrit kelas menengah",
+        "Kapasitas RAM besar 128GB yang fleksibel untuk dialokasikan sebagai VRAM",
+        "Kelengkapan paket penjualan super spesial dan bernilai koleksi tinggi"
+      ],
+      "cons": [
+        "Kualitas audio speaker bawaan terasa kurang nendang dan minim bass",
+        "Harga jual yang sangat fantastis dan hanya menyasar kalangan kolektor"
+      ],
+      "buyIf": "Anda adalah seorang sultan, kolektor sejati, atau penggemar berat Kojima Productions yang mencari perangkat gaming paling unik.",
+      "skipIf": "Anda mencari laptop gaming konvensional dengan nilai ekonomis yang lebih masuk akal untuk penggunaan harian.",
+      "specs": {
+        "Processor": "AMD Ryzen AI Max Plus 395",
+        "Graphics": "AMD Radeon 8060S Integrated Graphics",
+        "RAM": "128GB LPDDR5X Unified Memory",
+        "Storage": "1TB NVMe PCIe 4.0 SSD (2230)",
+        "Display": "13.4-inch 2.5K 180Hz Touch Screen",
+        "Operating System": "Windows 11 Home + Office Home 2024"
       },
       "featured": false,
       "status": "publish"

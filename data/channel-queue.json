@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": false,
   "lastCatalogSyncAt": "2026-12-29T12:53:23.038Z",
-  "lastRunAt": "2026-12-30T08:58:05.608Z",
-  "lastResult": "published:5 (samsung-galaxy-s26-ultra...)",
+  "lastRunAt": "2026-12-30T12:17:43.323Z",
+  "lastResult": "published:asus-rog-flow-z13-kjp",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -60,7 +60,8 @@
     "inxAsh4Gaa8",
     "vgq19DxhTVk",
     "adRd31JyU_s",
-    "TY25tT_9Xxo"
+    "TY25tT_9Xxo",
+    "wkFACDYhTio"
   ],
   "skipped": [
     {
@@ -720,10 +721,11 @@
     {
       "videoId": "wkFACDYhTio",
       "title": "Laptop spesial yang cuma ada 50 Unit di Indonesia! - RoG Flow Z13 x Kojima Production!",
-      "publishedAt": "2026-04-03",
-      "publishedText": "9 bulan yang lalu",
+      "publishedAt": "2026-03-03",
+      "publishedText": "",
       "durationSec": 1881,
-      "description": ""
+      "description": "Lu dens.\n\n00:00 Cuma ada 50 unit di Indonesia!\n01:24 Spek beringas\n02:02 Desain kardus + aksesoris keren\"\n03:25 Koper ikonik\n05:40 Charger bermotif\n07:00 Isi kotak laptopnya\n09:00 Formalitas\n10:30 Desain Flow Z13-KJP\n16:11 Idupin laptopnya!\n17:45 Cobain performa gila AMD Max+ ! \n19:00 Bisa atur\" porsi RAM\n20:40 VRAM gede ngaruh nggak?\n23:00 Performa LUAR BIASA\n25:25 Dia aslinya dua orang\n26:10 Display juga spesial\n27:00 yang biasa aja dari Flow Z13 KJP\n28:15 Tes webcam & Armory Crate\n29:45 Terlalu keren...\n\nKolaborasi epic ASUS ROG dan Kojima Productions! ROG Flow Z13-KJP, salah satu item koleksi paling langka dalam sejarah ROG, cuma 50 unit di seluruh Indonesia. \n\nHarga 60,999,000! Khusus buat kolektor dan pecinta ROG & Kojima Productions.\n\nCek lengkapnya https://id.rog.gg/rog-flow-z13-kjp\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tk.tokopedia.com/ZSm6JbLNA/\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com\n\n#ForLudensWhoDare #TeamROG",
+      "publishedExact": true
     },
     {
       "videoId": "9IT-uLBokHE",
@@ -11031,6 +11033,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2026-12-30T12:17:43.323Z",
+      "trigger": "workflow_dispatch",
+      "runId": "52748212888",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "asus-rog-flow-z13-kjp",
+          "productName": "ASUS ROG Flow Z13 KJP",
+          "videoId": "wkFACDYhTio",
+          "videoDate": "2026-03-03",
+          "category": "flagship",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2026-12-30T08:58:05.608Z",
       "trigger": "workflow_dispatch",
