@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-31T06:17:41.963Z",
+  "lastSyncedAt": "2026-12-31T07:17:47.767Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 74,
+  "totalArticles": 75,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -3708,6 +3708,57 @@
         "Baterai": "6500 mAh",
         "Fitur Lain": "IP64, Jack Audio 3.5mm, Reverse Wired Charging",
         "Sistem Operasi": "ColorOS 15 berbasis Android 15"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "iphone-17",
+      "title": "Review iPhone 17: iPhone Base Model Paling Worth It",
+      "productName": "iPhone 17",
+      "brand": "Apple",
+      "category": "flagship",
+      "priceIdr": 17249000,
+      "priceLabel": "~Rp 17,2 jt",
+      "score": 9.2,
+      "verdictBadge": "Auto Beli Worth It",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-12-13",
+      "youtubeUrl": "https://www.youtube.com/watch?v=rkLpVyRGCPw",
+      "youtubeTitle": "Kalau Apple niat, iPhone bisa seworth it ini... - Review iPhone 17",
+      "image": "iphone-17.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: iPhone 17",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiPhone%252017&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_iphone17",
+      "subId": "webapp_gadgetku_flagship_iphone17",
+      "tldr": "iPhone 17 adalah model dasar paling worth it dengan layar 120Hz ProMotion, kamera depan baru yang sangat lebar, dan base storage 256GB mulai Rp17 jutaan.",
+      "highlights": [
+        "Layar 6,3 inci dengan refresh rate 120Hz ProMotion dan teknologi LTPO 1Hz.",
+        "Lapisan anti-refleksi pada layar untuk mengurangi pantulan cahaya.",
+        "Kamera depan baru berukuran besar dengan bidang pandang lebih luas.",
+        "Kapasitas penyimpanan dasar langsung 256GB tanpa kenaikan harga.",
+        "Ditenagai chip A19 dan RAM 8GB yang sangat kencang untuk jangka panjang."
+      ],
+      "pros": [
+        "Upgrade layar dan kamera depan yang masif dan setara kelas Pro.",
+        "Penyimpanan dasar 256GB dengan harga rilis yang lebih menarik dibanding pendahulunya.",
+        "Dukungan software jangka panjang khas Apple."
+      ],
+      "cons": [
+        "Kecepatan transfer data masih menggunakan standar USB 2.0.",
+        "Daya tahan baterai saat menggunakan jaringan seluler kurang konsisten."
+      ],
+      "buyIf": "Anda mencari iPhone base model paling ideal dan bernilai tinggi dengan upgrade layar serta kamera depan terbaik.",
+      "skipIf": "Anda membutuhkan port USB dengan kecepatan tinggi atau kamera telefoto khusus untuk zoom jauh.",
+      "specs": {
+        "Layar": "6.3 inci OLED ProMotion 120Hz, 3000 nits",
+        "Chipset": "Apple A19",
+        "RAM": "8 GB",
+        "Memori Internal": "256 GB",
+        "Kamera Belakang": "48 MP utama + 48 MP ultrawide",
+        "Kamera Depan": "Sensor baru dengan wider viewing angle",
+        "Baterai": "3692 mAh",
+        "Konektor": "USB 2.0"
       },
       "featured": false,
       "status": "publish"

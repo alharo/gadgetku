@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2026-12-31T06:17:38.603Z",
-  "lastResult": "published:oppo-a6x",
+  "lastRunAt": "2026-12-31T07:17:45.571Z",
+  "lastResult": "published:iphone-17",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -79,7 +79,8 @@
     "hfMWzxCU3ps",
     "DywRctHnxVs",
     "snB4jbtscxU",
-    "3KBJtbEAdzs"
+    "3KBJtbEAdzs",
+    "rkLpVyRGCPw"
   ],
   "skipped": [
     {
@@ -923,10 +924,11 @@
     {
       "videoId": "rkLpVyRGCPw",
       "title": "Kalau Apple niat, iPhone bisa seworth it ini... - Review iPhone 17",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-12-13",
+      "publishedText": "",
       "durationSec": 1076,
-      "description": ""
+      "description": "Tim Cook mimpi apa?\n\n00:00 Best iPhone\n00:44 Upgrade yang udah ditungguin\n02:03 Fitur mahal\n02:56 Display impian\n03:30 Kamera depan luar biasa bagus\n05:27 Kamera belakang tetep iPhone\n07:06 Dual Capture\n09:27 Sampel video\n10:28 AI & iOS 26\n11:40 Prosesor A16\n12:05 Baterenya gimana?\n13:20 Desain tetaplah Apple\n13:50 iPhone paling worth it\n14:28 HARGA JUGA TURUN\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "Z4m_fwJ5eHQ",
@@ -14440,6 +14442,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2026-12-31T07:17:45.571Z",
+      "trigger": "cron",
+      "runId": "52922215992",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "iphone-17",
+          "productName": "iPhone 17",
+          "videoId": "rkLpVyRGCPw",
+          "videoDate": "2025-12-13",
+          "category": "flagship",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2026-12-31T06:17:38.603Z",
       "trigger": "cron",
