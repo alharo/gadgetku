@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2026-12-31T15:17:41.982Z",
-  "lastResult": "published:iqoo-z10r",
+  "lastRunAt": "2026-12-31T16:17:42.532Z",
+  "lastResult": "published:xiaomi-17-pro-max",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -88,7 +88,8 @@
     "NLDqLtfApzE",
     "-I2STJrgxcA",
     "v5xPqZfjNrY",
-    "NWIdjcG9lw4"
+    "NWIdjcG9lw4",
+    "lFR4utbwliw"
   ],
   "skipped": [
     {
@@ -1012,10 +1013,11 @@
     {
       "videoId": "lFR4utbwliw",
       "title": "Ketika Xiaomi MENDINGIN iPhone... Xiaomi 17 PRO MAX!",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-10-29",
+      "publishedText": "",
       "durationSec": 1758,
-      "description": ""
+      "description": "Siapa niru siapa nih?\n\nThanks Shopyz yg udh minjemin unitnya:\nTokopedia: https://tk.tokopedia.com/ZSy8B6CDR/\nShopee: https://shopee.co.id/shopyz.id\n\n00:00 Xiaomi 17 PRO MAX\n01:01 Apakah Xiaomi nyontek iPhone (lagi)?\n02:46 Desain kotak panjang\n04:05 Isi kotak Pro Max\n06:00 Rasanya ada yang aneh...\n07:18 Apakah desain juga niru iPhone?\n09:45 Asekkkkk\n10:50 Display NICE\n11:38 Snapdragon 8 Elite Gen 5\n12:50 Tes Genshin nya agak...\n14:35 Baterai 7.500!\n15:00 Cobain layar KEDUA!\n21:35 Pengennya ada di semua HP...\n23:35 Sampel selfie pake kamera belakang\n24:35 Gimmick?\n25:30 Sampel kamera 17 Pro Max (Xiaomi)\n27:25 Kesan saya buat Xiaomi 17 Pro Max\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "9wsrRmvFuog",
@@ -14457,6 +14459,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2026-12-31T16:17:42.532Z",
+      "trigger": "cron",
+      "runId": "52997996419",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "xiaomi-17-pro-max",
+          "productName": "Xiaomi 17 Pro Max",
+          "videoId": "lFR4utbwliw",
+          "videoDate": "2025-10-29",
+          "category": "flagship",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "video_shopee"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2026-12-31T15:17:41.982Z",
       "trigger": "cron",

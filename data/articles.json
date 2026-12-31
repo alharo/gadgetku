@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-31T15:17:45.106Z",
+  "lastSyncedAt": "2026-12-31T16:17:45.758Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 83,
+  "totalArticles": 84,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -4158,6 +4158,55 @@
         "Baterai dan Charging": "Kapasitas besar dengan 90W FlashCharge",
         "Sistem Operasi": "Funtouch OS dengan dukungan OriginOS",
         "Fitur Lain": "NFC, IP65 tahan cipratan air, dual speaker stereo, bypass charging"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "xiaomi-17-pro-max",
+      "title": "Review Xiaomi 17 Pro Max: Flagship Unik dengan Layar Belakang",
+      "productName": "Xiaomi 17 Pro Max",
+      "brand": "Xiaomi",
+      "category": "flagship",
+      "priceIdr": 15000000,
+      "priceLabel": "~Rp 15 jt",
+      "score": 8.5,
+      "verdictBadge": "Inovatif & Unik",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-10-29",
+      "youtubeUrl": "https://www.youtube.com/watch?v=lFR4utbwliw",
+      "youtubeTitle": "Ketika Xiaomi MENDINGIN iPhone... Xiaomi 17 PRO MAX!",
+      "image": "xiaomi-17-pro-max.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Xiaomi 17 Pro Max",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fshopyz.id&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_xiaomi17prom",
+      "subId": "webapp_gadgetku_flagship_xiaomi17prom",
+      "tldr": "Xiaomi 17 Pro Max hadir dengan desain mirip iPhone dan layar sekunder belakang yang fungsional. Harganya sekitar Rp15 juta, cocok untuk pencinta inovasi.",
+      "highlights": [
+        "Dilengkapi layar sekunder AMOLED 2,9 inci di bagian belakang yang sangat fungsional",
+        "Ditenagai chipset Snapdragon 8 Elite Gen 5 terbaru dengan performa tinggi",
+        "Kapasitas baterai jumbo 7.500 mAh dengan dukungan pengisian daya super kencang 100 watt",
+        "Kamera utama berkualitas tinggi hasil kolaborasi bersama Leica",
+        "Desain bodi premium dan tipis yang nyaman digenggam meski berlayar 6,9 inci"
+      ],
+      "pros": [
+        "Layar sekunder belakang sangat membantu untuk preview kamera saat selfie",
+        "Baterai besar 7.500 mAh dipadu fast charging 100 watt",
+        "Kualitas kamera Leica yang konsisten dan tajam untuk foto maupun video"
+      ],
+      "cons": [
+        "Manajemen suhu saat bermain game berat masih terasa sangat panas",
+        "Unit yang diulas masih versi impor Tiongkok dan belum rilis resmi di Indonesia"
+      ],
+      "buyIf": "Anda mencari HP flagship dengan inovasi layar belakang ganda untuk kemudahan selfie dan hobi mencoba teknologi unik.",
+      "skipIf": "Anda mengutamakan stabilitas suhu gaming yang dingin atau lebih memilih ekosistem iOS yang matang.",
+      "specs": {
+        "Layar Depan": "6.9 inci LTPO AMOLED, 120 Hz, Dragon Crystal Glass 3",
+        "Layar Belakang": "2.9 inci AMOLED",
+        "Chipset": "Snapdragon 8 Elite Gen 5",
+        "Baterai": "7.500 mAh, 100W Fast Charging, 50W Wireless",
+        "Kamera Utama": "Triple 50 MP (Main, Periscope, Ultrawide) with Leica",
+        "OS": "Xiaomi HyperOS"
       },
       "featured": false,
       "status": "publish"
