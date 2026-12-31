@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-31T12:17:57.958Z",
+  "lastSyncedAt": "2026-12-31T13:18:13.415Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 80,
+  "totalArticles": 81,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -3602,6 +3602,57 @@
         "Fitur Utama": "Google Gemini AI, Gemini Live, Circle to Search",
         "Form Factor": "Foldable / HP Lipat",
         "Multitasking": "Split-screen app support"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "vivo-x300-pro",
+      "title": "Review vivo X300 Pro Indonesia: Flagship Gahar Ber-OriginOS",
+      "productName": "vivo X300 Pro",
+      "brand": "vivo",
+      "category": "flagship",
+      "priceIdr": 18999000,
+      "priceLabel": "~Rp 19 jt",
+      "score": 9.2,
+      "verdictBadge": "Flagship Sangat Worth It",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-12-30",
+      "youtubeUrl": "https://www.youtube.com/watch?v=-I2STJrgxcA",
+      "youtubeTitle": "HP vivo sudah berubah... DAN SAYA SUKA! - vivo X300 Pro",
+      "image": "vivo-x300-pro.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: vivo X300 Pro",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3Dvivo%2520X300%2520Pro&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_vivox300pro",
+      "subId": "webapp_gadgetku_flagship_vivox300pro",
+      "tldr": "vivo X300 Pro hadir dengan chipset Dimensity 9500, kamera periskop 200MP, dan kini dibekali OriginOS yang jauh lebih fun. Sangat worth it untuk pencinta fotografi dan performa berat di harga Rp18,9 juta.",
+      "highlights": [
+        "Menggunakan chipset MediaTek Dimensity 9500 dengan RAM 16GB dan storage 512GB",
+        "Beralih menggunakan OriginOS yang memiliki animasi lebih smooth dan fitur kaya",
+        "Kamera utama sensor baru LYT-828 dan telefoto periskop besar untuk zoom tajam",
+        "Kapasitas baterai 6510 mAh dengan dukungan fast charging 90W dan wireless 40W",
+        "Dilengkapi tombol shortcut fisik baru di sisi bodi untuk akses cepat"
+      ],
+      "pros": [
+        "Performa mesin kelas atas yang sangat stabil dan dingin untuk gaming",
+        "Kualitas kamera telefoto dan utama sangat konsisten di berbagai kondisi",
+        "Antarmuka OriginOS tampil cantik, kaya kustomisasi, dan jauh lebih asik dari Funtouch OS"
+      ],
+      "cons": [
+        "Harga mengalami kenaikan dibanding generasi sebelumnya",
+        "Paket aksesori tambahan seperti fotografi kit dijual terpisah tanpa bundel lengkap"
+      ],
+      "buyIf": "Anda mencari HP flagship dengan kemampuan kamera zoom terbaik, performa ngebut, dan mendambakan antarmuka OriginOS yang kaya fitur.",
+      "skipIf": "Anda merasa keberatan dengan kenaikan harga atau lebih menyukai kesederhanaan sistem operasi Android standar.",
+      "specs": {
+        "Chipset": "MediaTek Dimensity 9500",
+        "RAM": "16 GB",
+        "Storage": "512 GB",
+        "Battery": "6510 mAh",
+        "Charging": "90W wired, 40W wireless",
+        "OS": "OriginOS",
+        "Screen": "6.78 inci AMOLED 1.5K LTPO 120Hz",
+        "Main Camera": "LYT-828"
       },
       "featured": false,
       "status": "publish"
