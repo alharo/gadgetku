@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2026-12-31T03:17:45.394Z",
-  "lastResult": "published:iphone-17-pro",
+  "lastRunAt": "2026-12-31T04:17:46.790Z",
+  "lastResult": "published:galaxy-z-fold-7",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -76,7 +76,8 @@
     "7oCTHaQCZqg",
     "snHiufeOibA",
     "IQWpPVJIHS0",
-    "hfMWzxCU3ps"
+    "hfMWzxCU3ps",
+    "DywRctHnxVs"
   ],
   "skipped": [
     {
@@ -879,10 +880,11 @@
     {
       "videoId": "DywRctHnxVs",
       "title": "AI dari Google langsung ada di HP Android anda 😎",
-      "publishedAt": "2026-02-03",
-      "publishedText": "11 bulan yang lalu",
+      "publishedAt": "2025-12-31",
+      "publishedText": "",
       "durationSec": 444,
-      "description": ""
+      "description": "Bikin pake Z Fold7 lebih nikmat lagi.\n\n00:00 Udah follow Instagram?\n00:42 Gemini AI! \n01:41 dari si Anjing...\n02:34 ...sampai video call\n03:32 Main sama pisang\n04:49 Dikit dikit Gemini...\n05:47 Sedikit pengingat soal AI\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "zE5H9KQ_Hyg",
@@ -14428,6 +14430,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2026-12-31T04:17:46.790Z",
+      "trigger": "cron",
+      "runId": "52900104326",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "galaxy-z-fold-7",
+          "productName": "Galaxy Z Fold 7",
+          "videoId": "DywRctHnxVs",
+          "videoDate": "2025-12-31",
+          "category": "lipat-unik",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2026-12-31T03:17:45.394Z",
       "trigger": "cron",

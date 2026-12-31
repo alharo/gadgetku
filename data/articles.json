@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-31T03:17:48.527Z",
+  "lastSyncedAt": "2026-12-31T04:17:48.734Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 71,
+  "totalArticles": 72,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -3555,6 +3555,53 @@
         "Charging": "Up to 40W",
         "Cooling": "Vapor Chamber",
         "OS": "iOS"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "galaxy-z-fold-7",
+      "title": "Review Samsung Galaxy Z Fold 7: Pengalaman AI Gemini",
+      "productName": "Galaxy Z Fold 7",
+      "brand": "Samsung",
+      "category": "lipat-unik",
+      "priceIdr": 26999000,
+      "priceLabel": "~Rp 27 jt",
+      "score": 9,
+      "verdictBadge": "Sangat Canggih",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-12-31",
+      "youtubeUrl": "https://www.youtube.com/watch?v=DywRctHnxVs",
+      "youtubeTitle": "AI dari Google langsung ada di HP Android anda 😎",
+      "image": "galaxy-z-fold-7.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Galaxy Z Fold 7",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DGalaxy%2520Z%2520Fold%25207&affiliate_id=11366240034&sub_id=webapp_gadgetku_lipatunik_galaxyzfold7",
+      "subId": "webapp_gadgetku_lipatunik_galaxyzfold7",
+      "tldr": "Samsung Galaxy Z Fold 7 menawarkan pengalaman multitasking dan integrasi Gemini AI yang sangat memukau di layar lipatnya, cocok untuk pengguna produktif.",
+      "highlights": [
+        "Integrasi mendalam dengan Google Gemini AI langsung di sistem Android.",
+        "Fitur Gemini Live membuat interaksi suara terasa seperti video call interaktif.",
+        "Kemampuan Circle to Search untuk menerjemahkan dan mencari objek dengan instan.",
+        "Layar lipat memberikan ruang luas untuk multitasking berdampingan dengan aplikasi AI.",
+        "Mendukung pembuatan ide desain, analisis gizi makanan, hingga pengeditan foto."
+      ],
+      "pros": [
+        "Fitur AI sangat membantu produktivitas dan pencarian informasi sehari-hari.",
+        "Layar lipat besar sangat optimal saat menjalankan dua aplikasi sekaligus.",
+        "Respon asisten AI cepat dan akurat untuk berbagai bahasa."
+      ],
+      "cons": [
+        "Ketergantungan pada koneksi internet untuk fitur AI penuh.",
+        "Harga perangkat yang tergolong sangat mahal."
+      ],
+      "buyIf": "Anda mencari HP lipat premium dengan kemampuan AI tercanggih untuk menunjang produktivitas dan kreativitas.",
+      "skipIf": "Anda memiliki anggaran terbatas atau tidak membutuhkan fitur kecerdasan buatan dalam penggunaan sehari-hari.",
+      "specs": {
+        "OS": "Android terbaru dengan One UI",
+        "Fitur Utama": "Google Gemini AI, Gemini Live, Circle to Search",
+        "Form Factor": "Foldable / HP Lipat",
+        "Multitasking": "Split-screen app support"
       },
       "featured": false,
       "status": "publish"
