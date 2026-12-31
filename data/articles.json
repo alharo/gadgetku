@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-31T02:19:51.780Z",
+  "lastSyncedAt": "2026-12-31T03:17:48.527Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 70,
+  "totalArticles": 71,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -3506,6 +3506,55 @@
         "Screen": "1.5K 144Hz AMOLED",
         "Battery": "7500 mAh",
         "Cooling System": "Liquid Cooling & Built-in Fan"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "iphone-17-pro",
+      "title": "Review iPhone 17 Pro Indonesia: Performa Dingin Baterai Awet",
+      "productName": "iPhone 17 Pro",
+      "brand": "Apple",
+      "category": "flagship",
+      "priceIdr": 19999000,
+      "priceLabel": "~Rp 20 jt",
+      "score": 8.8,
+      "verdictBadge": "Sangat Layak",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-01-08",
+      "youtubeUrl": "https://www.youtube.com/watch?v=hfMWzxCU3ps",
+      "youtubeTitle": "Semua tau HP ini 😎 - Review iPhone 17 Pro Indonesia!",
+      "image": "iphone-17-pro.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: iPhone 17 Pro",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiPhone%252017%2520Pro&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_iphone17pro",
+      "subId": "webapp_gadgetku_flagship_iphone17pro",
+      "tldr": "iPhone 17 Pro hadir dengan bodi aluminium yang lebih dingin, baterai lebih awet, dan kamera depan lebih luas. Worth it untuk pengguna berat.",
+      "highlights": [
+        "Menggunakan material bodi aluminium unibody dengan sistem pendingin Vapor Chamber yang jauh lebih adem.",
+        "Peningkatan kapasitas baterai yang membuat daya tahan seharian terasa mirip seri Pro Max.",
+        "Kecepatan pengisian daya meningkat hingga mendukung 40 Watt.",
+        "Kamera depan baru dengan sensor kotak jumbo untuk sudut pandang yang lebih luas.",
+        "Layar semakin nyaman berkat coating anti refleksi untuk mengurangi pantulan cahaya."
+      ],
+      "pros": [
+        "Sistem termal jauh lebih baik dan stabil saat kerja berat.",
+        "Daya tahan baterai dan kecepatan charging meningkat drastis.",
+        "Kualitas perekaman video tetap menjadi salah satu yang terbaik di industri."
+      ],
+      "cons": [
+        "Penyakit flare pada video malam hari masih belum diatasi.",
+        "Peningkatan kamera telephoto belakang terasa minim dibanding pendahulunya.",
+        "Varian warna Cosmic Orange terlalu mencolok bagi sebagian pengguna."
+      ],
+      "buyIf": "Anda mencari iPhone flagship terbaru dengan performa stabil, manajemen suhu adem, dan baterai tahan lama.",
+      "skipIf": "Anda sudah menggunakan iPhone 16 Pro dan tidak membutuhkan upgrade performa ekstrem atau baterai yang lebih besar.",
+      "specs": {
+        "Chipset": "Apple A19 Pro",
+        "Material": "Aluminium Unibody",
+        "Charging": "Up to 40W",
+        "Cooling": "Vapor Chamber",
+        "OS": "iOS"
       },
       "featured": false,
       "status": "publish"
