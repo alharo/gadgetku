@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-31T07:17:47.767Z",
+  "lastSyncedAt": "2026-12-31T08:17:45.540Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 75,
+  "totalArticles": 76,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -3759,6 +3759,53 @@
         "Kamera Depan": "Sensor baru dengan wider viewing angle",
         "Baterai": "3692 mAh",
         "Konektor": "USB 2.0"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "iqoo-15",
+      "title": "Dampak Lonjakan Harga RAM AI pada Pasar Smartphone iQOO",
+      "productName": "iQOO 15",
+      "brand": "iQOO",
+      "category": "flagship",
+      "priceIdr": 13000000,
+      "priceLabel": "~Rp 13 jt",
+      "score": 8.2,
+      "verdictBadge": "Waspada Kenaikan Harga",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-12-10",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Z4m_fwJ5eHQ",
+      "youtubeTitle": "Agak takut sama sama harga HP tahun 2026...",
+      "image": "iqoo-15.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: iQOO 15",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiQOO%252015&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_iqoo15",
+      "subId": "webapp_gadgetku_flagship_iqoo15",
+      "tldr": "Harga HP tahun depan diprediksi naik drastis akibat kelangkaan RAM yang dialihkan untuk data center AI, membuat HP kelas entry-level hingga flagship terdampak.",
+      "highlights": [
+        "Lonjakan harga RAM secara global dipicu oleh masifnya kebutuhan industri data center AI.",
+        "Produsen komponen seperti Micron menyetop merek consumer untuk fokus pada server AI.",
+        "Xiaomi dan iQOO sudah mulai merasakan dampak dengan kenaikan harga jual produk.",
+        "HP kelas entry-level dengan margin tipis paling rentan mengalami kenaikan harga persentase tinggi.",
+        "HP flagship memiliki margin lebih besar sehingga produsen bisa lebih fleksibel menahan harga."
+      ],
+      "pros": [
+        "Membantu konsumen memahami akar masalah kenaikan harga gadget secara objektif.",
+        "Memberikan analisis mendalam mengenai perbedaan dampak pada HP murah dan flagship.",
+        "Mengangkat isu industri teknologi yang jarang dibahas namun berdampak langsung."
+      ],
+      "cons": [
+        "Bukan merupakan review produk tunggal yang komprehensif.",
+        "Menimbulkan kekhawatiran finansial bagi konsumen yang ingin ganti HP tahun depan."
+      ],
+      "buyIf": "Anda ingin memahami tren pasar smartphone dan bersiap mengantisipasi kenaikan harga komponen global sebelum membeli HP baru.",
+      "skipIf": "Anda mencari ulasan spesifikasi teknis mendalam dari satu perangkat tertentu.",
+      "specs": {
+        "Penyebab Utama": "Kelangkaan suplai RAM untuk consumer",
+        "Pemicu": "Ekspansi Data Center AI global",
+        "Merek Terdampak": "Xiaomi, iQOO, Samsung",
+        "Prediksi Tren": "Kenaikan harga smartphone global"
       },
       "featured": false,
       "status": "publish"

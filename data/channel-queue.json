@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2026-12-31T07:17:45.571Z",
-  "lastResult": "published:iphone-17",
+  "lastRunAt": "2026-12-31T08:17:42.775Z",
+  "lastResult": "published:iqoo-15",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -80,7 +80,8 @@
     "DywRctHnxVs",
     "snB4jbtscxU",
     "3KBJtbEAdzs",
-    "rkLpVyRGCPw"
+    "rkLpVyRGCPw",
+    "Z4m_fwJ5eHQ"
   ],
   "skipped": [
     {
@@ -933,10 +934,11 @@
     {
       "videoId": "Z4m_fwJ5eHQ",
       "title": "Agak takut sama sama harga HP tahun 2026...",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-12-10",
+      "publishedText": "",
       "durationSec": 499,
-      "description": ""
+      "description": "Kalau udh normal, apakah bakal turun harga?\n\n00:00 Tahun 2026 harga HP naik\n01:02 Penyebab\n02:00 Kenapa RAM juga kena?\n02:58 Tandanya udah muncul\n04:08 Xiaomi & iQOO pun ga sanggup\n04:45 HP murah & bagus paling kena\n05:35 HP flagship bakal beda (?)\n06:35 Brand malah ambil peluang (?)\n07:05 Harapan saya\n07:30 Disclaimer\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "5i5ft8KMA8g",
@@ -14442,6 +14444,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2026-12-31T08:17:42.775Z",
+      "trigger": "cron",
+      "runId": "52929975626",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "iqoo-15",
+          "productName": "iQOO 15",
+          "videoId": "Z4m_fwJ5eHQ",
+          "videoDate": "2025-12-10",
+          "category": "flagship",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2026-12-31T07:17:45.571Z",
       "trigger": "cron",
