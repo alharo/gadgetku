@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2026-12-31T16:17:42.532Z",
-  "lastResult": "published:xiaomi-17-pro-max",
+  "lastRunAt": "2026-12-31T17:18:22.650Z",
+  "lastResult": "published:realme-15-pro-5g-game-of-thrones-limited-edition",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -89,7 +89,8 @@
     "-I2STJrgxcA",
     "v5xPqZfjNrY",
     "NWIdjcG9lw4",
-    "lFR4utbwliw"
+    "lFR4utbwliw",
+    "2Hu9Cio8cv8"
   ],
   "skipped": [
     {
@@ -163,6 +164,12 @@
       "title": "iPhone 17 Pro PALSU yang SANGAT MIRIP ASLINYA...",
       "reason": "forbidden:\\bpalsu\\b",
       "at": "2026-12-31T05:17:32.556Z"
+    },
+    {
+      "videoId": "9wsrRmvFuog",
+      "title": "Ketika David lagi nggak disini...",
+      "reason": "no_gadget_review_signal",
+      "at": "2026-12-31T17:17:30.524Z"
     }
   ],
   "videos": [
@@ -1030,10 +1037,11 @@
     {
       "videoId": "2Hu9Cio8cv8",
       "title": "Berapa kali bilang KEREN di video ini?? Unboxing HP SPECIAL EDITION realme 15 Pro X Game of Thrones!",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-10-13",
+      "publishedText": "",
       "durationSec": 1892,
-      "description": ""
+      "description": "Kerennnn!\n\n00:00 Game of Thrones X realme 15 Pro 5G!!!\n01:25 Desain paling luar kotaknya\n02:45 Isi kardus = kotak spesial\n05:15 UDAH 5 MENIT BARU LIAT ISI KOTAK\n08:20 Baru bagian kanan doang\n10:05 Harga Special Edition ini\n11:20 Lanjut ke sebelah kiri\n14:05 Kertas misterius...\n17:00 Desain HP nya pun SPESIAL\n20:25 UInya pun dicustom\n24:30 Unboxing BLIND BOX!\n27:30 Misteri terakhir\n30:00 Berapa kali ngomong keren di video ini?\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "TaKL90EgS2U",
@@ -14459,6 +14467,34 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2026-12-31T17:18:22.650Z",
+      "trigger": "cron",
+      "runId": "53006863702",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 1,
+      "articles": [
+        {
+          "slug": "realme-15-pro-5g-game-of-thrones-limited-edition",
+          "productName": "realme 15 Pro 5G Game of Thrones Limited Edition",
+          "videoId": "2Hu9Cio8cv8",
+          "videoDate": "2025-10-13",
+          "category": "midrange",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [
+        {
+          "videoId": "9wsrRmvFuog",
+          "title": "Ketika David lagi nggak disini...",
+          "reason": "no_gadget_review_signal"
+        }
+      ],
+      "message": "1 artikel diposting, 1 dilewati"
+    },
     {
       "at": "2026-12-31T16:17:42.532Z",
       "trigger": "cron",

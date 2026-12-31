@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-31T16:17:45.758Z",
+  "lastSyncedAt": "2026-12-31T17:18:25.881Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 84,
+  "totalArticles": 85,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -4207,6 +4207,55 @@
         "Baterai": "7.500 mAh, 100W Fast Charging, 50W Wireless",
         "Kamera Utama": "Triple 50 MP (Main, Periscope, Ultrawide) with Leica",
         "OS": "Xiaomi HyperOS"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "realme-15-pro-5g-game-of-thrones-limited-edition",
+      "title": "Unboxing realme 15 Pro Game of Thrones Edisi Spesial",
+      "productName": "realme 15 Pro 5G Game of Thrones Limited Edition",
+      "brand": "realme",
+      "category": "midrange",
+      "priceIdr": 6000000,
+      "priceLabel": "~Rp 6 jt",
+      "score": 9.1,
+      "verdictBadge": "Sangat Worth It",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-10-13",
+      "youtubeUrl": "https://www.youtube.com/watch?v=2Hu9Cio8cv8",
+      "youtubeTitle": "Berapa kali bilang KEREN di video ini?? Unboxing HP SPECIAL EDITION realme 15 Pro X Game of Thrones!",
+      "image": "realme-15-pro-5g-game-of-thrones-limited-edition.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: realme 15 Pro 5G Game of Thrones Limited Edition",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3Drealme%252015%2520Pro%25205G%2520Game%2520of%2520Thrones%2520Limited%2520Edition&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_realme15pro5",
+      "subId": "webapp_gadgetku_midrange_realme15pro5",
+      "tldr": "realme 15 Pro Game of Thrones Limited Edition menawarkan paket kolaborasi yang sangat niat dan unik dengan harga hanya selisih tipis dari versi reguler, sangat wajib dibeli para fans berat.",
+      "highlights": [
+        "Kolaborasi eksklusif resmi dengan serial populer Game of Thrones.",
+        "Desain kotak bertema peti telur naga lengkap dengan peta Westeros bertekstur.",
+        "Bodi belakang menggunakan vegan leather spesial yang bisa berubah warna saat terkena panas.",
+        "Kelengkapan aksesori totalitas mulai dari charger hitam, SIM ejector Hand of the King, hingga stiker eksklusif.",
+        "Antarmuka Realme UI dan ikon aplikasi sudah dikustomisasi penuh bernuansa kerajaan."
+      ],
+      "pros": [
+        "Desain kemasan dan fisik HP sangat detail, premium, dan penuh easter egg.",
+        "Fitur bodi belakang color-changing yang bereaksi terhadap suhu memberikan kesan interaktif.",
+        "Harga jual hanya berselisih sekitar Rp500.000 dari versi reguler, sangat sepadan."
+      ],
+      "cons": [
+        "Ketersediaan unit sangat terbatas karena berstatus limited edition.",
+        "Tidak semua aplikasi pihak ketiga dapat dikustomisasi tampilannya."
+      ],
+      "buyIf": "Anda adalah penggemar berat serial Game of Thrones yang mengincar koleksi eksklusif dan bernilai seni tinggi.",
+      "skipIf": "Anda tidak mengikuti serial Game of Thrones atau lebih memilih desain bodi smartphone yang polos dan kasual.",
+      "specs": {
+        "RAM": "12 GB",
+        "Storage": "512 GB",
+        "Chipset": "Performa Handal Midrange",
+        "Kamera Utama": "50 Megapixel",
+        "Fitur Khusus": "IP69 Water Resistance & Color-Changing Back Cover",
+        "Warna": "Dragon Fire Black"
       },
       "featured": false,
       "status": "publish"
