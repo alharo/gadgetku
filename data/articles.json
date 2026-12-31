@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-30T23:18:29.597Z",
+  "lastSyncedAt": "2026-12-31T00:17:47.435Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 67,
+  "totalArticles": 68,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -3358,6 +3358,56 @@
         "Kamera Belakang": "200 MP utama dengan OIS + 8 MP ultrawide",
         "Kamera Depan": "1080p 60fps",
         "OS": "Android 15, HyperOS 2"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "nokia-lumia-1020",
+      "title": "Review Nokia Lumia 1020: HP Legendaris Kamera 41MP",
+      "productName": "Nokia Lumia 1020",
+      "brand": "Nokia",
+      "category": "flagship",
+      "priceIdr": 1000000,
+      "priceLabel": "~Rp 1 jt",
+      "score": 8.5,
+      "verdictBadge": "Barang Koleksi Langka",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-01-17",
+      "youtubeUrl": "https://www.youtube.com/watch?v=7oCTHaQCZqg",
+      "youtubeTitle": "iPhone pun terasa cupu di depan HP NOKIA ini.",
+      "image": "nokia-lumia-1020.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Nokia Lumia 1020",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DNokia%2520Lumia%25201020&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_nokialumia10",
+      "subId": "webapp_gadgetku_flagship_nokialumia10",
+      "tldr": "Nokia Lumia 1020 adalah smartphone legendaris dengan kamera 41MP dan Xenon Flash yang ikonik. Cocok untuk kolektor dan pecinta fotografi klasik.",
+      "highlights": [
+        "Mengusung kamera utama beresolusi super 41 megapiksel",
+        "Dilengkapi teknologi Xenon Flash kelas profesional yang sangat terang",
+        "Menggunakan sistem operasi unik Windows Phone",
+        "Desain bodi kotak khas Lumia dengan warna yang colorful",
+        "Panel layar AMOLED berukuran 4.5 inci yang tajam"
+      ],
+      "pros": [
+        "Kualitas kamera sangat detail dan tajam di masanya",
+        "Xenon Flash memberikan hasil foto malam yang luar biasa",
+        "Nilai historis tinggi sebagai barang koleksi langka"
+      ],
+      "cons": [
+        "Prosesor terasa lambat dan butuh waktu lama untuk memproses foto",
+        "Sistem operasi Windows Phone minim dukungan aplikasi"
+      ],
+      "buyIf": "Anda adalah kolektor gadget jadul atau pencinta sejarah fotografi mobile.",
+      "skipIf": "Anda mencari HP untuk kebutuhan komunikasi dan fotografi harian yang serba cepat.",
+      "specs": {
+        "Layar": "AMOLED 4.5 inci Corning Gorilla Glass 3",
+        "Chipset": "Snapdragon S4 Plus",
+        "RAM": "2 GB",
+        "Memori Internal": "32 GB / 64 GB",
+        "Kamera Utama": "41 MP PureView dengan Xenon Flash",
+        "Baterai": "2000 mAh",
+        "OS": "Windows Phone"
       },
       "featured": false,
       "status": "publish"

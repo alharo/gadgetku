@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2026-12-30T23:18:26.370Z",
-  "lastResult": "published:redmi-note-15-pro-5g",
+  "lastRunAt": "2026-12-31T00:17:43.715Z",
+  "lastResult": "published:nokia-lumia-1020",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -72,7 +72,8 @@
     "AK5EBg_l-WQ",
     "PcHA1r-KXgk",
     "nrjGNEZoPxI",
-    "OHGnsJYi4tQ"
+    "OHGnsJYi4tQ",
+    "7oCTHaQCZqg"
   ],
   "skipped": [
     {
@@ -839,10 +840,11 @@
     {
       "videoId": "7oCTHaQCZqg",
       "title": "iPhone pun terasa cupu di depan HP NOKIA ini.",
-      "publishedAt": "2026-02-03",
-      "publishedText": "11 bulan yang lalu",
+      "publishedAt": "2026-01-17",
+      "publishedText": "",
       "durationSec": 664,
-      "description": ""
+      "description": "Semua orang adalah fans Nokia.\n\n00:00 Legendary item nih\n01:13 Alasan David sangat ngefans\n02:10 Ga cuma modal kamera\n03:05 RIP Windows Phone\n03:57 Kamera GILA 41MP\n06:00 vs kamera iPhone!\n08:10 Flash Dewa!\n09:49 Kekurangan Kamera Lumia 1020\n10:10 Zaman dulu banyak HP unik ya\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "snHiufeOibA",
@@ -14420,6 +14422,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2026-12-31T00:17:43.715Z",
+      "trigger": "cron",
+      "runId": "52869071695",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "nokia-lumia-1020",
+          "productName": "Nokia Lumia 1020",
+          "videoId": "7oCTHaQCZqg",
+          "videoDate": "2026-01-17",
+          "category": "flagship",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2026-12-30T23:18:26.370Z",
       "trigger": "cron",
