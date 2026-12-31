@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-31T13:18:13.415Z",
+  "lastSyncedAt": "2026-12-31T14:17:40.518Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 81,
+  "totalArticles": 82,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -4055,6 +4055,58 @@
         "Main Camera": "50 MP + Telephoto + Ultrawide",
         "Audio": "Triple speaker sound by Bose with subwoofer",
         "OS": "Hyper OS 3"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "oppo-find-x9",
+      "title": "Review OPPO Find X9 Indonesia: Flagship Kompak Bertenaga",
+      "productName": "OPPO Find X9",
+      "brand": "OPPO",
+      "category": "flagship",
+      "priceIdr": 14000000,
+      "priceLabel": "~Rp 14 jt",
+      "score": 8.9,
+      "verdictBadge": "Flagship Kompak Solid",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-11-05",
+      "youtubeUrl": "https://www.youtube.com/watch?v=v5xPqZfjNrY",
+      "youtubeTitle": "Makin KENCENG, makin BADAK - Review OPPO Find X9 Indonesia!",
+      "image": "oppo-find-x9.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: OPPO Find X9",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DOPPO%2520Find%2520X9&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_oppofindx9",
+      "subId": "webapp_gadgetku_flagship_oppofindx9",
+      "tldr": "OPPO Find X9 hadir sebagai flagship kompak bertenaga dengan baterai besar 7025mAh, performa Dimensity 9500, dan kamera Hasselblad yang sangat layak dibeli.",
+      "highlights": [
+        "Ditenagai chipset flagship MediaTek Dimensity 9500 fabrikasi 3nm.",
+        "Kapasitas baterai besar mencapai 7025mAh dengan fast charging 80W.",
+        "Kamera triple 50 megapiksel hasil kolaborasi dengan Hasselblad.",
+        "Layar AMOLED 6.59 inci dengan resolusi 1.5K dan bezel sangat tipis.",
+        "Antarmuka ColorOS 16 yang kaya fitur pintar seperti Snap Key dan Mind Space."
+      ],
+      "pros": [
+        "Desain bodi kompak, ergonomis, dan material premium kaca serta metal.",
+        "Performa gaming stabil tanpa isu overheat berlebihan.",
+        "Daya tahan baterai sangat awet untuk penggunaan seharian."
+      ],
+      "cons": [
+        "Kecepatan transfer data port USB masih tertahan di tipe 2.0.",
+        "Panel layar belum menggunakan teknologi LTPO mutakhir.",
+        "Selisih harga dengan varian Pro semakin tipis sehingga membuat pengguna berpikir ulang."
+      ],
+      "buyIf": "Anda mencari smartphone flagship berukuran kompak yang nyaman digenggam dengan baterai awet dan kamera berkelas.",
+      "skipIf": "Anda membutuhkan fitur transfer data kabel super cepat atau menginginkan teknologi layar terbaik seperti pada varian Pro.",
+      "specs": {
+        "Layar": "AMOLED 6.59 inci, 1.5K, 120Hz",
+        "Chipset": "MediaTek Dimensity 9500",
+        "RAM/Storage": "12GB/256GB, 16GB/512GB",
+        "Kamera Belakang": "Triple 50 MP (Utama, Ultrawide, Periscope Telephoto)",
+        "Kamera Depan": "32 MP",
+        "Baterai": "7025 mAh dengan SuperVOOC 80W",
+        "Sistem Operasi": "ColorOS 16 berbasis Android",
+        "Fitur Lain": "IP68/IP69, NFC, IR Blaster, Stereo Speaker"
       },
       "featured": false,
       "status": "publish"

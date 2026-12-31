@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2026-12-31T13:18:10.816Z",
-  "lastResult": "published:vivo-x300-pro",
+  "lastRunAt": "2026-12-31T14:17:37.272Z",
+  "lastResult": "published:oppo-find-x9",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -86,7 +86,8 @@
     "192BP29uYX4",
     "Mi6yaHDwIHw",
     "NLDqLtfApzE",
-    "-I2STJrgxcA"
+    "-I2STJrgxcA",
+    "v5xPqZfjNrY"
   ],
   "skipped": [
     {
@@ -992,10 +993,11 @@
     {
       "videoId": "v5xPqZfjNrY",
       "title": "Makin KENCENG, makin BADAK - Review OPPO Find X9 Indonesia!",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-11-05",
+      "publishedText": "",
       "durationSec": 784,
-      "description": ""
+      "description": "Upgrade yg wajib2.\n\n00:00 Cerita manis berlanjut\n00:48 Desain baru tapi lama\n02:16 Alasan saya suka Find X polosan\n03:10 Kelemahan receh yang masih nyelip\n03:40 Fitur lengkap\n04:04 Layar CANTIK... Tapi...\n05:02 ColorOS makin JOSS\n06:23 Snap Key - Mind Space\n07:15 Flagship Mediatek baru - Dimensity 9500!\n08:04 Batere 7025mAh\n08:40 Kamera Hasselblad\n11:27 Kesimpulan\n\nBeli OPPO Find X9 Series: https://www.oppo.com/id/store/activit...\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "NWIdjcG9lw4",
@@ -14453,6 +14455,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2026-12-31T14:17:37.272Z",
+      "trigger": "cron",
+      "runId": "52980182472",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "oppo-find-x9",
+          "productName": "OPPO Find X9",
+          "videoId": "v5xPqZfjNrY",
+          "videoDate": "2025-11-05",
+          "category": "flagship",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2026-12-31T13:18:10.816Z",
       "trigger": "cron",
