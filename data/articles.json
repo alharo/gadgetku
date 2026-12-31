@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-31T10:18:06.029Z",
+  "lastSyncedAt": "2026-12-31T11:17:51.998Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 78,
+  "totalArticles": 79,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -3903,6 +3903,56 @@
         "Charging": "100W Wired, 40W Wireless",
         "OS": "OriginOS 6",
         "Main Camera": "Periscope Telephoto, Ultra-wide, Main sensor"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "vivo-x300-2025-11",
+      "title": "Review Vivo X300: HP Flagship Compact Ganas Tanpa Kompromi",
+      "productName": "Vivo X300 (2025-11)",
+      "brand": "Vivo",
+      "category": "flagship",
+      "priceIdr": 14000000,
+      "priceLabel": "~Rp 14 jt",
+      "score": 9,
+      "verdictBadge": "Compact Flagship Terbaik",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-11-28",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Mi6yaHDwIHw",
+      "youtubeTitle": "HP kecil ini LEBIH GANAS dari HP besarmu",
+      "image": "vivo-x300-2025-11.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Vivo X300 (2025-11)",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DVivo%2520X300&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_vivox3002025",
+      "subId": "webapp_gadgetku_flagship_vivox3002025",
+      "tldr": "Vivo X300 adalah HP flagship compact berukuran kecil dengan spek kelas atas, baterai jumbo 6040 mAh, dan kamera telefoto mumpuni di kisaran harga Rp14 juta.",
+      "highlights": [
+        "Ukuran compact 6,31 inci yang sangat nyaman digenggam namun membawa spesifikasi papan atas.",
+        "Kapasitas baterai masif 6040 mAh untuk ukuran HP sekecil ini dengan dukungan 90W flash charge.",
+        "Ditenagai chipset bertenaga tinggi MediaTek Dimensity 9500 yang setara dengan varian pro.",
+        "Konfigurasi kamera utama 200 MP, periscope telephoto 50 MP, dan ultrawide 50 MP ala X Series.",
+        "Port USB 3.2 berkecepatan tinggi yang mendukung transfer cepat dan fitur display out."
+      ],
+      "pros": [
+        "Desain bodi premium dan ergonomis di tangan dengan durabilitas IP68/IP69.",
+        "Performa stabil dan daya tahan baterai sangat awet untuk penggunaan seharian.",
+        "Kualitas layar LTPO tajam dengan tingkat kecerahan tinggi di bawah terik matahari."
+      ],
+      "cons": [
+        "Keluaran audio dari speaker terasa terlalu dominan di treble dan agak cempreng.",
+        "Suhu bodi cenderung meningkat dan melakukan throttling saat dipakai gaming berat cukup lama."
+      ],
+      "buyIf": "Anda mencari HP flagship berukuran kecil atau compact yang nyaman di satu tangan tanpa mengorbankan performa dan kualitas kamera.",
+      "skipIf": "Anda lebih menyukai layar HP yang sangat lebar untuk kepuasan multimedia atau mencari perangkat dengan harga lebih terjangkau.",
+      "specs": {
+        "Layar": "LTPO AMOLED 6.31 inci, 1.5K, 120Hz",
+        "Chipset": "MediaTek Dimensity 9500",
+        "Kamera Belakang": "200 MP utama + 50 MP periscope telephoto + 50 MP ultrawide",
+        "Kamera Depan": "50 MP",
+        "Baterai": "6040 mAh dengan 90W flash charge",
+        "Sistem Operasi": "OriginOS",
+        "Fitur Lain": "USB 3.2, IP68/IP69 water resistance, stereo speaker, IR blaster"
       },
       "featured": false,
       "status": "publish"

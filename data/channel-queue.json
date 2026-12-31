@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2026-12-31T10:18:02.730Z",
-  "lastResult": "published:iqoo-15-2025-12",
+  "lastRunAt": "2026-12-31T11:17:48.922Z",
+  "lastResult": "published:vivo-x300-2025-11",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -83,7 +83,8 @@
     "rkLpVyRGCPw",
     "Z4m_fwJ5eHQ",
     "5i5ft8KMA8g",
-    "192BP29uYX4"
+    "192BP29uYX4",
+    "Mi6yaHDwIHw"
   ],
   "skipped": [
     {
@@ -963,10 +964,11 @@
     {
       "videoId": "Mi6yaHDwIHw",
       "title": "HP kecil ini LEBIH GANAS dari HP besarmu",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-11-28",
+      "publishedText": "",
       "durationSec": 738,
-      "description": ""
+      "description": "Saya suka compact.\n\n00:00 vivo X300 (Pro Mini)!\n00:44 Cerita TERBESAR (kecil)\n03:04 Ini wow sih...\n03:49 Speakernya dong vivo.\n04:07 Display pun maksimal\n04:56 Origin OS cantik\n05:15 Tenaganya BESAR\n06:38 Baterainya emang segede itu\n07:45 Kamera tetap X Series\n10:33 Kecil ga jadi halangan\n11:10 Harga\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "NLDqLtfApzE",
@@ -14448,6 +14450,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2026-12-31T11:17:48.922Z",
+      "trigger": "cron",
+      "runId": "52954899969",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "vivo-x300-2025-11",
+          "productName": "Vivo X300 (2025-11)",
+          "videoId": "Mi6yaHDwIHw",
+          "videoDate": "2025-11-28",
+          "category": "flagship",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2026-12-31T10:18:02.730Z",
       "trigger": "cron",
