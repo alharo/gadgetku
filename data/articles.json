@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-31T19:18:19.603Z",
+  "lastSyncedAt": "2026-12-31T20:18:17.959Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 87,
+  "totalArticles": 88,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -3602,6 +3602,55 @@
         "Fitur Utama": "Google Gemini AI, Gemini Live, Circle to Search",
         "Form Factor": "Foldable / HP Lipat",
         "Multitasking": "Split-screen app support"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "huawei-watch-gt-6-pro",
+      "title": "Huawei Watch GT 6 Pro: Smartwatch Tangguh Baterai Badak",
+      "productName": "Huawei Watch GT 6 Pro",
+      "brand": "Huawei",
+      "category": "flagship",
+      "priceIdr": 4500000,
+      "priceLabel": "~Rp 4,5 jt",
+      "score": 9.2,
+      "verdictBadge": "Pilihan Utama Terbaik",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-12-30",
+      "youtubeUrl": "https://www.youtube.com/watch?v=-kvrd8snKn8",
+      "youtubeTitle": "Selalu jadi rekomendasi No.1 - Huawei Watch GT 6 Pro",
+      "image": "huawei-watch-gt-6-pro.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Huawei Watch GT 6 Pro",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DHuawei%2520Watch%2520GT%25206%2520Pro&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_huaweiwatchg",
+      "subId": "webapp_gadgetku_flagship_huaweiwatchg",
+      "tldr": "Huawei Watch GT 6 Pro adalah smartwatch flagship terbaik dengan baterai badak tahan belasan hari, desain titanium oktagon tangguh, dan fitur olahraga pro.",
+      "highlights": [
+        "Daya tahan baterai badak yang mampu bertahan hingga belasan hari dalam pemakaian normal.",
+        "Desain mewah dan tangguh dengan bodi titanium kelas aviasi serta layar kaca safir.",
+        "Fitur olahraga lengkap termasuk virtual power meter dan sistem GPS dual-band Sunflower.",
+        "Kompatibel secara luas dengan perangkat Android, iOS, maupun ekosistem Huawei.",
+        "Fitur kesehatan komprehensif mulai dari ECG, detak jantung, hingga monitoring emosional."
+      ],
+      "pros": [
+        "Baterai sangat awet dan jauh lebih unggul dibanding kompetitor di kelasnya.",
+        "Desain oktagon premium ala jam tangan mewah yang kokoh dan tahan air.",
+        "Dukungan mode olahraga pro yang sangat mendalam dan akurat."
+      ],
+      "cons": [
+        "Data GPS terkadang masih bisa sedikit meleset jika di-zoom secara sangat detail.",
+        "Harga dan ketersediaan varian strap tertentu memerlukan penyesuaian anggaran."
+      ],
+      "buyIf": "Anda mencari smartwatch premium dengan daya tahan baterai super awet, kompatibilitas lintas platform, dan fitur olahraga yang sangat lengkap.",
+      "skipIf": "Anda membutuhkan smartwatch berbasis Wear OS dengan ekosistem aplikasi pihak ketiga seluas Apple Watch atau Samsung Galaxy Watch.",
+      "specs": {
+        "Layar": "AMOLED 1.47 inci, bezel tipis, 317 PPI, 3000 nit",
+        "Material": "Titanium kelas aviasi, kaca safir, bodi oktagon",
+        "Baterai": "Hingga 12-14 hari pemakaian normal",
+        "GPS": "Dual-band Sunflower Positioning System",
+        "Ketahanan Air": "IP69, tahan hingga kedalaman 40 meter",
+        "Kompatibilitas": "Huawei, Android, dan iOS"
       },
       "featured": false,
       "status": "publish"
