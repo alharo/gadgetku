@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2026-12-31T09:17:49.609Z",
-  "lastResult": "published:vivo-x300",
+  "lastRunAt": "2026-12-31T10:18:02.730Z",
+  "lastResult": "published:iqoo-15-2025-12",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -82,7 +82,8 @@
     "3KBJtbEAdzs",
     "rkLpVyRGCPw",
     "Z4m_fwJ5eHQ",
-    "5i5ft8KMA8g"
+    "5i5ft8KMA8g",
+    "192BP29uYX4"
   ],
   "skipped": [
     {
@@ -953,10 +954,11 @@
     {
       "videoId": "192BP29uYX4",
       "title": "HP paling KENCENG yang dijual resmi di INDONESIA! Review iQOO 15!",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-12-02",
+      "publishedText": "",
       "durationSec": 1021,
-      "description": ""
+      "description": "Monster baru.\n\n00:00 Snapdragon 8 Elite Gen 5\n01:00 \"SoC Mobile TERKENCANG DI DUNIA\"\n01:43 Kesan pertama ngeri2 tidak sedap\n02:40 Gas = PRIORITAS\n03:30 Tes gaming (Hoaem...)\n05:12 yang lebih mahal? Banyak.\n05:40 Ada chip tambahan Q3\n07:10 Display juga unlock LEVEL BARU\n08:44 Origin OS 6 juga dong\n09:00 Desain + fitur Gaming\n10:25 Charging 100Watt\n10:50 Kamera depan udah BAGUS\n13:00 Sampel foto\n15:20 Kesimpulan: Standar baru buat 2026\n15:55 Harga\n\nPre order disini: https://bit.ly/3MaI9ar\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "Mi6yaHDwIHw",
@@ -14446,6 +14448,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2026-12-31T10:18:02.730Z",
+      "trigger": "cron",
+      "runId": "52946579884",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "iqoo-15-2025-12",
+          "productName": "iQOO 15 (2025-12)",
+          "videoId": "192BP29uYX4",
+          "videoDate": "2025-12-02",
+          "category": "flagship",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2026-12-31T09:17:49.609Z",
       "trigger": "cron",
