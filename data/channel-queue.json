@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2026-12-31T18:17:42.075Z",
-  "lastResult": "published:realme-15-5g",
+  "lastRunAt": "2026-12-31T19:18:17.084Z",
+  "lastResult": "published:realme-15-pro",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -91,7 +91,8 @@
     "NWIdjcG9lw4",
     "lFR4utbwliw",
     "2Hu9Cio8cv8",
-    "TaKL90EgS2U"
+    "TaKL90EgS2U",
+    "h9nbpAPccuk"
   ],
   "skipped": [
     {
@@ -14469,6 +14470,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2026-12-31T19:18:17.084Z",
+      "trigger": "cron",
+      "runId": "53023904756",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "realme-15-pro",
+          "productName": "Realme 15 Pro",
+          "videoId": "h9nbpAPccuk",
+          "videoDate": "2025-12-30",
+          "category": "midrange",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2026-12-31T18:17:42.075Z",
       "trigger": "cron",

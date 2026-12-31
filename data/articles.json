@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-31T18:17:45.131Z",
+  "lastSyncedAt": "2026-12-31T19:18:19.603Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 86,
+  "totalArticles": 87,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -3602,6 +3602,56 @@
         "Fitur Utama": "Google Gemini AI, Gemini Live, Circle to Search",
         "Form Factor": "Foldable / HP Lipat",
         "Multitasking": "Split-screen app support"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "realme-15-pro",
+      "title": "Review Realme 15 Pro: HP Mid-Range Tipis dengan Baterai Monster",
+      "productName": "Realme 15 Pro",
+      "brand": "Realme",
+      "category": "midrange",
+      "priceIdr": 7000000,
+      "priceLabel": "~Rp 7 jt",
+      "score": 8.5,
+      "verdictBadge": "Mid Range Solid",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-12-30",
+      "youtubeUrl": "https://www.youtube.com/watch?v=h9nbpAPccuk",
+      "youtubeTitle": "Mid range serba solid - Review realme 15 Pro Indonesia!",
+      "image": "realme-15-pro.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Realme 15 Pro",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DRealme%252015%2520Pro&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_realme15pro",
+      "subId": "webapp_gadgetku_midrange_realme15pro",
+      "tldr": "Realme 15 Pro seharga 7 jutaan menawarkan bodi sangat tipis dengan baterai besar 7000 mAh dan performa kencang. Sangat worth it jika Anda tidak butuh kamera zoom.",
+      "highlights": [
+        "Bodi tipis 7,69 mm dengan kapasitas baterai monster 7000 mAh.",
+        "Performa ngebut ditenagai chipset Snapdragon 7 Gen 4.",
+        "Layar AMOLED 6,8 inci dengan refresh rate 144 Hz dan peak brightness 6500 nits.",
+        "Mendukung pengisian daya cepat 80 Watt SuperVOOC.",
+        "Fitur AI Edit Genie di galeri untuk kemudahan edit foto instan."
+      ],
+      "pros": [
+        "Desain mewah dan ringan dengan bodi tipis yang nyaman digenggam.",
+        "Suhu mesin tetap adem dan stabil saat digunakan bermain game.",
+        "Kualitas layar sangat terang dan nyaman digunakan di luar ruangan."
+      ],
+      "cons": [
+        "Hanya menyediakan dua kamera belakang tanpa lensa telefoto atau zoom.",
+        "Respon mesin getar terasa kurang mantap untuk kelas harga 7 jutaan."
+      ],
+      "buyIf": "Anda mencari HP mid-range dengan desain mewah, baterai sangat awet, dan layar superior untuk penggunaan sehari-hari serta gaming.",
+      "skipIf": "Anda sangat membutuhkan fitur kamera telefoto atau zoom serta haptic feedback mesin getar yang premium.",
+      "specs": {
+        "Layar": "AMOLED 6,8 inci, 1,5K, 144 Hz",
+        "Chipset": "Snapdragon 7 Gen 4",
+        "Baterai": "7000 mAh, 80 Watt SuperVOOC",
+        "Kamera Belakang": "50 MP wide + 50 MP ultrawide",
+        "Kamera Depan": "50 MP",
+        "OS": "Realme UI",
+        "Ketahanan": "IP68/IP69"
       },
       "featured": false,
       "status": "publish"
