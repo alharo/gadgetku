@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2026-12-31T04:17:46.790Z",
-  "lastResult": "published:galaxy-z-fold-7",
+  "lastRunAt": "2026-12-31T05:18:09.420Z",
+  "lastResult": "published:samsung-galaxy-z-trifold",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -77,7 +77,8 @@
     "snHiufeOibA",
     "IQWpPVJIHS0",
     "hfMWzxCU3ps",
-    "DywRctHnxVs"
+    "DywRctHnxVs",
+    "snB4jbtscxU"
   ],
   "skipped": [
     {
@@ -145,6 +146,12 @@
       "title": "Demi masa depan lebih baik - Cobain Barang Aneh Ep. 35!",
       "reason": "no_gadget_review_signal",
       "at": "2026-12-30T05:44:02.584Z"
+    },
+    {
+      "videoId": "zE5H9KQ_Hyg",
+      "title": "iPhone 17 Pro PALSU yang SANGAT MIRIP ASLINYA...",
+      "reason": "forbidden:\\bpalsu\\b",
+      "at": "2026-12-31T05:17:32.556Z"
     }
   ],
   "videos": [
@@ -897,10 +904,11 @@
     {
       "videoId": "snB4jbtscxU",
       "title": "RAJA TERAKHIR HP SAMSUNG!",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-12-20",
+      "publishedText": "",
       "durationSec": 604,
-      "description": ""
+      "description": "Apa ribet ya jualan di Indonesia...\n\n00:00 Raja terakhir Galaxy!\n01:00 Kilas balik soal Huawei Mate XT\n01:40 Samsung lebih keras\n02:28 Teknik lipatnya BEDA\n03:35 Sisi minus Trifold\n04:17 Dimensi masuk akal\n05:56 Samsung DeX!\n07:29 Spesifikasi Trifold\n07:55 Samsung bisa kasih charger kok\n08:28 Lebih bisa dipake tapi ga bisa dibeli\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "3KBJtbEAdzs",
@@ -14430,6 +14438,34 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2026-12-31T05:18:09.420Z",
+      "trigger": "cron",
+      "runId": "52907401706",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 1,
+      "articles": [
+        {
+          "slug": "samsung-galaxy-z-trifold",
+          "productName": "Samsung Galaxy Z Trifold",
+          "videoId": "snB4jbtscxU",
+          "videoDate": "2025-12-20",
+          "category": "lipat-unik",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [
+        {
+          "videoId": "zE5H9KQ_Hyg",
+          "title": "iPhone 17 Pro PALSU yang SANGAT MIRIP ASLINYA...",
+          "reason": "forbidden:\\bpalsu\\b"
+        }
+      ],
+      "message": "1 artikel diposting, 1 dilewati"
+    },
     {
       "at": "2026-12-31T04:17:46.790Z",
       "trigger": "cron",

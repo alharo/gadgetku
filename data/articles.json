@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-31T04:17:48.734Z",
+  "lastSyncedAt": "2026-12-31T05:18:11.440Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 72,
+  "totalArticles": 73,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -3602,6 +3602,60 @@
         "Fitur Utama": "Google Gemini AI, Gemini Live, Circle to Search",
         "Form Factor": "Foldable / HP Lipat",
         "Multitasking": "Split-screen app support"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "samsung-galaxy-z-trifold",
+      "title": "Samsung Galaxy Z Trifold Review: HP Lipat Tiga Inovatif",
+      "productName": "Samsung Galaxy Z Trifold",
+      "brand": "Samsung",
+      "category": "lipat-unik",
+      "priceIdr": 45000000,
+      "priceLabel": "~Rp 45 jt",
+      "score": 8.8,
+      "verdictBadge": "Raja Lipat Tiga",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-12-20",
+      "youtubeUrl": "https://www.youtube.com/watch?v=snB4jbtscxU",
+      "youtubeTitle": "RAJA TERAKHIR HP SAMSUNG!",
+      "image": "samsung-galaxy-z-trifold.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Samsung Galaxy Z Trifold",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520Z%2520Trifold&affiliate_id=11366240034&sub_id=webapp_gadgetku_lipatunik_samsunggalax",
+      "subId": "webapp_gadgetku_lipatunik_samsunggalax",
+      "tldr": "Samsung Galaxy Z Trifold menawarkan inovasi layar lipat tiga dengan proteksi luar yang kokoh dan fitur DeX, cocok untuk eksekutif yang butuh produktivitas tinggi.",
+      "highlights": [
+        "Memiliki satu layar luar yang keras berbalut Corning Gorilla Glass Victus Ceramic 2 dan tiga layar dalam yang lembut.",
+        "Mendukung mode Samsung DeX built-in untuk pengalaman kerja ala laptop menggunakan layar 10 inci.",
+        "Ditenagai chipset kelas atas Snapdragon 8 Elite dengan RAM 16GB dan memori internal 512GB.",
+        "Kamera utama 200 megapiksel lengkap dengan lensa ultrawide dan telefoto 3x optical zoom.",
+        "Kapasitas baterai 5600 mAh yang mendukung pengisian daya 45 watt serta sudah termasuk charger dalam paket penjualan."
+      ],
+      "pros": [
+        "Layar luar kokoh seperti HP biasa dengan ketahanan tinggi terhadap goresan dan tekanan.",
+        "Antarmuka Samsung DeX mengubah HP menjadi workstation portabel yang sangat fungsional.",
+        "Ketebalan bodi tergolong tipis untuk ukuran perangkat dengan bentang layar lipat tiga."
+      ],
+      "cons": [
+        "Cara melipat dan membuka layar memiliki aturan urutan yang kaku agar engsel tidak rusak.",
+        "Tidak mendukung mode penggunaan dua layar tanggung secara fleksibel seperti kompetitornya.",
+        "Ketersediaan pasar global masih sangat terbatas dan belum tentu masuk resmi ke Indonesia."
+      ],
+      "buyIf": "Anda adalah early adopter yang menginginkan perangkat produktivitas canggih dengan layar sangat luas dan menyukai ekosistem Samsung.",
+      "skipIf": "Anda mencari HP praktis dengan harga terjangkau atau belum siap dengan keterbatasan ketersediaan unit di pasar lokal.",
+      "specs": {
+        "Layar Luar": "6.5 inci",
+        "Layar Dalam": "10 inci",
+        "Chipset": "Snapdragon 8 Elite",
+        "RAM": "16GB",
+        "Memori Internal": "512GB",
+        "Kamera Utama": "200 MP + 12 MP Ultrawide + 10 MP Telefoto",
+        "Baterai": "5600 mAh",
+        "Pengisian Daya": "45W",
+        "Ketahanan Air": "IP48",
+        "Berat": "309 gram"
       },
       "featured": false,
       "status": "publish"
