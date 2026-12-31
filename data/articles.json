@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-31T14:17:40.518Z",
+  "lastSyncedAt": "2026-12-31T15:17:45.106Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 82,
+  "totalArticles": 83,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -4107,6 +4107,57 @@
         "Baterai": "7025 mAh dengan SuperVOOC 80W",
         "Sistem Operasi": "ColorOS 16 berbasis Android",
         "Fitur Lain": "IP68/IP69, NFC, IR Blaster, Stereo Speaker"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "iqoo-z10r",
+      "title": "Review iQOO Z10R Indonesia: Spek Mewah Harga 3 Jutaan",
+      "productName": "iQOO Z10R",
+      "brand": "iQOO",
+      "category": "midrange",
+      "priceIdr": 3500000,
+      "priceLabel": "~Rp 3,5 jt",
+      "score": 8.8,
+      "verdictBadge": "Value for Money",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-11-02",
+      "youtubeUrl": "https://www.youtube.com/watch?v=NWIdjcG9lw4",
+      "youtubeTitle": "HP BAGUS GA HARUS MAHAL - Unboxing iQOO Z10R Indonesia!",
+      "image": "iqoo-z10r.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: iQOO Z10R",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiQOO%2520Z10R&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_iqooz10r",
+      "subId": "webapp_gadgetku_midrange_iqooz10r",
+      "tldr": "iQOO Z10R hadir sebagai kembaran Vivo V60 Lite versi hemat di harga Rp3 jutaan. Sangat worth it bagi pencari HP all-rounder dengan performa kencang.",
+      "highlights": [
+        "Menawarkan spesifikasi mirip Vivo V60 Lite namun dengan harga Rp1,5 juta lebih murah di kelas Rp3 jutaan.",
+        "Ditenagai chipset MediaTek Dimensity 7360 Turbo yang stabil untuk gaming dengan suhu tetap adem.",
+        "Dilengkapi layar AMOLED 6,77 inci beresolusi Full HD+ dengan refresh rate 120 Hz yang sangat cerah.",
+        "Kamera utama 50 MP dan kamera ultrawide 8 MP mampu menghasilkan foto malam yang tajam dan bersih.",
+        "Mendukung pengisian daya cepat 90 Watt serta fitur bypass charging yang optimal untuk bermain game."
+      ],
+      "pros": [
+        "Harga jauh lebih murah dibanding saudaranya dengan spek identik",
+        "Kualitas layar AMOLED yang cerah dan mulus",
+        "Performa stabil dan adem untuk penggunaan harian maupun gaming"
+      ],
+      "cons": [
+        "Karakter suara dari stereo speaker terasa kurang nendang dan agak tajam",
+        "Dukungan update software tergolong singkat"
+      ],
+      "buyIf": "Anda mencari smartphone kelas menengah dengan fitur lengkap, performa kencang, layar AMOLED mulus, dan harga terjangkau di kisaran Rp3 jutaan.",
+      "skipIf": "Anda mengutamakan kualitas audio speaker yang nendang atau membutuhkan dukungan update software jangka panjang.",
+      "specs": {
+        "Layar": "AMOLED 6.77 inci, Full HD+, 120 Hz, 1300 nits",
+        "Chipset": "MediaTek Dimensity 7360 Turbo",
+        "RAM dan Storage": "8GB / 256GB UFS 3.1",
+        "Kamera Belakang": "50 MP utama + 8 MP ultrawide",
+        "Kamera Depan": "Resolusi tinggi perekaman hingga 4K 30fps",
+        "Baterai dan Charging": "Kapasitas besar dengan 90W FlashCharge",
+        "Sistem Operasi": "Funtouch OS dengan dukungan OriginOS",
+        "Fitur Lain": "NFC, IP65 tahan cipratan air, dual speaker stereo, bypass charging"
       },
       "featured": false,
       "status": "publish"

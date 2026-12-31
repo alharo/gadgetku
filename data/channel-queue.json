@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2026-12-31T14:17:37.272Z",
-  "lastResult": "published:oppo-find-x9",
+  "lastRunAt": "2026-12-31T15:17:41.982Z",
+  "lastResult": "published:iqoo-z10r",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -87,7 +87,8 @@
     "Mi6yaHDwIHw",
     "NLDqLtfApzE",
     "-I2STJrgxcA",
-    "v5xPqZfjNrY"
+    "v5xPqZfjNrY",
+    "NWIdjcG9lw4"
   ],
   "skipped": [
     {
@@ -1002,10 +1003,11 @@
     {
       "videoId": "NWIdjcG9lw4",
       "title": "HP BAGUS GA HARUS MAHAL - Unboxing iQOO Z10R Indonesia!",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-11-02",
+      "publishedText": "",
       "durationSec": 1038,
-      "description": ""
+      "description": "Ongkos jualan HP ternyata mahal...\n\n00:00 iQOO Z10R!\n02:55 Isi kotak yang SAMA\n03:35 Konsumen jadi ada pilihan\n04:22 Jadi kecipiratan fitur khas vivo\n06:15 (Sedikit) bedanya sama vivo V60 Lite\n07:20 Display Cakep + OS (bakal) mantab\n08:45 Benchmark + tes gaming MLBB\n10:55 Saya suka HP MURAH\n11:30 Speaker weak weak\n12:10 Sampel kamera CAKEPPP\n15:25 Karena harga, dia jadi spesial\n16:30 ...tapi belum tentu auto beli\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "lFR4utbwliw",
@@ -14455,6 +14457,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2026-12-31T15:17:41.982Z",
+      "trigger": "cron",
+      "runId": "52989045201",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "iqoo-z10r",
+          "productName": "iQOO Z10R",
+          "videoId": "NWIdjcG9lw4",
+          "videoDate": "2025-11-02",
+          "category": "midrange",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2026-12-31T14:17:37.272Z",
       "trigger": "cron",
