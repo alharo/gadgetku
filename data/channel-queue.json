@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2026-12-31T17:18:22.650Z",
-  "lastResult": "published:realme-15-pro-5g-game-of-thrones-limited-edition",
+  "lastRunAt": "2026-12-31T18:17:42.075Z",
+  "lastResult": "published:realme-15-5g",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -90,7 +90,8 @@
     "v5xPqZfjNrY",
     "NWIdjcG9lw4",
     "lFR4utbwliw",
-    "2Hu9Cio8cv8"
+    "2Hu9Cio8cv8",
+    "TaKL90EgS2U"
   ],
   "skipped": [
     {
@@ -1046,10 +1047,11 @@
     {
       "videoId": "TaKL90EgS2U",
       "title": "Rp4.999 JUTA! Unboxing realme 15 5G Indonesia.",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-10-10",
+      "publishedText": "",
       "durationSec": 1172,
-      "description": ""
+      "description": "Semuanya pada pengen kayak iPhone.\n\n00:00 realme 15 P---olosan\n00:55 Desain kotak pake kaos\n02:53 Isi kotak jadi nyata\n04:00 Desain yang masih hits kah?\n05:18 Ports & fitur\n06:05 Display besar & terang\n07:10 Jin kerja jadi Asisten\n09:38 Tes AnTuTu + liat dimensi tipis\n11:28 Main MLBB & Genshin\n14:00 Main air dan suara\n15:24 Tes kamera\n18:16 Ada harga ada rupa\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "h9nbpAPccuk",
@@ -14467,6 +14469,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2026-12-31T18:17:42.075Z",
+      "trigger": "cron",
+      "runId": "53015493137",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "realme-15-5g",
+          "productName": "realme 15 5G",
+          "videoId": "TaKL90EgS2U",
+          "videoDate": "2025-10-10",
+          "category": "midrange",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2026-12-31T17:18:22.650Z",
       "trigger": "cron",

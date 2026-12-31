@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-31T17:18:25.881Z",
+  "lastSyncedAt": "2026-12-31T18:17:45.131Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 85,
+  "totalArticles": 86,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -4256,6 +4256,58 @@
         "Kamera Utama": "50 Megapixel",
         "Fitur Khusus": "IP69 Water Resistance & Color-Changing Back Cover",
         "Warna": "Dragon Fire Black"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "realme-15-5g",
+      "title": "Review realme 15 5G: Versi Standar Tipis Baterai Jumbo",
+      "productName": "realme 15 5G",
+      "brand": "realme",
+      "category": "midrange",
+      "priceIdr": 4999000,
+      "priceLabel": "~Rp 5 jt",
+      "score": 8.1,
+      "verdictBadge": "Midrange Praktis Tipis",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-10-10",
+      "youtubeUrl": "https://www.youtube.com/watch?v=TaKL90EgS2U",
+      "youtubeTitle": "Rp4.999 JUTA! Unboxing realme 15 5G Indonesia.",
+      "image": "realme-15-5g.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: realme 15 5G",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3Drealme%252015%25205G&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_realme155g",
+      "subId": "webapp_gadgetku_midrange_realme155g",
+      "tldr": "realme 15 5G seharga Rp4,9 jutaan menawarkan baterai jumbo 7000 mAh dalam bodi tipis serta fitur AI, cocok bagi pencari HP harian berlayar luas.",
+      "highlights": [
+        "Dibekali baterai jumbo berkapasitas 7000 mAh dengan bodi ramping 7,66 mm.",
+        "Layar AMOLED 6,77 inci yang mendukung refresh rate tinggi hingga 144 Hz.",
+        "Ditenagai chipset MediaTek Dimensity 7300 untuk performa harian dan gaming lancar.",
+        "Mendukung fitur AI edit foto praktis langsung dari aplikasi galeri.",
+        "Kamera utama 50 megapiksel dan kamera depan mendukung perekaman video 4K."
+      ],
+      "pros": [
+        "Bodi tipis dan ringan meski membawa baterai berkapasitas sangat besar.",
+        "Layar AMOLED yang cerah dengan bezel tipis dan refresh rate 144 Hz.",
+        "Speaker stereo lantang dengan fitur boost volume yang jernih."
+      ],
+      "cons": [
+        "Kamera ultrawide hanya 8 megapiksel dengan kualitas jauh di bawah kamera utama.",
+        "Material bodi belakang masih menggunakan polikarbonat bukan kaca.",
+        "Desain bodi belakang tergolong biasa saja dibanding varian Pro."
+      ],
+      "buyIf": "Anda mencari smartphone kelas menengah dengan baterai sangat awet, bodi tipis, layar mulus, dan performa stabil untuk harian.",
+      "skipIf": "Anda membutuhkan kamera ultrawide berkualitas tinggi atau menginginkan material bodi premium berbahan kaca.",
+      "specs": {
+        "Layar": "AMOLED 6,77 inci Full HD+, 144 Hz",
+        "Chipset": "MediaTek Dimensity 7300",
+        "RAM": "8 GB / 12 GB",
+        "Memori Internal": "256 GB",
+        "Kamera Belakang": "50 MP utama + 8 MP ultrawide",
+        "Kamera Depan": "Video 4K",
+        "Baterai": "7000 mAh, pengisian daya 80W",
+        "Sistem Operasi": "realme UI 6 berbasis Android 15"
       },
       "featured": false,
       "status": "publish"
