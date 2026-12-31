@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-31T20:18:17.959Z",
+  "lastSyncedAt": "2026-12-31T21:17:41.183Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 88,
+  "totalArticles": 89,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -4407,6 +4407,58 @@
         "Kamera Depan": "Video 4K",
         "Baterai": "7000 mAh, pengisian daya 80W",
         "Sistem Operasi": "realme UI 6 berbasis Android 15"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "vivo-v60-lite",
+      "title": "Review vivo V60 Lite: HP 5 Jutaan Rasa iPhone, Worth It?",
+      "productName": "vivo V60 Lite",
+      "brand": "vivo",
+      "category": "midrange",
+      "priceIdr": 4999000,
+      "priceLabel": "~Rp 5 jt",
+      "score": 7.8,
+      "verdictBadge": "Serba Cukup",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-10-03",
+      "youtubeUrl": "https://www.youtube.com/watch?v=pgQ5EF-HAs8",
+      "youtubeTitle": "Rp4,999 JUTA pengen kayak iPhone - Unboxing vivo V60 Lite Indonesia!",
+      "image": "vivo-v60-lite.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: vivo V60 Lite",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3Dvivo%2520V60%2520Lite&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_vivov60lite",
+      "subId": "webapp_gadgetku_midrange_vivov60lite",
+      "tldr": "vivo V60 Lite hadir seharga Rp4,999 juta dengan desain mirip iPhone, baterai jumbo 6500 mAh, dan performa stabil untuk pengguna harian.",
+      "highlights": [
+        "Mengusung desain bodi dan modul kamera mirip iPhone base model yang elegan.",
+        "Dibekali baterai jumbo 6500 mAh dengan dukungan pengisian cepat 90W.",
+        "Menggunakan memori internal berkecepatan tinggi berjenis UFS 3.1.",
+        "Layar AMOLED seluas 6.77 inci dengan refresh rate 120Hz yang mulus.",
+        "Ditenagai prosesor yang stabil untuk gaming kompetitif seperti Mobile Legends di 90 FPS."
+      ],
+      "pros": [
+        "Desain bodi tipis dan ergonomis dengan pilihan warna menarik.",
+        "Kapasitas penyimpanan lega serta kecepatan UFS 3.1 yang kencang di kelasnya.",
+        "Kelengkapan dalam kotak penjualan sangat lengkap termasuk charger 90W."
+      ],
+      "cons": [
+        "Kualitas suara speaker stereo kurang detail dan terlalu dominan di sektor treble.",
+        "Kemampuan tahan air hanya sebatas cipratan, belum bisa dibawa menyelam.",
+        "Lensa telefoto dihilangkan untuk memangkas harga dari versi reguler."
+      ],
+      "buyIf": "Anda mencari smartphone kelas menengah dengan baterai besar, penyimpanan kencang, dan desain mirip iPhone di kisaran harga 5 jutaan.",
+      "skipIf": "Anda mengutamakan kualitas kamera zoom kelas atas atau ketahanan air menyeluruh.",
+      "specs": {
+        "Layar": "AMOLED 6.77 inci, Full HD+, 120Hz",
+        "Chipset": "MediaTek Dimensity 7360",
+        "RAM": "8 GB / 12 GB",
+        "Storage": "256 GB / 512 GB UFS 3.1",
+        "Baterai": "6500 mAh dengan 90W FlashCharge",
+        "Kamera Utama": "50 MP + 8 MP Ultrawide",
+        "Kamera Depan": "Resolusi tajam dengan perekaman 4K",
+        "Sistem Operasi": "Funtouch OS"
       },
       "featured": false,
       "status": "publish"

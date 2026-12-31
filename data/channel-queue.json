@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2026-12-31T20:18:15.388Z",
-  "lastResult": "published:huawei-watch-gt-6-pro",
+  "lastRunAt": "2026-12-31T21:17:39.091Z",
+  "lastResult": "published:vivo-v60-lite",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -93,7 +93,8 @@
     "2Hu9Cio8cv8",
     "TaKL90EgS2U",
     "h9nbpAPccuk",
-    "-kvrd8snKn8"
+    "-kvrd8snKn8",
+    "pgQ5EF-HAs8"
   ],
   "skipped": [
     {
@@ -1074,10 +1075,11 @@
     {
       "videoId": "pgQ5EF-HAs8",
       "title": "Rp4,999 JUTA pengen kayak iPhone - Unboxing vivo V60 Lite Indonesia!",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-10-03",
+      "publishedText": "",
       "durationSec": 1190,
-      "description": ""
+      "description": "Kapsul.\n\n00:00 vivo V60 Lite!\n00:33 Desain & isi kotak SMARTPHONE vivo\n03:03 Kok mirip...\n06:25 Anomali UFS 3.1 \n07:05 Spek display wajib bagus\n08:05 Untung bakal dapet OriginOS :)\n09:20 RebrandingTek 7360\n10:57 Tes gaming MLBB & Genshin\n13:45 Tes speaker\n14:55 Kamera 50MP (foto & video)\n17:57 LEBIHNYA APA???\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "RyLOuRsRv60",
@@ -14471,6 +14473,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2026-12-31T21:17:39.091Z",
+      "trigger": "cron",
+      "runId": "53039743304",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "vivo-v60-lite",
+          "productName": "vivo V60 Lite",
+          "videoId": "pgQ5EF-HAs8",
+          "videoDate": "2025-10-03",
+          "category": "midrange",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2026-12-31T20:18:15.388Z",
       "trigger": "cron",
