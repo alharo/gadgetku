@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2026-12-31T05:18:09.420Z",
-  "lastResult": "published:samsung-galaxy-z-trifold",
+  "lastRunAt": "2026-12-31T06:17:38.603Z",
+  "lastResult": "published:oppo-a6x",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -78,7 +78,8 @@
     "IQWpPVJIHS0",
     "hfMWzxCU3ps",
     "DywRctHnxVs",
-    "snB4jbtscxU"
+    "snB4jbtscxU",
+    "3KBJtbEAdzs"
   ],
   "skipped": [
     {
@@ -913,10 +914,11 @@
     {
       "videoId": "3KBJtbEAdzs",
       "title": "Rp1.599 Juta! Ketika OPPO NIAT bikin HP murah...",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-12-18",
+      "publishedText": "",
       "durationSec": 661,
-      "description": ""
+      "description": "Semoga HP 1 jutaan ga punah.\n\n00:00 OPPO paling murah\n00:50 Rasanya agak beda...\n01:30 Desain unyu2\n02:52 Layar nikmat buat diliat\n03:53 yang penting ga nyangkut ga ngelag\n04:40 Tumben si OPPO...\n05:40 Baterai 6.500mAh!\n06:29 Kamera 1 jutaan\n08:54 OPPO terasa berusaha\n09:46 CATETAN BESAR\n\nDetil soal OPPO A6x: https://www.oppo.com/id/smartphones/s...\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "rkLpVyRGCPw",
@@ -14438,6 +14440,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2026-12-31T06:17:38.603Z",
+      "trigger": "cron",
+      "runId": "52914632068",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "oppo-a6x",
+          "productName": "OPPO A6x",
+          "videoId": "3KBJtbEAdzs",
+          "videoDate": "2025-12-18",
+          "category": "budget",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2026-12-31T05:18:09.420Z",
       "trigger": "cron",
