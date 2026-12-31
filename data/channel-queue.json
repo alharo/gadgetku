@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2026-12-31T00:17:43.715Z",
-  "lastResult": "published:nokia-lumia-1020",
+  "lastRunAt": "2026-12-31T01:18:02.154Z",
+  "lastResult": "published:nubia-red-magic-11-pro",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -73,7 +73,8 @@
     "PcHA1r-KXgk",
     "nrjGNEZoPxI",
     "OHGnsJYi4tQ",
-    "7oCTHaQCZqg"
+    "7oCTHaQCZqg",
+    "snHiufeOibA"
   ],
   "skipped": [
     {
@@ -849,10 +850,11 @@
     {
       "videoId": "snHiufeOibA",
       "title": "Balap Android TERKENCANG vs iPhone 17 Pro! Siapa yang lebih ngebut?",
-      "publishedAt": "2026-02-03",
-      "publishedText": "11 bulan yang lalu",
+      "publishedAt": "2026-01-14",
+      "publishedText": "",
       "durationSec": 1725,
-      "description": ""
+      "description": "Hasilnya wow...\n\n00:00 DRAG RACE Android vs iPhone!\n01:28 Daftar tes\n02:03 Disclaimer\n02:35 Tes angka2 (Geekbench)\n06:35 Tes angka2 (3D Mark)\n09:45 Capcut timelapse (Sangat mengejutkan)\n13:45 Capcut AI Rendering (Wew)\n14:55 Aplikasi ringan~\n17:00 Startup GAME!\n21:00 Loncat2 map di game\n22:55 Tes speed internet (rata)\n24:55 Tes speed download file (jauh)\n26:50 Kesimpulan\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "IQWpPVJIHS0",
@@ -14422,6 +14424,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2026-12-31T01:18:02.154Z",
+      "trigger": "cron",
+      "runId": "52877364406",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "nubia-red-magic-11-pro",
+          "productName": "Nubia Red Magic 11 Pro",
+          "videoId": "snHiufeOibA",
+          "videoDate": "2026-01-14",
+          "category": "flagship",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2026-12-31T00:17:43.715Z",
       "trigger": "cron",

@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-31T00:17:47.435Z",
+  "lastSyncedAt": "2026-12-31T01:18:04.820Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 68,
+  "totalArticles": 69,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -3408,6 +3408,55 @@
         "Kamera Utama": "41 MP PureView dengan Xenon Flash",
         "Baterai": "2000 mAh",
         "OS": "Windows Phone"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "nubia-red-magic-11-pro",
+      "title": "Adu Kencang Nubia Red Magic 11 Pro vs iPhone 17 Pro",
+      "productName": "Nubia Red Magic 11 Pro",
+      "brand": "Nubia",
+      "category": "flagship",
+      "priceIdr": 19000000,
+      "priceLabel": "~Rp 19 jt",
+      "score": 8.5,
+      "verdictBadge": "Raja Gaming",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2026-01-14",
+      "youtubeUrl": "https://www.youtube.com/watch?v=snHiufeOibA",
+      "youtubeTitle": "Balap Android TERKENCANG vs iPhone 17 Pro! Siapa yang lebih ngebut?",
+      "image": "nubia-red-magic-11-pro.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Nubia Red Magic 11 Pro",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DNubia%2520Red%2520Magic%252011%2520Pro&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_nubiaredmagi",
+      "subId": "webapp_gadgetku_flagship_nubiaredmagi",
+      "tldr": "Nubia Red Magic 11 Pro adalah HP gaming bertenaga Snapdragon 8 Elite Gen 5 dengan sistem pendingin kipas angin yang sangat kencang untuk melibas game berat.",
+      "highlights": [
+        "Ditenagai prosesor Snapdragon 8 Elite Gen 5 dengan RAM 16 GB",
+        "Dilengkapi sistem pendingin aktif berupa kipas angin dan liquid cooling",
+        "Skor AnTuTu sangat tinggi menembus 4 juta plus-plus",
+        "Unggul telak dalam tes grafis Wildlife Extreme Stress Test",
+        "Fitur gaming lengkap termasuk shoulder trigger fisik yang responsif"
+      ],
+      "pros": [
+        "Performa mentah CPU multicore dan kestabilan grafis game sangat luar biasa",
+        "Sistem pendingin aktif membuat suhu bodi tetap terjaga dingin saat bermain",
+        "Pengalaman bermain game sangat optimal berkat fitur khusus dan layar luas"
+      ],
+      "cons": [
+        "Kemampuan render video dan kecepatan unduh kalah jauh dibanding iPhone",
+        "Kualitas kamera kurang istimewa untuk kisaran harga kelas atas",
+        "Bodi bongsor dan tidak ramah untuk penggunaan sehari-hari yang kasual"
+      ],
+      "buyIf": "Anda seorang gamer hardcore yang mementingkan kestabilan performa game berat dan fitur tombol trigger fisik.",
+      "skipIf": "Anda mencari ponsel serba bisa dengan kamera handal dan kecepatan render video optimal untuk kebutuhan harian.",
+      "specs": {
+        "Chipset": "Snapdragon 8 Elite Gen 5",
+        "RAM": "16 GB",
+        "Storage": "UFS 4.1 Pro",
+        "Cooling": "Kipas angin internal dan vapor chamber",
+        "OS": "Android"
       },
       "featured": false,
       "status": "publish"
