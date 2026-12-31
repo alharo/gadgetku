@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-31T21:17:41.183Z",
+  "lastSyncedAt": "2026-12-31T22:17:49.267Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 89,
+  "totalArticles": 90,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -4459,6 +4459,59 @@
         "Kamera Utama": "50 MP + 8 MP Ultrawide",
         "Kamera Depan": "Resolusi tajam dengan perekaman 4K",
         "Sistem Operasi": "Funtouch OS"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "xiaomi-15t-pro",
+      "title": "Review Xiaomi 15T Pro: Flagship Nyaman Harga Rasional",
+      "productName": "Xiaomi 15T Pro",
+      "brand": "Xiaomi",
+      "category": "flagship",
+      "priceIdr": 10000000,
+      "priceLabel": "~Rp 10 jt",
+      "score": 9.1,
+      "verdictBadge": "Best Deal Flagship",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-10-02",
+      "youtubeUrl": "https://www.youtube.com/watch?v=RyLOuRsRv60",
+      "youtubeTitle": "Flagship lain kerasa pelit... Review Xiaomi 15T Pro Indonesia!",
+      "image": "xiaomi-15t-pro.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Xiaomi 15T Pro",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DXiaomi%252015T%2520Pro&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_xiaomi15tpro",
+      "subId": "webapp_gadgetku_flagship_xiaomi15tpro",
+      "tldr": "Xiaomi 15T Pro menawarkan rasa flagship kencang dengan kamera Leica, storage jumbo 1TB yang sangat murah, dan OS bebas iklan seharga Rp10 jutaan.",
+      "highlights": [
+        "Ditenagai chipset MediaTek Dimensity 9400+ yang sangat bertenaga untuk gaming rata kanan.",
+        "Kamera utama sensor Light Fusion 900 dipadu lensa telefoto periskop 5x dengan racikan warna Leica.",
+        "Opsi peningkatan memori yang sangat murah, nambah Rp1 juta dapat langsung storage 1TB.",
+        "Antarmuka HyperOS yang mulus, responsif, dan bebas gangguan iklan.",
+        "Mendukung pengisian daya cepat 90W dan fitur pendukung lengkap termasuk eSIM serta wireless charging 50W."
+      ],
+      "pros": [
+        "Performa mesin kelas atas dengan skor Antutu tinggi dan pendinginan terjaga.",
+        "Kualitas kamera telefoto dan utama sangat tajam di berbagai kondisi pencahayaan.",
+        "Value for money luar biasa khususnya untuk varian kapasitas memori besar."
+      ],
+      "cons": [
+        "Kualitas kamera ultrawide terasa jomplang dibandingkan kamera utama dan telefoto.",
+        "Port USB Type-C masih menggunakan standar 2.0 yang lambat dalam transfer data.",
+        "Layar belum menggunakan teknologi LTPO dan refresh rate aplikasi pihak ketiga sering dibatasi."
+      ],
+      "buyIf": "Anda mencari performa flagship dan kamera Leica berkualitas tinggi dengan kapasitas penyimpanan data yang sangat besar namun dengan harga yang jauh lebih rasional.",
+      "skipIf": "Anda sangat memprioritaskan kualitas kamera ultrawide yang konsisten, transfer data cepat via USB 3.1, atau layar hemat daya LTPO tingkat lanjut.",
+      "specs": {
+        "display": "AMOLED 6.83 inci, 1.5K, 144Hz",
+        "chipset": "MediaTek Dimensity 9400+",
+        "ram": "12 GB LPDDR5X",
+        "storage": "512 GB / 1 TB UFS 4.1",
+        "rear_camera": "50 MP utama OIS + 50 MP telefoto periskop + 12 MP ultrawide",
+        "front_camera": "32 MP",
+        "battery": "5500 mAh",
+        "charging": "90W wired, 50W wireless",
+        "os": "HyperOS"
       },
       "featured": false,
       "status": "publish"

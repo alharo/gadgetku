@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2026-12-31T21:17:39.091Z",
-  "lastResult": "published:vivo-v60-lite",
+  "lastRunAt": "2026-12-31T22:17:46.606Z",
+  "lastResult": "published:xiaomi-15t-pro",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -94,7 +94,8 @@
     "TaKL90EgS2U",
     "h9nbpAPccuk",
     "-kvrd8snKn8",
-    "pgQ5EF-HAs8"
+    "pgQ5EF-HAs8",
+    "RyLOuRsRv60"
   ],
   "skipped": [
     {
@@ -1084,10 +1085,11 @@
     {
       "videoId": "RyLOuRsRv60",
       "title": "Flagship lain kerasa pelit... Review Xiaomi 15T Pro Indonesia!",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-10-02",
+      "publishedText": "",
       "durationSec": 971,
-      "description": ""
+      "description": "Sungguh Terlalu.\n\n00:00 Xiaomi Terkenal!\n00:45 Harganya aneh sih\n02:05 Desainnya lebih mulus\n03:42 Fitur HAMPIR ala the real flagship\n04:50 Standar display udah tinggi, tapi...\n05:45 Suka sama HyperOS. NO Iklan!\n06:49 Chip flagship + tes gaming\n08:42 Baterai gede tapi ga gede\n09:30 Kamera LEICA nih\n11:52 Sampel video\n14:05 Mending...\n15:09 Lebih murah dari Pro\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "Lds3RHKrSiE",
@@ -14473,6 +14475,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2026-12-31T22:17:46.606Z",
+      "trigger": "cron",
+      "runId": "53047198414",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "xiaomi-15t-pro",
+          "productName": "Xiaomi 15T Pro",
+          "videoId": "RyLOuRsRv60",
+          "videoDate": "2025-10-02",
+          "category": "flagship",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2026-12-31T21:17:39.091Z",
       "trigger": "cron",
