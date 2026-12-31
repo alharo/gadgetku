@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2026-12-31T22:17:46.606Z",
-  "lastResult": "published:xiaomi-15t-pro",
+  "lastRunAt": "2026-12-31T23:17:33.525Z",
+  "lastResult": "published:itel-super-26-ultra",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -95,7 +95,8 @@
     "h9nbpAPccuk",
     "-kvrd8snKn8",
     "pgQ5EF-HAs8",
-    "RyLOuRsRv60"
+    "RyLOuRsRv60",
+    "Lds3RHKrSiE"
   ],
   "skipped": [
     {
@@ -1094,10 +1095,11 @@
     {
       "videoId": "Lds3RHKrSiE",
       "title": "APAAN SIH INI!? Unboxing Itel Super 26 ULTRA Indonesia.",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-09-24",
+      "publishedText": "",
       "durationSec": 1476,
-      "description": ""
+      "description": "Makin kesini, makin kesana.\n\nLink pembelian: \n128GB: https://bit.ly/ITELS26ultraTOKPED128GB\n256GB: https://bit.ly/ITELS26ultraTOKPED128GB \n\n00:00 SUPERRRRR\n00:40 Harga\n01:02 Desain kotak yang sangar\n02:45 Spek detilnya\n03:20 Isi kotak + Aksesoris cakep\n04:40 Bonus lagi\n06:25 Desain HP mirip…\n08:30 Langsung tes Aksesoris!\n12:30 Display CAKEP. Tapi…\n15:10 OS Android 15 + AI\n16:10 Speaker\n17:12 AnTuTu Unisoc\n18:15 Tes MLBB & Genshin\n20:08 Tes kamera 50MP\n21:32 Tes video\n22:42 Kesimpulan Itel Super 26 Ultra\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "9-poYwCZxDQ",
@@ -14475,6 +14477,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2026-12-31T23:17:33.525Z",
+      "trigger": "cron",
+      "runId": "53054235196",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "itel-super-26-ultra",
+          "productName": "Itel Super 26 Ultra",
+          "videoId": "Lds3RHKrSiE",
+          "videoDate": "2025-09-24",
+          "category": "budget",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2026-12-31T22:17:46.606Z",
       "trigger": "cron",
