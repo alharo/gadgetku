@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-01T08:17:37.558Z",
+  "lastSyncedAt": "2027-01-01T09:18:00.943Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 100,
+  "totalArticles": 101,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -5016,6 +5016,57 @@
         "Kamera Belakang": "50 MP AI dual camera",
         "Baterai": "6000 mAh, 33W fast charging",
         "Fitur": "NFC, IP64, jack audio 3.5mm"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "infinix-hot-60-pro-plus",
+      "title": "Infinix Hot 60 Pro Plus Review: HP 2 Jutaan Paling Tipis",
+      "productName": "Infinix Hot 60 Pro Plus",
+      "brand": "Infinix",
+      "category": "budget",
+      "priceIdr": 2500000,
+      "priceLabel": "~Rp 2,5 jt",
+      "score": 8.8,
+      "verdictBadge": "Sangat Worth It",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-08-20",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Ej1IhscYYMo",
+      "youtubeTitle": "HP 2 Jutaan pemegang REKOR DUNIA - Infinix HOT 60 Pro+",
+      "image": "infinix-hot-60-pro-plus.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Infinix Hot 60 Pro Plus",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DInfinix%2520Hot%252060%2520Pro%2520Plus&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_infinixhot60",
+      "subId": "webapp_gadgetku_budget_infinixhot60",
+      "tldr": "Infinix Hot 60 Pro Plus adalah HP 2 jutaan tertipis dengan layar lengkung AMOLED dan baterai besar tanpa kompromi performa.",
+      "highlights": [
+        "Memegang rekor desain bodi sangat tipis hanya sekitar 5,95 mm dengan layar lengkung.",
+        "Menggunakan chipset handal di kelas harga 2 jutaan dengan RAM 8GB dan memori 256GB.",
+        "Kapasitas baterai besar 5160 mAh meski bodi sangat tipis dan ringan.",
+        "Kamera utama 50 megapiksel menggunakan sensor Sony IMX882 yang tajam.",
+        "Kelengkapan kotak penjualan sangat melimpah termasuk casing khusus dan tempered glass."
+      ],
+      "pros": [
+        "Desain bodi sangat tipis, ringan, dan elegan ala HP flagship mahal.",
+        "Layar AMOLED 144Hz yang cerah, jernih, dan nyaman dipandang.",
+        "Kualitas kamera utama sangat baik dengan dynamic range luas di kelasnya."
+      ],
+      "cons": [
+        "Tidak dilengkapi dengan port jack audio 3.5mm.",
+        "Performa gaming berat seperti Genshin Impact masih terbatas pada setelan rendah."
+      ],
+      "buyIf": "Anda mencari HP 2 jutaan dengan desain bodi paling tipis dan layar lengkung tanpa mengorbankan kapasitas baterai.",
+      "skipIf": "Anda membutuhkan headphone jack atau performa gaming kelas berat rata kanan.",
+      "specs": {
+        "Layar": "AMOLED 6.78 inci, 144Hz, Gorilla Glass 7i",
+        "Chipset": "MediaTek Helio G200",
+        "RAM": "8GB + 8GB Extended",
+        "Memori Internal": "256GB",
+        "Kamera Belakang": "50 MP (Sony IMX882)",
+        "Kamera Depan": "Resolusi tinggi dengan perekaman hingga 2K",
+        "Baterai": "5160 mAh dengan pengisian 45W",
+        "Sistem Operasi": "XOS berbasis Android"
       },
       "featured": false,
       "status": "publish"

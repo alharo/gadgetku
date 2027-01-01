@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-01T08:17:34.274Z",
-  "lastResult": "published:redmi-15c",
+  "lastRunAt": "2027-01-01T09:17:57.668Z",
+  "lastResult": "published:infinix-hot-60-pro-plus",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -105,7 +105,8 @@
     "Dbo10k7alLw",
     "qE0FA_piUKw",
     "pDMw_q95djg",
-    "_YvSArB1GhQ"
+    "_YvSArB1GhQ",
+    "Ej1IhscYYMo"
   ],
   "skipped": [
     {
@@ -1194,10 +1195,11 @@
     {
       "videoId": "Ej1IhscYYMo",
       "title": "HP 2 Jutaan pemegang REKOR DUNIA - Infinix HOT 60 Pro+",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-08-20",
+      "publishedText": "",
       "durationSec": 1508,
-      "description": ""
+      "description": "Bagus ini.\n\n00:00 Infinix mendingin Samsung...\n01:15 Desain tipis kotak tebal\n03:55 Isi kotak lengkap\n06:00 Desainnya Muantab\n07:40 Spek tetep bagus lho\n09:05 Lubang2 colokan\n11:00 Layar cantik!\n12:30 Udah 12 menit masih terkagum2\n14:10 Software cakep\n15:45 Speaker\n16:45 Tes benchmark + gaming MLBB & Genshin\n19:40 Kamera juga...\n22:45 Kesimpulan Infinix HOT 60 PRO+\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "qaL1rDK8GCM",
@@ -14495,6 +14497,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2027-01-01T09:17:57.668Z",
+      "trigger": "cron",
+      "runId": "53118205439",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "infinix-hot-60-pro-plus",
+          "productName": "Infinix Hot 60 Pro Plus",
+          "videoId": "Ej1IhscYYMo",
+          "videoDate": "2025-08-20",
+          "category": "budget",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2027-01-01T08:17:34.274Z",
       "trigger": "cron",
