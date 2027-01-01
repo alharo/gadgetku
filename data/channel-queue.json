@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-01T01:17:41.078Z",
-  "lastResult": "published:redmi-15",
+  "lastRunAt": "2027-01-01T02:17:47.414Z",
+  "lastResult": "published:samsung-galaxy-s25-fe",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -98,7 +98,8 @@
     "RyLOuRsRv60",
     "Lds3RHKrSiE",
     "9-poYwCZxDQ",
-    "38b2xYA5D0s"
+    "38b2xYA5D0s",
+    "NCGLHTjkKdI"
   ],
   "skipped": [
     {
@@ -1124,10 +1125,11 @@
     {
       "videoId": "NCGLHTjkKdI",
       "title": "\"Flagship Ekonomis\" Samsung yang selalu populer - Galaxy S25 FE Indonesia!",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-09-12",
+      "publishedText": "",
       "durationSec": 575,
-      "description": ""
+      "description": "Biar sama sama enak.\n\nLink reservasi voucher: https://www.samsung.com/id/gift-card/...\n\n00:00 Flagship Ekonomis\n00:55 Desain mepet dikit lagi udah flagship\n01:24 Material kerad\n02:20 Fitur2 juga ala flagship\n03:05 Lubang mahal\n03:35 OS ngekor flagship\n04:02 Fitur underrated  + Sampel video selfie\n04:49 Alesan punya gelar \"FE\"\n05:40 Kamera yang tetep...\n07:08 Harga, promo & saran\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "NVXzM58nNes",
@@ -14481,6 +14483,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2027-01-01T02:17:47.414Z",
+      "trigger": "cron",
+      "runId": "53074717992",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "samsung-galaxy-s25-fe",
+          "productName": "Samsung Galaxy S25 FE",
+          "videoId": "NCGLHTjkKdI",
+          "videoDate": "2025-09-12",
+          "category": "flagship",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2027-01-01T01:17:41.078Z",
       "trigger": "cron",

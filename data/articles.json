@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-01T01:17:43.231Z",
+  "lastSyncedAt": "2027-01-01T02:17:50.736Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 93,
+  "totalArticles": 94,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -4664,6 +4664,56 @@
         "Baterai": "7000 mAh, 33W fast charging",
         "OS": "Android 15, HyperOS 2",
         "Fitur Lain": "NFC, IP64, Side-mounted fingerprint"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "samsung-galaxy-s25-fe",
+      "title": "Review Samsung Galaxy S25 FE: Flagship Nyaman & Pas",
+      "productName": "Samsung Galaxy S25 FE",
+      "brand": "Samsung",
+      "category": "flagship",
+      "priceIdr": 10000000,
+      "priceLabel": "~Rp 10 jt",
+      "score": 8.5,
+      "verdictBadge": "Flagship Alternatif Pas",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-09-12",
+      "youtubeUrl": "https://www.youtube.com/watch?v=NCGLHTjkKdI",
+      "youtubeTitle": "\"Flagship Ekonomis\" Samsung yang selalu populer - Galaxy S25 FE Indonesia!",
+      "image": "samsung-galaxy-s25-fe.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Samsung Galaxy S25 FE",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520S25%2520FE&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_samsunggalax",
+      "subId": "webapp_gadgetku_flagship_samsunggalax",
+      "tldr": "Samsung Galaxy S25 FE hadir sebagai jalan tengah bagi pencari HP flagship ekonomis dengan banderol mulai Rp10 juta dan dukungan software panjang.",
+      "highlights": [
+        "Layar Dynamic AMOLED 2X 6,7 inci dengan refresh rate 120Hz dan bezel tipis ala flagship",
+        "Desain lebih tipis dan ringan dari pendahulunya dengan bobot 190 gram",
+        "Ditenagai chipset Exynos 2400 yang bertenaga untuk kelasnya",
+        "Mendukung update software jangka panjang hingga 7 tahun ke depan",
+        "Kapasitas baterai naik menjadi 4.900 mAh dengan fast charging 45 watt"
+      ],
+      "pros": [
+        "Kualitas material bodi premium dengan kaca Gorilla Glass Victus Plus",
+        "Fitur AI dan One UI terbaru yang sangat lengkap",
+        "Dukungan IP68 dan port USB Type-C 3.1 yang kencang"
+      ],
+      "cons": [
+        "Pilihan RAM terbatas di 8 GB",
+        "Masih menggunakan chipset tahun lalu yaitu Exynos 2400"
+      ],
+      "buyIf": "Anda mendambakan pengalaman menggunakan HP flagship Samsung dengan harga yang lebih rasional dan layar lega.",
+      "skipIf": "Anda mencari performa paling mutakhir dari Snapdragon atau memiliki budget untuk langsung mengambil seri S plus.",
+      "specs": {
+        "Layar": "Dynamic AMOLED 2X 6.7 inci 120Hz",
+        "Chipset": "Exynos 2400",
+        "RAM": "8 GB",
+        "Memori Internal": "128 GB / 256 GB",
+        "Kamera Belakang": "50 MP + 12 MP ultrawide + 8 MP telephoto",
+        "Kamera Depan": "12 MP",
+        "Baterai": "4900 mAh dengan 45W fast charging"
       },
       "featured": false,
       "status": "publish"
