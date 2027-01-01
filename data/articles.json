@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-01T17:17:44.107Z",
+  "lastSyncedAt": "2027-01-01T18:17:43.982Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 109,
+  "totalArticles": 110,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -5478,6 +5478,56 @@
         "Kamera Belakang": "Ada",
         "Audio": "Quad speaker dengan Dolby Atmos",
         "Konektivitas": "Wi-Fi only"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "tecno-pova-7",
+      "title": "Review Tecno Pova 7 Indonesia: Monster Baterai 7000 mAh",
+      "productName": "Tecno Pova 7",
+      "brand": "Tecno",
+      "category": "budget",
+      "priceIdr": 2300000,
+      "priceLabel": "~Rp 2,3 jt",
+      "score": 8.5,
+      "verdictBadge": "Raja Baterai 2 Jutaan",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-06-29",
+      "youtubeUrl": "https://www.youtube.com/watch?v=rZUz_Db39jk",
+      "youtubeTitle": "BADAK 2,3 JUTA! Unboxing TECNO POVA 7 Indonesia!",
+      "image": "tecno-pova-7.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Tecno Pova 7",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DTecno%2520Pova%25207&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_tecnopova7",
+      "subId": "webapp_gadgetku_budget_tecnopova7",
+      "tldr": "Tecno Pova 7 sangat worth it di kisaran harga 2 jutaan untuk pencari baterai monster 7000 mAh dan gamer kasual yang mengutamakan daya tahan.",
+      "highlights": [
+        "Dibekali baterai raksasa berkapasitas 7000 mAh dengan fast charging 45 watt.",
+        "Menggunakan chipset MediaTek Helio G100 yang stabil untuk kebutuhan harian dan gaming.",
+        "Desain bodi belakang unik bernuansa futuristik dengan sentuhan ala Nothing Phone.",
+        "Fitur pendukung lengkap mencakup NFC, IR Blaster, gyro hardware, dan headphone jack.",
+        "Kualitas speaker stereo yang jernih serta nyaman untuk multimedia."
+      ],
+      "pros": [
+        "Daya tahan baterai sangat luar biasa awet seharian penuh bahkan lebih.",
+        "Kelengkapan fitur hardware sangat royal di kelas harga 2 jutaan.",
+        "Performa gaming stabil dengan suhu bodi yang adem."
+      ],
+      "cons": [
+        "Kualitas layar IPS masih kalah cemerlang dibanding panel AMOLED saudaranya.",
+        "Bobot cukup berat dan bodi terasa agak tebal akibat kapasitas baterai besar.",
+        "Kamera minim fitur ultrawide dan perekaman depan dibatasi saat EIS aktif."
+      ],
+      "buyIf": "Anda adalah gamer kasual atau pengguna aktif yang membutuhkan HP dengan baterai paling awet di kelas harga 2 jutaan.",
+      "skipIf": "Anda lebih mengutamakan kualitas layar AMOLED, bodi tipis ringan, dan kamera lengkap dengan lensa ultrawide.",
+      "specs": {
+        "Display": "IPS LCD 6.78 inci, Full HD+, 120Hz",
+        "Chipset": "MediaTek Helio G100",
+        "Battery": "7000 mAh, 45W Fast Charging",
+        "Camera": "108 MP kamera utama",
+        "OS": "HiOS berbasis Android",
+        "Connectivity": "NFC, IR Blaster, Jack Audio 3.5mm"
       },
       "featured": false,
       "status": "publish"
