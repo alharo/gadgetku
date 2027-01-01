@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-01T06:17:40.861Z",
-  "lastResult": "published:samsung-galaxy-a07-2025-09",
+  "lastRunAt": "2027-01-01T07:17:39.703Z",
+  "lastResult": "published:vivo-v60",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -103,7 +103,8 @@
     "NVXzM58nNes",
     "NhNpGUtcdf8",
     "Dbo10k7alLw",
-    "qE0FA_piUKw"
+    "qE0FA_piUKw",
+    "pDMw_q95djg"
   ],
   "skipped": [
     {
@@ -1174,10 +1175,11 @@
     {
       "videoId": "pDMw_q95djg",
       "title": "Level vivo V60 ini... beda dari yang udah udah.",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-08-28",
+      "publishedText": "",
       "durationSec": 758,
-      "description": ""
+      "description": "V70 setengah tahun lagi? Setahun lagi?\n\n00:00 Udah V60 aja...\n00:45 Upgrade gila di kamera telephoto\n02:20 Ada yang harus kompromi\n03:11 Sampel video selfie + belakang\n05:10 Indonesia 4 musim\n06:05 Snapdragon 7 Gen 4 PERTAMA NIH\n06:50 Tes gaming MLBB & Genshin\n07:30 Layar mbulet cakep\n08:10 Batere makin CHONKY\n09:57 Lubang lubang HP\n10:50 Kenapaaaaaa?\n11:18 Harga & kesimpulan\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "_YvSArB1GhQ",
@@ -14491,6 +14493,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2027-01-01T07:17:39.703Z",
+      "trigger": "cron",
+      "runId": "53105802506",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "vivo-v60",
+          "productName": "vivo V60",
+          "videoId": "pDMw_q95djg",
+          "videoDate": "2025-08-28",
+          "category": "midrange",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2027-01-01T06:17:40.861Z",
       "trigger": "cron",
