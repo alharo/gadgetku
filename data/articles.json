@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-01T13:17:49.736Z",
+  "lastSyncedAt": "2027-01-01T14:18:09.773Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 105,
+  "totalArticles": 106,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -5271,6 +5271,56 @@
         "Kamera Belakang": "108 MP utama",
         "Baterai": "5500 mAh, 33W fast charging",
         "Sistem Operasi": "HyperOS"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "honor-400",
+      "title": "Review Honor 400 Indonesia: HP Midrange Rasa Flagship",
+      "productName": "Honor 400",
+      "brand": "Honor",
+      "category": "midrange",
+      "priceIdr": 6999000,
+      "priceLabel": "~Rp 7 jt",
+      "score": 8.5,
+      "verdictBadge": "Midrange Paling Mewah",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-07-18",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Ld81UkSIDSI",
+      "youtubeTitle": "Alasan saya SUKA dengan brand HP satu ini...",
+      "image": "honor-400.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Honor 400",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fproduct%2F1454486136%2F40355799457&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_honor400",
+      "subId": "webapp_gadgetku_midrange_honor400",
+      "tldr": "Honor 400 hadir dengan harga Rp 6.999.000, membawa desain tipis, baterai 6000 mAh, storage 512GB, dan dukungan penuh Google.",
+      "highlights": [
+        "Desain tipis 7.3 mm dengan baterai jumbo 6000 mAh",
+        "Layar AMOLED 1.5K 120Hz yang sangat terang hingga 5000 nits",
+        "Storage besar 512GB di kelas harga Rp 6.999.000",
+        "Fitur AI lengkap termasuk eraser dan image to video",
+        "Kamera utama 200MP dengan hasil foto yang terang dan detail"
+      ],
+      "pros": [
+        "Kapasitas penyimpanan internal sangat luas 512GB",
+        "Baterai badak 6000 mAh dalam bodi yang tipis dan ringan",
+        "Layar AMOLED tajam dengan bezel tipis yang terasa premium"
+      ],
+      "cons": [
+        "Ketahanan air masih IP66, belum IP68",
+        "Performa gaming kalah bersaing dibanding HP fokus performa murni"
+      ],
+      "buyIf": "Anda mencari HP kelas menengah rasa flagship dengan penyimpanan sangat lega dan sudah support Google Services.",
+      "skipIf": "Anda mencari HP untuk kebutuhan gaming berat murni atau membutuhkan sertifikasi tahan air IP68.",
+      "specs": {
+        "Display": "AMOLED 6.55 inci, 1.5K, 120Hz",
+        "Processor": "Snapdragon 7 Gen 3",
+        "Battery": "6000 mAh",
+        "Charging": "66W",
+        "Rear Camera": "200 MP utama + 12 MP ultrawide",
+        "Front Camera": "50 MP",
+        "OS": "Magic OS dengan Google Mobile Services"
       },
       "featured": false,
       "status": "publish"

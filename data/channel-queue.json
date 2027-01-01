@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-01T13:17:47.583Z",
-  "lastResult": "published:redmi-note-14",
+  "lastRunAt": "2027-01-01T14:18:06.569Z",
+  "lastResult": "published:honor-400",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -110,7 +110,8 @@
     "qaL1rDK8GCM",
     "VyzXroXtCFQ",
     "-32e0O9wkIE",
-    "Oprz0GCdtrc"
+    "Oprz0GCdtrc",
+    "Ld81UkSIDSI"
   ],
   "skipped": [
     {
@@ -196,6 +197,12 @@
       "title": "Jenis TV yang MUDAH SAYA REKOMENDASIKAN - TCL QD-Mini LED C6K",
       "reason": "no_gadget_review_signal",
       "at": "2027-01-01T11:17:30.153Z"
+    },
+    {
+      "videoId": "ZMVP9OZp4V4",
+      "title": "Maaf, Motorola emang BEDA 🙏🏻",
+      "reason": "non_review_title",
+      "at": "2027-01-01T14:17:36.909Z"
     }
   ],
   "videos": [
@@ -1266,10 +1273,11 @@
     {
       "videoId": "Ld81UkSIDSI",
       "title": "Alasan saya SUKA dengan brand HP satu ini...",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-07-18",
+      "publishedText": "",
       "durationSec": 699,
-      "description": ""
+      "description": "Power of perangkat lunak di HONOR 400.\n\n00:00 Saya suka HUAWEI\n00:43 Serupa tapi tak sama\n01:30 Inovasi HONOR nih\n02:30 Honor 400!\n03:30 Display cantik & terang\n04:00 Software & AI NIAT\n05:50 Tes Gaming + storage 512GB\n07:07 Baterai 6,000 mAh!\n07:30 Kamera 200MP\n10:00 Kesimpulan & Harapan buat HONOR 400\n\nWebsite: https://www.honor.com/id/phones/honor...\nShopee: https://s.shopee.co.id/4flK7yeosJ\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "7zuS5VfyA74",
@@ -14512,6 +14520,34 @@
   ],
   "runLogs": [
     {
+      "at": "2027-01-01T14:18:06.569Z",
+      "trigger": "cron",
+      "runId": "53150583854",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 1,
+      "articles": [
+        {
+          "slug": "honor-400",
+          "productName": "Honor 400",
+          "videoId": "Ld81UkSIDSI",
+          "videoDate": "2025-07-18",
+          "category": "midrange",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "video_shopee"
+        }
+      ],
+      "skipped": [
+        {
+          "videoId": "ZMVP9OZp4V4",
+          "title": "Maaf, Motorola emang BEDA 🙏🏻",
+          "reason": "non_review_title"
+        }
+      ],
+      "message": "1 artikel diposting, 1 dilewati"
+    },
+    {
       "at": "2027-01-01T13:17:47.583Z",
       "trigger": "cron",
       "runId": "53143875164",
@@ -15599,28 +15635,6 @@
           "productName": "iQOO 15R",
           "videoId": "9IT-uLBokHE",
           "videoDate": "2026-02-27",
-          "category": "flagship",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        }
-      ],
-      "skipped": [],
-      "message": "1 artikel diposting"
-    },
-    {
-      "at": "2026-12-30T12:17:43.323Z",
-      "trigger": "workflow_dispatch",
-      "runId": "52748212888",
-      "batchTarget": 1,
-      "status": "published",
-      "publishedCount": 1,
-      "skippedCount": 0,
-      "articles": [
-        {
-          "slug": "asus-rog-flow-z13-kjp",
-          "productName": "ASUS ROG Flow Z13 KJP",
-          "videoId": "wkFACDYhTio",
-          "videoDate": "2026-03-03",
           "category": "flagship",
           "aiModel": "gemini-3.5-flash-lite",
           "affiliateSource": "shopee_search"
