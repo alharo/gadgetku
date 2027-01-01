@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-01T22:17:33.097Z",
-  "lastResult": "published:redmi-a5",
+  "lastRunAt": "2027-01-01T23:17:41.918Z",
+  "lastResult": "published:nintendo-switch-2",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -119,7 +119,8 @@
     "LYXkqlbRJZo",
     "5E4qGaWX0LU",
     "iqjjSkO3cbU",
-    "RkfmqthLzNo"
+    "RkfmqthLzNo",
+    "B07XihrV7-g"
   ],
   "skipped": [
     {
@@ -1390,10 +1391,11 @@
     {
       "videoId": "B07XihrV7-g",
       "title": "Cara bikin cowok tersenyum 😊 - Unboxing & Gaming di Nintendo Switch 2!",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-06-13",
+      "publishedText": "",
       "durationSec": 1752,
-      "description": ""
+      "description": "Berasa bocil lagi\n\nTempat saya beli:\nhttps://tk.tokopedia.com/ZSk9L2xPA/\n\n00:00 NINTENDO SWITCH 2!!!\n01:12 Liat2 desain kotak\n03:15 Isi box\n08:45 Mesin utamanya dong!\n11:45 Joy-con 2\n14:30 Komen soal desain gelap\n15:30 Ekbal pun heran\n16:10 Sedikit ngoceh soal Nintendo Switch 2\n17:35 Asiknya main Nintendo\n20:40 Spek Switch 2\n21:30 Buat yang suka kasih bocil main\n22:56 Controller jadi Mouse\n24:15 Tes Mario Kart World\n26:30 Docking colok TV\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "D99PyzCGkNI",
@@ -14548,6 +14550,28 @@
   ],
   "runLogs": [
     {
+      "at": "2027-01-01T23:17:41.918Z",
+      "trigger": "cron",
+      "runId": "53215075703",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "nintendo-switch-2",
+          "productName": "Nintendo Switch 2",
+          "videoId": "B07XihrV7-g",
+          "videoDate": "2025-06-13",
+          "category": "flagship",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
+    {
       "at": "2027-01-01T22:17:33.097Z",
       "trigger": "cron",
       "runId": "53208106017",
@@ -15654,28 +15678,6 @@
           "videoId": "nrjGNEZoPxI",
           "videoDate": "2026-01-24",
           "category": "midrange",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        }
-      ],
-      "skipped": [],
-      "message": "1 artikel diposting"
-    },
-    {
-      "at": "2026-12-30T21:18:03.122Z",
-      "trigger": "cron",
-      "runId": "52841781091",
-      "batchTarget": 1,
-      "status": "published",
-      "publishedCount": 1,
-      "skippedCount": 0,
-      "articles": [
-        {
-          "slug": "redmi-note-15-4g",
-          "productName": "Redmi Note 15 4G",
-          "videoId": "PcHA1r-KXgk",
-          "videoDate": "2026-01-27",
-          "category": "budget",
           "aiModel": "gemini-3.5-flash-lite",
           "affiliateSource": "shopee_search"
         }

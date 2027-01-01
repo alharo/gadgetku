@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-01T22:17:36.415Z",
+  "lastSyncedAt": "2027-01-01T23:17:46.271Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 114,
+  "totalArticles": 115,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -5736,6 +5736,55 @@
         "Kamera Belakang": "32 MP",
         "Baterai": "5200 mAh",
         "Pengisian Daya": "15 Watt"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "nintendo-switch-2",
+      "title": "Unboxing Nintendo Switch 2: Konsol Hybrid Mewah Performa 4K",
+      "productName": "Nintendo Switch 2",
+      "brand": "Nintendo",
+      "category": "flagship",
+      "priceIdr": 7200000,
+      "priceLabel": "~Rp 7,2 jt",
+      "score": 9,
+      "verdictBadge": "Sangat Worth It",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-06-13",
+      "youtubeUrl": "https://www.youtube.com/watch?v=B07XihrV7-g",
+      "youtubeTitle": "Cara bikin cowok tersenyum 😊 - Unboxing & Gaming di Nintendo Switch 2!",
+      "image": "nintendo-switch-2.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Nintendo Switch 2",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DNintendo%2520Switch%25202&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_nintendoswit",
+      "subId": "webapp_gadgetku_flagship_nintendoswit",
+      "tldr": "Nintendo Switch 2 hadir dengan layar 7.9 inci lebih tajam, performa jauh lebih kencang, dan dukungan mode 4K via docking baru. Sangat layak dibeli penggemar game konsol.",
+      "highlights": [
+        "Layar lebih besar 7.9 inci dengan resolusi Full HD yang jauh lebih tajam.",
+        "Performa dapur pacu meningkat drastis berbanding generasi pertama.",
+        "Docking baru dilengkapi sistem pendingin aktif dan port Ethernet RJ45.",
+        "Joy-Con baru dengan fungsi tambahan unik seperti mode mouse optik.",
+        "Kompatibel untuk memainkan game lama dari Nintendo Switch generasi pertama."
+      ],
+      "pros": [
+        "Peningkatan performa signifikan berkat prosesor delapancore dan RAM 12 GB.",
+        "Dukungan mode TV hingga resolusi 4K dengan refresh rate tinggi.",
+        "Kualitas speaker bawaan terasa lebih mantap dan jernih."
+      ],
+      "cons": [
+        "Harga konsol dan game baru mengalami kenaikan yang cukup drastis.",
+        "Layar masih menggunakan panel IPS, belum mengusung teknologi OLED."
+      ],
+      "buyIf": "Kamu adalah penggemar setia game eksklusif Nintendo dan mencari upgrade performa total dari konsol generasi pertama.",
+      "skipIf": "Kamu keberatan dengan harga konsol dan game fisiknya yang semakin mahal serta mengharapkan panel layar OLED.",
+      "specs": {
+        "Layar": "7.9 inci Full HD",
+        "Penyimpanan Internal": "256 GB",
+        "RAM": "12 GB",
+        "Slot Memori": "MicroSD Express NVMe",
+        "Konektivitas": "HDMI 2.1, Port RJ45 LAN, Wi-Fi",
+        "Fitur Tambahan": "Docking aktif dengan cooling system, Joy-Con mouse control"
       },
       "featured": false,
       "status": "publish"
