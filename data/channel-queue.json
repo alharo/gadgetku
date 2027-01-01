@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-01T09:17:57.668Z",
-  "lastResult": "published:infinix-hot-60-pro-plus",
+  "lastRunAt": "2027-01-01T10:17:52.164Z",
+  "lastResult": "published:samsung-galaxy-z-fold-7",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -106,7 +106,8 @@
     "qE0FA_piUKw",
     "pDMw_q95djg",
     "_YvSArB1GhQ",
-    "Ej1IhscYYMo"
+    "Ej1IhscYYMo",
+    "qaL1rDK8GCM"
   ],
   "skipped": [
     {
@@ -1204,10 +1205,11 @@
     {
       "videoId": "qaL1rDK8GCM",
       "title": "Saya pindah ke HP Samsung.",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-08-14",
+      "publishedText": "",
       "durationSec": 858,
-      "description": ""
+      "description": "HP 35 juta tetep ga sempurna.\n\n00:00 Daily driver baru!\n01:00 Making mahal = makin rewel\n01:45 Enaknya brand terkenal\n02:20 Terbiasa dimanjain mantan\n03:10 Alasan utama saya pindah ke Fold7\n04:10 Layar TERBAIK\n05:15 Kelemahan2 Z Fold7\n07:00 Mesin yang ngalahin Fold lain\n08:30 Baterai “lumayan”\n09:10 Software KILLER\n11:08 Kamera juga PUAS\n12:42 Sampel video\n13:35 Kesimpulan tetap SUKA \n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "PeAPzXJgyxA",
@@ -14498,6 +14500,28 @@
   ],
   "runLogs": [
     {
+      "at": "2027-01-01T10:17:52.164Z",
+      "trigger": "cron",
+      "runId": "53124509021",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "samsung-galaxy-z-fold-7",
+          "productName": "Samsung Galaxy Z Fold 7",
+          "videoId": "qaL1rDK8GCM",
+          "videoDate": "2025-08-14",
+          "category": "lipat-unik",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
+    {
       "at": "2027-01-01T09:17:57.668Z",
       "trigger": "cron",
       "runId": "53118205439",
@@ -15633,28 +15657,6 @@
           "productName": "Samsung Galaxy A57 5G",
           "videoId": "ZGbp60qeIUM",
           "videoDate": "2026-04-09",
-          "category": "midrange",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        }
-      ],
-      "skipped": [],
-      "message": "1 artikel diposting"
-    },
-    {
-      "at": "2026-12-30T07:18:56.475Z",
-      "trigger": "workflow_dispatch",
-      "runId": "52701740170",
-      "batchTarget": 1,
-      "status": "published",
-      "publishedCount": 1,
-      "skippedCount": 0,
-      "articles": [
-        {
-          "slug": "samsung-galaxy-a37-5g",
-          "productName": "Samsung Galaxy A37 5G",
-          "videoId": "B3KiJVw6TI0",
-          "videoDate": "2026-04-14",
           "category": "midrange",
           "aiModel": "gemini-3.5-flash-lite",
           "affiliateSource": "shopee_search"

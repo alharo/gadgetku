@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-01T09:18:00.943Z",
+  "lastSyncedAt": "2027-01-01T10:17:54.808Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 101,
+  "totalArticles": 102,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -5067,6 +5067,56 @@
         "Kamera Depan": "Resolusi tinggi dengan perekaman hingga 2K",
         "Baterai": "5160 mAh dengan pengisian 45W",
         "Sistem Operasi": "XOS berbasis Android"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "samsung-galaxy-z-fold-7",
+      "title": "Samsung Galaxy Z Fold 7: HP Lipat Tipis Rp35 Juta",
+      "productName": "Samsung Galaxy Z Fold 7",
+      "brand": "Samsung",
+      "category": "lipat-unik",
+      "priceIdr": 35000000,
+      "priceLabel": "~Rp 35 jt",
+      "score": 8.8,
+      "verdictBadge": "Sangat Memuaskan",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-08-14",
+      "youtubeUrl": "https://www.youtube.com/watch?v=qaL1rDK8GCM",
+      "youtubeTitle": "Saya pindah ke HP Samsung.",
+      "image": "samsung-galaxy-z-fold-7.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Samsung Galaxy Z Fold 7",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520Z%2520Fold%25207&affiliate_id=11366240034&sub_id=webapp_gadgetku_lipatunik_samsunggalax",
+      "subId": "webapp_gadgetku_lipatunik_samsunggalax",
+      "tldr": "Samsung Galaxy Z Fold 7 dibanderol Rp35 juta dengan desain tipis dan ringan yang sangat nyaman. Cocok bagi pengguna yang mencari foldable mewah dan bertenaga.",
+      "highlights": [
+        "Desain bodi sangat tipis dan ringan dengan bobot 215 gram",
+        "Ditenagai chipset Snapdragon 8 Elite full spec tanpa kompromi",
+        "Cover screen 6.5 inci berasio 21:9 yang sangat nyaman dipakai seperti HP biasa",
+        "Dukungan software matang berstandar global dengan update hingga 7 tahun",
+        "Kualitas perekaman video sangat baik dengan fitur AI penambah kejelasan suara"
+      ],
+      "pros": [
+        "Bentuk fisik sangat ergonomis, tipis, dan kokoh layaknya HP batangan biasa",
+        "Performa mesin kelas atas yang buas dan stabil untuk berbagai kebutuhan multitasking",
+        "Ekosistem aksesoris dan layanan purna jual Samsung sangat mudah diakses"
+      ],
+      "cons": [
+        "Paket penjualan tidak menyertakan charger, casing, maupun screen protector",
+        "Kapasitas baterai 4400 mAh dan kecepatan pengisian daya masih tertinggal dari kompetitor",
+        "Kamera telefoto masih kalah saing dibanding beberapa merek lipat asal Tiongkok"
+      ],
+      "buyIf": "Anda mencari HP lipat premium dengan bodi tertipis, performa prosesor paling ngebut, dan ekosistem software terbaik.",
+      "skipIf": "Anda mempermasalahkan absennya charger dalam paket penjualan serta menginginkan daya tahan baterai dan kamera zoom tingkat dewa.",
+      "specs": {
+        "Layar Utama": "8 inci Foldable Dynamic AMOLED",
+        "Layar Cover": "6.5 inci 21:9",
+        "Chipset": "Qualcomm Snapdragon 8 Elite",
+        "Baterai": "4400 mAh dengan pengisian 25W",
+        "Kamera Utama": "200 Megapixel",
+        "Sistem Operasi": "One UI berbasis Android"
       },
       "featured": false,
       "status": "publish"
