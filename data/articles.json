@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-01T07:17:41.796Z",
+  "lastSyncedAt": "2027-01-01T08:17:37.558Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 99,
+  "totalArticles": 100,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -4966,6 +4966,56 @@
         "Charging": "90W FlashCharge",
         "Main Camera": "50 MP + 8 MP + 50 MP Periskop Telefoto",
         "OS": "Funtouch OS"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "redmi-15c",
+      "title": "Review Redmi 15C Indonesia: HP Sejutaan Baterai Jumbo",
+      "productName": "Redmi 15C",
+      "brand": "Xiaomi",
+      "category": "budget",
+      "priceIdr": 1599000,
+      "priceLabel": "~Rp 1,6 jt",
+      "score": 7.5,
+      "verdictBadge": "Value Sejutaan",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-08-23",
+      "youtubeUrl": "https://www.youtube.com/watch?v=_YvSArB1GhQ",
+      "youtubeTitle": "1.5 JUTAAN! Unboxing Redmi 15C Indonesia",
+      "image": "redmi-15c.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Redmi 15C",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DRedmi%252015C&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_redmi15c",
+      "subId": "webapp_gadgetku_budget_redmi15c",
+      "tldr": "Redmi 15C hadir di harga 1,5 jutaan dengan baterai 6000 mAh dan layar luas, cocok untuk pengguna kasual yang mencari daya tahan ekstra.",
+      "highlights": [
+        "Kapasitas baterai besar 6000 mAh dengan dukungan fast charging 33 watt",
+        "Layar IPS LCD seluas 6,9 inci dengan refresh rate hingga 120 Hz",
+        "Ditenagai prosesor MediaTek Helio G81 dan RAM hingga 8GB",
+        "Telah mengantongi sertifikasi tahan cipratan air IP64",
+        "Dilengkapi fitur NFC yang sangat membantu kebutuhan transaksi harian"
+      ],
+      "pros": [
+        "Daya tahan baterai sangat awet untuk penggunaan seharian penuh",
+        "Sudahmendukung fitur NFC dan port jack audio 3.5mm",
+        "Kelengkapan dalam kotak penjualan tergolong lengkap termasuk charger dan casing"
+      ],
+      "cons": [
+        "Performa chipset terasa lambat untuk multitasking berat atau gaming kompetitif",
+        "Perekaman video kamera utama masih terbatas di resolusi 1080p 30fps"
+      ],
+      "buyIf": "Anda memiliki budget pas-pasan dan membutuhkan smartphone dengan layar besar serta baterai tahan lama untuk aktivitas harian.",
+      "skipIf": "Anda mencari HP untuk bermain game berat atau membutuhkan performa sistem yang sangat responsif.",
+      "specs": {
+        "Layar": "IPS LCD 6.9 inci, HD+, refresh rate hingga 120Hz",
+        "Chipset": "MediaTek Helio G81",
+        "RAM": "8GB",
+        "Memori Internal": "256GB",
+        "Kamera Belakang": "50 MP AI dual camera",
+        "Baterai": "6000 mAh, 33W fast charging",
+        "Fitur": "NFC, IP64, jack audio 3.5mm"
       },
       "featured": false,
       "status": "publish"

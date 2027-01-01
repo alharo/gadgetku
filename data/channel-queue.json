@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-01T07:17:39.703Z",
-  "lastResult": "published:vivo-v60",
+  "lastRunAt": "2027-01-01T08:17:34.274Z",
+  "lastResult": "published:redmi-15c",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -104,7 +104,8 @@
     "NhNpGUtcdf8",
     "Dbo10k7alLw",
     "qE0FA_piUKw",
-    "pDMw_q95djg"
+    "pDMw_q95djg",
+    "_YvSArB1GhQ"
   ],
   "skipped": [
     {
@@ -1184,10 +1185,11 @@
     {
       "videoId": "_YvSArB1GhQ",
       "title": "1.5 JUTAAN! Unboxing Redmi 15C Indonesia",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-08-23",
+      "publishedText": "",
       "durationSec": 1274,
-      "description": ""
+      "description": "Redmi 15Cheap/ Carry?\n\n00:00 HP Cheap dari Xiaomi!\n01:08 Desain kotak pamer reputasi\n04:38 Isi kotak tetep lengkap\n05:40 Desain \"Twilight Orange\"\n06:30 Selera Ekbal\n08:50 Layar NICE\n11:25 Performa agak sabar\n12:02 Tes benchmark + gaming\n14:55 Speaker\n15:45 Jepret2 kamera + video\n18:25 Kesimpulan Redmi 15C\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "Ej1IhscYYMo",
@@ -14493,6 +14495,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2027-01-01T08:17:34.274Z",
+      "trigger": "cron",
+      "runId": "53111993582",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "redmi-15c",
+          "productName": "Redmi 15C",
+          "videoId": "_YvSArB1GhQ",
+          "videoDate": "2025-08-23",
+          "category": "budget",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2027-01-01T07:17:39.703Z",
       "trigger": "cron",
