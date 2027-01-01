@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-01T03:17:44.479Z",
-  "lastResult": "published:huawei-pura-80-ultra",
+  "lastRunAt": "2027-01-01T04:17:37.620Z",
+  "lastResult": "published:iphone-17-nhnp",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -100,7 +100,8 @@
     "9-poYwCZxDQ",
     "38b2xYA5D0s",
     "NCGLHTjkKdI",
-    "NVXzM58nNes"
+    "NVXzM58nNes",
+    "NhNpGUtcdf8"
   ],
   "skipped": [
     {
@@ -1144,10 +1145,11 @@
     {
       "videoId": "NhNpGUtcdf8",
       "title": "AKHIRNYA, APPLE! iPhone 17 kali ini bikin senyum2...",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-09-10",
+      "publishedText": "",
       "durationSec": 664,
-      "description": ""
+      "description": "1 studio tepuk tangan.\n\n00:00 Langsung 3 iPhone BARU!\n00:38 Airpods Pro 3!\n02:24 Lemahnya rupiah...\n02:40 Apple Watch baru\n03:00 iPhone Air\n04:30 RIP Samsung\n05:00 iPhone yang paling Nikmat!\n05:40 Goodbye 60Hz\n06:05 INOVASI\n08:15 iPhone 17 PRO\n10:00 Kamera bikin penasaran...\n10:25 Ada yang menarik?\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "Dbo10k7alLw",
@@ -14485,6 +14487,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2027-01-01T04:17:37.620Z",
+      "trigger": "cron",
+      "runId": "53087348963",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "iphone-17-nhnp",
+          "productName": "iPhone 17 (NhNp)",
+          "videoId": "NhNpGUtcdf8",
+          "videoDate": "2025-09-10",
+          "category": "flagship",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2027-01-01T03:17:44.479Z",
       "trigger": "cron",

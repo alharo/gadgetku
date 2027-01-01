@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-01T03:17:46.278Z",
+  "lastSyncedAt": "2027-01-01T04:17:42.008Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 95,
+  "totalArticles": 96,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -4763,6 +4763,55 @@
         "Kamera Belakang": "Utama 50 MP (1 inci, mechanical aperture) + Ultrawide 40 MP + Switchable Dual Telefoto (3.7x & 9.4x)",
         "Baterai dan Pengisian": "5.165 mAh, 100W Huawei Supercharge",
         "Sistem Operasi": "HarmonyOS tanpa Google Mobile Services"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "iphone-17-nhnp",
+      "title": "Review iPhone 17 Series: Layar 120Hz dan Desain Baru",
+      "productName": "iPhone 17 (NhNp)",
+      "brand": "Apple",
+      "category": "flagship",
+      "priceIdr": 15500000,
+      "priceLabel": "~Rp 15,5 jt",
+      "score": 8.8,
+      "verdictBadge": "Sangat Worth It",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-09-10",
+      "youtubeUrl": "https://www.youtube.com/watch?v=NhNpGUtcdf8",
+      "youtubeTitle": "AKHIRNYA, APPLE! iPhone 17 kali ini bikin senyum2...",
+      "image": "iphone-17-nhnp.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: iPhone 17 (NhNp)",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiPhone%252017%2520(NhNp)&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_iphone17nhnp",
+      "subId": "webapp_gadgetku_flagship_iphone17nhnp",
+      "tldr": "iPhone 17 akhirnya membawa layar 120Hz yang sudah lama ditunggu, performa chip A19, dan kamera selfie baru yang canggih dengan harga mulai Rp15,5 jutaan.",
+      "highlights": [
+        "Layar base model akhirnya mendukung refresh rate 120Hz yang mulus.",
+        "Dibekali chipset A19 baru dengan peningkatan performa CPU dan GPU.",
+        "Kamera depan mengusung sensor baru dengan fitur center stage untuk sudut pandang lebih luas.",
+        "Kamera ultrawide belakang kini beresolusi 48 megapiksel.",
+        "Pilihan kapasitas penyimpanan dasar langsung dimulai dari 256GB."
+      ],
+      "pros": [
+        "Layar 120Hz mengakhiri era 60Hz pada model standar.",
+        "Kinerja prosesor dan efisiensi baterai semakin optimal.",
+        "Peningkatan signifikan pada resolusi dan sensor kamera."
+      ],
+      "cons": [
+        "Harga jual di kawasan regional tergolong tinggi.",
+        "Model Plus ditiadakan sehingga pilihan layar besar beralih ke varian lain."
+      ],
+      "buyIf": "Anda pengguna iPhone lama yang mendambakan layar 120Hz, performa kencang, dan memori internal minimal 256GB tanpa harus melompat ke seri Pro.",
+      "skipIf": "Anda baru saja menggunakan seri iPhone 16 atau mengharapkan inovasi desain yang drastis pada model standar.",
+      "specs": {
+        "Layar": "6.3 inci 120Hz",
+        "Chipset": "Apple A19",
+        "Kamera Belakang": "48 MP utama + 48 MP ultrawide",
+        "Kamera Depan": "Sensor baru dengan center stage",
+        "Penyimpanan": "Mulai dari 256GB",
+        "Perlindungan": "Ceramic Shield 2"
       },
       "featured": false,
       "status": "publish"
