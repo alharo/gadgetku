@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-01T20:17:40.776Z",
+  "lastSyncedAt": "2027-01-01T21:17:36.132Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 112,
+  "totalArticles": 113,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -5633,6 +5633,58 @@
         "Baterai": "5000 mAh",
         "OS": "dido OS berbasis Android 14",
         "Fitur Lain": "NFC, Gyroscope fisik, Jack audio 3.5mm"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "itel-city-100",
+      "title": "Review itel City 100: HP 1 Jutaan Rasa Mewah Spek Gahar",
+      "productName": "itel City 100",
+      "brand": "itel",
+      "category": "budget",
+      "priceIdr": 1300000,
+      "priceLabel": "~Rp 1,3 jt",
+      "score": 8.5,
+      "verdictBadge": "Best Value 1 Jutaan",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-06-22",
+      "youtubeUrl": "https://www.youtube.com/watch?v=iqjjSkO3cbU",
+      "youtubeTitle": "HP Murah udah bisa sebagus ini 😳 - Unboxing itel City 100 Indonesia!",
+      "image": "itel-city-100.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: itel City 100",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3Ditel%2520City%2520100&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_itelcity100",
+      "subId": "webapp_gadgetku_budget_itelcity100",
+      "tldr": "itel City 100 adalah smartphone entry-level seharga 1 jutaan yang sangat worth it berkat RAM 8GB, storage UFS, layar 90Hz, dan desain sangat ramping.",
+      "highlights": [
+        "Ketebalan bodi sangat tipis hanya 7.65 mm dengan desain elegan ala iPhone.",
+        "Memori internal menggunakan tipe UFS berkapasitas 128GB yang kencang di kelasnya.",
+        "Dilengkapi RAM besar 8GB untuk performa multitasking yang lebih lancar.",
+        "Layar cerah berukuran 6.75 inci dengan dukungan refresh rate 90Hz.",
+        "Sudah mengantongi sertifikasi IP64 tahan percikan air dan air hujan."
+      ],
+      "pros": [
+        "Harga sangat terjangkau di kisaran 1 jutaan kecil.",
+        "Paket penjualan lengkap termasuk casing bergaya MagSafe dan charger.",
+        "Kualitas warna layar di atas rata-rata HP sekelasnya."
+      ],
+      "cons": [
+        "Chipset Unisock T7250 standar untuk gaming berat seperti Genshin Impact.",
+        "Dynamic range kamera masih terbatas dan kurang optimal di kondisi minim cahaya."
+      ],
+      "buyIf": "Anda mencari HP sejutaan dengan desain tipis mewah, RAM lega, dan layar mulus.",
+      "skipIf": "Anda membutuhkan performa gaming kelas berat atau kamera beresolusi tinggi.",
+      "specs": {
+        "Layar": "IPS LCD 6.75 inci, 90Hz",
+        "Chipset": "Unisock T7250 (14nm)",
+        "RAM": "8GB",
+        "Storage": "128GB UFS",
+        "Baterai": "5200 mAh, 18W charging",
+        "Kamera Belakang": "Utama standar",
+        "Kamera Depan": "Standar",
+        "OS": "Android",
+        "Fitur Lain": "IP64, IR Blaster, AI Ivana"
       },
       "featured": false,
       "status": "publish"

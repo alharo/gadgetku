@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-01T20:17:37.267Z",
-  "lastResult": "published:advan-x1",
+  "lastRunAt": "2027-01-01T21:17:33.026Z",
+  "lastResult": "published:itel-city-100",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -117,7 +117,8 @@
     "DTaVwRCWdBs",
     "rZUz_Db39jk",
     "LYXkqlbRJZo",
-    "5E4qGaWX0LU"
+    "5E4qGaWX0LU",
+    "iqjjSkO3cbU"
   ],
   "skipped": [
     {
@@ -1370,10 +1371,11 @@
     {
       "videoId": "iqjjSkO3cbU",
       "title": "HP Murah udah bisa sebagus ini 😳 - Unboxing itel City 100 Indonesia!",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-06-22",
+      "publishedText": "",
       "durationSec": 1386,
-      "description": ""
+      "description": "Itel Land Cruiser kapan?\n\n00:00 Itel kok GINI MULU?\n01:12 Desain kotak yang sangat iPhone\n03:40 Isi kotak murah hati\n05:02 Body City 100\n06:50 Kayak bukan HP 1 jutaan...\n08:10 Curi terus fiturnya\n08:45 Puji puji soal desainnya\n09:40 Casing bagus\n10:50 Layar NIKMAT\n12:12 HP 1 juta bisa punya software macem2\n14:00 8GB dan UFS lho!\n15:10 Tes gaming MLBB & Genshin\n18:10 Speaker\n18:55 Kamera\n21:33 Harga 1 jutaan yang ga malu2\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "RkfmqthLzNo",
@@ -14544,6 +14546,28 @@
   ],
   "runLogs": [
     {
+      "at": "2027-01-01T21:17:33.026Z",
+      "trigger": "cron",
+      "runId": "53200998830",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "itel-city-100",
+          "productName": "itel City 100",
+          "videoId": "iqjjSkO3cbU",
+          "videoDate": "2025-06-22",
+          "category": "budget",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
+    {
       "at": "2027-01-01T20:17:37.267Z",
       "trigger": "cron",
       "runId": "53193804961",
@@ -15650,28 +15674,6 @@
           "videoId": "AK5EBg_l-WQ",
           "videoDate": "2026-01-31",
           "category": "midrange",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        }
-      ],
-      "skipped": [],
-      "message": "1 artikel diposting"
-    },
-    {
-      "at": "2026-12-30T19:18:14.933Z",
-      "trigger": "cron",
-      "runId": "52821670283",
-      "batchTarget": 1,
-      "status": "published",
-      "publishedCount": 1,
-      "skippedCount": 0,
-      "articles": [
-        {
-          "slug": "moondrop-space-travel",
-          "productName": "Moondrop Space Travel",
-          "videoId": "eJ_7n-swXaM",
-          "videoDate": "2026-03-05",
-          "category": "aksesoris",
           "aiModel": "gemini-3.5-flash-lite",
           "affiliateSource": "shopee_search"
         }
