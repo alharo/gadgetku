@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-01T16:17:40.673Z",
+  "lastSyncedAt": "2027-01-01T17:17:44.107Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 108,
+  "totalArticles": 109,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -5425,6 +5425,59 @@
         "Front Camera": "Supports 4K 30 FPS",
         "OS": "HiOS",
         "Connectivity": "5G, NFC, IP64"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "redmi-pad-2",
+      "title": "Review Redmi Pad 2: Tablet 2 Jutaan Layar 2,5K Terbaik",
+      "productName": "Redmi Pad 2",
+      "brand": "Xiaomi",
+      "category": "budget",
+      "priceIdr": 2500000,
+      "priceLabel": "~Rp 2,5 jt",
+      "score": 8.5,
+      "verdictBadge": "Sangat Worth It",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-07-03",
+      "youtubeUrl": "https://www.youtube.com/watch?v=DTaVwRCWdBs",
+      "youtubeTitle": "Tablet Rp2 JUTA udah semantab ini...?! Review Redmi Pad 2 Indonesia!",
+      "image": "redmi-pad-2.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Redmi Pad 2",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DRedmi%2520Pad%25202&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_redmipad2",
+      "subId": "webapp_gadgetku_budget_redmipad2",
+      "tldr": "Redmi Pad 2 adalah tablet entry-level harga 2 jutaan yang sangat worth it berkat layar 2,5K tajam, quad speaker Dolby Atmos, dan baterai badak 9000 mAh.",
+      "highlights": [
+        "Layar 11 inci beresolusi 2,5K yang sangat tajam dan jernih di kelas harganya.",
+        "Didukung prosesor MediaTek Helio G100 Ultra dan penyimpanan UFS 2.2 yang lebih cepat.",
+        "Quad speaker berkualitas tinggi dengan dukungan audio Dolby Atmos.",
+        "Kapasitas baterai jumbo 9000 mAh yang sangat awet untuk penggunaan seharian.",
+        "Bisa difungsikan sebagai monitor tambahan untuk PC berbasis Windows atau macOS."
+      ],
+      "pros": [
+        "Kualitas visual layar sangat mewah dan tinggi resolusinya untuk ukuran tablet 2 jutaan.",
+        "Sektor audio sangat memuaskan dengan empat speaker kencang dan ruang suara luas.",
+        "Daya tahan baterai badak dan mendukung ekspansi microSD hingga 2 TB."
+      ],
+      "cons": [
+        "Kapasitas RAM versi Indonesia terbatas di 4 GB yang membuatnya kurang leluasa untuk multitasking berat.",
+        "Belum mendukung koneksi seluler (hanya varian Wi-Fi only).",
+        "Ketersediaan aksesoris resmi seperti casing pelindung masih cukup sulit ditemukan."
+      ],
+      "buyIf": "Anda mencari tablet murah 2 jutaan untuk kebutuhan konsumsi media, nonton video, membaca dokumen, atau belajar dengan kualitas layar dan suara terbaik.",
+      "skipIf": "Anda membutuhkan tablet untuk pekerjaan berat seperti editing video kompleks, multitasking berat, atau membutuhkan konektivitas seluler.",
+      "specs": {
+        "Layar": "11 inci, 2560 x 1600 piksel (2,5K)",
+        "Chipset": "MediaTek Helio G100 Ultra",
+        "RAM": "4 GB",
+        "Storage": "128 GB UFS 2.2 with microSD slot up to 2 TB",
+        "Baterai": "9000 mAh",
+        "Kamera Depan": "5 MP",
+        "Kamera Belakang": "Ada",
+        "Audio": "Quad speaker dengan Dolby Atmos",
+        "Konektivitas": "Wi-Fi only"
       },
       "featured": false,
       "status": "publish"

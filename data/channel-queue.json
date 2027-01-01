@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-01T16:17:37.848Z",
-  "lastResult": "published:techno-pova-7-5g",
+  "lastRunAt": "2027-01-01T17:17:41.302Z",
+  "lastResult": "published:redmi-pad-2",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -113,7 +113,8 @@
     "Oprz0GCdtrc",
     "Ld81UkSIDSI",
     "7zuS5VfyA74",
-    "U5-8oaBgyPI"
+    "U5-8oaBgyPI",
+    "DTaVwRCWdBs"
   ],
   "skipped": [
     {
@@ -205,6 +206,12 @@
       "title": "Maaf, Motorola emang BEDA 🙏🏻",
       "reason": "non_review_title",
       "at": "2027-01-01T14:17:36.909Z"
+    },
+    {
+      "videoId": "eZvI1K63GD0",
+      "title": "BIUTIFUL! AMAZING! Ini upgrade yang saya tunggu dari Z Fold7 dan Flip7 😭",
+      "reason": "no_gadget_review_signal",
+      "at": "2027-01-01T17:17:32.674Z"
     }
   ],
   "videos": [
@@ -1310,10 +1317,11 @@
     {
       "videoId": "DTaVwRCWdBs",
       "title": "Tablet Rp2 JUTA udah semantab ini...?! Review Redmi Pad 2 Indonesia!",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-07-03",
+      "publishedText": "",
       "durationSec": 630,
-      "description": ""
+      "description": "Teknologi makin terjangkau.\n\nLink pembelian di Tokopedia : https://www.tokopedia.com/xiaomi/xiao...\n\n00:00 Tablet entry kok BAGUS?\n00:45 Dulu cuma segini aja\n01:18 Display: bagian terkuat Redmi Pad 2\n02:30 Berasa dapet monitor tambahan\n03:28 Jangan disuruh kerja keras\n04:25 \"Kelemahan\" Redmi Pad 2\n05:20 Audio visual NTABS\n06:30 Baterai 9.000mAh\n07:00 Kamera pun bagus lho!\n07:50 Bug\n08:20 Soal aksesoris...\n09:25 Kesimpulan Redmi Pad 2\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "9k2I8fFc7vI",
@@ -14524,6 +14532,34 @@
   ],
   "runLogs": [
     {
+      "at": "2027-01-01T17:17:41.302Z",
+      "trigger": "cron",
+      "runId": "53171938700",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 1,
+      "articles": [
+        {
+          "slug": "redmi-pad-2",
+          "productName": "Redmi Pad 2",
+          "videoId": "DTaVwRCWdBs",
+          "videoDate": "2025-07-03",
+          "category": "budget",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [
+        {
+          "videoId": "eZvI1K63GD0",
+          "title": "BIUTIFUL! AMAZING! Ini upgrade yang saya tunggu dari Z Fold7 dan Flip7 😭",
+          "reason": "no_gadget_review_signal"
+        }
+      ],
+      "message": "1 artikel diposting, 1 dilewati"
+    },
+    {
       "at": "2027-01-01T16:17:37.848Z",
       "trigger": "cron",
       "runId": "53164666649",
@@ -15617,28 +15653,6 @@
           "productName": "Infinix Note 60",
           "videoId": "yj6fDtTBzEk",
           "videoDate": "2026-02-13",
-          "category": "midrange",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        }
-      ],
-      "skipped": [],
-      "message": "1 artikel diposting"
-    },
-    {
-      "at": "2026-12-30T15:17:58.676Z",
-      "trigger": "cron",
-      "runId": "52778873451",
-      "batchTarget": 1,
-      "status": "published",
-      "publishedCount": 1,
-      "skippedCount": 0,
-      "articles": [
-        {
-          "slug": "infinix-note-60-pro",
-          "productName": "Infinix Note 60 Pro",
-          "videoId": "RHWP2BRy2pc",
-          "videoDate": "2026-02-16",
           "category": "midrange",
           "aiModel": "gemini-3.5-flash-lite",
           "affiliateSource": "shopee_search"
