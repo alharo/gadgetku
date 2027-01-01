@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-01T21:17:33.026Z",
-  "lastResult": "published:itel-city-100",
+  "lastRunAt": "2027-01-01T22:17:33.097Z",
+  "lastResult": "published:redmi-a5",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -118,7 +118,8 @@
     "rZUz_Db39jk",
     "LYXkqlbRJZo",
     "5E4qGaWX0LU",
-    "iqjjSkO3cbU"
+    "iqjjSkO3cbU",
+    "RkfmqthLzNo"
   ],
   "skipped": [
     {
@@ -1380,10 +1381,11 @@
     {
       "videoId": "RkfmqthLzNo",
       "title": "Kenapa HP PALING MURAH Xiaomi malah seganteng ini...? - Unboxing Redmi A5 Indonesia!",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-06-19",
+      "publishedText": "",
       "durationSec": 1577,
-      "description": ""
+      "description": "Penampilan itu menguntungkan.\n\n00:00 HP Xiaomi terkentang di 2025\n00:35 Desain kotak simpel\n02:35 Isi kotak tetap mantab\n04:10 Varian harga\n04:30 Wow.\n08:00 Display sesuai harga\n09:55 OS varian sachet\n10:30 Kok displaynya bisa gini??\n12:00 vs iPhone\n13:10 Spek & AnTuTu 10\n14:20 Apakah ada iklan?\n16:15 Speaker enjoyable\n17:30 Tes gaming MLBB & Genshin\n20:50 Apakah tangan David WANGI?\n21:50 Kamera HP 1 juta. Bagus?\n24:00 Kesimpulan Redmi A5\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "B07XihrV7-g",
@@ -14546,6 +14548,28 @@
   ],
   "runLogs": [
     {
+      "at": "2027-01-01T22:17:33.097Z",
+      "trigger": "cron",
+      "runId": "53208106017",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "redmi-a5",
+          "productName": "Redmi A5",
+          "videoId": "RkfmqthLzNo",
+          "videoDate": "2025-06-19",
+          "category": "budget",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
+    {
       "at": "2027-01-01T21:17:33.026Z",
       "trigger": "cron",
       "runId": "53200998830",
@@ -15652,28 +15676,6 @@
           "videoId": "PcHA1r-KXgk",
           "videoDate": "2026-01-27",
           "category": "budget",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        }
-      ],
-      "skipped": [],
-      "message": "1 artikel diposting"
-    },
-    {
-      "at": "2026-12-30T20:17:47.166Z",
-      "trigger": "cron",
-      "runId": "52831863981",
-      "batchTarget": 1,
-      "status": "published",
-      "publishedCount": 1,
-      "skippedCount": 0,
-      "articles": [
-        {
-          "slug": "redmi-note-15-pro-plus",
-          "productName": "Redmi Note 15 Pro Plus",
-          "videoId": "AK5EBg_l-WQ",
-          "videoDate": "2026-01-31",
-          "category": "midrange",
           "aiModel": "gemini-3.5-flash-lite",
           "affiliateSource": "shopee_search"
         }

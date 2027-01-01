@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-01T21:17:36.132Z",
+  "lastSyncedAt": "2027-01-01T22:17:36.415Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 113,
+  "totalArticles": 114,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -5685,6 +5685,57 @@
         "Kamera Depan": "Standar",
         "OS": "Android",
         "Fitur Lain": "IP64, IR Blaster, AI Ivana"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "redmi-a5",
+      "title": "Redmi A5 Review: HP Murah Sejutaan dengan Desain Mewah",
+      "productName": "Redmi A5",
+      "brand": "Xiaomi",
+      "category": "budget",
+      "priceIdr": 1100000,
+      "priceLabel": "~Rp 1,1 jt",
+      "score": 8,
+      "verdictBadge": "Best Value Budget",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-06-19",
+      "youtubeUrl": "https://www.youtube.com/watch?v=RkfmqthLzNo",
+      "youtubeTitle": "Kenapa HP PALING MURAH Xiaomi malah seganteng ini...? - Unboxing Redmi A5 Indonesia!",
+      "image": "redmi-a5.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Redmi A5",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DRedmi%2520A5&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_redmia5",
+      "subId": "webapp_gadgetku_budget_redmia5",
+      "tldr": "Redmi A5 adalah HP sejutaan yang menawarkan desain mewah ala flagship, baterai besar, dan performa dasar yang handal untuk pengguna kasual.",
+      "highlights": [
+        "Desain bodi belakang sangat mewah mirip HP flagship",
+        "Mendukung layar dengan refresh rate hingga 120 Hz",
+        "Menggunakan sistem operasi Android Go yang ringan dan minim iklan",
+        "Dilengkapi baterai besar berkapasitas 5200 mAh",
+        "Paket penjualan lengkap termasuk charger dan softcase"
+      ],
+      "pros": [
+        "Desain fisik dan finishing bodi sangat berkelas untuk harga sejutaan",
+        "Antarmuka ringan dan bebas dari gangguan iklan berlebihan",
+        "Kelengkapan dalam kotak penjualan masih sangat royal"
+      ],
+      "cons": [
+        "Kualitas panel layar masih standar dengan tingkat kecerahan rendah di luar ruangan",
+        "Perekaman video kamera depan dan belakang kurang memuaskan",
+        "Performa chipset terbatas sehingga kurang optimal untuk game berat"
+      ],
+      "buyIf": "Anda mencari HP sejutaan untuk kebutuhan komunikasi dasar dengan tampilan fisik yang terlihat mahal dan elegan.",
+      "skipIf": "Anda membutuhkan HP untuk gaming kompetitif, fotografi serius, atau sering digunakan di bawah terik matahari.",
+      "specs": {
+        "Layar": "6.8 inci IPS LCD",
+        "Chipset": "Unisoc T7250",
+        "RAM": "4 GB",
+        "Memori Internal": "128 GB",
+        "Kamera Belakang": "32 MP",
+        "Baterai": "5200 mAh",
+        "Pengisian Daya": "15 Watt"
       },
       "featured": false,
       "status": "publish"
