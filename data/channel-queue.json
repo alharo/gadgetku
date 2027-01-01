@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-01T00:17:42.698Z",
-  "lastResult": "published:iphone-17-2025-09",
+  "lastRunAt": "2027-01-01T01:17:41.078Z",
+  "lastResult": "published:redmi-15",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -97,7 +97,8 @@
     "pgQ5EF-HAs8",
     "RyLOuRsRv60",
     "Lds3RHKrSiE",
-    "9-poYwCZxDQ"
+    "9-poYwCZxDQ",
+    "38b2xYA5D0s"
   ],
   "skipped": [
     {
@@ -1114,10 +1115,11 @@
     {
       "videoId": "38b2xYA5D0s",
       "title": "2,099 Juta bukan HP main main - Unboxing Redmi 15 Indonesia!",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-09-19",
+      "publishedText": "",
       "durationSec": 1240,
-      "description": ""
+      "description": "2025 adalah tahunnya JUMBO.\n\n00:00 Redmi 15 makin jumbo aja\n01:03 Kotak banyak tulisan\n02:40 6 bagian yang bisa dibanggain\n03:55 Desain yang sangat...\n05:05 Besar jadi fitur, bukan bug\n06:40 Port2 + fitur\n07:30 Layar NICE\n09:23 Refresh rate 144Hz???\n11:00 Tes speaker mono\n12:00 Pasti udah pada komen di bawah\n13:35 Tes gaming MLBB + Genshin\n16:35 Batere BADAK\n17:15 Kamera 50MP\n19:25 Mending...\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "NCGLHTjkKdI",
@@ -14479,6 +14481,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2027-01-01T01:17:41.078Z",
+      "trigger": "cron",
+      "runId": "53067991223",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "redmi-15",
+          "productName": "Redmi 15",
+          "videoId": "38b2xYA5D0s",
+          "videoDate": "2025-09-19",
+          "category": "budget",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2027-01-01T00:17:42.698Z",
       "trigger": "cron",
