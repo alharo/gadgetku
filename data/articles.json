@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-01T12:17:39.307Z",
+  "lastSyncedAt": "2027-01-01T13:17:49.736Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 104,
+  "totalArticles": 105,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -5221,6 +5221,56 @@
         "Connectivity": "NFC, IR Blaster, 3.5mm headphone jack",
         "Thickness": "6.6 mm",
         "Weight": "170 g"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "redmi-note-14",
+      "title": "Redmi Note 14 vs Redmi Note 7: Evolusi HP 2 Jutaan",
+      "productName": "Redmi Note 14",
+      "brand": "Xiaomi",
+      "category": "budget",
+      "priceIdr": 2500000,
+      "priceLabel": "~Rp 2,5 jt",
+      "score": 9,
+      "verdictBadge": "Raja 2 Jutaan Baru",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-07-25",
+      "youtubeUrl": "https://www.youtube.com/watch?v=Oprz0GCdtrc",
+      "youtubeTitle": "HP paling bersejarah di channel ini ❤️",
+      "image": "redmi-note-14.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Redmi Note 14",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DRedmi%2520Note%252014&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_redminote14",
+      "subId": "webapp_gadgetku_budget_redminote14",
+      "tldr": "Redmi Note 14 menawarkan peningkatan masif dibanding Redmi Note 7 dengan layar AMOLED 120Hz, baterai 5500 mAh, dan kamera 108MP di harga Rp2,5 jutaan.",
+      "highlights": [
+        "Perbandingan nostalgia antara Redmi Note 7 legendaris dengan Redmi Note 14 modern.",
+        "Peningkatan performa dua kali lipat menggunakan chipset Helio G99 dan RAM 8GB.",
+        "Kapasitas baterai melonjak signifikan dari 4000 mAh menjadi 5500 mAh dengan pengisian 33W.",
+        "Layar beralih total ke panel AMOLED 6.67 inci berkecepatan 120Hz yang jauh lebih mulus.",
+        "Kamera utama 108MP memberikan detail tajam dan rentang dinamis lebih baik ketimbang sensor lama."
+      ],
+      "pros": [
+        "Performa jauh lebih kencang dan efisien berkat UFS 2.2 serta fabrikasi modern.",
+        "Fitur jauh lebih lengkap termasuk sensor sidik jari dalam layar, speaker stereo, NFC, dan sertifikasi IP54.",
+        "Dukungan software terkini dengan antarmuka HyperOS serta fitur berbasis kecerdasan buatan."
+      ],
+      "cons": [
+        "Absennya jack audio 3.5mm pada model baru yang masih dipertahankan di seri lama.",
+        "Desain bodi belakang terasa lebih mengikuti tren tren masa kini yang mirip perangkat lain."
+      ],
+      "buyIf": "Anda mencari smartphone kelas 2 jutaan terbaik dengan layar AMOLED mulus, baterai tahan lama, dan kamera beresolusi tinggi.",
+      "skipIf": "Anda masih mengandalkan Redmi Note 7 lama dan merasa kinerjanya masih mencukupi kebutuhan dasar sehari-hari.",
+      "specs": {
+        "Layar": "AMOLED 6.67 inci, 120Hz",
+        "Chipset": "MediaTek Helio G99",
+        "RAM": "8 GB",
+        "Storage": "128 GB / 256 GB UFS 2.2",
+        "Kamera Belakang": "108 MP utama",
+        "Baterai": "5500 mAh, 33W fast charging",
+        "Sistem Operasi": "HyperOS"
       },
       "featured": false,
       "status": "publish"

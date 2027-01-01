@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-01T12:17:36.931Z",
-  "lastResult": "published:infinix-hot-60-pro",
+  "lastRunAt": "2027-01-01T13:17:47.583Z",
+  "lastResult": "published:redmi-note-14",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -109,7 +109,8 @@
     "Ej1IhscYYMo",
     "qaL1rDK8GCM",
     "VyzXroXtCFQ",
-    "-32e0O9wkIE"
+    "-32e0O9wkIE",
+    "Oprz0GCdtrc"
   ],
   "skipped": [
     {
@@ -1248,10 +1249,11 @@
     {
       "videoId": "Oprz0GCdtrc",
       "title": "HP paling bersejarah di channel ini ❤️",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-07-25",
+      "publishedText": "",
       "durationSec": 718,
-      "description": ""
+      "description": "Piye kabare? Enakan Redmi Note 14? \n\n00:00 The Legend Redmi Note 7 is BACK!\n01:43 Gimana kabar setelah 6 tahun?\n02:25 Biar lebih menghargai teknologi sekarang\n02:50 Vs MESIN!\n04:10 Tes gaming\n05:10 Baterai 4000 vs 5.500 mAh\n05:48 Dulu 60Hz pun udah cukup\n06:42 Desain sopan aja\n07:00 Makin kaya fitur - ke software\n08:08 Kameranya lumayan mindblowing\n10:05 Vs Video\n11:00 Terima kasih, Redmi Note 7\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "ZMVP9OZp4V4",
@@ -14510,6 +14512,28 @@
   ],
   "runLogs": [
     {
+      "at": "2027-01-01T13:17:47.583Z",
+      "trigger": "cron",
+      "runId": "53143875164",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "redmi-note-14",
+          "productName": "Redmi Note 14",
+          "videoId": "Oprz0GCdtrc",
+          "videoDate": "2025-07-25",
+          "category": "budget",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
+    {
       "at": "2027-01-01T12:17:36.931Z",
       "trigger": "cron",
       "runId": "53137245234",
@@ -15604,64 +15628,6 @@
       ],
       "skipped": [],
       "message": "1 artikel diposting"
-    },
-    {
-      "at": "2026-12-30T08:58:05.608Z",
-      "trigger": "workflow_dispatch",
-      "runId": "52714726396",
-      "batchTarget": 5,
-      "status": "published",
-      "publishedCount": 5,
-      "skippedCount": 0,
-      "articles": [
-        {
-          "slug": "samsung-galaxy-s26-ultra",
-          "productName": "Samsung Galaxy S26 Ultra",
-          "videoId": "q7Ura_0SwA0",
-          "videoDate": "2026-03-31",
-          "category": "flagship",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        },
-        {
-          "slug": "samsung-galaxy-a07",
-          "productName": "Samsung Galaxy A07",
-          "videoId": "inxAsh4Gaa8",
-          "videoDate": "2026-03-12",
-          "category": "budget",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        },
-        {
-          "slug": "realme-16-pro-plus",
-          "productName": "realme 16 Pro Plus",
-          "videoId": "vgq19DxhTVk",
-          "videoDate": "2026-03-10",
-          "category": "midrange",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        },
-        {
-          "slug": "vivo-v70",
-          "productName": "vivo V70",
-          "videoId": "adRd31JyU_s",
-          "videoDate": "2026-03-09",
-          "category": "flagship",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        },
-        {
-          "slug": "xiaomi-17",
-          "productName": "Xiaomi 17",
-          "videoId": "TY25tT_9Xxo",
-          "videoDate": "2026-03-06",
-          "category": "flagship",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        }
-      ],
-      "skipped": [],
-      "message": "5 artikel diposting"
     }
   ]
 }
