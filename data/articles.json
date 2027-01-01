@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-01T14:18:09.773Z",
+  "lastSyncedAt": "2027-01-01T15:17:55.802Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 106,
+  "totalArticles": 107,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -5321,6 +5321,58 @@
         "Rear Camera": "200 MP utama + 12 MP ultrawide",
         "Front Camera": "50 MP",
         "OS": "Magic OS dengan Google Mobile Services"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "oppo-reno-14-pro-5g",
+      "title": "Review OPPO Reno 14 Pro 5G: Kembali ke Jalur Benar",
+      "productName": "OPPO Reno 14 Pro 5G",
+      "brand": "OPPO",
+      "category": "midrange",
+      "priceIdr": 9000000,
+      "priceLabel": "~Rp 9 jt",
+      "score": 8.8,
+      "verdictBadge": "Sangat Worth It",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-07-17",
+      "youtubeUrl": "https://www.youtube.com/watch?v=7zuS5VfyA74",
+      "youtubeTitle": "Kalau OPPO udah serius MEMASAK, Reno 14 Pro 5G pun bisa sebagus ini…",
+      "image": "oppo-reno-14-pro-5g.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: OPPO Reno 14 Pro 5G",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DOPPO%2520Reno%252014%2520Pro%25205G&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_opporeno14pr",
+      "subId": "webapp_gadgetku_midrange_opporeno14pr",
+      "tldr": "OPPO Reno 14 Pro 5G hadir sebagai alternatif flagship yang sangat matang dengan desain elegan, kamera triple 50MP, dan baterai besar 6200 mAh.",
+      "highlights": [
+        "Desain bodi tipis berbalut aluminium aerospace dengan finishing Iridescent Mermaid Design yang unik",
+        "Dilengkapi rating ketahanan air dan debu IP68 serta IP69 yang sangat tangguh",
+        "Kualitas triple kamera 50MP yang tajam dan stabil di berbagai kondisi pencahayaan",
+        "Kapasitas baterai jumbo 6200 mAh yang mendukung pengisian cepat SuperVOOC 80W",
+        "Memori internal sangat lega sebesar 512GB tanpa varian kecil"
+      ],
+      "pros": [
+        "Desain premium dan build quality ala flagship dengan bodi tipis",
+        "Kamera utama dan telefoto sangat bisa diandalkan untuk foto maupun video 4K 60fps",
+        "Baterai awet seharian penuh dengan pengisian daya cepat"
+      ],
+      "cons": [
+        "Refresh rate layar belum menggunakan teknologi LTPO yang bisa turun ke bawah 60Hz",
+        "Performa chipset Dimensity 8450 berada di bawah seri Find X flagship"
+      ],
+      "buyIf": "Anda mencari alternatif HP flagship dengan kualitas kamera andal, desain mewah, dan daya tahan baterai superior tanpa harus membeli seri Find.",
+      "skipIf": "Anda membutuhkan performa gaming kelas atas setara HP flagship murni atau mengharapkan layar LTPO yang sangat efisien daya.",
+      "specs": {
+        "Layar": "AMOLED 6.83 inci, 1.5K, 120Hz",
+        "Chipset": "MediaTek Dimensity 8450",
+        "RAM": "12GB LPDDR5X",
+        "Storage": "512GB UFS 3.1",
+        "Kamera Belakang": "Triple 50MP (Utama, Ultrawide, Telefoto OIS)",
+        "Kamera Depan": "50MP",
+        "Baterai": "6200 mAh, 80W SuperVOOC",
+        "Sistem Operasi": "ColorOS 15",
+        "Ketahanan": "IP68 dan IP69"
       },
       "featured": false,
       "status": "publish"

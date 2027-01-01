@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-01T14:18:06.569Z",
-  "lastResult": "published:honor-400",
+  "lastRunAt": "2027-01-01T15:17:54.018Z",
+  "lastResult": "published:oppo-reno-14-pro-5g",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -111,7 +111,8 @@
     "VyzXroXtCFQ",
     "-32e0O9wkIE",
     "Oprz0GCdtrc",
-    "Ld81UkSIDSI"
+    "Ld81UkSIDSI",
+    "7zuS5VfyA74"
   ],
   "skipped": [
     {
@@ -1282,10 +1283,11 @@
     {
       "videoId": "7zuS5VfyA74",
       "title": "Kalau OPPO udah serius MEMASAK, Reno 14 Pro 5G pun bisa sebagus ini…",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-07-17",
+      "publishedText": "",
       "durationSec": 752,
-      "description": ""
+      "description": "Let them cook.\n\n00:00 Reno udah bagus LAGI\n01:25 Selisih harga pas\n01:43 Desain cupang\n03:05 Fitur & display rasa flagship\n04:40 Tapi ini bukan flagship\n05:30 Benchmark + tes gaming\n06:30 Kamera yang bikin senyum\n08:40 Kualitas video cakep\n11:20 Baterai 6.200 mAh\n11:50 Let them cook\n\nInfo lebih lanjut seputar OPPO Reno14 Series:\n\nOPPO Reno14 Pro 5G: https://www.oppo.com/id/product/oppo-...\nOPPO Reno14 5G: https://www.oppo.com/id/product/oppo-...\nOPPO Reno14 F 5G: https://www.oppo.com/id/product/oppo-...\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "U5-8oaBgyPI",
@@ -14520,6 +14522,28 @@
   ],
   "runLogs": [
     {
+      "at": "2027-01-01T15:17:54.018Z",
+      "trigger": "cron",
+      "runId": "53157501449",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "oppo-reno-14-pro-5g",
+          "productName": "OPPO Reno 14 Pro 5G",
+          "videoId": "7zuS5VfyA74",
+          "videoDate": "2025-07-17",
+          "category": "midrange",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
+    {
       "at": "2027-01-01T14:18:06.569Z",
       "trigger": "cron",
       "runId": "53150583854",
@@ -15613,28 +15637,6 @@
           "productName": "Samsung Galaxy S26 Ultra (2026-02)",
           "videoId": "f1wtwvrgLr8",
           "videoDate": "2026-02-26",
-          "category": "flagship",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        }
-      ],
-      "skipped": [],
-      "message": "1 artikel diposting"
-    },
-    {
-      "at": "2026-12-30T13:23:24.291Z",
-      "trigger": "workflow_dispatch",
-      "runId": "52758002300",
-      "batchTarget": 1,
-      "status": "published",
-      "publishedCount": 1,
-      "skippedCount": 0,
-      "articles": [
-        {
-          "slug": "iqoo-15r",
-          "productName": "iQOO 15R",
-          "videoId": "9IT-uLBokHE",
-          "videoDate": "2026-02-27",
           "category": "flagship",
           "aiModel": "gemini-3.5-flash-lite",
           "affiliateSource": "shopee_search"
