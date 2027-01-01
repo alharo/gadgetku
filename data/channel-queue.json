@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-01T15:17:54.018Z",
-  "lastResult": "published:oppo-reno-14-pro-5g",
+  "lastRunAt": "2027-01-01T16:17:37.848Z",
+  "lastResult": "published:techno-pova-7-5g",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -112,7 +112,8 @@
     "-32e0O9wkIE",
     "Oprz0GCdtrc",
     "Ld81UkSIDSI",
-    "7zuS5VfyA74"
+    "7zuS5VfyA74",
+    "U5-8oaBgyPI"
   ],
   "skipped": [
     {
@@ -1292,10 +1293,11 @@
     {
       "videoId": "U5-8oaBgyPI",
       "title": "Terlalu bagus buat sebuah HP 3 JUTA...",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-07-15",
+      "publishedText": "",
       "durationSec": 1404,
-      "description": ""
+      "description": "Ga bisa stop masak.\n\n00:00 3Jutaan MENANG BANYAK (lagi)\n00:40 Desain kotak salah cetak\n02:44 Berani ngasih bonus bagus\n04:40 Isi kotak dengan casing\n05:55 HP 3 juta banyak gaya\n07:15 Ports + fiturs\n08:05 Display JUGA BEDA\n09:45 Kelemahan POVA 7 5G\n11:20 OS POVA 7 5G\n12:00 Fitur LED GAYA & NIAT\n15:20 Speaker\n16:10 Tes AnTuTu & Gaming\n19:05 Tes kamera 50MP Cakeppp\n20:25 Tes video\n22:10 HP 3 JUTA bagusss\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "eZvI1K63GD0",
@@ -14522,6 +14524,28 @@
   ],
   "runLogs": [
     {
+      "at": "2027-01-01T16:17:37.848Z",
+      "trigger": "cron",
+      "runId": "53164666649",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "techno-pova-7-5g",
+          "productName": "Techno Pova 7 5G",
+          "videoId": "U5-8oaBgyPI",
+          "videoDate": "2025-07-15",
+          "category": "midrange",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
+    {
       "at": "2027-01-01T15:17:54.018Z",
       "trigger": "cron",
       "runId": "53157501449",
@@ -15616,28 +15640,6 @@
           "videoId": "RHWP2BRy2pc",
           "videoDate": "2026-02-16",
           "category": "midrange",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        }
-      ],
-      "skipped": [],
-      "message": "1 artikel diposting"
-    },
-    {
-      "at": "2026-12-30T14:17:49.739Z",
-      "trigger": "cron",
-      "runId": "52768154105",
-      "batchTarget": 1,
-      "status": "published",
-      "publishedCount": 1,
-      "skippedCount": 0,
-      "articles": [
-        {
-          "slug": "samsung-galaxy-s26-ultra-2026-02",
-          "productName": "Samsung Galaxy S26 Ultra (2026-02)",
-          "videoId": "f1wtwvrgLr8",
-          "videoDate": "2026-02-26",
-          "category": "flagship",
           "aiModel": "gemini-3.5-flash-lite",
           "affiliateSource": "shopee_search"
         }

@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-01T15:17:55.802Z",
+  "lastSyncedAt": "2027-01-01T16:17:40.673Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 107,
+  "totalArticles": 108,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -5373,6 +5373,58 @@
         "Baterai": "6200 mAh, 80W SuperVOOC",
         "Sistem Operasi": "ColorOS 15",
         "Ketahanan": "IP68 dan IP69"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "techno-pova-7-5g",
+      "title": "Review Techno Pova 7 5G: HP 3 Jutaan Menang Banyak Fitur",
+      "productName": "Techno Pova 7 5G",
+      "brand": "Techno",
+      "category": "midrange",
+      "priceIdr": 3100000,
+      "priceLabel": "~Rp 3,1 jt",
+      "score": 8.8,
+      "verdictBadge": "Worth It",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-07-15",
+      "youtubeUrl": "https://www.youtube.com/watch?v=U5-8oaBgyPI",
+      "youtubeTitle": "Terlalu bagus buat sebuah HP 3 JUTA...",
+      "image": "techno-pova-7-5g.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Techno Pova 7 5G",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DTechno%2520Pova%25207%25205G&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_technopova75",
+      "subId": "webapp_gadgetku_midrange_technopova75",
+      "tldr": "Techno Pova 7 5G adalah HP 3 jutaan terbaik yang menawarkan performa kencang MediaTek Dimensity 7300, baterai 6000 mAh, dan dukungan wireless charging.",
+      "highlights": [
+        "Ditenagai chipset MediaTek Dimensity 7300 dengan skor AnTuTu mencapai 650 ribu",
+        "Dilengkapi baterai jumbo 6000 mAh dengan dukungan 45W fast charging dan wireless charging",
+        "Mendukung perekaman video kamera depan hingga resolusi 4K 30 FPS",
+        "Desain bodi unik berasio 21:9 dengan lampu LED status interaktif di bagian belakang",
+        "Bonus penjualan menarik berupa magnetic wireless power bank 5000 mAh di dalam paket"
+      ],
+      "pros": [
+        "Performa stabil untuk gaming seperti Mobile Legends dan PUBG Mobile",
+        "Fitur lengkap termasuk NFC, IP64, dan bypass charging",
+        "Kualitas kamera utama dan depan sangat baik di kelas harga 3 jutaan"
+      ],
+      "cons": [
+        "Panel layar masih menggunakan IPS LCD dengan viewing angle terbatas",
+        "Kualitas motor haptic getar terasa kurang mantap"
+      ],
+      "buyIf": "Anda mencari HP 5G di kisaran harga 3 jutaan dengan fitur lengkap, baterai besar, dan performa gaming yang andal.",
+      "skipIf": "Anda sangat mengutamakan kualitas layar AMOLED dengan viewing angle yang luas.",
+      "specs": {
+        "Chipset": "MediaTek Dimensity 7300",
+        "RAM": "8 GB",
+        "Internal Storage": "128 GB / 256 GB",
+        "Display": "IPS LCD, 144 Hz, Full HD+",
+        "Battery": "6000 mAh, 45W wired, 30W wireless",
+        "Rear Camera": "50 MP main camera",
+        "Front Camera": "Supports 4K 30 FPS",
+        "OS": "HiOS",
+        "Connectivity": "5G, NFC, IP64"
       },
       "featured": false,
       "status": "publish"
