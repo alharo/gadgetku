@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-01T18:17:42.133Z",
-  "lastResult": "published:tecno-pova-7",
+  "lastRunAt": "2027-01-01T19:17:37.746Z",
+  "lastResult": "published:poco-f7",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -115,7 +115,8 @@
     "7zuS5VfyA74",
     "U5-8oaBgyPI",
     "DTaVwRCWdBs",
-    "rZUz_Db39jk"
+    "rZUz_Db39jk",
+    "LYXkqlbRJZo"
   ],
   "skipped": [
     {
@@ -1350,10 +1351,11 @@
     {
       "videoId": "LYXkqlbRJZo",
       "title": "Jangan meragukan SANG RAJA! - Review POCO F7 Indonesia!",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-06-27",
+      "publishedText": "",
       "durationSec": 767,
-      "description": ""
+      "description": "Kok bisa...\n\n00:00 Pulangnya sang raja\n01:10 O segitu aja\n02:20 Desain glow up PARAH\n03:50 Mesin ala flagship\n04:50 Tes gaming MLBB & Genshin Impact\n06:00 Baterai 6.500 mAh\n06:55 Display B aja\n07:50 Ada yang unik dari HyperOS nya\n08:50 Kamera bagus\n11:25 Kesimpulan\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "5E4qGaWX0LU",
@@ -14540,6 +14542,28 @@
   ],
   "runLogs": [
     {
+      "at": "2027-01-01T19:17:37.746Z",
+      "trigger": "cron",
+      "runId": "53186590816",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "poco-f7",
+          "productName": "POCO F7",
+          "videoId": "LYXkqlbRJZo",
+          "videoDate": "2025-06-27",
+          "category": "midrange",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
+    {
       "at": "2027-01-01T18:17:42.133Z",
       "trigger": "cron",
       "runId": "53179261833",
@@ -15645,28 +15669,6 @@
           "productName": "Xiaomi 17 Ultra by Leica",
           "videoId": "CJl28cwLBZg",
           "videoDate": "2026-02-06",
-          "category": "flagship",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        }
-      ],
-      "skipped": [],
-      "message": "1 artikel diposting"
-    },
-    {
-      "at": "2026-12-30T17:17:45.580Z",
-      "trigger": "cron",
-      "runId": "52800635833",
-      "batchTarget": 1,
-      "status": "published",
-      "publishedCount": 1,
-      "skippedCount": 0,
-      "articles": [
-        {
-          "slug": "poco-f8-ultra",
-          "productName": "POCO F8 Ultra",
-          "videoId": "6rNbXz7_YVU",
-          "videoDate": "2026-02-08",
           "category": "flagship",
           "aiModel": "gemini-3.5-flash-lite",
           "affiliateSource": "shopee_search"

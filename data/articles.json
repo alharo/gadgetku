@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-01T18:17:43.982Z",
+  "lastSyncedAt": "2027-01-01T19:17:39.774Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 110,
+  "totalArticles": 111,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -5528,6 +5528,58 @@
         "Camera": "108 MP kamera utama",
         "OS": "HiOS berbasis Android",
         "Connectivity": "NFC, IR Blaster, Jack Audio 3.5mm"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "poco-f7",
+      "title": "Review POCO F7: Raja Midrange dengan Spek Monster",
+      "productName": "POCO F7",
+      "brand": "POCO",
+      "category": "midrange",
+      "priceIdr": 5600000,
+      "priceLabel": "~Rp 5,6 jt",
+      "score": 9,
+      "verdictBadge": "Raja Midrange Baru",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-06-27",
+      "youtubeUrl": "https://www.youtube.com/watch?v=LYXkqlbRJZo",
+      "youtubeTitle": "Jangan meragukan SANG RAJA! - Review POCO F7 Indonesia!",
+      "image": "poco-f7.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: POCO F7",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DPOCO%2520F7&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_pocof7",
+      "subId": "webapp_gadgetku_midrange_pocof7",
+      "tldr": "POCO F7 sangat worth it diharga sekitar 5,6 juta dengan chipset Snapdragon 8s Gen 4, RAM 12GB, dan storage 512GB yang sulit ditandingi lawannya.",
+      "highlights": [
+        "Ditenagai chipset Snapdragon 8s Gen 4 yang setara performa flagship.",
+        "Kapasitas penyimpanan sangat besar dengan RAM 12GB dan internal 512GB.",
+        "Desain bodi mengalami peningkatan drastis menggunakan kaca dan frame metal serta sertifikasi IP68.",
+        "Kapasitas baterai jumbo 6500 mAh dengan dukungan fast charging 90 watt.",
+        "Kamera utama 50 megapiksel ber-OIS menghasilkan foto tajam dan natural."
+      ],
+      "pros": [
+        "Value for money terbaik di kelasnya dengan kombinasi RAM dan storage besar.",
+        "Kualitas build body terasa premium dan sudah tahan air.",
+        "Dukungan update software jangka panjang hingga 4 tahun OS."
+      ],
+      "cons": [
+        "Suhu bodi agak panas saat dipakai bermain game BERAT dalam durasi lama.",
+        "Performa frame rate game berat seperti Genshin Impact belum sepenuhnya stabil.",
+        "Layar tergolong standar saja dibandingkan sektor lain yang sangat menonjol."
+      ],
+      "buyIf": "Anda mencari HP midrange dengan performa paling kencang, penyimpanan luas, dan durabilitas tinggi di harga terbaik.",
+      "skipIf": "Anda mengutamakan stabilitas suhu dan frame rate rata kanan mutlak untuk game berat dalam waktu lama.",
+      "specs": {
+        "chipset": "Snapdragon 8s Gen 4",
+        "ram": "12 GB",
+        "storage": "512 GB",
+        "battery": "6500 mAh",
+        "charging": "90W fast charging",
+        "screen": "6.83 inci 120Hz",
+        "camera": "50 MP utama OIS + 8 MP ultrawide",
+        "ip_rating": "IP68"
       },
       "featured": false,
       "status": "publish"
