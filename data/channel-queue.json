@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2026-12-31T23:17:33.525Z",
-  "lastResult": "published:itel-super-26-ultra",
+  "lastRunAt": "2027-01-01T00:17:42.698Z",
+  "lastResult": "published:iphone-17-2025-09",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -96,7 +96,8 @@
     "-kvrd8snKn8",
     "pgQ5EF-HAs8",
     "RyLOuRsRv60",
-    "Lds3RHKrSiE"
+    "Lds3RHKrSiE",
+    "9-poYwCZxDQ"
   ],
   "skipped": [
     {
@@ -1104,10 +1105,11 @@
     {
       "videoId": "9-poYwCZxDQ",
       "title": "Unboxing + tes fitur baru iPhone 17 & iPhone 17 Pro!",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-09-22",
+      "publishedText": "",
       "durationSec": 1916,
-      "description": ""
+      "description": "Mending...\n\nLink pembelian aksesoris iPhone:\nMomax Travel Adaptor: \nhttps://bit.ly/4mvJCoa\nhttps://bit.ly/4nH5YnC\n\nMomax 1-Power:\nhttp://bit.ly/46ByUq7\nhttps://bit.ly/46Jwas9\n\nMomax Mag.Link:\nhttps://bit.ly/4nBy180\nhttps://bit.ly/4nMByk5\n\nKode voucher: MOMAXGDT1\nPotongan Rp. 6.000 (Min. pembelian Rp. 125.000)\nKode voucher: MOMAXGDT2\nPotongan Rp. 20.000 (Min. pembelian Rp. 775.000)\n\nCasing Spigen:\nhttps://bit.ly/4motMvH\n\nWallet:\nhttps://bit.ly/3IsDYVZ\n\nTas Selempang:\nhttps://bit.ly/4nLwNHx\n\nKode voucher: SPIGENXGDGT1\nPotongan Rp. 15.000 (Min. pembelian Rp. 300.000)\nKode voucher: SPIGENXGDGT2\nPotongan Rp. 30.000 (Min. pembelian Rp. 650.000)\n\n00:00 iPhone 17 SERIES! +pajak\n01:15 Unboxing iPhone 17\n03:00 IJO MAHAL\n06:10 Saya suka Sage\n07:05 Aksesoris cakep buat iPhone 17\n09:35 Akhirnya ya, 120Hz & iOS 26!!!\n12:45 Gini doang HEPI\n14:10 vs iPhone 16\n15:10 Bezel lebih TIPIS\n15:35 Kamera selfie yang bagus?\n17:30 Material + sampel foto\n18:40 iPhone 17 PRO!\n19:40 Orangenya agak...\n21:50 Desain Tom & Jerry\n24:30 Casing yang bikin salah paham\n26:20 Kamera versus iPhone 16 Pro\n\nTempat saya dapetin iPhone nya: https://www.tokopedia.com/studioponsel\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "38b2xYA5D0s",
@@ -14477,6 +14479,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2027-01-01T00:17:42.698Z",
+      "trigger": "cron",
+      "runId": "53060984443",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "iphone-17-2025-09",
+          "productName": "iPhone 17 (2025-09)",
+          "videoId": "9-poYwCZxDQ",
+          "videoDate": "2025-09-22",
+          "category": "flagship",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2026-12-31T23:17:33.525Z",
       "trigger": "cron",

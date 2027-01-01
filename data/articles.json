@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2026-12-31T23:17:36.598Z",
+  "lastSyncedAt": "2027-01-01T00:17:45.971Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 91,
+  "totalArticles": 92,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -4565,6 +4565,53 @@
         "Baterai": "6000 mAh",
         "Pengecasan": "18 Watt",
         "Sistem Operasi": "Android 15"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "iphone-17-2025-09",
+      "title": "Unboxing iPhone 17 & 17 Pro: Akhirnya 120Hz dan Desain Baru",
+      "productName": "iPhone 17 (2025-09)",
+      "brand": "Apple",
+      "category": "flagship",
+      "priceIdr": 15000000,
+      "priceLabel": "~Rp 15 jt",
+      "score": 8.8,
+      "verdictBadge": "Worth It",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-09-22",
+      "youtubeUrl": "https://www.youtube.com/watch?v=9-poYwCZxDQ",
+      "youtubeTitle": "Unboxing + tes fitur baru iPhone 17 & iPhone 17 Pro!",
+      "image": "iphone-17-2025-09.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: iPhone 17 (2025-09)",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiPhone%252017&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_iphone172025",
+      "subId": "webapp_gadgetku_flagship_iphone172025",
+      "tldr": "iPhone 17 membawa peningkatan besar termasuk layar 120Hz dan desain segar, menjadikannya pilihan menarik di kelas flagship.",
+      "highlights": [
+        "Layar dasar sudah mendukung 120Hz Promotion yang sangat mulus.",
+        "Pilihan warna Sage Green yang elegan dan segar pada model reguler.",
+        "Peningkatan kamera depan dan belakang dengan sensor 48 megapixel.",
+        "Desain bodi baru dengan bezel lebih tipis dibanding generasi sebelumnya.",
+        "Varian Pro hadir dengan warna Cosmic Orange dan modul kamera unik."
+      ],
+      "pros": [
+        "Layar 120Hz akhirnya hadir di model reguler",
+        "Pilihan warna baru yang sangat unik dan menarik",
+        "Kualitas build dan bezel yang semakin tipis serta nyaman digenggam"
+      ],
+      "cons": [
+        "Harga jastip awal jauh lebih mahal dibanding harga resmi",
+        "Port USB C pada model standar masih menggunakan kecepatan USB 2.0"
+      ],
+      "buyIf": "Anda ingin merasakan layar 120Hz dan pembaruan fitur signifikan pada lini iPhone terbaru tanpa harus menunggu lama.",
+      "skipIf": "Anda sudah menggunakan iPhone generasi sebelumnya dan ingin menunggu rilis resmi dengan harga normal di Indonesia.",
+      "specs": {
+        "Layar": "6.3 inci OLED 120Hz",
+        "Chipset": "Apple A19 / A19 Pro",
+        "Kamera Utama": "Dual/Triple 48 MP",
+        "OS": "iOS 26"
       },
       "featured": false,
       "status": "publish"
