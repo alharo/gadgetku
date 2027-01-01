@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-01T05:17:37.935Z",
-  "lastResult": "published:vivo-x-fold5",
+  "lastRunAt": "2027-01-01T06:17:40.861Z",
+  "lastResult": "published:samsung-galaxy-a07-2025-09",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -102,7 +102,8 @@
     "NCGLHTjkKdI",
     "NVXzM58nNes",
     "NhNpGUtcdf8",
-    "Dbo10k7alLw"
+    "Dbo10k7alLw",
+    "qE0FA_piUKw"
   ],
   "skipped": [
     {
@@ -1164,10 +1165,11 @@
     {
       "videoId": "qE0FA_piUKw",
       "title": "Samsung Rp1.3 JUTA spek rasa 2jutaan 😦 - Review Galaxy A07 Indonesia.",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-09-03",
+      "publishedText": "",
       "durationSec": 694,
-      "description": ""
+      "description": "ADA CHARGERNYA!\n\n00:00 HP MURAH Samsung yang ditunggu\n00:45 Desain mantul + fitur\n02:08 Display ala Samsung\n03:15 Software rasa flagship\n04:00 Soal spek + live demo performa\n04:50 Masih kerasa ajaib\n06:25 Ternyata Samsung bisa gini lho\n07:27 Kamera 1 jutaan kecil\n08:25 Video kamera 1,3 juta\n09:42 Auto rekomen + pertimbangan\n\nLink pembelian: https://www.samsung.com/id/smartphone...\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "pDMw_q95djg",
@@ -14489,6 +14491,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2027-01-01T06:17:40.861Z",
+      "trigger": "cron",
+      "runId": "53099498576",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "samsung-galaxy-a07-2025-09",
+          "productName": "Samsung Galaxy A07 (2025-09)",
+          "videoId": "qE0FA_piUKw",
+          "videoDate": "2025-09-03",
+          "category": "budget",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2027-01-01T05:17:37.935Z",
       "trigger": "cron",
