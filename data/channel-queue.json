@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-01T02:17:47.414Z",
-  "lastResult": "published:samsung-galaxy-s25-fe",
+  "lastRunAt": "2027-01-01T03:17:44.479Z",
+  "lastResult": "published:huawei-pura-80-ultra",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -99,7 +99,8 @@
     "Lds3RHKrSiE",
     "9-poYwCZxDQ",
     "38b2xYA5D0s",
-    "NCGLHTjkKdI"
+    "NCGLHTjkKdI",
+    "NVXzM58nNes"
   ],
   "skipped": [
     {
@@ -1134,10 +1135,11 @@
     {
       "videoId": "NVXzM58nNes",
       "title": "Buktiin KAMERA HP TERBAIK DI DUNIA - HUAWEI Pura 80 Ultra!",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-09-11",
+      "publishedText": "",
       "durationSec": 815,
-      "description": ""
+      "description": "Wow.\n\n00:00 Kamera HP Terbaik di DUNIA\n01:15 Rahasia dapur\n02:22 TECHNOLOGIA!\n03:28 Baru idupin kamera: auto senyum\n04:02 NGERI!!\n05:25 Mending Samsung? vivo?\n07:35 Bagusan diedit atau asli?\n08:42 Foto lebih banyak dari Pura 80 Ultra\n09:47 vs VIDEO\n11:05 Bagian lain dari Pura 80 Ultra\n12:30 Si adik Pro\n\nLink pembelian:\nHUAWEI Pura 80 Ultra\nHUAWEI Store: https://bit.ly/3JJOB79 \nShopee: https://bit.ly/3JJOfgP \nBliBli: https://s.blibli.com/GNtk/a36r40fg \n\nHUAWEI Pura 80 Pro\nHUAWEI Store: https://bit.ly/4gbyefS\nShopee: https://bit.ly/4g9K9uu\nBliBli: https://s.blibli.com/GNtk/w3ud0ggo \n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nLink DxOMark Pura 80 Ultra: https://www.dxomark.com/smartphones/H...\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "NhNpGUtcdf8",
@@ -14483,6 +14485,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2027-01-01T03:17:44.479Z",
+      "trigger": "cron",
+      "runId": "53081121000",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "huawei-pura-80-ultra",
+          "productName": "Huawei Pura 80 Ultra",
+          "videoId": "NVXzM58nNes",
+          "videoDate": "2025-09-11",
+          "category": "flagship",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2027-01-01T02:17:47.414Z",
       "trigger": "cron",

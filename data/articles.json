@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-01T02:17:50.736Z",
+  "lastSyncedAt": "2027-01-01T03:17:46.278Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 94,
+  "totalArticles": 95,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -4714,6 +4714,55 @@
         "Kamera Belakang": "50 MP + 12 MP ultrawide + 8 MP telephoto",
         "Kamera Depan": "12 MP",
         "Baterai": "4900 mAh dengan 45W fast charging"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "huawei-pura-80-ultra",
+      "title": "Review Huawei Pura 80 Ultra: Raja Kamera Terbaik Dunia",
+      "productName": "Huawei Pura 80 Ultra",
+      "brand": "Huawei",
+      "category": "flagship",
+      "priceIdr": 19000000,
+      "priceLabel": "~Rp 19 jt",
+      "score": 9.2,
+      "verdictBadge": "Raja Kamera Dunia",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-09-11",
+      "youtubeUrl": "https://www.youtube.com/watch?v=NVXzM58nNes",
+      "youtubeTitle": "Buktiin KAMERA HP TERBAIK DI DUNIA - HUAWEI Pura 80 Ultra!",
+      "image": "huawei-pura-80-ultra.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Huawei Pura 80 Ultra",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DHuawei%2520Pura%252080%2520Ultra&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_huaweipura80",
+      "subId": "webapp_gadgetku_flagship_huaweipura80",
+      "tldr": "Huawei Pura 80 Ultra menawarkan kamera terbaik di dunia dengan sensor besar dan telefoto ganda yang konsisten, cocok untuk pencinta fotografi.",
+      "highlights": [
+        "Menempati peringkat nomor satu global di DXOMARK untuk kategori kamera smartphone.",
+        "Menggunakan inovasi switchable dual telefoto kamera berukuran 1/1,28 inci dengan periskop 3,7x dan 9,4x.",
+        "Kamera utama berukuran 1 inci dengan bukaan mekanik manual dari F1.6 hingga F4.",
+        "Didukung layar LTPO OLED 1,5K 120Hz berpelindung Kunlun Glass versi terbaru.",
+        "Performa tangguh dengan chipset Kirin, RAM 16GB, serta pengisian daya cepat 100W."
+      ],
+      "pros": [
+        "Kualitas foto dan video zoom sangat tajam, detail, dan konsisten di berbagai kondisi.",
+        "Reproduksi warna sangat natural sesuai dengan aslinya tanpa pemrosesan berlebihan.",
+        "Teknologi mekanik aperture dan sensor telefoto memberikan pengalaman fotografi yang unik."
+      ],
+      "cons": [
+        "Belum mendukung konektivitas jaringan 5G di Indonesia.",
+        "Tidak ada layanan Google Mobile Services secara bawaan."
+      ],
+      "buyIf": "Anda adalah fotografer mobile atau antusias kamera yang memburu kualitas foto dan kemampuan zoom terbaik.",
+      "skipIf": "Anda sangat bergantung pada ekosistem Google dan membutuhkan konektivitas 5G serta kemudahan aplikasi standar.",
+      "specs": {
+        "Layar": "LTPO OLED 1,5K 120Hz, Kunlun Glass",
+        "Chipset": "Kirin 9020 (7 nm)",
+        "RAM dan Penyimpanan": "16 GB / 512 GB",
+        "Kamera Belakang": "Utama 50 MP (1 inci, mechanical aperture) + Ultrawide 40 MP + Switchable Dual Telefoto (3.7x & 9.4x)",
+        "Baterai dan Pengisian": "5.165 mAh, 100W Huawei Supercharge",
+        "Sistem Operasi": "HarmonyOS tanpa Google Mobile Services"
       },
       "featured": false,
       "status": "publish"
