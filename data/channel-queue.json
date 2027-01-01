@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-01T10:17:52.164Z",
-  "lastResult": "published:samsung-galaxy-z-fold-7",
+  "lastRunAt": "2027-01-01T11:17:36.307Z",
+  "lastResult": "published:samsung-galaxy-z-flip-7",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -107,7 +107,8 @@
     "pDMw_q95djg",
     "_YvSArB1GhQ",
     "Ej1IhscYYMo",
-    "qaL1rDK8GCM"
+    "qaL1rDK8GCM",
+    "VyzXroXtCFQ"
   ],
   "skipped": [
     {
@@ -187,6 +188,12 @@
       "title": "Ketika David lagi nggak disini...",
       "reason": "no_gadget_review_signal",
       "at": "2026-12-31T17:17:30.524Z"
+    },
+    {
+      "videoId": "PeAPzXJgyxA",
+      "title": "Jenis TV yang MUDAH SAYA REKOMENDASIKAN - TCL QD-Mini LED C6K",
+      "reason": "no_gadget_review_signal",
+      "at": "2027-01-01T11:17:30.153Z"
     }
   ],
   "videos": [
@@ -1222,10 +1229,11 @@
     {
       "videoId": "VyzXroXtCFQ",
       "title": "Jajanin istri HP cantik ❤️- Galaxy Z Flip7 Indonesia!",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-08-06",
+      "publishedText": "",
       "durationSec": 757,
-      "description": ""
+      "description": "Penampilan itu menguntungkan.\n\nLink pembelian Z Flip7: https://www.samsung.com/id/smartphone...\n\n00:00 Tampil 1 tahun sekali\n01:15 Gaya & fitur yang WOW\n02:50 Pesan buat Samsung\n04:00 Keren, tapi Windy ga sadar\n05:38 Durability SANGAR\n06;40 Hasil kamera\n07:38 Yang penting vibes~\n09:59 Tes gaming Z Flip7\n10:45 Baterai tergantung\n11:40 Ada spesialnya sendiri\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "-32e0O9wkIE",
@@ -14500,6 +14508,34 @@
   ],
   "runLogs": [
     {
+      "at": "2027-01-01T11:17:36.307Z",
+      "trigger": "cron",
+      "runId": "53130845124",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 1,
+      "articles": [
+        {
+          "slug": "samsung-galaxy-z-flip-7",
+          "productName": "Samsung Galaxy Z Flip 7",
+          "videoId": "VyzXroXtCFQ",
+          "videoDate": "2025-08-06",
+          "category": "lipat-unik",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [
+        {
+          "videoId": "PeAPzXJgyxA",
+          "title": "Jenis TV yang MUDAH SAYA REKOMENDASIKAN - TCL QD-Mini LED C6K",
+          "reason": "no_gadget_review_signal"
+        }
+      ],
+      "message": "1 artikel diposting, 1 dilewati"
+    },
+    {
       "at": "2027-01-01T10:17:52.164Z",
       "trigger": "cron",
       "runId": "53124509021",
@@ -15642,28 +15678,6 @@
       ],
       "skipped": [],
       "message": "3 artikel diposting"
-    },
-    {
-      "at": "2026-12-30T07:41:55.696Z",
-      "trigger": "workflow_dispatch",
-      "runId": "52704379620",
-      "batchTarget": 1,
-      "status": "published",
-      "publishedCount": 1,
-      "skippedCount": 0,
-      "articles": [
-        {
-          "slug": "samsung-galaxy-a57-5g",
-          "productName": "Samsung Galaxy A57 5G",
-          "videoId": "ZGbp60qeIUM",
-          "videoDate": "2026-04-09",
-          "category": "midrange",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        }
-      ],
-      "skipped": [],
-      "message": "1 artikel diposting"
     }
   ]
 }

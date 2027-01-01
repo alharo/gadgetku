@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-01T10:17:54.808Z",
+  "lastSyncedAt": "2027-01-01T11:17:39.548Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 102,
+  "totalArticles": 103,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -5117,6 +5117,56 @@
         "Baterai": "4400 mAh dengan pengisian 25W",
         "Kamera Utama": "200 Megapixel",
         "Sistem Operasi": "One UI berbasis Android"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "samsung-galaxy-z-flip-7",
+      "title": "Review Samsung Galaxy Z Flip 7: HP Lipat Cantik Penuh Gaya",
+      "productName": "Samsung Galaxy Z Flip 7",
+      "brand": "Samsung",
+      "category": "lipat-unik",
+      "priceIdr": 17000000,
+      "priceLabel": "~Rp 17 jt",
+      "score": 8.7,
+      "verdictBadge": "Sangat Fun & Unik",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-08-06",
+      "youtubeUrl": "https://www.youtube.com/watch?v=VyzXroXtCFQ",
+      "youtubeTitle": "Jajanin istri HP cantik ❤️- Galaxy Z Flip7 Indonesia!",
+      "image": "samsung-galaxy-z-flip-7.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Samsung Galaxy Z Flip 7",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520Z%2520Flip%25207&affiliate_id=11366240034&sub_id=webapp_gadgetku_lipatunik_samsunggalax",
+      "subId": "webapp_gadgetku_lipatunik_samsunggalax",
+      "tldr": "Samsung Galaxy Z Flip 7 hadir dengan layar luar full screen yang sangat fungsional dan desain stylish, cocok untuk pengguna yang mengutamakan gaya.",
+      "highlights": [
+        "Layar depan atau Flex Window kini tampil penuh menutupi bodi depan hingga area kamera",
+        "Ditenagai chipset Exynos 2500 dengan fabrikasi 3 nm dan RAM besar",
+        "Durability sangat tangguh dengan Corning Gorilla Glass Victus 2 dan rangka Armor Aluminum",
+        "Mendukung update software jangka panjang hingga 7 tahun ke depan",
+        "Kamera utama dan ultrawide sangat fleksibel untuk pembuatan konten dan foto kreatif"
+      ],
+      "pros": [
+        "Desain lipat yang sangat cantik, minimalis, dan unik dibanding HP lain",
+        "Flex Window full screen sangat nyaman dipakai untuk akses aplikasi dan preview kamera",
+        "Ketahanan bodi sangat kokoh terhadap air, debu, dan siksaan fisik ekstrem"
+      ],
+      "cons": [
+        "Ukuran virtual keyboard di layar depan masih terlalu memakan tempat",
+        "Pengaturan quick setting di layar depan belum selengkap layar utama",
+        "Performa gaming dalam durasi panjang terasa panas dan belum optimal sepenuhnya"
+      ],
+      "buyIf": "Anda mencari HP lipat dengan desain paling estetis, praktis, dan mengutamakan pengalaman penggunaan yang fun serta unik.",
+      "skipIf": "Anda adalah power user yang membutuhkan performa gaming maksimal atau kamera telefoto profesional dengan harga lebih rasional.",
+      "specs": {
+        "Layar Utama": "Foldable Dynamic AMOLED 2X, 120Hz",
+        "Layar Luar": "Flex Window Full Screen, 120Hz",
+        "Chipset": "Exynos 2500 (3 nm)",
+        "Baterai": "4300 mAh, Fast Charging 25W",
+        "Ketahanan": "IP48 Water & Dust Resistant",
+        "Sistem Operasi": "One UI 8 berbasis Android 16"
       },
       "featured": false,
       "status": "publish"
