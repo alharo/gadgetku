@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-01T11:17:36.307Z",
-  "lastResult": "published:samsung-galaxy-z-flip-7",
+  "lastRunAt": "2027-01-01T12:17:36.931Z",
+  "lastResult": "published:infinix-hot-60-pro",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -108,7 +108,8 @@
     "_YvSArB1GhQ",
     "Ej1IhscYYMo",
     "qaL1rDK8GCM",
-    "VyzXroXtCFQ"
+    "VyzXroXtCFQ",
+    "-32e0O9wkIE"
   ],
   "skipped": [
     {
@@ -1238,10 +1239,11 @@
     {
       "videoId": "-32e0O9wkIE",
       "title": "2,199 JUTA pun udah SECANTIK INI 🥲 - Unboxing Infinix HOT 60 PRO Indonesia!",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-07-27",
+      "publishedText": "",
       "durationSec": 1466,
-      "description": ""
+      "description": "Kamera 200MP di 2 jutaan when?\n\n00:00 Apalagi ulah Infinix kali ini...\n00:35 Desain kotak yang rame\n03:33 Varian warna BANYAK\n04:00 Isi kotak\n05:15 HP Tertipis (buat sekarang)\n07:00 Tipis, tapi ports tetep banyak\n09:00 Layar BAGUSS\n12:00 OS juga bikin HEPI\n14:44 Rebrandingtek G200\n17:00 Tes gaming MLBB & Genshin\n19:15 Speaker Infinix udah berubah\n20:10 Tes foto kamera 50MP\n22:15 Kelemahan Infinix Hot 60 Pro\n23:00 Kesimpulan\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "Oprz0GCdtrc",
@@ -14508,6 +14510,28 @@
   ],
   "runLogs": [
     {
+      "at": "2027-01-01T12:17:36.931Z",
+      "trigger": "cron",
+      "runId": "53137245234",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "infinix-hot-60-pro",
+          "productName": "Infinix Hot 60 Pro",
+          "videoId": "-32e0O9wkIE",
+          "videoDate": "2025-07-27",
+          "category": "budget",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
+    {
       "at": "2027-01-01T11:17:36.307Z",
       "trigger": "cron",
       "runId": "53130845124",
@@ -15638,46 +15662,6 @@
       ],
       "skipped": [],
       "message": "5 artikel diposting"
-    },
-    {
-      "at": "2026-12-30T08:29:47.512Z",
-      "trigger": "workflow_dispatch",
-      "runId": "52709870554",
-      "batchTarget": 3,
-      "status": "published",
-      "publishedCount": 3,
-      "skippedCount": 0,
-      "articles": [
-        {
-          "slug": "vivo-x500-pro-max-photography-kit",
-          "productName": "Vivo X500 Pro Max Photography Kit",
-          "videoId": "Vhw3lwca4SQ",
-          "videoDate": "2026-12-30",
-          "category": "flagship",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        },
-        {
-          "slug": "poco-x8-pro-max",
-          "productName": "POCO X8 Pro Max",
-          "videoId": "oM9v6P41tRA",
-          "videoDate": "2026-04-04",
-          "category": "flagship",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        },
-        {
-          "slug": "poco-x8-pro",
-          "productName": "POCO X8 Pro",
-          "videoId": "yYUY--2x-Xk",
-          "videoDate": "2026-04-02",
-          "category": "midrange",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        }
-      ],
-      "skipped": [],
-      "message": "3 artikel diposting"
     }
   ]
 }

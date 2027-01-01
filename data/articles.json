@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-01T11:17:39.548Z",
+  "lastSyncedAt": "2027-01-01T12:17:39.307Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 103,
+  "totalArticles": 104,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -5167,6 +5167,60 @@
         "Baterai": "4300 mAh, Fast Charging 25W",
         "Ketahanan": "IP48 Water & Dust Resistant",
         "Sistem Operasi": "One UI 8 berbasis Android 16"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "infinix-hot-60-pro",
+      "title": "Review Infinix Hot 60 Pro: HP 2 Jutaan Tertipis dan Terbaik",
+      "productName": "Infinix Hot 60 Pro",
+      "brand": "Infinix",
+      "category": "budget",
+      "priceIdr": 2199000,
+      "priceLabel": "~Rp 2,2 jt",
+      "score": 8.5,
+      "verdictBadge": "Best Value Thin",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-07-27",
+      "youtubeUrl": "https://www.youtube.com/watch?v=-32e0O9wkIE",
+      "youtubeTitle": "2,199 JUTA pun udah SECANTIK INI 🥲 - Unboxing Infinix HOT 60 PRO Indonesia!",
+      "image": "infinix-hot-60-pro.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Infinix Hot 60 Pro",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DInfinix%2520Hot%252060%2520Pro&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_infinixhot60",
+      "subId": "webapp_gadgetku_budget_infinixhot60",
+      "tldr": "Infinix Hot 60 Pro menawarkan desain tipis elegan, layar AMOLED 1,5K 144Hz, dan baterai besar di harga 2 jutaan. Sangat layak dibeli untuk pengguna yang mengutamakan estetika dan fitur.",
+      "highlights": [
+        "Desain bodi sangat tipis 6,6 mm dengan bobot ringan 170 gram.",
+        "Layar AMOLED beresolusi 1,5K dengan refresh rate 144 Hz dan proteksi Corning Gorilla Glass 7i.",
+        "Kapasitas baterai besar 5160 mAh dalam bodi yang tipis.",
+        "Ditenagai prosesor Helio G200 dengan varian memori internal hingga 256 GB.",
+        "Fitur lengkap termasuk NFC, IR Blaster, dan tombol shortcut tambahan."
+      ],
+      "pros": [
+        "Desain bodi tipis dan pilihan warna yang sangat menarik serta modern.",
+        "Kualitas layar sangat tajam, terang di bawah matahari, dan responsif.",
+        "Fitur pendukung melimpah seperti jack audio 3,5 mm, bypass charging, dan NFC."
+      ],
+      "cons": [
+        "Perekaman video kurang stabil karena absennya OIS.",
+        "Performa gaming berat seperti Genshin Impact terasa pas-pasan akibat pembatasan termal bodi tipis."
+      ],
+      "buyIf": "Anda mencari HP kelas entry-level dengan desain tertipis, layar berkualitas tinggi, dan fitur lengkap di kisaran harga 2 jutaan.",
+      "skipIf": "Anda membutuhkan performa gaming berat yang stabil dan kualitas perekaman video profesional yang dilengkapi OIS.",
+      "specs": {
+        "Display": "AMOLED, 1.5K, 144Hz, Corning Gorilla Glass 7i",
+        "Chipset": "MediaTek Helio G200",
+        "RAM": "8 GB (+ 8 GB Extended)",
+        "Storage": "128 GB / 256 GB",
+        "Battery": "5160 mAh, 45W Fast Charging",
+        "Rear Camera": "50 MP main camera",
+        "Front Camera": "Standard front camera",
+        "OS": "XOS based on Android",
+        "Connectivity": "NFC, IR Blaster, 3.5mm headphone jack",
+        "Thickness": "6.6 mm",
+        "Weight": "170 g"
       },
       "featured": false,
       "status": "publish"
