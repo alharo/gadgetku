@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-01T04:17:37.620Z",
-  "lastResult": "published:iphone-17-nhnp",
+  "lastRunAt": "2027-01-01T05:17:37.935Z",
+  "lastResult": "published:vivo-x-fold5",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -101,7 +101,8 @@
     "38b2xYA5D0s",
     "NCGLHTjkKdI",
     "NVXzM58nNes",
-    "NhNpGUtcdf8"
+    "NhNpGUtcdf8",
+    "Dbo10k7alLw"
   ],
   "skipped": [
     {
@@ -1154,10 +1155,11 @@
     {
       "videoId": "Dbo10k7alLw",
       "title": "Sejak ditinggal, malah makin cantik aja... vivo X Fold5 Indonesia",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-09-04",
+      "publishedText": "",
       "durationSec": 905,
-      "description": ""
+      "description": "Hardware/software? vivo X Fold5.\n\n00:00 Hai mantan.\n01:05 Rasanya dihargai...\n02:12 Makin ramping & enteng tapi nafas badak\n03:30 Makin setrong. Debu ga ngaruh\n04:48 Tombol yang familiar...\n05:50 Kelemahan X Fold5: prosesor\n07:15 \"Aja\"\n07:40 Kamera ZEISS buat foto2\n08:55 Rekaman video\n11:55 Display fleksibel\n12:35 Origin Origin Origin!\n13:55 Nostalgia manis & pahit\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "qE0FA_piUKw",
@@ -14487,6 +14489,28 @@
     }
   ],
   "runLogs": [
+    {
+      "at": "2027-01-01T05:17:37.935Z",
+      "trigger": "cron",
+      "runId": "53093426478",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "vivo-x-fold5",
+          "productName": "vivo X Fold5",
+          "videoId": "Dbo10k7alLw",
+          "videoDate": "2025-09-04",
+          "category": "lipat-unik",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
     {
       "at": "2027-01-01T04:17:37.620Z",
       "trigger": "cron",
