@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-01T19:17:39.774Z",
+  "lastSyncedAt": "2027-01-01T20:17:40.776Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 111,
+  "totalArticles": 112,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -5580,6 +5580,59 @@
         "screen": "6.83 inci 120Hz",
         "camera": "50 MP utama OIS + 8 MP ultrawide",
         "ip_rating": "IP68"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "advan-x1",
+      "title": "Review Advan X1: HP Lokal 1 Jutaan Kencang Fitur Melimpah",
+      "productName": "Advan X1",
+      "brand": "Advan",
+      "category": "budget",
+      "priceIdr": 1700000,
+      "priceLabel": "~Rp 1,7 jt",
+      "score": 7.5,
+      "verdictBadge": "Layak Dipertimbangkan",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-06-24",
+      "youtubeUrl": "https://www.youtube.com/watch?v=5E4qGaWX0LU",
+      "youtubeTitle": "Ribuan orang minta saya bahas HP LOKAL ini... Advan X1",
+      "image": "advan-x1.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Advan X1",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DAdvan%2520X1&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_advanx1",
+      "subId": "webapp_gadgetku_budget_advanx1",
+      "tldr": "Advan X1 hadir sebagai HP lokal seharga 1,7 jutaan dengan performa kencang berkat Helio G100, RAM 8GB, NFC, dan gyro fisik, cocok untuk pencari performa.",
+      "highlights": [
+        "Ditenagai chipset MediaTek Helio G100 yang kencang di kelas harga 1,5 jutaan",
+        "Dilengkapi RAM 8GB dan penyimpanan internal 128GB tipe UFS",
+        "Sudah mendukung fitur NFC dan gyroscope hardware asli",
+        "Layar berukuran 6,78 inci dengan resolusi Full HD+ dan refresh rate 120Hz",
+        "Desain bodi belakang ala marmer dengan modul tiga kamera boba"
+      ],
+      "pros": [
+        "Performa gaming dan responsivitas sistem sangat baik untuk kelas harga sejutaan",
+        "Kombinasi fitur lengkap seperti NFC dan gyro fisik yang jarang ada di kelasnya",
+        "Kelengkapan dalam paket penjualan tergolong sangat baik termasuk cas dan softcase"
+      ],
+      "cons": [
+        "Kualitas speaker agak mendem dan kurang nendang",
+        "Kualitas mikrofon saat perekaman video kurang jernih layaknya webcam",
+        "Brightness layar kurang terang saat dipakai di bawah terik matahari"
+      ],
+      "buyIf": "Anda mencari HP 1 jutaan dengan performa kencang untuk gaming dan butuh fitur lengkap seperti NFC serta gyro fisik.",
+      "skipIf": "Anda mengutamakan kualitas audio speaker yang jernih, hasil mikrofon bagus untuk video, serta layar yang sangat terang di luar ruangan.",
+      "specs": {
+        "Layar": "IPS LCD 6.78 inci, Full HD+, 120Hz",
+        "Chipset": "MediaTek Helio G100",
+        "RAM": "8 GB",
+        "Storage": "128 GB UFS",
+        "Kamera Belakang": "64 MP + lensa pendukung",
+        "Kamera Depan": "8 MP",
+        "Baterai": "5000 mAh",
+        "OS": "dido OS berbasis Android 14",
+        "Fitur Lain": "NFC, Gyroscope fisik, Jack audio 3.5mm"
       },
       "featured": false,
       "status": "publish"
