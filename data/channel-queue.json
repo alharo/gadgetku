@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-02T11:17:50.886Z",
-  "lastResult": "published:tecno-camon-40-pro-5g",
+  "lastRunAt": "2027-01-02T12:17:38.375Z",
+  "lastResult": "published:oppo-find-n5",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -132,7 +132,8 @@
     "f-o0upDIk3Q",
     "6-7wRoigSuo",
     "bRaaYbFzVBI",
-    "zS2qzTCr9UU"
+    "zS2qzTCr9UU",
+    "KJJd7umf-N0"
   ],
   "skipped": [
     {
@@ -1534,10 +1535,11 @@
     {
       "videoId": "KJJd7umf-N0",
       "title": "Kesaktian OPPO di dalam HP setipis ini...",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-05-08",
+      "publishedText": "",
       "durationSec": 863,
-      "description": ""
+      "description": "OPPO Find N5. N nya itu NIPIS.\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\n00:00 HP lipat, harga berlipat\n01:05 Bagian tersakti OPPO Find N5\n02:16 JANGAN DITIRU\n03:41 Ini terlalu iseng sih...\n04:30 Tipis2 material & fitur sadis\n05:40 Batere badak\n06:28 Chipnya pun flagship\n07:48 Kenikmatan layar foldable\n08:38 Kegilaan software OPPO\n09:37 Kritikan software OPPO\n10:29 Kamera Find N5\n13:20 Kesimpulan\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "ypPLiz2joeI",
@@ -14580,6 +14582,28 @@
   ],
   "runLogs": [
     {
+      "at": "2027-01-02T12:17:38.375Z",
+      "trigger": "cron",
+      "runId": "53296183127",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "oppo-find-n5",
+          "productName": "OPPO Find N5",
+          "videoId": "KJJd7umf-N0",
+          "videoDate": "2025-05-08",
+          "category": "lipat-unik",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
+    {
       "at": "2027-01-02T11:17:50.886Z",
       "trigger": "cron",
       "runId": "53289794321",
@@ -15685,28 +15709,6 @@
           "productName": "Vivo X300 (2025-11)",
           "videoId": "Mi6yaHDwIHw",
           "videoDate": "2025-11-28",
-          "category": "flagship",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        }
-      ],
-      "skipped": [],
-      "message": "1 artikel diposting"
-    },
-    {
-      "at": "2026-12-31T10:18:02.730Z",
-      "trigger": "cron",
-      "runId": "52946579884",
-      "batchTarget": 1,
-      "status": "published",
-      "publishedCount": 1,
-      "skippedCount": 0,
-      "articles": [
-        {
-          "slug": "iqoo-15-2025-12",
-          "productName": "iQOO 15 (2025-12)",
-          "videoId": "192BP29uYX4",
-          "videoDate": "2025-12-02",
           "category": "flagship",
           "aiModel": "gemini-3.5-flash-lite",
           "affiliateSource": "shopee_search"
