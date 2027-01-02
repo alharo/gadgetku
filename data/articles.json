@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-02T06:17:56.870Z",
+  "lastSyncedAt": "2027-01-02T07:17:58.490Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 122,
+  "totalArticles": 123,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -6283,6 +6283,58 @@
         "kamera_belakang": "50 MP utama + 50 MP telefoto + 8 MP ultrawide",
         "kamera_depan": "Resolusi tinggi dengan dukungan 4K 60 FPS",
         "penyimpanan": "256 GB"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "motorola-edge-60-fusion",
+      "title": "Review Motorola Edge 60 Fusion: HP 5 Jutaan Elegan",
+      "productName": "Motorola Edge 60 Fusion",
+      "brand": "Motorola",
+      "category": "midrange",
+      "priceIdr": 5500000,
+      "priceLabel": "~Rp 5,5 jt",
+      "score": 8.5,
+      "verdictBadge": "Worth It",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-05-24",
+      "youtubeUrl": "https://www.youtube.com/watch?v=TidsMUJuU_4",
+      "youtubeTitle": "5 JUTAAN juga DIMASAK MOTOROLA 🔥 Unboxing 60 Edge Fusion Indonesia!",
+      "image": "motorola-edge-60-fusion.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Motorola Edge 60 Fusion",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DMotorola%2520Edge%252060%2520Fusion&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_motorolaedge",
+      "affiliateLinks": [],
+      "subId": "webapp_gadgetku_midrange_motorolaedge",
+      "tldr": "Motorola Edge 60 Fusion hadir di kisaran 5,5 juta rupiah dengan desain tipis mewah, kamera utama Sony Lytia, dan software minim bloatware yang matang.",
+      "highlights": [
+        "Desain bodi tipis berbobot 177 gram dengan sentuhan kulit sintetis yang premium.",
+        "Layar lengkung P-OLED beresolusi 1.5K dengan refresh rate 120 Hz.",
+        "Kamera utama menggunakan sensor Sony Lytia 700C beresolusi 50 MP dengan OIS.",
+        "Fitur software Smart Connect untuk menyambungkan HP ke komputer secara seamless.",
+        "Daya tahan termal yang sangat baik dan stabil saat penggunaan harian."
+      ],
+      "pros": [
+        "Desain mewah dan ergonomis dengan sertifikasi ramah lingkungan pada kemasan.",
+        "Kualitas kamera utama dan perekaman video yang sangat stabil di kelasnya.",
+        "Antarmuka bersih, minim bloatware, dan memiliki fitur produktivitas yang unik."
+      ],
+      "cons": [
+        "Performa chipset MediaTek Dimensity kurang bersaing jika dibandingkan kompetitor sekelas yang fokus gaming.",
+        "Kamera ultrawide mengalami penurunan detail yang cukup drastis pada kondisi malam hari."
+      ],
+      "buyIf": "Anda mencari HP mid-range dengan desain elegan, layar lengkung berkelas, kamera andal untuk konten, serta software yang bersih dan matang.",
+      "skipIf": "Anda mengutamakan performa gaming tinggi dan skor benchmark maksimal di kelas harga 5 jutaan.",
+      "specs": {
+        "Display": "P-OLED 1.5K, 120Hz, Curved",
+        "Chipset": "MediaTek Dimensity",
+        "RAM": "12 GB",
+        "Storage": "256 GB",
+        "Rear Camera": "50 MP Main (OIS) + 13 MP Ultrawide",
+        "Front Camera": "32 MP",
+        "Battery": "5500 mAh",
+        "Charging": "68W Fast Charging"
       },
       "featured": false,
       "status": "publish"

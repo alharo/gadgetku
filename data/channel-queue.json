@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-02T06:17:54.734Z",
-  "lastResult": "published:realme-gt7",
+  "lastRunAt": "2027-01-02T07:17:56.290Z",
+  "lastResult": "published:motorola-edge-60-fusion",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -127,7 +127,8 @@
     "kBeZQz8lXe0",
     "quBwe8lJ4M4",
     "1Ns0JE2mlMo",
-    "VYhojdqrBlg"
+    "VYhojdqrBlg",
+    "TidsMUJuU_4"
   ],
   "skipped": [
     {
@@ -1484,10 +1485,11 @@
     {
       "videoId": "TidsMUJuU_4",
       "title": "5 JUTAAN juga DIMASAK MOTOROLA 🔥 Unboxing 60 Edge Fusion Indonesia!",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-05-24",
+      "publishedText": "",
       "durationSec": 1671,
-      "description": ""
+      "description": "HP EDGE beneran nih.\n\nLink pembelian di Tokopedia: \nhttps://tk.tokopedia.com/ZShvmM2cd/\nhttps://tk.tokopedia.com/ZShvmkwBa/\n\nSoal pOLED dan AMOLED: https://www.androidauthority.com/pole...\n\nNotes: lubang di bawah tombol power BUKAN MIKROFON. Sampe sekarang belum tau fungsinya apaan. Saya lupa tulis di videonya.\n\n00:00 Let Motorola cook!\n01:11 Liat desain & isi kotak (panjang)\n05:40 Desain Moto Edge 60 Fusion\n07:49 Kamera Lytia 700C!\n08:45 Port2\n10:15 Display CANTIK\n12:00 UI super simpel\n13:40 Fitur eksklusif motorola\n15:00 Aplikasi PALING KEREN motorola\n17:20 Speaker mantab\n18:25 Kelemahan Motorola Edge 60 Fusion\n19:45 Tes gaming MLBB & Genshin\n21:55 Suhu luar biasa dingin\n22:25 Kamera\n26:15 Kesimpulan\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "f-o0upDIk3Q",
@@ -14570,6 +14572,28 @@
   ],
   "runLogs": [
     {
+      "at": "2027-01-02T07:17:56.290Z",
+      "trigger": "cron",
+      "runId": "53265150679",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "motorola-edge-60-fusion",
+          "productName": "Motorola Edge 60 Fusion",
+          "videoId": "TidsMUJuU_4",
+          "videoDate": "2025-05-24",
+          "category": "midrange",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
+    {
       "at": "2027-01-02T06:17:54.734Z",
       "trigger": "cron",
       "runId": "53259086741",
@@ -15682,34 +15706,6 @@
       ],
       "skipped": [],
       "message": "1 artikel diposting"
-    },
-    {
-      "at": "2026-12-31T05:18:09.420Z",
-      "trigger": "cron",
-      "runId": "52907401706",
-      "batchTarget": 1,
-      "status": "published",
-      "publishedCount": 1,
-      "skippedCount": 1,
-      "articles": [
-        {
-          "slug": "samsung-galaxy-z-trifold",
-          "productName": "Samsung Galaxy Z Trifold",
-          "videoId": "snB4jbtscxU",
-          "videoDate": "2025-12-20",
-          "category": "lipat-unik",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        }
-      ],
-      "skipped": [
-        {
-          "videoId": "zE5H9KQ_Hyg",
-          "title": "iPhone 17 Pro PALSU yang SANGAT MIRIP ASLINYA...",
-          "reason": "forbidden:\\bpalsu\\b"
-        }
-      ],
-      "message": "1 artikel diposting, 1 dilewati"
     }
   ]
 }
