@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-02T02:18:04.632Z",
+  "lastSyncedAt": "2027-01-02T03:17:40.182Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 118,
+  "totalArticles": 119,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -5934,6 +5934,55 @@
         "Battery": "7000 mAh",
         "Charging": "120W FlashCharge",
         "OS": "Funtouch OS"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "iqoo-z10",
+      "title": "Review iQOO Z10 Indonesia: Baterai 7300 mAh Tertipis",
+      "productName": "iQOO Z10",
+      "brand": "iQOO",
+      "category": "midrange",
+      "priceIdr": 3500000,
+      "priceLabel": "~Rp 3,5 jt",
+      "score": 8.2,
+      "verdictBadge": "Best Battery Value",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-06-04",
+      "youtubeUrl": "https://www.youtube.com/watch?v=kBeZQz8lXe0",
+      "youtubeTitle": "Rp3 JUTAAN! HP dengan BATERE PALING GEDE di Indonesia!",
+      "image": "iqoo-z10.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: iQOO Z10",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiQOO%2520Z10&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_iqooz10",
+      "subId": "webapp_gadgetku_midrange_iqooz10",
+      "tldr": "iQOO Z10 hadir dengan baterai monster 7300 mAh dan bodi tipis. Sangat worth it di kelas Rp3 jutaan bagi pencari daya tahan baterai ekstrem.",
+      "highlights": [
+        "Kapasitas baterai super jumbo 7300 mAh dengan teknologi Blue Fold Battery",
+        "Bodi tipis 7.89 mm dan bobot ringan di bawah 200 gram yang sangat ergonomis",
+        "Performa stabil ditenagai chipset Snapdragon 7s Gen 3 dengan suhu adem",
+        "Layar AMOLED 120 Hz berukuran 6.77 inci dengan tingkat kecerahan tinggi",
+        "Mendukung pengisian daya cepat 90W FlashCharge dalam paket penjualan"
+      ],
+      "pros": [
+        "Daya tahan baterai paling awet di kelasnya untuk penggunaan seharian penuh",
+        "Desain bodi ramping dan nyaman digenggam meski baterai berkapasitas besar",
+        "Harga kompetitif di kisaran Rp3 jutaan dengan fitur pengisian cepat 90W"
+      ],
+      "cons": [
+        "Hanya dibekali satu kamera belakang tanpa lensa ultrawide",
+        "Speaker masih mono dan kualitas suara kurang maksimal",
+        "Ketahanan air hanya sebatas sertifikasi IP65"
+      ],
+      "buyIf": "Anda mencari smartphone kelas menengah dengan baterai paling awet dan bodi tipis yang nyaman untuk penggunaan harian.",
+      "skipIf": "Anda membutuhkan fitur kamera lengkap seperti ultrawide dan kualitas audio stereo untuk multimedia.",
+      "specs": {
+        "baterai": "7300 mAh",
+        "pengisian_daya": "90W FlashCharge",
+        "chipset": "Snapdragon 7s Gen 3",
+        "layar": "6.77 inci AMOLED 120 Hz",
+        "ketebalan": "7.89 mm"
       },
       "featured": false,
       "status": "publish"
