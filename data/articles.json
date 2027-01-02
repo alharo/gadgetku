@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-02T04:17:44.708Z",
+  "lastSyncedAt": "2027-01-02T05:17:49.291Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 120,
+  "totalArticles": 121,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -6179,6 +6179,58 @@
         "Battery": "7000 mAh",
         "Charging": "120 Watt Ultra Charge",
         "Rear Camera": "Triple camera dengan lensa utama dan tele 50 MP serta ultrawide 8 MP"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "infinix-gt30-pro",
+      "title": "Review Infinix GT30 Pro Indonesia: HP Gaming 4 Jutaan",
+      "productName": "Infinix GT30 Pro",
+      "brand": "Infinix",
+      "category": "midrange",
+      "priceIdr": 4999000,
+      "priceLabel": "~Rp 5 jt",
+      "score": 8.5,
+      "verdictBadge": "HP Gaming Terbaik",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-05-28",
+      "youtubeUrl": "https://www.youtube.com/watch?v=1Ns0JE2mlMo",
+      "youtubeTitle": "Semua pada nungguin HP GAMING 4 Juta ini... Infinix GT 30 Pro!",
+      "image": "infinix-gt30-pro.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Infinix GT30 Pro",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DInfinix%2520GT30%2520Pro&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_infinixgt30p",
+      "affiliateLinks": [],
+      "subId": "webapp_gadgetku_midrange_infinixgt30p",
+      "tldr": "Infinix GT30 Pro adalah HP gaming 4 jutaan terbaik dengan performa tinggi, layar AMOLED 144Hz, dan fitur ala ROG Phone yang cocok untuk gamer sejati.",
+      "highlights": [
+        "Ditenagai chipset MediaTek Dimensity 8350 Ultimate dengan skor AnTuTu mencapai 1,4 juta",
+        "Layar AMOLED 6,78 inci beresolusi 1,5K dengan refresh rate 144 Hz dan tingkat kecerahan 1600 nits",
+        "Dilengkapi tombol sentuh GT Trigger di sisi kanan untuk shortcut game maupun kamera",
+        "Paket penjualan varian tertinggi menyediakan aksesoris MagCharge Cooler untuk pendingin tambahan",
+        "Baterai besar 5500 mAh yang mendukung pengisian cepat serta wireless charging"
+      ],
+      "pros": [
+        "Performa ngebut untuk berbagai game berat seperti Mobile Legends, PUBG Mobile, dan Genshin Impact",
+        "Fitur software gaming melimpah ala HP gaming kelas atas dengan harga lebih terjangkau",
+        "Desain bodi futuristik dengan lampu RGB minimalis dan pilihan warna menarik"
+      ],
+      "cons": [
+        "Suhu bodi bisa menjadi sangat panas hingga 48 derajat Celsius saat dipakai bermain game berat tanpa cooler",
+        "Kualitas kamera ultrawide masih biasa saja dan kurang tajam dibandingkan kamera utamanya"
+      ],
+      "buyIf": "Anda seorang mobile gamer sejati yang mencari performa kencang dan fitur gaming lengkap di kisaran harga 4 jutaan.",
+      "skipIf": "Anda mencari HP all-rounder dengan kamera superior atau tidak ingin direpotkan dengan suhu panas saat bermain game berat.",
+      "specs": {
+        "Layar": "AMOLED 6.78 inci, 1.5K, 144 Hz, 1600 nits",
+        "Chipset": "MediaTek Dimensity 8350 Ultimate",
+        "RAM": "8 GB / 12 GB",
+        "Storage": "256 GB / 512 GB UFS 4.0",
+        "Kamera Belakang": "108 MP utama + 8 MP ultrawide",
+        "Kamera Depan": "Kamera selfie berkualitas tinggi",
+        "Baterai": "5500 mAh, pengisian daya cepat 45W dan wireless charging 30W",
+        "Sistem Operasi": "XOS 15 berbasis Android 15"
       },
       "featured": false,
       "status": "publish"

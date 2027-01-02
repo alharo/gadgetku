@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-02T04:17:42.429Z",
-  "lastResult": "published:realme-gt-7-dream-edition",
+  "lastRunAt": "2027-01-02T05:17:45.960Z",
+  "lastResult": "published:infinix-gt30-pro",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -125,7 +125,8 @@
     "W9o9GYe4T3o",
     "4j9aGu8xo_4",
     "kBeZQz8lXe0",
-    "quBwe8lJ4M4"
+    "quBwe8lJ4M4",
+    "1Ns0JE2mlMo"
   ],
   "skipped": [
     {
@@ -229,6 +230,12 @@
       "title": "Kondangan panas, jadi saya beli kipas mini 20ribu - 1 JUTA!",
       "reason": "no_gadget_review_signal",
       "at": "2027-01-01T18:17:32.417Z"
+    },
+    {
+      "videoId": "k3XoDaZ7hhA",
+      "title": "Ntah kenapa Editor senyum2 liat barang aneh ini... Ep.34.",
+      "reason": "no_gadget_review_signal",
+      "at": "2027-01-02T05:17:32.374Z"
     }
   ],
   "videos": [
@@ -1458,10 +1465,11 @@
     {
       "videoId": "1Ns0JE2mlMo",
       "title": "Semua pada nungguin HP GAMING 4 Juta ini... Infinix GT 30 Pro!",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-05-28",
+      "publishedText": "",
       "durationSec": 2100,
-      "description": ""
+      "description": "Akhirnya bisa tidur tenang.\n\nLink pembelian Tokopedia:\nhttps://tk.tokopedia.com/ZShoC77BX/\nhttps://tk.tokopedia.com/ZShoXFH7s/\nhttps://tk.tokopedia.com/ZShoXLx8D/\n\n00:00 HP GAMING INFINIX NIH\n01:00 Gift Box dapet apa aja?\n03:00 Dapet paket kipas nih\n05:10 Isi kotak HPnya\n07:00 Desain varian DARK FLARE\n08:20 Desain SHADOW ASH\n10:55 Desain depannya mirip HP non gaming\n12:00 Layar ngebutsss\n13:00 XOS makin keren\n13:55 GT Trigger yang kaya fitur\n17:25 Main lampu2an\n18:40 Skor AnTuTu 1 JUTA++\n19:35 Tes MLBB\n22:05 Tes PUBGM \n23:00 Tes Genshin & fitur saingan RoG\n26:05 Kelemahan Infinix GT 30 Pro\n27:40 Speaker\n28:45 Kamera GT 30 Pro\n 32:55 Kesimpulan Infinix GT 30 Pro\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "VYhojdqrBlg",
@@ -14560,6 +14568,34 @@
   ],
   "runLogs": [
     {
+      "at": "2027-01-02T05:17:45.960Z",
+      "trigger": "cron",
+      "runId": "53253127684",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 1,
+      "articles": [
+        {
+          "slug": "infinix-gt30-pro",
+          "productName": "Infinix GT30 Pro",
+          "videoId": "1Ns0JE2mlMo",
+          "videoDate": "2025-05-28",
+          "category": "midrange",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [
+        {
+          "videoId": "k3XoDaZ7hhA",
+          "title": "Ntah kenapa Editor senyum2 liat barang aneh ini... Ep.34.",
+          "reason": "no_gadget_review_signal"
+        }
+      ],
+      "message": "1 artikel diposting, 1 dilewati"
+    },
+    {
       "at": "2027-01-02T04:17:42.429Z",
       "trigger": "cron",
       "runId": "53247096509",
@@ -15666,28 +15702,6 @@
           "videoId": "DywRctHnxVs",
           "videoDate": "2025-12-31",
           "category": "lipat-unik",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        }
-      ],
-      "skipped": [],
-      "message": "1 artikel diposting"
-    },
-    {
-      "at": "2026-12-31T03:17:45.394Z",
-      "trigger": "cron",
-      "runId": "52892673996",
-      "batchTarget": 1,
-      "status": "published",
-      "publishedCount": 1,
-      "skippedCount": 0,
-      "articles": [
-        {
-          "slug": "iphone-17-pro",
-          "productName": "iPhone 17 Pro",
-          "videoId": "hfMWzxCU3ps",
-          "videoDate": "2026-01-08",
-          "category": "flagship",
           "aiModel": "gemini-3.5-flash-lite",
           "affiliateSource": "shopee_search"
         }
