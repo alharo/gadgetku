@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-02T03:17:37.026Z",
-  "lastResult": "published:iqoo-z10",
+  "lastRunAt": "2027-01-02T04:17:42.429Z",
+  "lastResult": "published:realme-gt-7-dream-edition",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -124,7 +124,8 @@
     "D99PyzCGkNI",
     "W9o9GYe4T3o",
     "4j9aGu8xo_4",
-    "kBeZQz8lXe0"
+    "kBeZQz8lXe0",
+    "quBwe8lJ4M4"
   ],
   "skipped": [
     {
@@ -1440,10 +1441,11 @@
     {
       "videoId": "quBwe8lJ4M4",
       "title": "HP \"Impian\" yang cuma ada 200 unit di Indonesia... realme GT 7 DREAM EDITION!",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-06-03",
+      "publishedText": "",
       "durationSec": 1277,
-      "description": ""
+      "description": "DREAM = IMPIAN.\nExclusive collaboration realme | Aston Martin Formula One™ Team\n\nLink pembelian:\nGT 7: https://bit.ly/GT7diShopee\nGT 7T: https://bit.ly/GT7TdiShopee\nBuds air7 Pro : https://bit.ly/BudsAir7Pro-Shopee \n\n00:00 realme edisi impian\n00:55 Semoga harganya...\n01:25 UNBOXING!\n03:20 Ini SANGAT SPESIAL\n04:50 Lanjut unboxing\n05:50 Aksesoris Spesial\n11:20 Desain HP x Aston Martin\n13:05 Input/output\n13:35 Software special edition\n16:40 Animasi ngecas & Suara GT Mode\n18:20 Kameranya pun custom\n19:45 Penutup\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "k3XoDaZ7hhA",
@@ -14558,6 +14560,28 @@
   ],
   "runLogs": [
     {
+      "at": "2027-01-02T04:17:42.429Z",
+      "trigger": "cron",
+      "runId": "53247096509",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "realme-gt-7-dream-edition",
+          "productName": "realme GT 7 Dream Edition",
+          "videoId": "quBwe8lJ4M4",
+          "videoDate": "2025-06-03",
+          "category": "flagship",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "video_shopee"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
+    {
       "at": "2027-01-02T03:17:37.026Z",
       "trigger": "cron",
       "runId": "53240953387",
@@ -15663,28 +15687,6 @@
           "productName": "iPhone 17 Pro",
           "videoId": "hfMWzxCU3ps",
           "videoDate": "2026-01-08",
-          "category": "flagship",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        }
-      ],
-      "skipped": [],
-      "message": "1 artikel diposting"
-    },
-    {
-      "at": "2026-12-31T02:19:49.546Z",
-      "trigger": "cron",
-      "runId": "52885095790",
-      "batchTarget": 1,
-      "status": "published",
-      "publishedCount": 1,
-      "skippedCount": 0,
-      "articles": [
-        {
-          "slug": "nubia-red-magic-11-pro-2026-01",
-          "productName": "Nubia Red Magic 11 Pro (2026-01)",
-          "videoId": "IQWpPVJIHS0",
-          "videoDate": "2026-01-10",
           "category": "flagship",
           "aiModel": "gemini-3.5-flash-lite",
           "affiliateSource": "shopee_search"

@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-02T03:23:49.139Z",
+  "lastSyncedAt": "2027-01-02T04:17:44.708Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 119,
+  "totalArticles": 120,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -6113,6 +6113,72 @@
         "chipset": "Snapdragon 7s Gen 3",
         "layar": "6.77 inci AMOLED 120 Hz",
         "ketebalan": "7.89 mm"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "realme-gt-7-dream-edition",
+      "title": "Review realme GT 7 Dream Edition, HP Kolaborasi Aston Martin",
+      "productName": "realme GT 7 Dream Edition",
+      "brand": "realme",
+      "category": "flagship",
+      "priceIdr": 15000000,
+      "priceLabel": "~Rp 15 jt",
+      "score": 9,
+      "verdictBadge": "Edisi Kolektor Langka",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-06-03",
+      "youtubeUrl": "https://www.youtube.com/watch?v=quBwe8lJ4M4",
+      "youtubeTitle": "HP \"Impian\" yang cuma ada 200 unit di Indonesia... realme GT 7 DREAM EDITION!",
+      "image": "realme-gt-7-dream-edition.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: realme GT 7 Dream Edition",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fproduct%2F109598751%2F29886746813&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_realmegt7dre",
+      "affiliateLinks": [
+        {
+          "label": "GT 7",
+          "url": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fproduct%2F109598751%2F29886746813&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_realmegt7dre_p1",
+          "subId": "webapp_gadgetku_flagship_realmegt7dre_p1"
+        },
+        {
+          "label": "GT 7T",
+          "url": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fproduct%2F109598751%2F40451504874&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_realmegt7dre_p2",
+          "subId": "webapp_gadgetku_flagship_realmegt7dre_p2"
+        },
+        {
+          "label": "Buds air7 Pro",
+          "url": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fproduct%2F109598751%2F44202271667&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_realmegt7dre_p3",
+          "subId": "webapp_gadgetku_flagship_realmegt7dre_p3"
+        }
+      ],
+      "subId": "webapp_gadgetku_flagship_realmegt7dre",
+      "tldr": "realme GT 7 Dream Edition hadir dengan kolaborasi eksklusif Aston Martin F1 Team, spesifikasi tinggi RAM 16GB, dan dibatasi hanya 300 unit di Indonesia.",
+      "highlights": [
+        "Hasil kolaborasi resmi realme dengan Aston Martin Aramco F1 Team",
+        "Dilengkapi RAM 16 GB dan penyimpanan internal 512 GB",
+        "Desain bodi belakang ikonik berwarna Aston Martin Green",
+        "Paket penjualan eksklusif termasuk buku spesial dan aksesoris kustom",
+        "Kamera dengan watermark khusus bertema Aston Martin F1 Team"
+      ],
+      "pros": [
+        "Desain sangat unik dan mewah untuk para penggemar F1",
+        "Paket unboxing dan aksesori bawaan serba spesial edisi terbatas",
+        "Performa tangguh dengan kapasitas baterai besar 7000 mAh"
+      ],
+      "cons": [
+        "Ketersediaan sangat terbatas hanya 300 unit di Indonesia",
+        "Harga jual berpotensi cukup tinggi untuk edisi kolektor"
+      ],
+      "buyIf": "Anda adalah penggemar berat Formula 1 atau kolektor gadget edisi spesial yang langka.",
+      "skipIf": "Anda mencari smartphone flagship standar dengan harga yang lebih rasional.",
+      "specs": {
+        "Chipset": "MediaTek Dimensity 9400",
+        "RAM": "16 GB",
+        "Storage": "512 GB",
+        "Battery": "7000 mAh",
+        "Charging": "120 Watt Ultra Charge",
+        "Rear Camera": "Triple camera dengan lensa utama dan tele 50 MP serta ultrawide 8 MP"
       },
       "featured": false,
       "status": "publish"
