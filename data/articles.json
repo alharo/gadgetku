@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-02T03:17:40.182Z",
+  "lastSyncedAt": "2027-01-02T03:23:49.139Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -45,7 +45,8 @@
       "youtubeTitle": "Editor request HP 45 Juta buat nonton konser...",
       "image": "vivo-x500-pro-max-photography-kit.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Vivo X500 Pro Max Photography Kit",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DVivo%2520X500%2520Pro%2520Max%2520Photography%2520Kit%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_vivox500prom",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DVivo%2520X500%2520Pro%2520Max%2520Photography%2520Kit&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_vivox500prom",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_vivox500prom",
       "tldr": "Vivo X500 Pro Max Photography Kit seharga Rp45 juta sangat worth it untuk 0,1% pengguna spesifik yang butuh kemampuan zoom jarak jauh ekstrem saat konser.",
       "highlights": [
@@ -96,6 +97,18 @@
       "image": "iqoo-16.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: iQOO 16 Android terkencang",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fproduct%2F1568183210%2F49272345069&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_iqoo16",
+      "affiliateLinks": [
+        {
+          "label": "iQOO 16",
+          "url": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fproduct%2F1568183210%2F49272345069&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_iqoo16_p1",
+          "subId": "webapp_gadgetku_flagship_iqoo16_p1"
+        },
+        {
+          "label": "iQOO 16s",
+          "url": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fproduct%2F1568183210%2F53722232426&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_iqoo16_p2",
+          "subId": "webapp_gadgetku_flagship_iqoo16_p2"
+        }
+      ],
       "subId": "webapp_gadgetku_flagship_iqoo16",
       "tldr": "Secara performa mentah, iQOO 16 nyaris tanpa lawan di Indonesia. Namun di harga ~Rp 24 juta (16/512GB), pertimbangkan dulu apakah kamu benar-benar butuh tenaga sebesar ini.",
       "highlights": [
@@ -144,7 +157,8 @@
       "youtubeTitle": "Selipin di mulut, dan... Cobain barang Aneh Episode 38!",
       "image": "kompilasi-barang-aneh-episode-38.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Kompilasi Barang Aneh Episode 38",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DKompilasi%2520Barang%2520Aneh%2520Episode%252038%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_aksesoris_kompilasibar",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DKompilasi%2520Barang%2520Aneh%2520Episode%252038&affiliate_id=11366240034&sub_id=webapp_gadgetku_aksesoris_kompilasibar",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_aksesoris_kompilasibar",
       "tldr": "Episode ini mengulas lima barang unik dari aksesori receh hingga perlengkapan rumah seharga sekitar 1,5 jutaan. Cocok bagi pembaca yang mencari hiburan sekaligus inspirasi produk nyeleneh, meski tidak semuanya menawarkan nilai guna optimal untuk pemakaian harian.",
       "highlights": [
@@ -196,6 +210,7 @@
       "image": "honor-robot-phone.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: HONOR Robot Phone kamera mekanis",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fshopyz.id&affiliate_id=11366240034&sub_id=webapp_gadgetku_lipatunik_honorrobot",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_lipatunik_honorrobot",
       "tldr": "Bukan gimmick semata—kamera mekanis yang bisa bergerak dan mengikuti objek ini beneran berfungsi impresif di atas spesifikasi kelas flagship.",
       "highlights": [
@@ -244,7 +259,8 @@
       "youtubeTitle": "Flagship Android yang terlalu mirip iPhone",
       "image": "oppo-find-x10.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: OPPO Find X10 flagship kamera Hasselblad",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DOPPO%2520Find%2520X10%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_oppofindx10",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DOPPO%2520Find%2520X10&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_oppofindx10",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_oppofindx10",
       "tldr": "Paling mudah diterima pengguna iPhone yang ingin HP Android pendamping: transisi ColorOS 17 mulus, editor foto AI pintar, dan zoom Hasselblad mantap buat konser.",
       "highlights": [
@@ -294,6 +310,7 @@
       "image": "xiaomi-18-fold.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Xiaomi 18 Fold HP lipat ringan",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fshopyz.id&affiliate_id=11366240034&sub_id=webapp_gadgetku_lipatunik_xiaomi18fold",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_lipatunik_xiaomi18fold",
       "tldr": "Untuk yang kepincut konsep HP lipat ala iPhone Duo tapi ogah bayar Rp 75 juta, Xiaomi 18 Fold hadir jauh lebih enteng, lengkap, dan masuk akal.",
       "highlights": [
@@ -343,6 +360,7 @@
       "image": "keyboard-mekanikal-kelas-20-jutaan.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: HP EliteBoard G1a PC di dalam keyboard",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DHP%2520EliteBoard%2520G1a&affiliate_id=11366240034&sub_id=webapp_gadgetku_aksesoris_keyboardmeka",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_aksesoris_keyboardmeka",
       "tldr": "Sekilas terlihat seperti keyboard kantoran biasa, tapi HP EliteBoard G1a ternyata menyimpan PC AI Windows 11 lengkap bertenaga AMD Ryzen AI 300 Series di dalamnya.",
       "highlights": [
@@ -392,6 +410,7 @@
       "image": "xiaomi-18-pro-max.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Unboxing Xiaomi 18 Pro Max",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fshopyz.id&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_xiaomi18pm",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_xiaomi18pm",
       "tldr": "Salah satu flagship paling lengkap di kelasnya: bezel super tipis, layar belakang fungsional, fitur anti-ngintip bawaan, dan kabar baiknya siap masuk resmi Indonesia.",
       "highlights": [
@@ -440,7 +459,8 @@
       "youtubeTitle": "iPhone 75 JUTA!!! Unboxing & tes fitur iPhone Duo Indonesia!!",
       "image": "iphone-duo.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Unboxing iPhone Duo Rp 75 juta",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiPhone%2520Duo%2520Apple&affiliate_id=11366240034&sub_id=webapp_gadgetku_lipatunik_iphoneduo",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DApple%2520iPhone%2520Duo&affiliate_id=11366240034&sub_id=webapp_gadgetku_lipatunik_iphoneduo",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_lipatunik_iphoneduo",
       "tldr": "Terobosan bersejarah pertama Apple di dunia foldable dengan engsel mewah dan layar nano-texture—namun harga ~Rp 75 juta dan kompromi gen-1 bikin ini khusus kolektor.",
       "highlights": [
@@ -489,7 +509,8 @@
       "youtubeTitle": "Rekomendasi HP TERBAIK buat OKTOBER 2026!",
       "image": "rekomendasi-hp-terbaik-buat-oktober-2026.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Rekomendasi HP Terbaik Semua Kelas Harga",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DHP%2520resmi%2520garansi%2520Indonesia&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_rekomendasih",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DHP%2520Semua%2520Kelas%2520Harga&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_rekomendasih",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_rekomendasih",
       "tldr": "Panduan ringkas memilih HP resmi terbaik lintas kelas harga—mulai Rp 1–2 juta, Rp 2–4 juta, Rp 4–8 juta, Rp 8–15 juta, sampai flagship Rp 15–20 juta ke atas—sesuai prioritas baterai, performa, dan kamera.",
       "highlights": [
@@ -537,7 +558,8 @@
       "youtubeTitle": "Jangan sampe kehabisan HP 2 juta bagus ini - Samsung Galaxy A07 feat A08.",
       "image": "samsung-galaxy-a07-a08.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Samsung Galaxy A07 feat A08",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520A07%2520A08%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_galaxya07a08",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520A07%2520%252F%2520A08&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_galaxya07a08",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_budget_galaxya07a08",
       "tldr": "Di tengah naiknya harga HP murah, duo Samsung 2 jutaan ini jadi pilihan aman berkat storage UFS yang gesit, kamera rapi, dan layanan purna jual terpercaya.",
       "highlights": [
@@ -586,7 +608,8 @@
       "youtubeTitle": "Calon paling worth it - Unboxing POCO F9 Ultra & F9 Pro Indonesia!",
       "image": "poco-f9-ultra-pro.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Unboxing POCO F9 Ultra dan F9 Pro",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DPOCO%2520F9%2520Ultra%2520Pro%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_pocof9ultra",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DPOCO%2520F9%2520Ultra%2520%2526%2520F9%2520Pro&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_pocof9ultra",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_pocof9ultra",
       "tldr": "Jagoan value-for-money paling agresif di kelasnya: layar super mulus 185Hz, speaker menggelegar menyaingi flagship Rp 25 juta+, dan performa gaming gahar.",
       "highlights": [
@@ -635,7 +658,8 @@
       "youtubeTitle": "Berasa kolab iPhone & Xiaomi... Tapi harga 2 jutaan aja 🤨",
       "image": "hp-budget-desain-iphone-xiaomi.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: itel A300+ dual screen Rp 2 jutaan",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3Ditel%2520A300%252B%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_hpbudgetdesa",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3Ditel%2520A300%252B&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_hpbudgetdesa",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_budget_hpbudgetdesa",
       "tldr": "itel A300+ tampil mencolok di kelas ~Rp 2,2 juta lewat warna Burgundy dan layar belakang interaktif 2,01 inci—menarik untuk gaya, namun masih punya kompromi pada gaming berat dan kelengkapan sensor.",
       "highlights": [
@@ -683,7 +707,8 @@
       "youtubeTitle": "HP yang biasanya juara rekomendasi - Unboxing Redmi Note 17 Pro 5G!",
       "image": "redmi-note-17-pro-5g.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Unboxing Redmi Note 17 Pro 5G",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DRedmi%2520Note%252017%2520Pro%25205G%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_rn17pro5g",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DRedmi%2520Note%252017%2520Pro%25205G&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_rn17pro5g",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_rn17pro5g",
       "tldr": "Tetap solid di layar AMOLED tajam, upgrade storage, dan garansi panjang—namun kenaikan harga RAM global membuatnya tak lagi semudah dulu jadi juara mutlak.",
       "highlights": [
@@ -732,7 +757,8 @@
       "youtubeTitle": "Sang pemecah Rekor - Unboxing Redmi Note 17 Pro Max!",
       "image": "redmi-note-17-pro-max.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Unboxing Redmi Note 17 Pro Max baterai 10.000 mAh",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DRedmi%2520Note%252017%2520Pro%2520Max%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_rn17pm",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DRedmi%2520Note%252017%2520Pro%2520Max&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_rn17pm",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_rn17pm",
       "tldr": "HP midrange paling gila di sektor baterai di kelasnya: kapasitas 10.010 mAh beneran tahan berhari-hari tanpa powerbank, lengkap dengan layar cakep dan kamera OIS.",
       "highlights": [
@@ -782,6 +808,7 @@
       "image": "harapan-baru-buat-laptop-windows-10jutaan.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Jajaran laptop Intel Wildcat Lake Rp 10 jutaan",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fagresid&affiliate_id=11366240034&sub_id=webapp_gadgetku_aksesoris_harapanbarub",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_aksesoris_harapanbarub",
       "tldr": "Platform Intel Wildcat Lake menghidupkan lagi segmen laptop Windows ~Rp 10 jutaan: performa kencang hingga kuat render 4K namun tetap irit baterai, hadir di jajaran model resmi seperti di Agres.ID.",
       "highlights": [
@@ -829,7 +856,8 @@
       "youtubeTitle": "Senyum lebar sepanjang video 😭 HP SPECIAL EDITION HARRY POTTER!!!",
       "image": "hp-special-edition-harry-potter.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: realme 16 Pro 5G Harry Potter Edition",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3Drealme%252016%2520Pro%2520Harry%2520Potter%2520Edition&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_hpspecialedi",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3Drealme%252016%2520Pro%25205G%2520Harry%2520Potter%2520Edition&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_hpspecialedi",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_hpspecialedi",
       "tldr": "Bukan sekadar ganti warna bodi, realme 16 Pro 5G Harry Potter Edition menghadirkan boks kustom bertema Hogwarts, suvenir lengkap, hingga tema UI dan watermark kamera eksklusif dengan stok terbatas.",
       "highlights": [
@@ -878,6 +906,7 @@
       "image": "tes-fitur-baru-iphone-18-pro-pro-max.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Unboxing dan tes fitur iPhone 18 Pro & 18 Pro Max",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fstudioponsel&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_tesfiturbaru",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_tesfiturbaru",
       "tldr": "iPhone 18 Pro & 18 Pro Max membawa penyempurnaan nyata yang terasa langsung: poni layar lebih pendek, baterai lebih besar, chip jauh lebih kencang dan tahan stress dibanding 17 Pro, plus upgrade kamera baru.",
       "highlights": [
@@ -926,7 +955,8 @@
       "youtubeTitle": "Unboxing Midrange jagoan Xiaomi - Redmi Note 17 4G & 5G!",
       "image": "xiaomi-redmi-note-17-4g-5g.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Xiaomi Redmi Note 17 4G & 5G",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DXiaomi%2520Redmi%2520Note%252017%25204G%2520%2526%25205G%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_xiaomiredmin",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DXiaomi%2520Redmi%2520Note%252017%25204G%2520%2526%25205G&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_xiaomiredmin",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_xiaomiredmin",
       "tldr": "Layak dipertimbangkan di kisaran Rp3 jutaan bagi pencari HP midrange seimbang. Pilihan 4G dan 5G memberi fleksibilitas sesuai kebutuhan dan bujet.",
       "highlights": [
@@ -975,7 +1005,8 @@
       "youtubeTitle": "Ga bisa stop senyum soal iPhone Duo & iPhone 18 Pro!!! 😆",
       "image": "iphone-duo-dan-iphone-18-pro.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: iPhone Duo dan iPhone 18 Pro",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiPhone%2520Duo%2520dan%2520iPhone%252018%2520Pro%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_iphoneduodan",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiPhone%2520Duo&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_iphoneduodan",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_iphoneduodan",
       "tldr": "Sangat layak dinanti bagi penggemar Apple. Estimasi harga mulai Rp22 jutaan, cocok untuk pencari flagship dan desain inovatif terbaru.",
       "highlights": [
@@ -1026,7 +1057,8 @@
       "youtubeTitle": "Harga \"Flagship Ekonomis\" lagi ga masuk akal... - Galaxy S26 FE!",
       "image": "samsung-galaxy-s26-fe.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Samsung Galaxy S26 FE",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520S26%2520FE%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_samsunggalax",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520S26%2520FE&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_samsunggalax",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_samsunggalax",
       "tldr": "Samsung Galaxy S26 FE worth it untuk penggemar ekosistem One UI, tapi harga estimasi Rp11 jutaan membuatnya kurang pas bagi pencari value.",
       "highlights": [
@@ -1076,7 +1108,8 @@
       "youtubeTitle": "Standar HP Midrange aman di 2026... TECNO POVA 8 Pro!",
       "image": "tecno-pova-8-pro.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Tecno Pova 8 Pro",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DTecno%2520Pova%25208%2520Pro%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_tecnopova8pr",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DTecno%2520Pova%25208%2520Pro&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_tecnopova8pr",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_tecnopova8pr",
       "tldr": "Tecno Pova 8 Pro layak dipilih di estimasi Rp3,5 juta bagi pengguna harian dan gamer kasual yang butuh HP midrange awet dan serba aman.",
       "highlights": [
@@ -1125,7 +1158,8 @@
       "youtubeTitle": "GA PERNAH COBAIN TABLET SEPECAH INI!!! 🔊🤯💥",
       "image": "tablet-audio-unggulan.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Lenovo Tab Plus Gen 2 dengan 9 speaker JBL",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DLenovo%2520Tab%2520Plus%2520Gen%25202%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_tabletaudiou",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DLenovo%2520Tab%2520Plus%2520Gen%25202&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_tabletaudiou",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_tabletaudiou",
       "tldr": "Lenovo Tab Plus Gen 2 adalah tablet hiburan yang audio-nya paling heboh di kelas ~Rp 6,7 juta berkat 9 speaker JBL Dolby Atmos, layar lega 12,1 inci 2.5K 120Hz, dan baterai 10.200 mAh.",
       "highlights": [
@@ -1173,7 +1207,8 @@
       "youtubeTitle": "Nyobain Macbook 13juta vs 200 JUTA...",
       "image": "nyobain-macbook-13juta-vs-200-juta.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Perbandingan MacBook Neo 13 juta hingga Pro M5 Max 200 juta",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DMacBook%2520Neo%2520Air%2520M5%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_aksesoris_nyobainmacbo",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DApple%2520MacBook%2520Neo%252C%2520Air%2520M5%2520%2526%2520Pro%2520M5%2520Series&affiliate_id=11366240034&sub_id=webapp_gadgetku_aksesoris_nyobainmacbo",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_aksesoris_nyobainmacbo",
       "tldr": "Dari MacBook Neo berchip A18 Pro (~Rp 13 jt) sampai MacBook Pro M5 Max (~Rp 200 jt), titik paling manis untuk mayoritas pengguna jatuh ke MacBook Air M5 (~Rp 24,8 jt) atau Pro M5 Pro bagi profesional.",
       "highlights": [
@@ -1221,7 +1256,8 @@
       "youtubeTitle": "Unboxing Redmi seri \"murah\"... Redmi 17!",
       "image": "redmi-seri-murah-redmi-17.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Unboxing Redmi 17 baterai 7.500 mAh",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DRedmi%252017%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_redmiserimur",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DRedmi%252017&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_redmiserimur",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_redmiserimur",
       "tldr": "Redmi 17 menonjol di kelas ~Rp 2,3 juta lewat baterai raksasa 7.500 mAh, layar ekstra besar 6,9 inci, dan speaker bagus—meski spesifikasi mesinnya tetap entry-level akibat dampak kenaikan harga komponen.",
       "highlights": [
@@ -1269,7 +1305,8 @@
       "youtubeTitle": "Keluh kesah soal HP Samsung 35 juta...",
       "image": "keluh-kesah-soal-hp-samsung-35-juta.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Keluh kesah Samsung Galaxy Z Fold8 Ultra Rp 35 juta",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520Z%2520Fold8%2520Ultra%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_keluhkesahso",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520Z%2520Fold8%2520Ultra&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_keluhkesahso",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_keluhkesahso",
       "tldr": "Galaxy Z Fold8 Ultra membawa baterai silikon karbon +13%, charging lebih cepat, dan Android 17 perdana—tapi hilangnya slot SIM fisik serta kamera dan S-Pen yang terasa nanggung bikin label \"Ultra\" Rp 35 juta patut dikritisi.",
       "highlights": [
@@ -1317,7 +1354,8 @@
       "youtubeTitle": "Rekomendasi HP TERBAIK buat PERTENGAHAN 2026!",
       "image": "panduan-rekomendasi-hp-terbaik.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Panduan Rekomendasi HP Terbaik",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DPanduan%2520Rekomendasi%2520HP%2520Terbaik%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_panduanrekom",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DPanduan%2520HP&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_panduanrekom",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_panduanrekom",
       "tldr": "Panduan ini sangat layak diikuti bagi pencari HP baru di kisaran mulai Rp1 jutaan hingga Rp3,5 jutaan atau lebih sesuai kebutuhan harian.",
       "highlights": [
@@ -1367,7 +1405,8 @@
       "youtubeTitle": "Samsung \"Duo\" 😎",
       "image": "samsung-duo.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Samsung Galaxy Z Fold8, Fold8 Ultra & Z Flip8",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520Z%2520Fold8%2520Flip8%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_lipatunik_samsungduo",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520Z%2520Fold8%252C%2520Fold8%2520Ultra%2520%2526%2520Z%2520Flip8&affiliate_id=11366240034&sub_id=webapp_gadgetku_lipatunik_samsungduo",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_lipatunik_samsungduo",
       "tldr": "Samsung resmi merilis trio foldable sekaligus: Galaxy Z Flip8 (~Rp 23 jt), Galaxy Z Fold8 (~Rp 28,5 jt), dan varian perdana Galaxy Z Fold8 Ultra (~Rp 35 jt) yang melengkapi seluruh segmen ponsel lipat.",
       "highlights": [
@@ -1415,7 +1454,8 @@
       "youtubeTitle": "Nasib \"HP murah bagus\" in this economy...",
       "image": "tecno-pova-8-5g.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Tecno Pova 8 5G",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DTecno%2520Pova%25208%25205G%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_tecnopova85g",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DTecno%2520Pova%25208%25205G&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_tecnopova85g",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_tecnopova85g",
       "tldr": "Tecno Pova 8 5G worth it di harga Rp4 jutaan bagi pencari baterai 8000 mAh awet dan desain unik, namun kurang pas jika harus menebus varian Rp5 jutaan.",
       "highlights": [
@@ -1469,7 +1509,8 @@
       "youtubeTitle": "Xiaomi pun sulit ngelawan HP ini - Motorola Signature!",
       "image": "motorola-signature.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Motorola Signature",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DMotorola%2520Signature%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_motorolasign",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DMotorola%2520Signature&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_motorolasign",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_motorolasign",
       "tldr": "Motorola Signature menawarkan desain tipis dan fitur kelas atas dengan harga sekitar 11 jutaan, cocok bagi pencari alternatif flagship non-mainstream.",
       "highlights": [
@@ -1522,6 +1563,7 @@
       "image": "spesies-hp-baru-yang-bakal-diikutin-iphone-samsung.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: HUAWEI Pura X Max wide foldable",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fshopyz.id&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_spesieshpbar",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_spesieshpbar",
       "tldr": "HUAWEI Pura X Max menjadi pelopor wide foldable dengan layar dalam 7,7 inci LTPO OLED, layar luar lebar 5,4 inci, dan kamera telefoto 3,5x—unik serta mewah, meski belum tersedia resmi di Indonesia.",
       "highlights": [
@@ -1571,7 +1613,8 @@
       "youtubeTitle": "Harga HP naik terus... Ini saran dari saya.",
       "image": "harga-hp-naik-terus-ini-saran-dari-saya.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Saran beli HP saat harga naik terus",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DHP%2520resmi%2520garansi%2520Indonesia&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_hargahpnaikt",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DPanduan%2520Beli%2520HP%2520Saat%2520Harga%2520Naik%2520Terus&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_hargahpnaikt",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_hargahpnaikt",
       "tldr": "Di tengah badai kenaikan harga RAM dan komponen akibat lonjakan permintaan AI, saran paling aman adalah tahan nafsu upgrade selama HP lama masih layak—atau incar promo varian yang paling pas di kelas ~Rp 4 jutaan.",
       "highlights": [
@@ -1618,7 +1661,8 @@
       "youtubeTitle": "Awalnya males bahas HP ini, tapi sekarang malah jadi SPESIAL - Camon 50 Pro 5G",
       "image": "tecno-camon-50-pro-5g.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Tecno Camon 50 Pro 5G",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DTecno%2520Camon%252050%2520Pro%25205G%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_tecnocamon50",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DTecno%2520Camon%252050%2520Pro%25205G&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_tecnocamon50",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_tecnocamon50",
       "tldr": "Tecno Camon 50 Pro 5G sangat worth it di harga sekitar 5 juta rupiah berkat kemampuan kamera telefoto dan performa andal untuk kelas menengah.",
       "highlights": [
@@ -1668,7 +1712,8 @@
       "youtubeTitle": "11 menit kagumin tablet kecil manis ini ❤️",
       "image": "huawei-matepad-mini.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Huawei MatePad Mini",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DHuawei%2520MatePad%2520Mini%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_lipatunik_huaweimatepa",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fproduct%2F39372120%2F51961836952%3Fis_seller%3Dtrue&affiliate_id=11366240034&sub_id=webapp_gadgetku_lipatunik_huaweimatepa",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_lipatunik_huaweimatepa",
       "tldr": "Huawei MatePad Mini adalah tablet 8.8 inci yang sangat worth it dengan layar OLED PaperMatte, desain tipis, dan performa tinggi untuk pembaca serta kreator.",
       "highlights": [
@@ -1719,7 +1764,8 @@
       "youtubeTitle": "Dikirimin laptop gaming Rp129.799.000 dari ROG...",
       "image": "rog-zephyrus-duo-gx651.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: ROG Zephyrus Duo GX651",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DROG%2520Zephyrus%2520Duo%2520GX651%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_rogzephyrusd",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DROG%2520Zephyrus%2520Duo%2520GX651&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_rogzephyrusd",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_rogzephyrusd",
       "tldr": "ROG Zephyrus Duo GX651 seharga Rp129 jutaan menawarkan inovasi dual layar OLED dan performa monster RTX 5090, cocok untuk sultan.",
       "highlights": [
@@ -1770,7 +1816,8 @@
       "youtubeTitle": "Andalan Xiaomi buat mendang mendingin kelas flagship.",
       "image": "xiaomi-17t-pro.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Xiaomi 17T Pro",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DXiaomi%252017T%2520Pro%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_xiaomi17tpro",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DXiaomi%252017T%2520Pro&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_xiaomi17tpro",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_xiaomi17tpro",
       "tldr": "Xiaomi 17T Pro menawarkan performa tinggi khas flagship dengan harga lebih rasional, cocok bagi pencari nilai terbaik.",
       "highlights": [
@@ -1820,7 +1867,8 @@
       "youtubeTitle": "Midrange yang selalu MENANG BANYAK🔥- Xiaomi 17T",
       "image": "xiaomi-17t.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Xiaomi 17T",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DXiaomi%252017T%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_xiaomi17t",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DXiaomi%252017T&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_xiaomi17t",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_xiaomi17t",
       "tldr": "Xiaomi 17T hadir di kisaran harga 9 jutaan dengan performa ngebut dan kamera telefoto periskop 5x Leica, menjadikannya pilihan solid untuk gamer dan fotografer.",
       "highlights": [
@@ -1871,7 +1919,8 @@
       "youtubeTitle": "HP murah bagus versi 2026 - Unboxing Infinix HOT 70 Indonesia!",
       "image": "infinix-hot-70.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Infinix Hot 70",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DInfinix%2520Hot%252070%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_infinixhot70",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DInfinix%2520Hot%252070&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_infinixhot70",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_budget_infinixhot70",
       "tldr": "Infinix Hot 70 menawarkan value menarik di harga dua jutaan kecil untuk varian dasar, cocok bagi pencari HP murah dengan performa gaming dan kamera handal.",
       "highlights": [
@@ -1921,7 +1970,8 @@
       "youtubeTitle": "HP Android 32 Juta...",
       "image": "oppo-find-x9-ultra.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Oppo Find X9 Ultra",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DOppo%2520Find%2520X9%2520Ultra%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_oppofindx9ul",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DOppo%2520Find%2520X9%2520Ultra&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_oppofindx9ul",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_oppofindx9ul",
       "tldr": "Oppo Find X9 Ultra seharga Rp32 juta menawarkan performa kelas dewa, kamera Hasselblad terbaik, dan baterai jumbo untuk pengguna profesional.",
       "highlights": [
@@ -1970,7 +2020,8 @@
       "youtubeTitle": "Unboxing HP dengan BATERE PALING GEDE di Indonesia! - iQOO Z11",
       "image": "iqoo-z11.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: iQOO Z11",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiQOO%2520Z11%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_iqooz11",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiQOO%2520Z11&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_iqooz11",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_iqooz11",
       "tldr": "iQOO Z11 hadir dengan baterai monster 9020 mAh dan layar AMOLED 144Hz. Sangat worth it di varian harga dasar Rp5 jutaan untuk pengguna lapangan.",
       "highlights": [
@@ -2020,7 +2071,8 @@
       "youtubeTitle": "Laptop TERBAIK versi David (daily driver)",
       "image": "asus-zenbook-duo-2026-ux8407.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Asus Zenbook Duo 2026 UX8407",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DAsus%2520Zenbook%2520Duo%25202026%2520UX8407%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_lipatunik_asuszenbookd",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DAsus%2520Zenbook%2520Duo%2520UX8407&affiliate_id=11366240034&sub_id=webapp_gadgetku_lipatunik_asuszenbookd",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_lipatunik_asuszenbookd",
       "tldr": "Asus Zenbook Duo 2026 UX8407 hadir dengan dual layar OLED 3K, baterai monster tahan seharian, dan performa tinggi untuk produktivitas maksimal dengan harga sekitar Rp54 juta.",
       "highlights": [
@@ -2070,7 +2122,8 @@
       "youtubeTitle": "Cari smartwatch 3 jutaan? Ini bakal cocok buat banyak orang 🤌🏻",
       "image": "huawei-watch-fit-5-pro.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Huawei Watch Fit 5 Pro",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DHuawei%2520Watch%2520Fit%25205%2520Pro%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_huaweiwatchf",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fproduct%2F39372120%2F57259931145%3Fis_seller%3Dtrue&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_huaweiwatchf",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_huaweiwatchf",
       "tldr": "Huawei Watch Fit 5 Pro seharga 3,6 jutaan ini sangat worth it berkat desain titanium mewah, layar AMOLED super terang, fitur kesehatan lengkap, dan baterai awet hingga 8 hari.",
       "highlights": [
@@ -2120,7 +2173,8 @@
       "youtubeTitle": "Kebahagiaan main di HP GAMING LEGENDARIS Nokia N-Gage 🥲",
       "image": "nokia-n-gage.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Nokia N-Gage",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DNokia%2520N-Gage%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_nokiangage",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DNokia%2520N-Gage&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_nokiangage",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_nokiangage",
       "tldr": "Nokia N-Gage layak diburu kolektor dan pencinta nostalgia seharga sekitar satu jutaan untuk merasakan pengalaman konsol game genggam jadul.",
       "highlights": [
@@ -2169,7 +2223,8 @@
       "youtubeTitle": "Rekomendasi iPhone TURUN HARGA dan masih bagus 👌",
       "image": "iphone-15.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: iPhone 15",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiPhone%252015%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_iphone15",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiPhone%252015&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_iphone15",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_iphone15",
       "tldr": "iPhone 15 dan iPhone 14 menjadi pilihan terbaik saat ini karena harganya sudah turun signifikan dengan performa yang masih sangat andal.",
       "highlights": [
@@ -2217,7 +2272,8 @@
       "youtubeTitle": "99% orang bakal anggep HP ini absurd (termasuk saya)",
       "image": "infinix-note-60-ultra.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Infinix Note 60 Ultra",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DInfinix%2520Note%252060%2520Ultra%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_infinixnote6",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DInfinix%2520Note%252060%2520Ultra&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_infinixnote6",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_infinixnote6",
       "tldr": "Infinix Note 60 Ultra hadir mengejutkan di harga 12 juta rupiah dengan desain mewah hasil kolaborasi Pininfarina dan fitur kelas atas untuk pengguna enthusiast.",
       "highlights": [
@@ -2265,7 +2321,8 @@
       "youtubeTitle": "Laptop murah bagus justru dari Apple - Macbook Neo",
       "image": "macbook-neo.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: MacBook Neo",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DMacBook%2520Neo%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_macbookneo",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DMacBook%2520Neo&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_macbookneo",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_macbookneo",
       "tldr": "MacBook Neo adalah laptop termurah Apple seharga sekitar 10 juta rupiah yang menawarkan build quality kokoh dan performa handal untuk pelajar.",
       "highlights": [
@@ -2315,7 +2372,8 @@
       "youtubeTitle": "Ketika berhemat bukan pilihan tepat... Samsung Galaxy A37 vs A57 Indonesia!",
       "image": "samsung-galaxy-a37-5g.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Samsung Galaxy A37 5G",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520A37%25205G%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_samsunggalax",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520A37%25205G&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_samsunggalax",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_samsunggalax",
       "tldr": "Samsung Galaxy A37 5G dibanderol Rp5,8 juta. Kurang worth it dibanding Galaxy A57 atau A56 karena performa dan spesifikasinya tanggung.",
       "highlights": [
@@ -2368,7 +2426,8 @@
       "youtubeTitle": "Samsung terlalu nyaman ~ Review Galaxy A57 Indonesia!",
       "image": "samsung-galaxy-a57-5g.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Samsung Galaxy A57 5G",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520A57%25205G%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_samsunggalax",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520A57%25205G&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_samsunggalax",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_samsunggalax",
       "tldr": "Samsung Galaxy A57 5G menawarkan bodi yang jauh lebih tipis dan ringan dengan material premium, cocok bagi penggemar setia Samsung.",
       "highlights": [
@@ -2420,7 +2479,8 @@
       "youtubeTitle": "Saya masih mindblown sama harga POCO X8 Pro Max...",
       "image": "poco-x8-pro-max.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: POCO X8 Pro Max",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DPOCO%2520X8%2520Pro%2520Max%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_pocox8promax",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DPOCO%2520X8%2520Pro%2520Max&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_pocox8promax",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_pocox8promax",
       "tldr": "POCO X8 Pro Max menawarkan performa setara HP 10 jutaan, baterai jumbo 8.500 mAh, dan harga kompetitif mulai dari Rp6,6 jutaan.",
       "highlights": [
@@ -2474,7 +2534,8 @@
       "youtubeTitle": "Spek makin RAJA, harga tetep SAMA 🤯 - Review POCO X8 Pro Indonesia!",
       "image": "poco-x8-pro.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: POCO X8 Pro",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DPOCO%2520X8%2520Pro%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_pocox8pro",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DPOCO%2520X8%2520Pro&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_pocox8pro",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_pocox8pro",
       "tldr": "POCO X8 Pro hadir di kelas 4 jutaan dengan performa MediaTek Dimensity 8500 yang ngebut, desain rangka metal premium, dan baterai besar 6500 mAh.",
       "highlights": [
@@ -2527,7 +2588,8 @@
       "youtubeTitle": "Saya pake HP TERBAIK Samsung selama 30 hari - Review Galaxy S26 Ultra!",
       "image": "samsung-galaxy-s26-ultra.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Samsung Galaxy S26 Ultra",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520S26%2520Ultra%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_samsunggalax",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520S26%2520Ultra&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_samsunggalax",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_samsunggalax",
       "tldr": "Samsung Galaxy S26 Ultra menawarkan inovasi Privacy Display yang unik dan performa flagship kencang, meski harga pasarannya turun jauh dari rilis.",
       "highlights": [
@@ -2577,7 +2639,8 @@
       "youtubeTitle": "Rekomendasi HP TERBAIK buat LEBARAN 2026!",
       "image": "samsung-galaxy-a07.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Samsung Galaxy A07",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520A07%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_samsunggalax",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520A07&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_samsunggalax",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_budget_samsunggalax",
       "tldr": "Mending beli HP keluaran tahun lalu karena harga lebih stabil dan wajar, kecuali Anda menemukan HP 2026 dengan harga promo yang menarik.",
       "highlights": [
@@ -2625,7 +2688,8 @@
       "youtubeTitle": "Sering sering bikin HP unik begini, realme! - realme 16 Pro+",
       "image": "realme-16-pro-plus.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: realme 16 Pro Plus",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3Drealme%252016%2520Pro%2520Plus%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_realme16prop",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3Drealme%252016%2520Pro%2520Plus&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_realme16prop",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_realme16prop",
       "tldr": "realme 16 Pro Plus dibanderol Rp8.990.000 dengan desain unik dan baterai badak 7000 mAh. Cocok untuk pencari kamera fleksibel dan memori besar.",
       "highlights": [
@@ -2677,7 +2741,8 @@
       "youtubeTitle": "V Series tapi rasa flagship 😵‍💫 - Review vivo V70 Indonesia!",
       "image": "vivo-v70.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: vivo V70",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3Dvivo%2520V70%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_vivov70",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3Dvivo%2520V70&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_vivov70",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_vivov70",
       "tldr": "vivo V70 hadir sebagai penyempurna V60 dengan desain ala flagship, material metal, eSIM, dan storage UFS 4.1. Sangat layak dibeli untuk pengguna yang mencari estetika premium.",
       "highlights": [
@@ -2729,7 +2794,8 @@
       "youtubeTitle": "Rp14.999 JUTA 🥶!!! Unboxing Xiaomi 17 Indonesia!",
       "image": "xiaomi-17.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Xiaomi 17",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DXiaomi%252017%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_xiaomi17",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DXiaomi%252017&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_xiaomi17",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_xiaomi17",
       "tldr": "Xiaomi 17 hadir sebagai HP compact flagship berharga mulai Rp14.999.000 dengan kamera Leica dan performa kencang, cocok untuk investasi jangka panjang.",
       "highlights": [
@@ -2782,7 +2848,8 @@
       "youtubeTitle": "[EDISI 2026] Saya beli 30 TWS murah dan pilih yang paling RECOMMENDED!",
       "image": "moondrop-space-travel.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Moondrop Space Travel",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DMoondrop%2520Space%2520Travel%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_aksesoris_moondropspac",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DMoondrop%2520Space%2520Travel&affiliate_id=11366240034&sub_id=webapp_gadgetku_aksesoris_moondropspac",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_aksesoris_moondropspac",
       "tldr": "Moondrop Space Travel adalah TWS terbaik di kelas harga terjangkau dengan kualitas suara yang sangat jernih dan fokus audio mendalam.",
       "highlights": [
@@ -2829,7 +2896,8 @@
       "youtubeTitle": "Laptop spesial yang cuma ada 50 Unit di Indonesia! - RoG Flow Z13 x Kojima Production!",
       "image": "asus-rog-flow-z13-kjp.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: ASUS ROG Flow Z13 KJP",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DASUS%2520ROG%2520Flow%2520Z13%2520KJP%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_asusrogflowz",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DASUS%2520ROG%2520Flow%2520Z13%2520KJP&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_asusrogflowz",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_asusrogflowz",
       "tldr": "ASUS ROG Flow Z13-KJP adalah tablet gaming edisi kolaborasi eksklusif yang sangat langka dengan performa buas berkat AMD Ryzen AI Max Plus.",
       "highlights": [
@@ -2878,7 +2946,8 @@
       "youtubeTitle": "HP harga bagus di tahun 2026 (langka) - iQOO 15R",
       "image": "iqoo-15r.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: iQOO 15R",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiQOO%252015R%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_iqoo15r",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiQOO%252015R&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_iqoo15r",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_iqoo15r",
       "tldr": "iQOO 15R menawarkan performa Snapdragon 8 Gen 5 dan baterai 7600 mAh yang luar biasa awet dengan harga Rp7,3 juta, sangat cocok untuk gamer.",
       "highlights": [
@@ -2929,7 +2998,8 @@
       "youtubeTitle": "Ini baru inovasi 😎 - Kesan pertama Samsung Galaxy S26 Series!",
       "image": "samsung-galaxy-s26-ultra-2026-02.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Samsung Galaxy S26 Ultra (2026-02)",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520S26%2520Ultra%2520(2026-02)%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_samsunggalax",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520S26%2520Ultra&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_samsunggalax",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_samsunggalax",
       "tldr": "Samsung Galaxy S26 Ultra hadir dengan fitur privacy display unik, kamera ber-aperture lebih besar, dan performa tinggi, layak dibeli oleh para sultan.",
       "highlights": [
@@ -2977,7 +3047,8 @@
       "youtubeTitle": "Cetak sejarah lagi... Unboxing Infinix Note 60 Pro Indonesia!",
       "image": "infinix-note-60-pro.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Infinix Note 60 Pro",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DInfinix%2520Note%252060%2520Pro%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_infinixnote6",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DInfinix%2520Note%252060%2520Pro&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_infinixnote6",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_infinixnote6",
       "tldr": "Infinix Note 60 Pro dibanderol sekitar 5,7 juta rupiah dengan Snapdragon dan fast charging 90W, namun mendapat saingan berat di kelasnya.",
       "highlights": [
@@ -3028,7 +3099,8 @@
       "youtubeTitle": "Cuma bisa WOW sama Infinix Note 60...",
       "image": "infinix-note-60.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Infinix Note 60",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DInfinix%2520Note%252060%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_infinixnote6",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DInfinix%2520Note%252060&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_infinixnote6",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_infinixnote6",
       "tldr": "Infinix Note 60 hadir dengan harga sekitar 4,1 juta rupiah, menawarkan bodi metal, wireless charging, dan performa gahar yang membuatnya sangat worth it di kelasnya.",
       "highlights": [
@@ -3078,7 +3150,8 @@
       "youtubeTitle": "Harus denger speakernya, terus liat harganya 🤯 - POCO F8 Ultra Indonesia!",
       "image": "poco-f8-ultra.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: POCO F8 Ultra",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DPOCO%2520F8%2520Ultra%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_pocof8ultra",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DPOCO%2520F8%2520Ultra&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_pocof8ultra",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_pocof8ultra",
       "tldr": "POCO F8 Ultra hadir dengan harga Rp11.999.000, menawarkan speaker Bose bersubwoofer terbaik, performa Snapdragon bertenaga, dan kamera flagship mumpuni.",
       "highlights": [
@@ -3130,7 +3203,8 @@
       "youtubeTitle": "Apa apaan kamera ini… 24 menit KAGUMIN Xiaomi 17 Ultra by LEICA!",
       "image": "xiaomi-17-ultra-by-leica.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Xiaomi 17 Ultra by Leica",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DXiaomi%252017%2520Ultra%2520by%2520Leica%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_xiaomi17ultr",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DXiaomi%252017%2520Ultra%2520by%2520Leica&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_xiaomi17ultr",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_xiaomi17ultr",
       "tldr": "Xiaomi 17 Ultra by Leica adalah ponsel flagship level dewa berstandar kamera profesional, ditargetkan untuk pecinta fotografi mobile dengan harga sekitar Rp20 juta.",
       "highlights": [
@@ -3179,7 +3253,8 @@
       "youtubeTitle": "Rp5.999 JUTA! Unboxing Redmi Note 15 Pro+ Indonesia!",
       "image": "redmi-note-15-pro-plus.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Redmi Note 15 Pro Plus",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DRedmi%2520Note%252015%2520Pro%2520Plus%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_redminote15p",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DRedmi%2520Note%252015%2520Pro%2520Plus&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_redminote15p",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_redminote15p",
       "tldr": "Redmi Note 15 Pro Plus seharga Rp6,7 juta menawarkan desain mewah layar lengkung dan pengisian cepat 100 watt, cocok bagi pencinta estetika premium.",
       "highlights": [
@@ -3230,7 +3305,8 @@
       "youtubeTitle": "Paling murah udah secakep ini - Unboxing Redmi Note 15 4G!",
       "image": "redmi-note-15-4g.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Redmi Note 15 4G",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DRedmi%2520Note%252015%25204G%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_redminote154",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DRedmi%2520Note%252015%25204G&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_redminote154",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_budget_redminote154",
       "tldr": "Redmi Note 15 4G hadir dengan harga lebih tinggi di kisaran 2,5 hingga 3 jutaan, membawa desain premium ala seri pro, baterai lebih besar 6000 mAh, dan layar AMOLED 120Hz yang sangat layak untuk kelas budget.",
       "highlights": [
@@ -3280,7 +3356,8 @@
       "youtubeTitle": "Rp3 Jutaan rasa iPhone - Unboxing Infinix Note Edge!",
       "image": "infinix-note-edge.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Infinix Note Edge",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DInfinix%2520Note%2520Edge%2520official&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_infinixnotee",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DInfinix%2520Note%2520Edge&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_infinixnotee",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_infinixnotee",
       "tldr": "Infinix Note Edge hadir dengan harga sekitar Rp3,5 juta, menawarkan bodi super tipis, baterai jumbo 6500 mAh, dan UI mirip iPhone.",
       "highlights": [
@@ -3330,6 +3407,7 @@
       "image": "redmi-note-15-pro-5g.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Redmi Note 15 Pro 5G",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DRedmi%2520Note%252015%2520Pro%25205G&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_redminote15p",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_redminote15p",
       "tldr": "Redmi Note 15 Pro 5G hadir dengan kenaikan harga yang wajar serta baterai badak 6580 mAh dan layar rata 1,5K yang sangat memuaskan di kelas midrange.",
       "highlights": [
@@ -3380,6 +3458,7 @@
       "image": "nokia-lumia-1020.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Nokia Lumia 1020",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DNokia%2520Lumia%25201020&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_nokialumia10",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_nokialumia10",
       "tldr": "Nokia Lumia 1020 adalah smartphone legendaris dengan kamera 41MP dan Xenon Flash yang ikonik. Cocok untuk kolektor dan pecinta fotografi klasik.",
       "highlights": [
@@ -3430,6 +3509,7 @@
       "image": "nubia-red-magic-11-pro.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Nubia Red Magic 11 Pro",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DNubia%2520Red%2520Magic%252011%2520Pro&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_nubiaredmagi",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_nubiaredmagi",
       "tldr": "Nubia Red Magic 11 Pro adalah HP gaming bertenaga Snapdragon 8 Elite Gen 5 dengan sistem pendingin kipas angin yang sangat kencang untuk melibas game berat.",
       "highlights": [
@@ -3479,6 +3559,7 @@
       "image": "nubia-red-magic-11-pro-2026-01.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Nubia Red Magic 11 Pro (2026-01)",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DNubia%2520Red%2520Magic%252011%2520Pro&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_nubiaredmagi",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_nubiaredmagi",
       "tldr": "Nubia Red Magic 11 Pro sangat worth it bagi gamer hardcore yang mengincar performa maksimal tanpa kompromi dengan estimasi harga belasan juta Rupiah.",
       "highlights": [
@@ -3528,6 +3609,7 @@
       "image": "iphone-17-pro.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: iPhone 17 Pro",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiPhone%252017%2520Pro&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_iphone17pro",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_iphone17pro",
       "tldr": "iPhone 17 Pro hadir dengan bodi aluminium yang lebih dingin, baterai lebih awet, dan kamera depan lebih luas. Worth it untuk pengguna berat.",
       "highlights": [
@@ -3577,6 +3659,7 @@
       "image": "galaxy-z-fold-7.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Galaxy Z Fold 7",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DGalaxy%2520Z%2520Fold%25207&affiliate_id=11366240034&sub_id=webapp_gadgetku_lipatunik_galaxyzfold7",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_lipatunik_galaxyzfold7",
       "tldr": "Samsung Galaxy Z Fold 7 menawarkan pengalaman multitasking dan integrasi Gemini AI yang sangat memukau di layar lipatnya, cocok untuk pengguna produktif.",
       "highlights": [
@@ -3623,7 +3706,8 @@
       "youtubeTitle": "Selalu jadi rekomendasi No.1 - Huawei Watch GT 6 Pro",
       "image": "huawei-watch-gt-6-pro.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Huawei Watch GT 6 Pro",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DHuawei%2520Watch%2520GT%25206%2520Pro&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_huaweiwatchg",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fproduct%2F39372120%2F29341772716&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_huaweiwatchg",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_huaweiwatchg",
       "tldr": "Huawei Watch GT 6 Pro adalah smartwatch flagship terbaik dengan baterai badak tahan belasan hari, desain titanium oktagon tangguh, dan fitur olahraga pro.",
       "highlights": [
@@ -3672,7 +3756,8 @@
       "youtubeTitle": "Mid range serba solid - Review realme 15 Pro Indonesia!",
       "image": "realme-15-pro.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Realme 15 Pro",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DRealme%252015%2520Pro&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_realme15pro",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fproduct%2F109598751%2F43415286501&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_realme15pro",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_realme15pro",
       "tldr": "Realme 15 Pro seharga 7 jutaan menawarkan bodi sangat tipis dengan baterai besar 7000 mAh dan performa kencang. Sangat worth it jika Anda tidak butuh kamera zoom.",
       "highlights": [
@@ -3723,6 +3808,7 @@
       "image": "vivo-x300-pro.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: vivo X300 Pro",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3Dvivo%2520X300%2520Pro&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_vivox300pro",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_vivox300pro",
       "tldr": "vivo X300 Pro hadir dengan chipset Dimensity 9500, kamera periskop 200MP, dan kini dibekali OriginOS yang jauh lebih fun. Sangat worth it untuk pencinta fotografi dan performa berat di harga Rp18,9 juta.",
       "highlights": [
@@ -3774,6 +3860,7 @@
       "image": "samsung-galaxy-z-trifold.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Samsung Galaxy Z Trifold",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520Z%2520Trifold&affiliate_id=11366240034&sub_id=webapp_gadgetku_lipatunik_samsunggalax",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_lipatunik_samsunggalax",
       "tldr": "Samsung Galaxy Z Trifold menawarkan inovasi layar lipat tiga dengan proteksi luar yang kokoh dan fitur DeX, cocok untuk eksekutif yang butuh produktivitas tinggi.",
       "highlights": [
@@ -3828,6 +3915,7 @@
       "image": "oppo-a6x.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: OPPO A6x",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DOPPO%2520A6x&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_oppoa6x",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_budget_oppoa6x",
       "tldr": "OPPO A6x seharga Rp1,6 jutaan sangat worth it untuk varian terbawah berkat baterai jumbo 6500mAh dan layar mulus, cocok bagi pencari HP dasar.",
       "highlights": [
@@ -3880,6 +3968,7 @@
       "image": "iphone-17.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: iPhone 17",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiPhone%252017&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_iphone17",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_iphone17",
       "tldr": "iPhone 17 adalah model dasar paling worth it dengan layar 120Hz ProMotion, kamera depan baru yang sangat lebar, dan base storage 256GB mulai Rp17 jutaan.",
       "highlights": [
@@ -3931,6 +4020,7 @@
       "image": "iqoo-15.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: iQOO 15",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiQOO%252015&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_iqoo15",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_iqoo15",
       "tldr": "Harga HP tahun depan diprediksi naik drastis akibat kelangkaan RAM yang dialihkan untuk data center AI, membuat HP kelas entry-level hingga flagship terdampak.",
       "highlights": [
@@ -3978,6 +4068,7 @@
       "image": "vivo-x300.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Vivo X300",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DVivo%2520X300&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_vivox300",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_vivox300",
       "tldr": "Vivo X300 adalah smartphone flagship compact terbaik di kisaran 10 hingga 15 juta Rupiah dengan performa kencang, kamera juara, dan desain ideal.",
       "highlights": [
@@ -4025,6 +4116,7 @@
       "image": "iqoo-15-2025-12.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: iQOO 15 (2025-12)",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiQOO%252015&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_iqoo15202512",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_iqoo15202512",
       "tldr": "iQOO 15 menawarkan performa flagship super kencang dengan Snapdragon 8, layar M14 OLED tanpa polarizer, dan baterai besar 7000 mAh. Sangat worth it untuk gamer dan power user meski harganya naik.",
       "highlights": [
@@ -4075,6 +4167,7 @@
       "image": "vivo-x300-2025-11.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Vivo X300 (2025-11)",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DVivo%2520X300&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_vivox3002025",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_vivox3002025",
       "tldr": "Vivo X300 adalah HP flagship compact berukuran kecil dengan spek kelas atas, baterai jumbo 6040 mAh, dan kamera telefoto mumpuni di kisaran harga Rp14 juta.",
       "highlights": [
@@ -4125,6 +4218,7 @@
       "image": "poco-f8-ultra-2025-11.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Poco F8 Ultra (2025-11)",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DPoco%2520F8%2520Ultra&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_pocof8ultra2",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_pocof8ultra2",
       "tldr": "Poco F8 Ultra menawarkan performa buas Snapdragon 8 Elite Gen 5 dan kualitas audio subwoofer Bose terbaik di kelasnya. Worth it untuk dibeli.",
       "highlights": [
@@ -4176,6 +4270,7 @@
       "image": "oppo-find-x9.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: OPPO Find X9",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DOPPO%2520Find%2520X9&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_oppofindx9",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_oppofindx9",
       "tldr": "OPPO Find X9 hadir sebagai flagship kompak bertenaga dengan baterai besar 7025mAh, performa Dimensity 9500, dan kamera Hasselblad yang sangat layak dibeli.",
       "highlights": [
@@ -4228,6 +4323,7 @@
       "image": "iqoo-z10r.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: iQOO Z10R",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiQOO%2520Z10R&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_iqooz10r",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_iqooz10r",
       "tldr": "iQOO Z10R hadir sebagai kembaran Vivo V60 Lite versi hemat di harga Rp3 jutaan. Sangat worth it bagi pencari HP all-rounder dengan performa kencang.",
       "highlights": [
@@ -4279,6 +4375,7 @@
       "image": "xiaomi-17-pro-max.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Xiaomi 17 Pro Max",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fshopyz.id&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_xiaomi17prom",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_xiaomi17prom",
       "tldr": "Xiaomi 17 Pro Max hadir dengan desain mirip iPhone dan layar sekunder belakang yang fungsional. Harganya sekitar Rp15 juta, cocok untuk pencinta inovasi.",
       "highlights": [
@@ -4328,6 +4425,7 @@
       "image": "realme-15-pro-5g-game-of-thrones-limited-edition.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: realme 15 Pro 5G Game of Thrones Limited Edition",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3Drealme%252015%2520Pro%25205G%2520Game%2520of%2520Thrones%2520Limited%2520Edition&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_realme15pro5",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_realme15pro5",
       "tldr": "realme 15 Pro Game of Thrones Limited Edition menawarkan paket kolaborasi yang sangat niat dan unik dengan harga hanya selisih tipis dari versi reguler, sangat wajib dibeli para fans berat.",
       "highlights": [
@@ -4377,6 +4475,7 @@
       "image": "realme-15-5g.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: realme 15 5G",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3Drealme%252015%25205G&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_realme155g",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_realme155g",
       "tldr": "realme 15 5G seharga Rp4,9 jutaan menawarkan baterai jumbo 7000 mAh dalam bodi tipis serta fitur AI, cocok bagi pencari HP harian berlayar luas.",
       "highlights": [
@@ -4429,6 +4528,7 @@
       "image": "vivo-v60-lite.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: vivo V60 Lite",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3Dvivo%2520V60%2520Lite&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_vivov60lite",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_vivov60lite",
       "tldr": "vivo V60 Lite hadir seharga Rp4,999 juta dengan desain mirip iPhone, baterai jumbo 6500 mAh, dan performa stabil untuk pengguna harian.",
       "highlights": [
@@ -4481,6 +4581,7 @@
       "image": "xiaomi-15t-pro.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Xiaomi 15T Pro",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DXiaomi%252015T%2520Pro&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_xiaomi15tpro",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_xiaomi15tpro",
       "tldr": "Xiaomi 15T Pro menawarkan rasa flagship kencang dengan kamera Leica, storage jumbo 1TB yang sangat murah, dan OS bebas iklan seharga Rp10 jutaan.",
       "highlights": [
@@ -4534,6 +4635,7 @@
       "image": "itel-super-26-ultra.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Itel Super 26 Ultra",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DItel%2520Super%252026%2520Ultra&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_itelsuper26u",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_budget_itelsuper26u",
       "tldr": "Itel Super 26 Ultra adalah smartphone harga dua jutaan yang menawarkan desain tipis, layar AMOLED lengkung, dan bonus casing unik.",
       "highlights": [
@@ -4586,7 +4688,8 @@
       "youtubeTitle": "Unboxing + tes fitur baru iPhone 17 & iPhone 17 Pro!",
       "image": "iphone-17-2025-09.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: iPhone 17 (2025-09)",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiPhone%252017&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_iphone172025",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fproduct%2F1046138099%2F28020307092%2F&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_iphone172025",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_iphone172025",
       "tldr": "iPhone 17 membawa peningkatan besar termasuk layar 120Hz dan desain segar, menjadikannya pilihan menarik di kelas flagship.",
       "highlights": [
@@ -4634,6 +4737,7 @@
       "image": "redmi-15.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Redmi 15",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DRedmi%252015&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_redmi15",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_budget_redmi15",
       "tldr": "Redmi 15 hadir di harga 2 jutaan dengan baterai raksasa 7000 mAh dan layar jumbo 6.9 inci, cocok untuk pengguna yang mencari daya tahan ekstra.",
       "highlights": [
@@ -4686,6 +4790,7 @@
       "image": "samsung-galaxy-s25-fe.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Samsung Galaxy S25 FE",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520S25%2520FE&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_samsunggalax",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_samsunggalax",
       "tldr": "Samsung Galaxy S25 FE hadir sebagai jalan tengah bagi pencari HP flagship ekonomis dengan banderol mulai Rp10 juta dan dukungan software panjang.",
       "highlights": [
@@ -4735,7 +4840,8 @@
       "youtubeTitle": "Buktiin KAMERA HP TERBAIK DI DUNIA - HUAWEI Pura 80 Ultra!",
       "image": "huawei-pura-80-ultra.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Huawei Pura 80 Ultra",
-      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DHuawei%2520Pura%252080%2520Ultra&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_huaweipura80",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fproduct%2F39372120%2F41365218966&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_huaweipura80",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_huaweipura80",
       "tldr": "Huawei Pura 80 Ultra menawarkan kamera terbaik di dunia dengan sensor besar dan telefoto ganda yang konsisten, cocok untuk pencinta fotografi.",
       "highlights": [
@@ -4785,6 +4891,7 @@
       "image": "iphone-17-nhnp.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: iPhone 17 (NhNp)",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiPhone%252017%2520(NhNp)&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_iphone17nhnp",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_iphone17nhnp",
       "tldr": "iPhone 17 akhirnya membawa layar 120Hz yang sudah lama ditunggu, performa chip A19, dan kamera selfie baru yang canggih dengan harga mulai Rp15,5 jutaan.",
       "highlights": [
@@ -4834,6 +4941,7 @@
       "image": "vivo-x-fold5.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: vivo X Fold5",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3Dvivo%2520X%2520Fold5&affiliate_id=11366240034&sub_id=webapp_gadgetku_lipatunik_vivoxfold5",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_lipatunik_vivoxfold5",
       "tldr": "vivo X Fold5 hadir sebagai HP lipat yang sangat tipis dan ringan dengan baterai jumbo 6000 mAh. Dibanderol sekitar 25 juta Rupiah, HP ini sangat worth it bagi pencari foldable yang praktis.",
       "highlights": [
@@ -4888,6 +4996,7 @@
       "image": "samsung-galaxy-a07-2025-09.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Samsung Galaxy A07 (2025-09)",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520A07&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_samsunggalax",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_budget_samsunggalax",
       "tldr": "Samsung Galaxy A07 adalah HP 1,3 jutaan yang sangat worth it dengan chipset Helio G99, storage UFS, layar 90Hz, dan sudah termasuk bonus charger dalam paket penjualan.",
       "highlights": [
@@ -4937,6 +5046,7 @@
       "image": "vivo-v60.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: vivo V60",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3Dvivo%2520V60&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_vivov60",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_vivov60",
       "tldr": "vivo V60 menawarkan peningkatan besar di sektor kamera periskop dan baterai 6500 mAh yang masif, dengan harga mulai Rp7 jutaan.",
       "highlights": [
@@ -4988,6 +5098,7 @@
       "image": "redmi-15c.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Redmi 15C",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DRedmi%252015C&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_redmi15c",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_budget_redmi15c",
       "tldr": "Redmi 15C hadir di harga 1,5 jutaan dengan baterai 6000 mAh dan layar luas, cocok untuk pengguna kasual yang mencari daya tahan ekstra.",
       "highlights": [
@@ -5038,6 +5149,7 @@
       "image": "infinix-hot-60-pro-plus.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Infinix Hot 60 Pro Plus",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DInfinix%2520Hot%252060%2520Pro%2520Plus&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_infinixhot60",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_budget_infinixhot60",
       "tldr": "Infinix Hot 60 Pro Plus adalah HP 2 jutaan tertipis dengan layar lengkung AMOLED dan baterai besar tanpa kompromi performa.",
       "highlights": [
@@ -5089,6 +5201,7 @@
       "image": "samsung-galaxy-z-fold-7.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Samsung Galaxy Z Fold 7",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520Z%2520Fold%25207&affiliate_id=11366240034&sub_id=webapp_gadgetku_lipatunik_samsunggalax",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_lipatunik_samsunggalax",
       "tldr": "Samsung Galaxy Z Fold 7 dibanderol Rp35 juta dengan desain tipis dan ringan yang sangat nyaman. Cocok bagi pengguna yang mencari foldable mewah dan bertenaga.",
       "highlights": [
@@ -5139,6 +5252,7 @@
       "image": "samsung-galaxy-z-flip-7.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Samsung Galaxy Z Flip 7",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520Z%2520Flip%25207&affiliate_id=11366240034&sub_id=webapp_gadgetku_lipatunik_samsunggalax",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_lipatunik_samsunggalax",
       "tldr": "Samsung Galaxy Z Flip 7 hadir dengan layar luar full screen yang sangat fungsional dan desain stylish, cocok untuk pengguna yang mengutamakan gaya.",
       "highlights": [
@@ -5189,6 +5303,7 @@
       "image": "infinix-hot-60-pro.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Infinix Hot 60 Pro",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DInfinix%2520Hot%252060%2520Pro&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_infinixhot60",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_budget_infinixhot60",
       "tldr": "Infinix Hot 60 Pro menawarkan desain tipis elegan, layar AMOLED 1,5K 144Hz, dan baterai besar di harga 2 jutaan. Sangat layak dibeli untuk pengguna yang mengutamakan estetika dan fitur.",
       "highlights": [
@@ -5243,6 +5358,7 @@
       "image": "redmi-note-14.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Redmi Note 14",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DRedmi%2520Note%252014&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_redminote14",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_budget_redminote14",
       "tldr": "Redmi Note 14 menawarkan peningkatan masif dibanding Redmi Note 7 dengan layar AMOLED 120Hz, baterai 5500 mAh, dan kamera 108MP di harga Rp2,5 jutaan.",
       "highlights": [
@@ -5293,6 +5409,7 @@
       "image": "honor-400.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Honor 400",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fproduct%2F1454486136%2F40355799457&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_honor400",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_honor400",
       "tldr": "Honor 400 hadir dengan harga Rp 6.999.000, membawa desain tipis, baterai 6000 mAh, storage 512GB, dan dukungan penuh Google.",
       "highlights": [
@@ -5343,6 +5460,7 @@
       "image": "oppo-reno-14-pro-5g.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: OPPO Reno 14 Pro 5G",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DOPPO%2520Reno%252014%2520Pro%25205G&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_opporeno14pr",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_opporeno14pr",
       "tldr": "OPPO Reno 14 Pro 5G hadir sebagai alternatif flagship yang sangat matang dengan desain elegan, kamera triple 50MP, dan baterai besar 6200 mAh.",
       "highlights": [
@@ -5395,6 +5513,7 @@
       "image": "techno-pova-7-5g.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Techno Pova 7 5G",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DTechno%2520Pova%25207%25205G&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_technopova75",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_technopova75",
       "tldr": "Techno Pova 7 5G adalah HP 3 jutaan terbaik yang menawarkan performa kencang MediaTek Dimensity 7300, baterai 6000 mAh, dan dukungan wireless charging.",
       "highlights": [
@@ -5447,6 +5566,7 @@
       "image": "redmi-pad-2.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Redmi Pad 2",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DRedmi%2520Pad%25202&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_redmipad2",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_budget_redmipad2",
       "tldr": "Redmi Pad 2 adalah tablet entry-level harga 2 jutaan yang sangat worth it berkat layar 2,5K tajam, quad speaker Dolby Atmos, dan baterai badak 9000 mAh.",
       "highlights": [
@@ -5500,6 +5620,7 @@
       "image": "tecno-pova-7.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Tecno Pova 7",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DTecno%2520Pova%25207&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_tecnopova7",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_budget_tecnopova7",
       "tldr": "Tecno Pova 7 sangat worth it di kisaran harga 2 jutaan untuk pencari baterai monster 7000 mAh dan gamer kasual yang mengutamakan daya tahan.",
       "highlights": [
@@ -5550,6 +5671,7 @@
       "image": "poco-f7.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: POCO F7",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DPOCO%2520F7&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_pocof7",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_pocof7",
       "tldr": "POCO F7 sangat worth it diharga sekitar 5,6 juta dengan chipset Snapdragon 8s Gen 4, RAM 12GB, dan storage 512GB yang sulit ditandingi lawannya.",
       "highlights": [
@@ -5602,6 +5724,7 @@
       "image": "advan-x1.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Advan X1",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DAdvan%2520X1&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_advanx1",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_budget_advanx1",
       "tldr": "Advan X1 hadir sebagai HP lokal seharga 1,7 jutaan dengan performa kencang berkat Helio G100, RAM 8GB, NFC, dan gyro fisik, cocok untuk pencari performa.",
       "highlights": [
@@ -5655,6 +5778,7 @@
       "image": "itel-city-100.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: itel City 100",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3Ditel%2520City%2520100&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_itelcity100",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_budget_itelcity100",
       "tldr": "itel City 100 adalah smartphone entry-level seharga 1 jutaan yang sangat worth it berkat RAM 8GB, storage UFS, layar 90Hz, dan desain sangat ramping.",
       "highlights": [
@@ -5707,6 +5831,7 @@
       "image": "redmi-a5.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Redmi A5",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DRedmi%2520A5&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_redmia5",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_budget_redmia5",
       "tldr": "Redmi A5 adalah HP sejutaan yang menawarkan desain mewah ala flagship, baterai besar, dan performa dasar yang handal untuk pengguna kasual.",
       "highlights": [
@@ -5758,6 +5883,7 @@
       "image": "nintendo-switch-2.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Nintendo Switch 2",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DNintendo%2520Switch%25202&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_nintendoswit",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_nintendoswit",
       "tldr": "Nintendo Switch 2 hadir dengan layar 7.9 inci lebih tajam, performa jauh lebih kencang, dan dukungan mode 4K via docking baru. Sangat layak dibeli penggemar game konsol.",
       "highlights": [
@@ -5807,6 +5933,7 @@
       "image": "asus-rog-strix-scar-16.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Asus ROG Strix SCAR 16",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DAsus%2520ROG%2520Strix%2520SCAR%252016&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_asusrogstrix",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_flagship_asusrogstrix",
       "tldr": "Asus ROG Strix SCAR 16 menawarkan performa gaming tingkat tinggi dengan layar Mini LED memukau, cocok untuk gamer hardcore berbudget fantastis.",
       "highlights": [
@@ -5855,6 +5982,7 @@
       "image": "nubia-neo-3-gt.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: Nubia Neo 3 GT",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DNubia%2520Neo%25203%2520GT&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_nubianeo3gt",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_budget_nubianeo3gt",
       "tldr": "Nubia Neo 3 GT adalah HP gaming termurah di kisaran harga 3 juta Rupiah yang menawarkan tombol bahu fisik, lampu RGB unik, dan performa stabil untuk gamer hardcore.",
       "highlights": [
@@ -5905,6 +6033,7 @@
       "image": "iqoo-neo-10.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: iQOO Neo 10",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiQOO%2520Neo%252010&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_iqooneo10",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_iqooneo10",
       "tldr": "iQOO Neo 10 menawarkan performa kelas flagship dengan Snapdragon 8s Gen 4 di harga mulai 5 jutaan. Sangat worth it untuk gamer yang mengutamakan kecepatan mesin dan layar.",
       "highlights": [
@@ -5956,6 +6085,7 @@
       "image": "iqoo-z10.webp",
       "imageAlt": "Thumbnail video YouTube GadgetIn: iQOO Z10",
       "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiQOO%2520Z10&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_iqooz10",
+      "affiliateLinks": [],
       "subId": "webapp_gadgetku_midrange_iqooz10",
       "tldr": "iQOO Z10 hadir dengan baterai monster 7300 mAh dan bodi tipis. Sangat worth it di kelas Rp3 jutaan bagi pencari daya tahan baterai ekstrem.",
       "highlights": [
