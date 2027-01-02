@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-02T07:17:58.490Z",
+  "lastSyncedAt": "2027-01-02T08:17:41.437Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 123,
+  "totalArticles": 124,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -6335,6 +6335,67 @@
         "Front Camera": "32 MP",
         "Battery": "5500 mAh",
         "Charging": "68W Fast Charging"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "huawei-watch-fit-4-pro",
+      "title": "Review Huawei Watch Fit 4 Pro: Desain Ultra Harga 3 Jutaan",
+      "productName": "Huawei Watch Fit 4 Pro",
+      "brand": "Huawei",
+      "category": "aksesoris",
+      "priceIdr": 3000000,
+      "priceLabel": "~Rp 3 jt",
+      "score": 9,
+      "verdictBadge": "Smartwatch Kotak Terbaik",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-05-23",
+      "youtubeUrl": "https://www.youtube.com/watch?v=f-o0upDIk3Q",
+      "youtubeTitle": "Cari smartwatch 2-3 juta? Yang ini jelas rekomen 👌🏻",
+      "image": "huawei-watch-fit-4-pro.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Huawei Watch Fit 4 Pro",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fproduct%2F39372120%2F26434600609&affiliate_id=11366240034&sub_id=webapp_gadgetku_aksesoris_huaweiwatchf",
+      "affiliateLinks": [
+        {
+          "label": "Huawei Watch Fit 4 Pro",
+          "url": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DHuawei%2520Watch%2520Fit%25204%2520Pro&affiliate_id=11366240034&sub_id=webapp_gadgetku_aksesoris_huaweiwatchf_p1",
+          "subId": "webapp_gadgetku_aksesoris_huaweiwatchf_p1"
+        },
+        {
+          "label": "Apple Watch Ultra 2",
+          "url": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DApple%2520Watch%2520Ultra%25202&affiliate_id=11366240034&sub_id=webapp_gadgetku_aksesoris_huaweiwatchf_p2",
+          "subId": "webapp_gadgetku_aksesoris_huaweiwatchf_p2"
+        }
+      ],
+      "subId": "webapp_gadgetku_aksesoris_huaweiwatchf",
+      "tldr": "Huawei Watch Fit 4 Pro menawarkan desain ala Apple Watch Ultra dengan material premium, layar sangat terang 3000 nits, dan baterai awet hingga 10 hari di kisaran harga 3 jutaan.",
+      "highlights": [
+        "Desain kotak terinspirasi dari Apple Watch Ultra dengan bodi tipis dan enteng",
+        "Material premium menggunakan bezel titanium alloy, bodi aluminium, dan kaca safir",
+        "Layar AMOLED 1,82 inci dengan peak brightness mencapai 3000 nits",
+        "Daya tahan baterai luar biasa awet hingga 10 hari pemakaian normal",
+        "Fitur olahraga lengkap termasuk mode golf dengan peta offline dan bebas selam"
+      ],
+      "pros": [
+        "Desain mewah dan tangguh ala smartwatch outdoor kelas atas",
+        "Baterai sangat awet untuk ukuran jam tangan yang ramping",
+        "Fitur kesehatan dan olahraga sangat lengkap di kelasnya"
+      ],
+      "cons": [
+        "Pilihan watch face bawaan store masih kurang variatif dan terasa ramai",
+        "Dukungan aplikasi pihak ketiga masih sangat terbatas"
+      ],
+      "buyIf": "Anda mencari smartwatch berbentuk kotak dengan material premium, fitur olahraga sultan, baterai awet, dan tampilan ala jam outdoor mahal namun dengan harga lebih rasional.",
+      "skipIf": "Anda lebih menyukai smartwatch berbentuk bulat atau membutuhkan ekosistem aplikasi pihak ketiga yang sangat kaya.",
+      "specs": {
+        "Display": "AMOLED 1.82 inch, 347 PPI",
+        "Peak Brightness": "3000 nits (Pro)",
+        "Material": "Titanium alloy bezel, aluminium body, sapphire glass",
+        "Battery Life": "Up to 10 days",
+        "Water Resistance": "Free diving ready up to 40m",
+        "Connectivity": "Bluetooth, GPS, NFC"
       },
       "featured": false,
       "status": "publish"

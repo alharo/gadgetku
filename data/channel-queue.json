@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-02T07:17:56.290Z",
-  "lastResult": "published:motorola-edge-60-fusion",
+  "lastRunAt": "2027-01-02T08:17:38.771Z",
+  "lastResult": "published:huawei-watch-fit-4-pro",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -128,7 +128,8 @@
     "quBwe8lJ4M4",
     "1Ns0JE2mlMo",
     "VYhojdqrBlg",
-    "TidsMUJuU_4"
+    "TidsMUJuU_4",
+    "f-o0upDIk3Q"
   ],
   "skipped": [
     {
@@ -1494,10 +1495,11 @@
     {
       "videoId": "f-o0upDIk3Q",
       "title": "Cari smartwatch 2-3 juta? Yang ini jelas rekomen 👌🏻",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-05-23",
+      "publishedText": "",
       "durationSec": 517,
-      "description": ""
+      "description": "Andalan.\n\nLink pembelian: \nShopee: https://bit.ly/3ZimErQ \nTokopedia: https://bit.ly/4j1RJXO\nBli Bli: https://bit.ly/4j20bqd\nLazada: https://s.lazada.co.id/a.LKF\nVmall: https://bit.ly/42XpO6I\nTikTok: https://shop-id.tokopedia.com/view/pr...\n\n00:00 Smartwatch Huawei = anti gagal\n00:32 Watch Fit 4 Series\n01:05 Terlalu mirip sama Apple Ultra\n02:11 Material premium\n02:43 Display cemerlang\n03:24 Harga & fitur\n04:20 Baterai\n05:26 Tetep ada fitur sultan\n06:08 Tracking GPS\n06:27 Track kesehatan\n07:00 Kelemahan\n07:30 Kesimpulan\n \nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "6-7wRoigSuo",
@@ -14572,6 +14574,28 @@
   ],
   "runLogs": [
     {
+      "at": "2027-01-02T08:17:38.771Z",
+      "trigger": "cron",
+      "runId": "53271153273",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "huawei-watch-fit-4-pro",
+          "productName": "Huawei Watch Fit 4 Pro",
+          "videoId": "f-o0upDIk3Q",
+          "videoDate": "2025-05-23",
+          "category": "aksesoris",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "video_shopee"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
+    {
       "at": "2027-01-02T07:17:56.290Z",
       "trigger": "cron",
       "runId": "53265150679",
@@ -15678,28 +15702,6 @@
           "videoId": "rkLpVyRGCPw",
           "videoDate": "2025-12-13",
           "category": "flagship",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        }
-      ],
-      "skipped": [],
-      "message": "1 artikel diposting"
-    },
-    {
-      "at": "2026-12-31T06:17:38.603Z",
-      "trigger": "cron",
-      "runId": "52914632068",
-      "batchTarget": 1,
-      "status": "published",
-      "publishedCount": 1,
-      "skippedCount": 0,
-      "articles": [
-        {
-          "slug": "oppo-a6x",
-          "productName": "OPPO A6x",
-          "videoId": "3KBJtbEAdzs",
-          "videoDate": "2025-12-18",
-          "category": "budget",
           "aiModel": "gemini-3.5-flash-lite",
           "affiliateSource": "shopee_search"
         }
