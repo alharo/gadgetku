@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-02T01:17:39.315Z",
+  "lastSyncedAt": "2027-01-02T02:18:04.632Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 117,
+  "totalArticles": 118,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -5883,6 +5883,57 @@
         "Kamera Utama": "50 MP",
         "Baterai": "6000 mAh, Fast Charging 80W",
         "Fitur Khusus": "Shoulder Triggers / Tombol L-R, Lampu LED Belakang, Game Space"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "iqoo-neo-10",
+      "title": "Review iQOO Neo 10: Performa Ganas Rasa Flagship 5 Jutaan",
+      "productName": "iQOO Neo 10",
+      "brand": "iQOO",
+      "category": "midrange",
+      "priceIdr": 5500000,
+      "priceLabel": "~Rp 5,5 jt",
+      "score": 8.7,
+      "verdictBadge": "Midrange Kencang Menarik",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-06-05",
+      "youtubeUrl": "https://www.youtube.com/watch?v=4j9aGu8xo_4",
+      "youtubeTitle": "Harga 5 Jutaan, spek RASA FLAGSHIP - Review iQOO Neo 10 Indonesia!",
+      "image": "iqoo-neo-10.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: iQOO Neo 10",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DiQOO%2520Neo%252010&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_iqooneo10",
+      "subId": "webapp_gadgetku_midrange_iqooneo10",
+      "tldr": "iQOO Neo 10 menawarkan performa kelas flagship dengan Snapdragon 8s Gen 4 di harga mulai 5 jutaan. Sangat worth it untuk gamer yang mengutamakan kecepatan mesin dan layar.",
+      "highlights": [
+        "Ditenagai chipset kelas flagship Snapdragon 8s Gen 4 dengan RAM LPDDR5X Ultra dan UFS 4.1",
+        "Dilengkapi Super Computing Chip Q1 untuk fitur interpolasi game hingga 144 FPS",
+        "Layar AMOLED 6.78 inci beresolusi 1.5K dengan refresh rate 144 Hz yang sangat cerah",
+        "Kualitas kamera utama yang mengejutkan bagus dan tajam di berbagai kondisi cahaya",
+        "Kapasitas baterai besar 7000 mAh didukung pengisian daya 120W FlashCharge"
+      ],
+      "pros": [
+        "Performa mesin sangat kencang setara HP belasan juta di kelas harga 5 jutaan",
+        "Kualitas layar AMOLED 1.5K 144 Hz yang sangat mewah dan responsif",
+        "Kamera utama mampu menghasilkan foto malam dan siang hari yang bersih serta tajam"
+      ],
+      "cons": [
+        "Chipset sangat rakus daya dan membuat bodi cepat panas saat dipakai kerja berat",
+        "Kestabilan frame rate menurun setelah penggunaan gaming intensif akibat suhu panas",
+        "Perekaman kamera depan belum memiliki stabilisasi yang memadai"
+      ],
+      "buyIf": "Anda seorang mobile gamer atau tech enthusiast yang mencari performa maksimal setara flagship dengan budget menengah sekitar 5 jutaan.",
+      "skipIf": "Anda mengutamakan efisiensi baterai yang awet untuk penggunaan berat dan membutuhkan kestabilan suhu jangka panjang tanpa throttling.",
+      "specs": {
+        "Chipset": "Snapdragon 8s Gen 4",
+        "RAM": "Hingga 12GB LPDDR5X",
+        "Storage": "UFS 4.1",
+        "Display": "6.78 inci AMOLED, 1.5K, 144 Hz",
+        "Battery": "7000 mAh",
+        "Charging": "120W FlashCharge",
+        "OS": "Funtouch OS"
       },
       "featured": false,
       "status": "publish"
