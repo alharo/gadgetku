@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-01T23:17:41.918Z",
-  "lastResult": "published:nintendo-switch-2",
+  "lastRunAt": "2027-01-02T00:17:45.401Z",
+  "lastResult": "published:asus-rog-strix-scar-16",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -120,7 +120,8 @@
     "5E4qGaWX0LU",
     "iqjjSkO3cbU",
     "RkfmqthLzNo",
-    "B07XihrV7-g"
+    "B07XihrV7-g",
+    "D99PyzCGkNI"
   ],
   "skipped": [
     {
@@ -1400,10 +1401,11 @@
     {
       "videoId": "D99PyzCGkNI",
       "title": "Jarak 8 tahun bisa beda SEJAAAAAAUH ini... - Asus RoG Strix SCAR 16",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-06-12",
+      "publishedText": "",
       "durationSec": 787,
-      "description": ""
+      "description": "10 tahun lagi, RoG masih wangi kayak sekarang ga ya?\n\nROG Back to School periode 12 Juni - 15 Agustus 2025\nhttps://www.asus.com/id/events/infoM/...\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com\n\n#RoG #ROGSTRIX #ROGSCAR #TeamROG #ROGStrixSCAR16 #Intel #intelgaming",
+      "publishedExact": true
     },
     {
       "videoId": "W9o9GYe4T3o",
@@ -14550,6 +14552,28 @@
   ],
   "runLogs": [
     {
+      "at": "2027-01-02T00:17:45.401Z",
+      "trigger": "cron",
+      "runId": "53221767784",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "asus-rog-strix-scar-16",
+          "productName": "Asus ROG Strix SCAR 16",
+          "videoId": "D99PyzCGkNI",
+          "videoDate": "2025-06-12",
+          "category": "flagship",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
+    {
       "at": "2027-01-01T23:17:41.918Z",
       "trigger": "cron",
       "runId": "53215075703",
@@ -15655,28 +15679,6 @@
           "productName": "Redmi Note 15 Pro 5G",
           "videoId": "OHGnsJYi4tQ",
           "videoDate": "2026-01-22",
-          "category": "midrange",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        }
-      ],
-      "skipped": [],
-      "message": "1 artikel diposting"
-    },
-    {
-      "at": "2026-12-30T22:17:51.406Z",
-      "trigger": "cron",
-      "runId": "52851381406",
-      "batchTarget": 1,
-      "status": "published",
-      "publishedCount": 1,
-      "skippedCount": 0,
-      "articles": [
-        {
-          "slug": "infinix-note-edge",
-          "productName": "Infinix Note Edge",
-          "videoId": "nrjGNEZoPxI",
-          "videoDate": "2026-01-24",
           "category": "midrange",
           "aiModel": "gemini-3.5-flash-lite",
           "affiliateSource": "shopee_search"

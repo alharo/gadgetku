@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-01T23:17:46.271Z",
+  "lastSyncedAt": "2027-01-02T00:17:48.102Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 115,
+  "totalArticles": 116,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -5785,6 +5785,54 @@
         "Slot Memori": "MicroSD Express NVMe",
         "Konektivitas": "HDMI 2.1, Port RJ45 LAN, Wi-Fi",
         "Fitur Tambahan": "Docking aktif dengan cooling system, Joy-Con mouse control"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "asus-rog-strix-scar-16",
+      "title": "Review Asus ROG Strix SCAR 16: Monster Performa Gaming",
+      "productName": "Asus ROG Strix SCAR 16",
+      "brand": "Asus",
+      "category": "flagship",
+      "priceIdr": 80000000,
+      "priceLabel": "~Rp 80 jt",
+      "score": 9.5,
+      "verdictBadge": "Monster Performa Ultimate",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-06-12",
+      "youtubeUrl": "https://www.youtube.com/watch?v=D99PyzCGkNI",
+      "youtubeTitle": "Jarak 8 tahun bisa beda SEJAAAAAAUH ini... - Asus RoG Strix SCAR 16",
+      "image": "asus-rog-strix-scar-16.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Asus ROG Strix SCAR 16",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DAsus%2520ROG%2520Strix%2520SCAR%252016&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_asusrogstrix",
+      "subId": "webapp_gadgetku_flagship_asusrogstrix",
+      "tldr": "Asus ROG Strix SCAR 16 menawarkan performa gaming tingkat tinggi dengan layar Mini LED memukau, cocok untuk gamer hardcore berbudget fantastis.",
+      "highlights": [
+        "Ditenagai prosesor Intel Core Ultra 9 dan GPU Nvidia RTX seri terbaru",
+        "Layar 16 inci beresolusi 2.5K dengan refresh rate 240Hz dan panel Mini LED",
+        "Desain bodi lebih ringkas dan efisien dibanding generasi sebelumnya",
+        "Sistem pendingin canggih menggunakan tiga kipas dan vapor chamber",
+        "Fitur akses mudah tanpa alat untuk upgrade RAM dan SSD"
+      ],
+      "pros": [
+        "Performa CPU dan GPU melompat jauh lebih kencang dan efisien",
+        "Kualitas visual layar sangat tajam, cerah, dan kaya warna",
+        "Sistem pendingin mumpuni menjaga suhu tetap stabil saat kerja berat"
+      ],
+      "cons": [
+        "Harga jual sangat tinggi dan menguras kantong",
+        "Tidak lagi memiliki tombol numpad fisik terpisah pada bodi"
+      ],
+      "buyIf": "Anda adalah gamer atau kreator profesional yang membutuhkan performa tanpa kompromi.",
+      "skipIf": "Anda memiliki anggaran terbatas atau mencari laptop gaming yang ringkas dan ringan untuk mobilitas tinggi.",
+      "specs": {
+        "Processor": "Intel Core Ultra 9 275HX",
+        "Graphics": "Nvidia GeForce RTX 5090",
+        "Display": "16 inci Mini LED 2.5K 240Hz",
+        "Battery": "90Wh",
+        "Weight": "2.8 kg"
       },
       "featured": false,
       "status": "publish"
