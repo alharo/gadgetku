@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-02T12:17:38.375Z",
-  "lastResult": "published:oppo-find-n5",
+  "lastRunAt": "2027-01-02T13:17:49.817Z",
+  "lastResult": "published:realme-14-5g",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -133,7 +133,8 @@
     "6-7wRoigSuo",
     "bRaaYbFzVBI",
     "zS2qzTCr9UU",
-    "KJJd7umf-N0"
+    "KJJd7umf-N0",
+    "ypPLiz2joeI"
   ],
   "skipped": [
     {
@@ -1544,10 +1545,11 @@
     {
       "videoId": "ypPLiz2joeI",
       "title": "HP 4 Jutaan yang ALL IN soal GAMING!",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-05-06",
+      "publishedText": "",
       "durationSec": 857,
-      "description": ""
+      "description": "realme 14 5G, main spek lagi.\n\nLink pembelian:\nhttps://bit.ly/realme14series5G \nrealme 14 5G : https://bit.ly/realme145GdiShopee\nrealme 14T 128 : https://bit.ly/realme14T-128diShopee\nrealme 14T 256 : https://bit.ly/realme14T-256diTiktok\nrealme Buds T200 lite : https://bit.ly/realmeBudsT200LitediSh...\nrealme Buds air7 : https://bit.ly/realmeBudsAir7diShopee \n\n00:00 realme niat GAMING\n01:13 Spek \"HP Gaming\" harus bagus\n01:59 Software optimal gaming\n03:45 Stabil waktu panas2an\n05:07 Fitur seru2an buat geming\n06:30 Baterai badak\n07:30 Rekomen kalau gamer. Kalau nggak?\n08:12 Daya tarik di luar gaming\n09:08 Kelemahan realme 14 5G\n10:30 Kamera atau tempatnya yang cakep?\n13:04 Kesimpulan realme 14 5G\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "Ou0UedfyuqU",
@@ -14582,6 +14584,28 @@
   ],
   "runLogs": [
     {
+      "at": "2027-01-02T13:17:49.817Z",
+      "trigger": "cron",
+      "runId": "53302687053",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "realme-14-5g",
+          "productName": "Realme 14 5G",
+          "videoId": "ypPLiz2joeI",
+          "videoDate": "2025-05-06",
+          "category": "midrange",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "video_shopee"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
+    {
       "at": "2027-01-02T12:17:38.375Z",
       "trigger": "cron",
       "runId": "53296183127",
@@ -15687,28 +15711,6 @@
           "productName": "Poco F8 Ultra (2025-11)",
           "videoId": "NLDqLtfApzE",
           "videoDate": "2025-11-26",
-          "category": "flagship",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        }
-      ],
-      "skipped": [],
-      "message": "1 artikel diposting"
-    },
-    {
-      "at": "2026-12-31T11:17:48.922Z",
-      "trigger": "cron",
-      "runId": "52954899969",
-      "batchTarget": 1,
-      "status": "published",
-      "publishedCount": 1,
-      "skippedCount": 0,
-      "articles": [
-        {
-          "slug": "vivo-x300-2025-11",
-          "productName": "Vivo X300 (2025-11)",
-          "videoId": "Mi6yaHDwIHw",
-          "videoDate": "2025-11-28",
           "category": "flagship",
           "aiModel": "gemini-3.5-flash-lite",
           "affiliateSource": "shopee_search"
