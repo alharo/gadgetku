@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-02T10:17:34.224Z",
-  "lastResult": "published:red-magic-10-pro",
+  "lastRunAt": "2027-01-02T11:17:50.886Z",
+  "lastResult": "published:tecno-camon-40-pro-5g",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -131,7 +131,8 @@
     "TidsMUJuU_4",
     "f-o0upDIk3Q",
     "6-7wRoigSuo",
-    "bRaaYbFzVBI"
+    "bRaaYbFzVBI",
+    "zS2qzTCr9UU"
   ],
   "skipped": [
     {
@@ -1524,10 +1525,11 @@
     {
       "videoId": "zS2qzTCr9UU",
       "title": "HP 3 jutaan bisa segila ini... - TECNO Camon 40 Pro 5G!",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-05-09",
+      "publishedText": "",
       "durationSec": 1747,
-      "description": ""
+      "description": "Terima kasih, Transsion.\n\nLink pembelian di Tokopedia:\nhttps://tk.tokopedia.com/ZShD1wmrU/\n\n00:00 HP yang diakui DxOMark!!!\n01:15 GadgetIn udah stress\n01:55 Liat desain kotak\n03:35 Isi kotak ganteng\n05:25 Detail desain + casing\n08:23 Display lengkung2 elegan\n09:30 Software makin matang + AI mantep\n12:30 AI Assistant yg serba worth it\n15:00 One tap button\n15:30 Banyak bener fiturnya\n17:00 Tes benchmark & gaming\n19:35 Tes speaker\n20:35 Lanjut main Genshin\n22:00 KAMERA VS S25 ULTRA\n27:20 Kesimpulan TECNO Camon 40 Pro 5G\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "KJJd7umf-N0",
@@ -14578,6 +14580,28 @@
   ],
   "runLogs": [
     {
+      "at": "2027-01-02T11:17:50.886Z",
+      "trigger": "cron",
+      "runId": "53289794321",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "tecno-camon-40-pro-5g",
+          "productName": "Tecno Camon 40 Pro 5G",
+          "videoId": "zS2qzTCr9UU",
+          "videoDate": "2025-05-09",
+          "category": "midrange",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
+    {
       "at": "2027-01-02T10:17:34.224Z",
       "trigger": "cron",
       "runId": "53283529017",
@@ -15683,28 +15707,6 @@
           "productName": "iQOO 15 (2025-12)",
           "videoId": "192BP29uYX4",
           "videoDate": "2025-12-02",
-          "category": "flagship",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        }
-      ],
-      "skipped": [],
-      "message": "1 artikel diposting"
-    },
-    {
-      "at": "2026-12-31T09:17:49.609Z",
-      "trigger": "cron",
-      "runId": "52938183217",
-      "batchTarget": 1,
-      "status": "published",
-      "publishedCount": 1,
-      "skippedCount": 0,
-      "articles": [
-        {
-          "slug": "vivo-x300",
-          "productName": "Vivo X300",
-          "videoId": "5i5ft8KMA8g",
-          "videoDate": "2025-12-07",
           "category": "flagship",
           "aiModel": "gemini-3.5-flash-lite",
           "affiliateSource": "shopee_search"

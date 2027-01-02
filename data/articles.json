@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-02T10:17:37.516Z",
+  "lastSyncedAt": "2027-01-02T11:17:52.695Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 126,
+  "totalArticles": 127,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -6508,6 +6508,71 @@
         "battery": "7050 mAh, 100W charging",
         "cooling": "Built-in cooling fan & vapor chamber",
         "camera": "50 MP main camera"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "tecno-camon-40-pro-5g",
+      "title": "Review Tecno Camon 40 Pro 5G: HP 3 Jutaan Rasa Flagship",
+      "productName": "Tecno Camon 40 Pro 5G",
+      "brand": "Tecno",
+      "category": "midrange",
+      "priceIdr": 3500000,
+      "priceLabel": "~Rp 3,5 jt",
+      "score": 9.2,
+      "verdictBadge": "Sangat Direkomendasikan",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-05-09",
+      "youtubeUrl": "https://www.youtube.com/watch?v=zS2qzTCr9UU",
+      "youtubeTitle": "HP 3 jutaan bisa segila ini... - TECNO Camon 40 Pro 5G!",
+      "image": "tecno-camon-40-pro-5g.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Tecno Camon 40 Pro 5G",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DTecno%2520Camon%252040%2520Pro%25205G&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_tecnocamon40",
+      "affiliateLinks": [
+        {
+          "label": "Tecno Camon 40 Pro 5G",
+          "url": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DTecno%2520Camon%252040%2520Pro%25205G&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_tecnocamon40_p1",
+          "subId": "webapp_gadgetku_midrange_tecnocamon40_p1"
+        },
+        {
+          "label": "Samsung Galaxy S25 Ultra",
+          "url": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520S25%2520Ultra&affiliate_id=11366240034&sub_id=webapp_gadgetku_midrange_tecnocamon40_p2",
+          "subId": "webapp_gadgetku_midrange_tecnocamon40_p2"
+        }
+      ],
+      "subId": "webapp_gadgetku_midrange_tecnocamon40",
+      "tldr": "Tecno Camon 40 Pro 5G adalah HP 3 jutaan terbaik yang menawarkan kualitas kamera kelas atas, layar AMOLED lengkung, dan fitur AI yang sangat matang.",
+      "highlights": [
+        "Masuk daftar peringkat kamera terbaik versi DxOMark di kelas harga 3 jutaan.",
+        "Menggunakan chipset MediaTek Dimensity 7300 Ultimate dengan RAM 8GB dan penyimpanan 256GB.",
+        "Dilengkapi sertifikasi tahan air IP68 dan IP69 yang tangguh.",
+        "Layar AMOLED lengkung berukuran 6.78 inci dengan refresh rate 144Hz.",
+        "Kelengkapan dalam kotak penjualan yang sangat royal termasuk casing kokoh dan charger 45W."
+      ],
+      "pros": [
+        "Kualitas kamera utama 50MP Sony yang sangat tajam dan bisa disandingkan dengan HP flagship.",
+        "Desain bodi tipis, elegan, ringan, serta sudah mendukung NFC dan IR blaster.",
+        "Antarmuka HiOS yang kaya fitur, bebas iklan, dan terintegrasi dengan berbagai asisten AI."
+      ],
+      "cons": [
+        "Perekaman video masih sedikit mengalami stuttering atau jeda kecil.",
+        "Slot kartu memori eksternal (MicroSD) ditiadakan.",
+        "Frame bodi masih menggunakan bahan plastik."
+      ],
+      "buyIf": "Anda mencari smartphone kelas menengah dengan kemampuan kamera superior, desain mewah, dan performa handal di kisaran harga 3 jutaan.",
+      "skipIf": "Anda membutuhkan ekspansi memori via MicroSD atau menginginkan stabilitas perekaman video setara smartphone flagship mahal.",
+      "specs": {
+        "Layar": "AMOLED Curve 6.78 inci, 144Hz, Corning Gorilla Glass 7",
+        "Chipset": "MediaTek Dimensity 7300 Ultimate",
+        "RAM": "8GB + 8GB Extended",
+        "Storage": "256GB",
+        "Kamera Belakang": "50MP Utama Sony + Ultrawide + Makro",
+        "Kamera Depan": "50MP",
+        "Baterai & Charger": "45W Fast Charging",
+        "Sistem Operasi": "Android 15, HiOS",
+        "Fitur Tambahan": "IP68 & IP69, In-display Fingerprint, Stereo Speaker Dolby Atmos, IR Blaster"
       },
       "featured": false,
       "status": "publish"
