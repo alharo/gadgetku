@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-02T05:17:49.291Z",
+  "lastSyncedAt": "2027-01-02T06:17:56.870Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 121,
+  "totalArticles": 122,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -6231,6 +6231,58 @@
         "Kamera Depan": "Kamera selfie berkualitas tinggi",
         "Baterai": "5500 mAh, pengisian daya cepat 45W dan wireless charging 30W",
         "Sistem Operasi": "XOS 15 berbasis Android 15"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "realme-gt7",
+      "title": "Review Realme GT7: Baterai 7000 mAh dan Performa Kencang",
+      "productName": "Realme GT7",
+      "brand": "Realme",
+      "category": "flagship",
+      "priceIdr": 8000000,
+      "priceLabel": "~Rp 8 jt",
+      "score": 8.5,
+      "verdictBadge": "Flagship Killer Badak",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-05-27",
+      "youtubeUrl": "https://www.youtube.com/watch?v=VYhojdqrBlg",
+      "youtubeTitle": "Semua SUKA HP SEBADAK ini! Review realme GT 7 Indonesia!",
+      "image": "realme-gt7.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Realme GT7",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DRealme%2520GT7&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_realmegt7",
+      "affiliateLinks": [],
+      "subId": "webapp_gadgetku_flagship_realmegt7",
+      "tldr": "Realme GT7 menawarkan baterai jumbo 7000 mAh dan performa kencang berkat Dimensity 9400e di kisaran harga 8 jutaan, sangat cocok untuk gamer dan pencinta daya tahan.",
+      "highlights": [
+        "Dibekali baterai jumbo 7000 mAh dengan pengisian cepat 120 watt.",
+        "Menggunakan chipset MediaTek Dimensity 9400e dengan skor Antutu tembus 2 juta poin.",
+        "Lapisan graphene pada bodi belakang membantu penyebaran panas secara merata.",
+        "Kamera utama dan telefoto 50 MP mampu menghasilkan foto tajam dan kaya warna.",
+        "Perekaman kamera depan sudah mendukung resolusi hingga 4K 60 FPS yang stabil."
+      ],
+      "pros": [
+        "Daya tahan baterai sangat awet untuk penggunaan seharian penuh.",
+        "Performa gaming stabil di frame rate tinggi tanpa kendala berarti.",
+        "Pengisian daya sangat cepat, dari nol hingga penuh dalam waktu singkat."
+      ],
+      "cons": [
+        "Kamera ultrawide masih terasa standar kelas menengah.",
+        "Layar belum menggunakan teknologi LTPO dan belum mendukung wireless charging.",
+        "Kapasitas penyimpanan internal 256 GB terasa agak ngepas tanpa slot microSD."
+      ],
+      "buyIf": "Anda adalah seorang gamer atau pengguna berat yang mengutamakan ketahanan baterai monster dan performa kencang di harga 8 jutaan.",
+      "skipIf": "Anda mencari pengalaman flagship seutuhnya seperti dukungan wireless charging, layar LTPO penuh, dan kualitas kamera ultrawide kelas atas.",
+      "specs": {
+        "layar": "AMOLED 1,5K 120Hz",
+        "chipset": "MediaTek Dimensity 9400e",
+        "baterai": "7000 mAh",
+        "pengisian_daya": "120 Watt",
+        "kamera_belakang": "50 MP utama + 50 MP telefoto + 8 MP ultrawide",
+        "kamera_depan": "Resolusi tinggi dengan dukungan 4K 60 FPS",
+        "penyimpanan": "256 GB"
       },
       "featured": false,
       "status": "publish"

@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-02T05:17:45.960Z",
-  "lastResult": "published:infinix-gt30-pro",
+  "lastRunAt": "2027-01-02T06:17:54.734Z",
+  "lastResult": "published:realme-gt7",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -126,7 +126,8 @@
     "4j9aGu8xo_4",
     "kBeZQz8lXe0",
     "quBwe8lJ4M4",
-    "1Ns0JE2mlMo"
+    "1Ns0JE2mlMo",
+    "VYhojdqrBlg"
   ],
   "skipped": [
     {
@@ -1474,10 +1475,11 @@
     {
       "videoId": "VYhojdqrBlg",
       "title": "Semua SUKA HP SEBADAK ini! Review realme GT 7 Indonesia!",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-05-27",
+      "publishedText": "",
       "durationSec": 708,
-      "description": ""
+      "description": "Alternatif flagship, belum killer. \n\n00:00 Seri yang selalu seru!\n00:48 Desain kalem tapi inovatif\n01:31 Graphene ada faedahnya kah?\n02:32 Port2\n03:30 Tes performa + fitur gaming lucu\n05:38 Baterai 7.000 mAh!\n06:35 Bedanya dari flagship beneran\n07:27 Kamera foto realme GT7\n08:40 Sampel video\n10:24 Kesimpulan realme GT7\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "TidsMUJuU_4",
@@ -14568,6 +14570,28 @@
   ],
   "runLogs": [
     {
+      "at": "2027-01-02T06:17:54.734Z",
+      "trigger": "cron",
+      "runId": "53259086741",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "realme-gt7",
+          "productName": "Realme GT7",
+          "videoId": "VYhojdqrBlg",
+          "videoDate": "2025-05-27",
+          "category": "flagship",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
+    {
       "at": "2027-01-02T05:17:45.960Z",
       "trigger": "cron",
       "runId": "53253127684",
@@ -15686,28 +15710,6 @@
         }
       ],
       "message": "1 artikel diposting, 1 dilewati"
-    },
-    {
-      "at": "2026-12-31T04:17:46.790Z",
-      "trigger": "cron",
-      "runId": "52900104326",
-      "batchTarget": 1,
-      "status": "published",
-      "publishedCount": 1,
-      "skippedCount": 0,
-      "articles": [
-        {
-          "slug": "galaxy-z-fold-7",
-          "productName": "Galaxy Z Fold 7",
-          "videoId": "DywRctHnxVs",
-          "videoDate": "2025-12-31",
-          "category": "lipat-unik",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        }
-      ],
-      "skipped": [],
-      "message": "1 artikel diposting"
     }
   ]
 }
