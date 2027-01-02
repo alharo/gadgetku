@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-02T13:17:49.817Z",
-  "lastResult": "published:realme-14-5g",
+  "lastRunAt": "2027-01-02T14:18:01.481Z",
+  "lastResult": "published:huawei-mate-xt",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -134,7 +134,8 @@
     "bRaaYbFzVBI",
     "zS2qzTCr9UU",
     "KJJd7umf-N0",
-    "ypPLiz2joeI"
+    "ypPLiz2joeI",
+    "VXqMJqP7mvk"
   ],
   "skipped": [
     {
@@ -244,6 +245,12 @@
       "title": "Ntah kenapa Editor senyum2 liat barang aneh ini... Ep.34.",
       "reason": "no_gadget_review_signal",
       "at": "2027-01-02T05:17:32.374Z"
+    },
+    {
+      "videoId": "Ou0UedfyuqU",
+      "title": "Kalau mau beli TV, saya bakal PILIH YANG BEGINI.",
+      "reason": "no_gadget_review_signal",
+      "at": "2027-01-02T14:17:34.000Z"
     }
   ],
   "videos": [
@@ -1562,10 +1569,11 @@
     {
       "videoId": "VXqMJqP7mvk",
       "title": "HP TERGILA yang dijual RESMI di INDONESIA! - Huawei Mate XT!",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-04-22",
+      "publishedText": "",
       "durationSec": 619,
-      "description": ""
+      "description": "Ga nyangka bisa masuk resmi.\n\nTuan, ini link pembeliannya:\nHUAWEI Store : https://bit.ly/4jhyycY\nShopee: https://bit.ly/4cpHwmc\nTokopedia: https://bit.ly/3XThySi\nBliBli: https://bit.ly/4juGiIZ\nLazada: https://s.lazada.co.id/a.Myj\nTikTok: https://bit.ly/42iGDax \n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\n00:00 HUAWEI LIPAT TIGA NIH BOS!\n01:15 Desain mewah berkelas\n03:03 Hebatnya Huawei...\n04:08 Kenikmatan mode layar single dobel triple\n05:36 Soal bekas lipatan (Crease)\n06:10 Spek mesin Mate XT\n06:53 HP cap Tiga JEMPOL\n08:08 Varian yang bakal lebih laris...\n09:05 Hampir ketinggalan\n09:47 Kesimpulan pamer pamer HP 50 JUTA+\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "SNUGYcb9Nzs",
@@ -14584,6 +14592,34 @@
   ],
   "runLogs": [
     {
+      "at": "2027-01-02T14:18:01.481Z",
+      "trigger": "cron",
+      "runId": "53309328914",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 1,
+      "articles": [
+        {
+          "slug": "huawei-mate-xt",
+          "productName": "Huawei Mate XT",
+          "videoId": "VXqMJqP7mvk",
+          "videoDate": "2025-04-22",
+          "category": "lipat-unik",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "video_shopee"
+        }
+      ],
+      "skipped": [
+        {
+          "videoId": "Ou0UedfyuqU",
+          "title": "Kalau mau beli TV, saya bakal PILIH YANG BEGINI.",
+          "reason": "no_gadget_review_signal"
+        }
+      ],
+      "message": "1 artikel diposting, 1 dilewati"
+    },
+    {
       "at": "2027-01-02T13:17:49.817Z",
       "trigger": "cron",
       "runId": "53302687053",
@@ -15689,28 +15725,6 @@
           "productName": "vivo X300 Pro",
           "videoId": "-I2STJrgxcA",
           "videoDate": "2025-12-30",
-          "category": "flagship",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        }
-      ],
-      "skipped": [],
-      "message": "1 artikel diposting"
-    },
-    {
-      "at": "2026-12-31T12:17:55.817Z",
-      "trigger": "cron",
-      "runId": "52963095399",
-      "batchTarget": 1,
-      "status": "published",
-      "publishedCount": 1,
-      "skippedCount": 0,
-      "articles": [
-        {
-          "slug": "poco-f8-ultra-2025-11",
-          "productName": "Poco F8 Ultra (2025-11)",
-          "videoId": "NLDqLtfApzE",
-          "videoDate": "2025-11-26",
           "category": "flagship",
           "aiModel": "gemini-3.5-flash-lite",
           "affiliateSource": "shopee_search"

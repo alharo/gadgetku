@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-02T13:17:52.001Z",
+  "lastSyncedAt": "2027-01-02T14:18:03.482Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 129,
+  "totalArticles": 130,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -6700,6 +6700,60 @@
         "Charging": "45 Watt dengan Bypass Charging",
         "Camera": "Kamera utama dengan kemampuan AI Eraser, kamera depan 1080p 30fps",
         "Durability": "IP68 & IP69 Water Resistance"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "huawei-mate-xt",
+      "title": "Huawei Mate XT Review: HP Lipat Tiga Canggih Resmi",
+      "productName": "Huawei Mate XT",
+      "brand": "Huawei",
+      "category": "lipat-unik",
+      "priceIdr": 45000000,
+      "priceLabel": "~Rp 45 jt",
+      "score": 9,
+      "verdictBadge": "Inovasi Lipat Tiga",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-04-22",
+      "youtubeUrl": "https://www.youtube.com/watch?v=VXqMJqP7mvk",
+      "youtubeTitle": "HP TERGILA yang dijual RESMI di INDONESIA! - Huawei Mate XT!",
+      "image": "huawei-mate-xt.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Huawei Mate XT",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fproduct%2F39372120%2F28130135321%2F%3Fis_seller%3Dtrue&affiliate_id=11366240034&sub_id=webapp_gadgetku_lipatunik_huaweimatext",
+      "affiliateLinks": [],
+      "subId": "webapp_gadgetku_lipatunik_huaweimatext",
+      "tldr": "Huawei Mate XT adalah HP lipat tiga pertama yang dijual resmi dengan layar sultan selebar 10.2 inci dan bodi super tipis. Cocok untuk early adopter berbudget lebih.",
+      "highlights": [
+        "Desain inovatif lipat tiga dengan ketebalan hanya 3.6 mm saat dibentangkan penuh",
+        "Layar utama sangat lega berukuran 10.2 inci saat dibuka maksimal",
+        "Bodi belakang dilapisi vegan leather marun premium dengan aksen emas",
+        "Dilengkapi baterai total 5600 mAh yang terbagi di tiga lempeng bodi",
+        "Sudah rilis resmi di Indonesia dengan garansi resmi dan layanan servis layar"
+      ],
+      "pros": [
+        "Teknologi lipat tiga komersial pertama di dunia dengan rancangan bodi yang sangat tipis",
+        "Multitasking dan pengalaman menonton sangat puas berkat layar selebar tablet",
+        "Kualitas kamera sangat baik tanpa perlu kolaborasi brand kamera khusus"
+      ],
+      "cons": [
+        "Belum mendukung layanan Google Mobile Service secara resmi",
+        "Tidak ada dukungan jaringan 5G di Indonesia",
+        "Harga jual sangat tinggi dan bobot HP cukup berat di atas 300 gram"
+      ],
+      "buyIf": "Anda adalah tech enthusiast berbudget tinggi yang ingin merasakan teknologi HP lipat tiga paling canggih saat ini.",
+      "skipIf": "Anda membutuhkan layanan Google secara instan, konektivitas 5G, atau mencari HP dengan harga yang lebih rasional.",
+      "specs": {
+        "Layar Utama": "10.2 inci OLED LTPO",
+        "Layar Dual": "7.9 inci",
+        "Layar Single": "6.4 inci OLED LTPO 90Hz",
+        "Chipset": "Kirin 9000 series",
+        "RAM": "16 GB",
+        "Storage": "1 TB",
+        "Baterai": "5600 mAh",
+        "Ketebalan": "3.6 mm saat dibentangkan",
+        "Berat": "Sekitar 300 gram"
       },
       "featured": false,
       "status": "publish"
