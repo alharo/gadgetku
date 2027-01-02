@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-02T00:17:45.401Z",
-  "lastResult": "published:asus-rog-strix-scar-16",
+  "lastRunAt": "2027-01-02T01:17:34.840Z",
+  "lastResult": "published:nubia-neo-3-gt",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -121,7 +121,8 @@
     "iqjjSkO3cbU",
     "RkfmqthLzNo",
     "B07XihrV7-g",
-    "D99PyzCGkNI"
+    "D99PyzCGkNI",
+    "W9o9GYe4T3o"
   ],
   "skipped": [
     {
@@ -1410,10 +1411,11 @@
     {
       "videoId": "W9o9GYe4T3o",
       "title": "HP Spesialis GAMING paling MURAH 🧐",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-06-11",
+      "publishedText": "",
       "durationSec": 1680,
-      "description": ""
+      "description": "Nubia Neo 3 GT 5G.\n\nRasain nikmatnya Kapal Api Special Mix: https://tokopedia.link/njUpWVpbYQb\n\n00:00 HP spesialis gaming TERMURAH\n01:50 Kotak spesial\n04:10 Kotak HPnya\n06:08 Isi kotak + aksesoris\n08:05 DESAIN KEREN\n10:00 Fitur spesial di ports\n11:20 Kalau pake casing...\n12:35 Lampu2an Qren\n15:15 Layar OLED\n15:40 Konten agak...\n17:50 Skor benchmark\n18:50 Tes MLBB + gamespace\n20:40 Tes tombol L R\n21:20 Tes Genshin\n22:50 Speaker Stereo\n23:40 Kamera Unisoc nih\n26:30 Kesimpulan buat Nubia Neo 3 GT\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "4j9aGu8xo_4",
@@ -14552,6 +14554,28 @@
   ],
   "runLogs": [
     {
+      "at": "2027-01-02T01:17:34.840Z",
+      "trigger": "cron",
+      "runId": "53228360897",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "nubia-neo-3-gt",
+          "productName": "Nubia Neo 3 GT",
+          "videoId": "W9o9GYe4T3o",
+          "videoDate": "2025-06-11",
+          "category": "budget",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
+    {
       "at": "2027-01-02T00:17:45.401Z",
       "trigger": "cron",
       "runId": "53221767784",
@@ -15658,28 +15682,6 @@
           "videoId": "7oCTHaQCZqg",
           "videoDate": "2026-01-17",
           "category": "flagship",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        }
-      ],
-      "skipped": [],
-      "message": "1 artikel diposting"
-    },
-    {
-      "at": "2026-12-30T23:18:26.370Z",
-      "trigger": "cron",
-      "runId": "52860493752",
-      "batchTarget": 1,
-      "status": "published",
-      "publishedCount": 1,
-      "skippedCount": 0,
-      "articles": [
-        {
-          "slug": "redmi-note-15-pro-5g",
-          "productName": "Redmi Note 15 Pro 5G",
-          "videoId": "OHGnsJYi4tQ",
-          "videoDate": "2026-01-22",
-          "category": "midrange",
           "aiModel": "gemini-3.5-flash-lite",
           "affiliateSource": "shopee_search"
         }

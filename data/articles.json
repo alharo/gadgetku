@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-02T00:17:48.102Z",
+  "lastSyncedAt": "2027-01-02T01:17:39.315Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 116,
+  "totalArticles": 117,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -5833,6 +5833,56 @@
         "Display": "16 inci Mini LED 2.5K 240Hz",
         "Battery": "90Wh",
         "Weight": "2.8 kg"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "nubia-neo-3-gt",
+      "title": "Review Nubia Neo 3 GT: HP Gaming Paling Murah 3 Jutaan",
+      "productName": "Nubia Neo 3 GT",
+      "brand": "Nubia",
+      "category": "budget",
+      "priceIdr": 3000000,
+      "priceLabel": "~Rp 3 jt",
+      "score": 7.8,
+      "verdictBadge": "Gaming Murah Mantap",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-06-11",
+      "youtubeUrl": "https://www.youtube.com/watch?v=W9o9GYe4T3o",
+      "youtubeTitle": "HP Spesialis GAMING paling MURAH 🧐",
+      "image": "nubia-neo-3-gt.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Nubia Neo 3 GT",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DNubia%2520Neo%25203%2520GT&affiliate_id=11366240034&sub_id=webapp_gadgetku_budget_nubianeo3gt",
+      "subId": "webapp_gadgetku_budget_nubianeo3gt",
+      "tldr": "Nubia Neo 3 GT adalah HP gaming termurah di kisaran harga 3 juta Rupiah yang menawarkan tombol bahu fisik, lampu RGB unik, dan performa stabil untuk gamer hardcore.",
+      "highlights": [
+        "Ditenagai prosesor gaming Unisoc T9100 dengan RAM besar.",
+        "Dilengkapi tombol bahu (shoulder triggers) fisik untuk kontrol game maksimal.",
+        "Desain bodi belakang ala cyberpunk yang agresif dan lampu LED interaktif.",
+        "Layar OLED 6.8 inci berukuran besar dengan refresh rate 120Hz.",
+        "Kapasitas baterai 6000 mAh lengkap dengan dukungan fast charging 80 watt."
+      ],
+      "pros": [
+        "Harga paling terjangkau di kelas HP gaming spesialis.",
+        "Fitur Game Space lengkap termasuk kontrol performa dan bypass charging.",
+        "Kelengkapan dalam paket penjualan eksklusif sangat banyak."
+      ],
+      "cons": [
+        "Kualitas kamera belakang dan depan tergolong biasa saja.",
+        "Tidak menyertakan jack audio 3.5mm untuk headphone kabel."
+      ],
+      "buyIf": "Anda adalah seorang gamer hardcore berbudget pas-pasan yang mengutamakan tombol fisik L-R dan performa gaming stabil.",
+      "skipIf": "Anda mencari HP all-rounder yang mengutamakan kualitas kamera tajam dan penggunaan harian yang seimbang.",
+      "specs": {
+        "Layar": "OLED 6.8 inci, 120Hz",
+        "Chipset": "Unisoc T9100",
+        "RAM": "8 GB (dengan fitur ekspansi memori)",
+        "Memori Internal": "256 GB",
+        "Kamera Utama": "50 MP",
+        "Baterai": "6000 mAh, Fast Charging 80W",
+        "Fitur Khusus": "Shoulder Triggers / Tombol L-R, Lampu LED Belakang, Game Space"
       },
       "featured": false,
       "status": "publish"
