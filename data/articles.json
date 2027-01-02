@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-02T09:17:43.632Z",
+  "lastSyncedAt": "2027-01-02T10:17:37.516Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 125,
+  "totalArticles": 126,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -6458,6 +6458,56 @@
         "Kamera Utama": "200 MP",
         "Baterai": "3900 mAh",
         "Ketebalan": "5,8 mm"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "red-magic-10-pro",
+      "title": "Review Red Magic 10 Pro: HP Gaming Terbaik Desain Kotak",
+      "productName": "Red Magic 10 Pro",
+      "brand": "Red Magic",
+      "category": "flagship",
+      "priceIdr": 13500000,
+      "priceLabel": "~Rp 13,5 jt",
+      "score": 8.8,
+      "verdictBadge": "Gaming Ganteng Maksimal",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-05-15",
+      "youtubeUrl": "https://www.youtube.com/watch?v=bRaaYbFzVBI",
+      "youtubeTitle": "HP Gagah. Guanteng. GAMING!",
+      "image": "red-magic-10-pro.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Red Magic 10 Pro",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DRed%2520Magic%252010%2520Pro&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_redmagic10pr",
+      "affiliateLinks": [],
+      "subId": "webapp_gadgetku_flagship_redmagic10pr",
+      "tldr": "Red Magic 10 Pro adalah HP gaming bertenaga Snapdragon 8 Elite dengan desain kotak futuristik dan layar tanpa tompel.",
+      "highlights": [
+        "Ditenagai chipset Snapdragon 8 Elite dengan performa gaming kelas atas.",
+        "Layar AMOLED 6.85 inci beresolusi 1.5K dengan refresh rate 144 Hz dan bezel super tipis.",
+        "Kamera depan tersembunyi di bawah layar (under-display camera) tanpa tompel atau punch hole.",
+        "Dilengkapi kipas pendingin fisik bawaan serta sistem vapor chamber yang sangat luas.",
+        "Baterai besar 7050 mAh dengan dukungan fast charging 100 Watt."
+      ],
+      "pros": [
+        "Desain bodi kotak yang tegas, kaku, dan sangat berasa nuansa gaming-nya.",
+        "Layar depan bersih sempurna tanpa gangguan notch atau punch-hole kamera.",
+        "Performa stabil dan suhu terjaga berkat kipas pendingin fisik aktif."
+      ],
+      "cons": [
+        "Kualitas kamera depan kurang maksimal karena tertutup lapisan kaca layar.",
+        "Kualitas audio speaker kurang bertenaga dan kurang dalam pada sektor bass.",
+        "Ketersediaan unit resmi di Indonesia masih belum pasti."
+      ],
+      "buyIf": "Anda mencari HP gaming ekstrem dengan performa buas, desain industrial yang unik, dan layar bersih tanpa tompel.",
+      "skipIf": "Anda sangat memprioritaskan kualitas foto selfie yang jernih dan speaker stereo kelas atas untuk multimedia.",
+      "specs": {
+        "chipset": "Snapdragon 8 Elite",
+        "screen": "6.85 inci AMOLED, 144 Hz, 1.5K",
+        "battery": "7050 mAh, 100W charging",
+        "cooling": "Built-in cooling fan & vapor chamber",
+        "camera": "50 MP main camera"
       },
       "featured": false,
       "status": "publish"
