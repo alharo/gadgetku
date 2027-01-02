@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-02T14:18:01.481Z",
-  "lastResult": "published:huawei-mate-xt",
+  "lastRunAt": "2027-01-02T15:17:38.768Z",
+  "lastResult": "published:poco-f7-ultra",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -135,7 +135,8 @@
     "zS2qzTCr9UU",
     "KJJd7umf-N0",
     "ypPLiz2joeI",
-    "VXqMJqP7mvk"
+    "VXqMJqP7mvk",
+    "SNUGYcb9Nzs"
   ],
   "skipped": [
     {
@@ -1578,10 +1579,11 @@
     {
       "videoId": "SNUGYcb9Nzs",
       "title": "Unboxing HP Termahal & Terbaik POCO - F7 ULTRA INDONESIA!",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-04-17",
+      "publishedText": "",
       "durationSec": 1430,
-      "description": ""
+      "description": "Berani beraninya dia main di pasar HP mahal.\n\nRasain nikmatnya Kapal Api Special Mix: https://tokopedia.link/njUpWVpbYQb\n\nLink pembelian \nPOCO F7 Ultra: https://tokopedia.link/jLvfc89LGSb\nPOCO F7 Pro: https://tokopedia.link/lju7aHbMGSb\n\n00:00 HP TERMAHAL POCO NIH!\n01:32 Keliling2 kotaknya\n03:25 Aksesoris yang didapet\n04:45 Desain kawin silang\n09:07 HyperOS 2 apakah ada iklan?\n12:50 Speaker enak\n13:30 Ngegas si naga\n15:11 Waifu lebih mulus\n17:40 Vs iQOO 13\n19:00 Foto2 pake ULTRA POCO\n20:40 Rekam2 pake ULTRA POCO\n22:00 POCO mahal dapet apa?\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "rW37y2_cEs8",
@@ -14592,6 +14594,28 @@
   ],
   "runLogs": [
     {
+      "at": "2027-01-02T15:17:38.768Z",
+      "trigger": "cron",
+      "runId": "53316282773",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "poco-f7-ultra",
+          "productName": "POCO F7 Ultra",
+          "videoId": "SNUGYcb9Nzs",
+          "videoDate": "2025-04-17",
+          "category": "flagship",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
+    {
       "at": "2027-01-02T14:18:01.481Z",
       "trigger": "cron",
       "runId": "53309328914",
@@ -15703,28 +15727,6 @@
           "productName": "OPPO Find X9",
           "videoId": "v5xPqZfjNrY",
           "videoDate": "2025-11-05",
-          "category": "flagship",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        }
-      ],
-      "skipped": [],
-      "message": "1 artikel diposting"
-    },
-    {
-      "at": "2026-12-31T13:18:10.816Z",
-      "trigger": "cron",
-      "runId": "52971553799",
-      "batchTarget": 1,
-      "status": "published",
-      "publishedCount": 1,
-      "skippedCount": 0,
-      "articles": [
-        {
-          "slug": "vivo-x300-pro",
-          "productName": "vivo X300 Pro",
-          "videoId": "-I2STJrgxcA",
-          "videoDate": "2025-12-30",
           "category": "flagship",
           "aiModel": "gemini-3.5-flash-lite",
           "affiliateSource": "shopee_search"
