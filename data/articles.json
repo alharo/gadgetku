@@ -1,5 +1,5 @@
 {
-  "lastSyncedAt": "2027-01-02T08:17:41.437Z",
+  "lastSyncedAt": "2027-01-02T09:17:43.632Z",
   "source": "csv",
   "autoBatchSize": 1,
   "siteTitle": "Review Gadget Terbaru",
@@ -26,7 +26,7 @@
     "speakableSchemaEnabled": true,
     "keyTakeawaysInLlms": true
   },
-  "totalArticles": 124,
+  "totalArticles": 125,
   "articles": [
     {
       "slug": "vivo-x500-pro-max-photography-kit",
@@ -6396,6 +6396,68 @@
         "Battery Life": "Up to 10 days",
         "Water Resistance": "Free diving ready up to 40m",
         "Connectivity": "Bluetooth, GPS, NFC"
+      },
+      "featured": false,
+      "status": "publish"
+    },
+    {
+      "slug": "samsung-galaxy-s25-edge",
+      "title": "Review Samsung Galaxy S25 Edge: Flagship Tipis Premium",
+      "productName": "Samsung Galaxy S25 Edge",
+      "brand": "Samsung",
+      "category": "flagship",
+      "priceIdr": 20000000,
+      "priceLabel": "~Rp 20 jt",
+      "score": 8.5,
+      "verdictBadge": "Desain Super Tipis",
+      "sellerTier": "Shopee Mall",
+      "readTime": "2 mnt baca",
+      "videoDate": "2025-05-22",
+      "youtubeUrl": "https://www.youtube.com/watch?v=6-7wRoigSuo",
+      "youtubeTitle": "Cobain HP 20 JUTA baru dari Samsung Indonesia... - Galaxy S25 EDGE.",
+      "image": "samsung-galaxy-s25-edge.webp",
+      "imageAlt": "Thumbnail video YouTube GadgetIn: Samsung Galaxy S25 Edge",
+      "affiliateUrl": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520S25%2520Edge&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_samsunggalax",
+      "affiliateLinks": [
+        {
+          "label": "Samsung Galaxy S25 Edge",
+          "url": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520S25%2520Edge&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_samsunggalax_p1",
+          "subId": "webapp_gadgetku_flagship_samsunggalax_p1"
+        },
+        {
+          "label": "Samsung Galaxy S25 Ultra",
+          "url": "https://s.shopee.co.id/an_redir?origin_link=https%3A%2F%2Fshopee.co.id%2Fsearch%3Fkeyword%3DSamsung%2520Galaxy%2520S25%2520Ultra&affiliate_id=11366240034&sub_id=webapp_gadgetku_flagship_samsunggalax_p2",
+          "subId": "webapp_gadgetku_flagship_samsunggalax_p2"
+        }
+      ],
+      "subId": "webapp_gadgetku_flagship_samsunggalax",
+      "tldr": "Samsung Galaxy S25 Edge menawarkan bodi super tipis dan ringan dengan performa flagship, dibanderol sekitar 20 juta rupiah untuk pencinta estetika.",
+      "highlights": [
+        "Ketebalan bodi hanya 5,8 mm dan bobot ringan 163 gram",
+        "Ditenagai chipset Snapdragon 8 Elite for Galaxy",
+        "Kamera utama 200 megapiksel yang tajam",
+        "Build quality premium dengan frame titanium",
+        "Dukungan pembaruan software hingga 7 tahun"
+      ],
+      "pros": [
+        "Desain sangat tipis, ringan, dan nyaman digenggam",
+        "Performa kencang setara lini flagship S25 series",
+        "Material bodi sangat premium dan kokoh"
+      ],
+      "cons": [
+        "Kapasitas baterai tergolong kecil yaitu 3900 mAh",
+        "Kehilangan lensa telefoto dan fitur S Pen",
+        "Harga relatif tinggi jika dibandingkan dengan kompromi spesifikasi"
+      ],
+      "buyIf": "Anda sangat mengutamakan desain tipis, ringan, dan estetika premium dalam genggaman.",
+      "skipIf": "Anda membutuhkan daya tahan baterai seharian penuh dan fitur kamera zoom lengkap.",
+      "specs": {
+        "Layar": "AMOLED LTPO 120Hz resolusi 2K",
+        "Chipset": "Snapdragon 8 Elite for Galaxy",
+        "RAM": "12 GB",
+        "Kamera Utama": "200 MP",
+        "Baterai": "3900 mAh",
+        "Ketebalan": "5,8 mm"
       },
       "featured": false,
       "status": "publish"

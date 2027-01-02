@@ -3,8 +3,8 @@
   "channelHandle": "@GadgetIn",
   "backfillComplete": true,
   "lastCatalogSyncAt": "2026-12-30T13:18:14.503Z",
-  "lastRunAt": "2027-01-02T08:17:38.771Z",
-  "lastResult": "published:huawei-watch-fit-4-pro",
+  "lastRunAt": "2027-01-02T09:17:41.637Z",
+  "lastResult": "published:samsung-galaxy-s25-edge",
   "processedIds": [
     "ssM_cHrRRNk",
     "QU0ay4XRC6U",
@@ -129,7 +129,8 @@
     "1Ns0JE2mlMo",
     "VYhojdqrBlg",
     "TidsMUJuU_4",
-    "f-o0upDIk3Q"
+    "f-o0upDIk3Q",
+    "6-7wRoigSuo"
   ],
   "skipped": [
     {
@@ -1504,10 +1505,11 @@
     {
       "videoId": "6-7wRoigSuo",
       "title": "Cobain HP 20 JUTA baru dari Samsung Indonesia... - Galaxy S25 EDGE.",
-      "publishedAt": "2025-12-30",
-      "publishedText": "1 tahun yang lalu",
+      "publishedAt": "2025-05-22",
+      "publishedText": "",
       "durationSec": 583,
-      "description": ""
+      "description": "Semua demi EDGE.\n\n00:00 Samsung tipis & enteng!\n01:49 EDGEnya dimana?\n02:38 Spek flagship\n03:13 Apa yang diilangin?\n04:00 vs S25 ULTRA\n06:36 Harga S25 Edge\n07:35 Spek = ULTRA. Desain = Edge\n08:25 2 pertanyaan BESAR\n\nBarang bekas review biasanya saya jual disini: https://invol.co/cl75vrb\n\nBeberapa toko HP yang oke (kejual puluhan ribu unit + rating tinggi):\nhttps://tokopedia.link/AKIOook8Qvb\nhttps://tokopedia.link/anYzx6q8Qvb\nhttps://tokopedia.link/iD40kiC8Qvb\nhttps://tokopedia.link/DP7QokS8Qvb\nhttps://tokopedia.link/pMWv2tU8Qvb\n\nInstagram GadgetIn:   / gadgetins   \nTwitter GadgetIn:   / dgadgetin   \nFacebook GadgetIn:   / dgadgetin  \n\nEmail untuk kerjasama: davidbrendi88@gmail.com",
+      "publishedExact": true
     },
     {
       "videoId": "bRaaYbFzVBI",
@@ -14574,6 +14576,28 @@
   ],
   "runLogs": [
     {
+      "at": "2027-01-02T09:17:41.637Z",
+      "trigger": "cron",
+      "runId": "53277309277",
+      "batchTarget": 1,
+      "status": "published",
+      "publishedCount": 1,
+      "skippedCount": 0,
+      "articles": [
+        {
+          "slug": "samsung-galaxy-s25-edge",
+          "productName": "Samsung Galaxy S25 Edge",
+          "videoId": "6-7wRoigSuo",
+          "videoDate": "2025-05-22",
+          "category": "flagship",
+          "aiModel": "gemini-3.5-flash-lite",
+          "affiliateSource": "shopee_search"
+        }
+      ],
+      "skipped": [],
+      "message": "1 artikel diposting"
+    },
+    {
       "at": "2027-01-02T08:17:38.771Z",
       "trigger": "cron",
       "runId": "53271153273",
@@ -15679,28 +15703,6 @@
           "productName": "iQOO 15",
           "videoId": "Z4m_fwJ5eHQ",
           "videoDate": "2025-12-10",
-          "category": "flagship",
-          "aiModel": "gemini-3.5-flash-lite",
-          "affiliateSource": "shopee_search"
-        }
-      ],
-      "skipped": [],
-      "message": "1 artikel diposting"
-    },
-    {
-      "at": "2026-12-31T07:17:45.571Z",
-      "trigger": "cron",
-      "runId": "52922215992",
-      "batchTarget": 1,
-      "status": "published",
-      "publishedCount": 1,
-      "skippedCount": 0,
-      "articles": [
-        {
-          "slug": "iphone-17",
-          "productName": "iPhone 17",
-          "videoId": "rkLpVyRGCPw",
-          "videoDate": "2025-12-13",
           "category": "flagship",
           "aiModel": "gemini-3.5-flash-lite",
           "affiliateSource": "shopee_search"
